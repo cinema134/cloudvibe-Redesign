@@ -1544,3 +1544,25 @@ const CV = (function () {
   if (document.fonts) document.fonts.ready.then(pruefe);
   pruefe();
 })();
+/* ================= Footer-Konzept 29 (Leon 30.11.2026): Varianten zu Footer K =================
+   ?fkv=1 Mehr-Spalte · 2 Termin als Button · 3 Zwei Link-Spalten; ohne Parameter der heutige Footer. Panel „Footer (Konzept 29)“. */
+(function () {
+  if (typeof CV === 'undefined') return;
+  const V = { bisher: 'Heute', 1: '1 Mehr-Spalte', 2: '2 Termin-Button', 3: '3 Link-Spalten' };
+  const setze = (v, m) => {
+    if (!V[v]) v = 'bisher';
+    document.body.classList.remove('fkv1', 'fkv2', 'fkv3');
+    if (v !== 'bisher') document.body.classList.add('fkv' + v);
+    document.querySelectorAll('[data-fkvw]').forEach((b) => b.classList.toggle('on', b.dataset.fkvw === String(v)));
+    if (m) CV.merke('fkv', v);
+  };
+  if (CV.panelZeile) {
+    const z = document.createElement('div');
+    z.className = 'stg-z'; z.dataset.ziel = 'footer.fuss';
+    z.style.cssText = 'flex-direction:column;align-items:stretch;gap:8px;padding:6px 0';
+    z.innerHTML = `<span>Footer (Konzept 29)</span><div class="seg" style="display:flex;flex-wrap:wrap;gap:2px;flex:1 1 auto;border-radius:18px">${Object.entries(V).map(([k, t]) => `<button type="button" data-fkvw="${k}">${t}</button>`).join('')}</div>`;
+    CV.panelZeile(z);
+    z.querySelectorAll('[data-fkvw]').forEach((b) => (b.onclick = () => setze(b.dataset.fkvw, true)));
+  }
+  setze(String(CV.wert('fkv', CV.Q.get('fkv'), 'bisher')), false);
+})();

@@ -34,6 +34,7 @@ Stand 24.11.2026. Dieser Ordner enthält das fertige Design der neuen Website vo
 | Pflege und SAPV | `/gesundheitswesen/pflegeeinrichtungen` | `seiten/gesundheitswesen-pflegeeinrichtungen.html` | `quellen/seiten/pflege.html` |
 | Telematikinfrastruktur | `/gesundheitswesen/telematikinfrastruktur` | `seiten/gesundheitswesen-telematikinfrastruktur.html` | `quellen/seiten/ti.html` |
 | Sicherheits-Check (ersetzt Praxis-Check; alte Adresse `/gesundheitswesen/praxis-check` per 301 hierher) | `/sicherheits-check` | `seiten/sicherheits-check.html` | `quellen/seiten/sicherheitscheck.html` (+ `.js`: geführter Selbsttest) |
+| Niederrhein und Kreis Kleve (Regionsseite im Aufbau der Startseite; die Startseiten-Module kommen per `<!--@von:startseite#id-->`; alte Adresse `/it-service-kreis-kleve` per 301 hierher) | `/it-service-niederrhein` | `seiten/it-service-niederrhein.html` | `quellen/seiten/niederrhein.html` |
 | Kanzleien | `/kanzleien` | `seiten/kanzleien.html` | `quellen/seiten/kanzleien.html` |
 | Unternehmen | `/unternehmen` | `seiten/unternehmen.html` | `quellen/seiten/unternehmen.html` |
 | Managed Services | `/managed-services` | `seiten/managed-services.html` | `quellen/seiten/managed.html` |

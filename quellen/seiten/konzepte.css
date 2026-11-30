@@ -722,3 +722,6 @@ body.dark .br-flaeche{background:linear-gradient(180deg,#0B0D10 0%,#0E131C 60%,#
 .ko-senden-b:hover{border-color:var(--blue);color:var(--blau-t)}
 .ko-senden-b:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .ko-senden-t{font-size:13.5px;color:var(--muted)}
+
+/* Konzept 29: Footer-Varianten als Bild */
+.ko-bild{display:block;width:100%;height:auto;border-radius:0 0 14px 14px}

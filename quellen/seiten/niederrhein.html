@@ -1,8 +1,8 @@
 <main>
-<!-- ================= Regionsseite Niederrhein (Leon 30.11.2026) =================
-     Eigene Standortseite statt Startseiten-Kopie (Doorway-Risiko). Startseite bleibt regionsneutral, diese Seite deckt die Region ab,
-     „Kreis Kleve“ wird darunter genauer. Einsatzgebiet wie auf der alten Website (Leon: „wir operieren in ganz NRW“).
-     Entfernungen = Luftlinie ab Goch aus Ortskoordinaten (assets/karten/karten.mjs). Keine Kundennamen (Leon: stehen unter Kundenstimmen). -->
+<!-- ================= Regionsseite Niederrhein und Kreis Kleve (Leon 30.11.2026) =================
+     Eine Regionsseite statt zwei: Kreis Kleve (eigene Seite bis v07) ist hier aufgegangen, /it-service-kreis-kleve leitet per 301 hierher.
+     Startseite bleibt regionsneutral. Aufbau wie Startseite, Mehrwert in „Nah dran“, „Für Praxen“ und den Häufigen Fragen.
+     Keine Kundennamen (stehen unter Kundenstimmen), keine Kilometerangaben, Fernwartung nicht herausstellen (Standard). -->
 <!-- ================= Hero wie auf der Startseite (Aufbau aus seiten/startseite.html übernommen, 30.11.2026) ================= -->
 <section class="hero" id="top">
  <canvas id="cv" aria-hidden="true"></canvas>
@@ -19,8 +19,7 @@
    <div class="eb">IT-Systemhaus am Niederrhein</div>
    <!-- Hero-Satz F entschieden (Leon 30.11.2026). bisher: „IT, die man <b>nicht merkt</b>, bis man sie braucht.“ -->
    <h1 class="h1-lang">Gute IT am&nbsp;Niederrhein.<br> <b>Wir sorgen&nbsp;dafür.</b></h1>
-   <!-- Leon 30.11.2026: „Wir dürfen uns nicht zu sehr an die Region hängen“: das meiste läuft aus der Ferne, deutschlandweit -->
-   <p class="lead uz">Von Goch aus betreuen wir Praxen, Kanzleien und Unternehmen am ganzen Niederrhein. Das meiste lösen wir aus der Ferne, deshalb arbeiten wir für Kunden in ganz Deutschland. Und wenn es doch vor Ort sein muss, kommen wir vorbei.</p>
+   <p class="lead uz">Von Goch aus betreuen wir Praxen, Kanzleien und Unternehmen am Niederrhein und im Kreis Kleve, und Kunden in ganz Deutschland. Muss es vor Ort sein, sind wir schnell bei dir.</p>
    <!-- Hero-Buttons (Leon 26.11.2026): Termin vereinbaren + E-Mail schreiben -->
    <div class="btns">
     <a class="btn termin" href="{{LINK:termin}}?art=erst">Termin vereinbaren</a>
@@ -47,42 +46,71 @@
  </div>
 </section>
 
-<!-- ================= Aus der Region (kompakt, Leon 30.11.2026: ohne Ortskacheln und Kilometer) ================= -->
+<!-- ================= Nah dran (kompakt; Leon 30.11.2026: ohne Ortskacheln und Kilometer, ohne „Aus Goch, für die Region“, Fernwartung nicht herausstellen) ================= -->
 <section class="ab alt rg-kurz" id="region">
  <div class="wrap">
   <div class="kopfzeile">
    <div>
-    <div class="eb">Aus Goch, für die Region</div>
-    <h2>Persönlich vor Ort, <b>wenn es nötig ist</b>.</h2>
+    <div class="eb">Nah dran</div>
+    <h2>Ein Team, das <b>vorbeikommt</b>.</h2>
    </div>
    <div class="rechts">
-    <p class="leise">Unser Team sitzt in Goch. Am Niederrhein kommen wir vorbei, wenn etwas vor Ort erledigt werden muss. Alles andere lösen wir per <span class="lx" data-lx="fernwartung">Fernwartung</span>, für Kunden in ganz Deutschland.</p>
+    <p class="leise">Wir sitzen in Goch, mitten im Kreis Kleve. Wenn etwas vor Ort erledigt werden muss, sind wir schnell da: im Kreis Kleve in der Regel noch am selben Tag, am übrigen Niederrhein, wann immer es nötig ist.</p>
    </div>
   </div>
   <div class="orte orte-3">
-   <div class="ort"><span class="ort-n">Goch</span><span class="ort-a">Unser Team und Büro</span></div>
-   <div class="ort"><span class="ort-n">Vor Ort</span><span class="ort-a">am ganzen Niederrhein</span></div>
-   <div class="ort"><span class="ort-n">Deutschlandweit</span><span class="ort-a">per Fernwartung</span></div>
+   <div class="ort"><span class="ort-n">Goch</span><span class="ort-a">Unser Team, persönlich erreichbar</span></div>
+   <div class="ort"><span class="ort-n">Am selben Tag</span><span class="ort-a">in der Regel vor Ort im Kreis Kleve</span></div>
+   <div class="ort"><span class="ort-n">Ganz Deutschland</span><span class="ort-a">betreuen wir genauso</span></div>
+  </div>
+ </div>
+</section>
+
+<!-- ================= Für Praxen (aus der Kreis-Kleve-Seite übernommen; Leon: Fokus Ärzte) ================= -->
+<section class="ab liegt" id="praxen">
+ <div class="wrap">
+  <div class="kopfzeile">
+   <div>
+    <div class="eb">Für Praxen am Niederrhein</div>
+    <h2>Praxis-IT und TI <b>aus einer Hand</b>.</h2>
+   </div>
+   <div class="rechts">
+    <p class="leise">Arzt- und Zahnarztpraxen, MVZ, Apotheken und Pflege: Wir kümmern uns um Arbeitsplätze, Server, Datensicherung und die Anbindung an die Telematikinfrastruktur.</p>
+   </div>
+  </div>
+  <div class="liegt-raster glas">
+   <a class="lp lp-link" href="{{LINK:arztpraxen}}">
+    <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg>
+    <div><h3>Arztpraxen und MVZ</h3><p>Betreuung für Einzelpraxis, Gemeinschaftspraxis und MVZ, auch über mehrere Standorte.</p></div>
+   </a>
+   <a class="lp lp-link" href="{{LINK:ti}}">
+    <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>
+    <div><h3>Telematikinfrastruktur</h3><p>Konnektor oder TI-Gateway, KIM, E-Rezept und Kartenterminals, eingerichtet und betreut.</p></div>
+   </a>
+   <a class="lp lp-link" href="{{LINK:sicherheitscheck}}">
+    <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+    <div><h3>IT-Sicherheitsrichtlinie</h3><p>Mit dem Sicherheits-Check siehst du, wo deine Praxis bei den Vorgaben nach § 390 SGB V steht.</p></div>
+   </a>
   </div>
  </div>
 </section>
 
 <!-- ================= Standardmodule der Startseite (Leon 30.11.2026), aus seiten/startseite.html übernommen ================= -->
-<!--@von:startseite#arbeit:hell-->
+<!--@von:startseite#arbeit:alt-->
 
-<!--@von:startseite#leistungen:alt-->
+<!--@von:startseite#leistungen:hell-->
 
-<!--@von:startseite#news:hell-->
+<!--@von:startseite#news:alt-->
 
-<!--@von:startseite#karriere:alt-->
+<!--@von:startseite#karriere:hell-->
 
 <!-- optional, anfangs aus (wie Startseite) -->
 <!--@von:startseite#newsletter-->
 
 <!--@stimmen:start:aus-->
 
-<!-- ================= Häufige Fragen ================= -->
-<section class="ab rg-fragen" id="fragen">
+<!-- ================= Häufige Fragen (Niederrhein und Kreis Kleve zusammengeführt) ================= -->
+<section class="ab alt rg-fragen" id="fragen">
  <div class="wrap rg-fragen-in">
   <div class="rg-fragen-kopf">
    <div class="eb">Häufige Fragen</div>
@@ -90,10 +118,11 @@
    <p class="leise">Kurz beantwortet. Alles Weitere klären wir im Gespräch.</p>
   </div>
   <div class="faq-liste">
-   <details name="faq"><summary>Wo am Niederrhein seid ihr im Einsatz?</summary><div class="faq-a"><p>Im Kreis Kleve, im Kreis Wesel, im Kreis Viersen, im Kreis Borken und im Rhein-Kreis Neuss sowie in Krefeld, Duisburg, Mönchengladbach und Düsseldorf. Unser Büro ist in Goch.</p></div></details>
-   <details name="faq"><summary>Kommt ihr auch zu uns in den Betrieb?</summary><div class="faq-a"><p>Ja. Wenn etwas vor Ort erledigt werden muss, zum Beispiel neue Geräte, Netzwerk oder Server, kommen wir vorbei. Vieles lösen wir vorher schon per <span class="lx" data-lx="fernwartung">Fernwartung</span>.</p></div></details>
-   <details name="faq"><summary>Arbeitet ihr nur am Niederrhein?</summary><div class="faq-a"><p>Nein. Das meiste lösen wir per <span class="lx" data-lx="fernwartung">Fernwartung</span>, deshalb betreuen wir Kunden in ganz Deutschland. Vor Ort sind wir vor allem am Niederrhein und in Nordrhein-Westfalen im Einsatz.</p></div></details>
-   <details name="faq"><summary>Wo finde ich euch?</summary><div class="faq-a"><p>Unser Büro ist in der Von-Monschaw-Str. 12a in 47574 Goch. Vereinbare am besten vorher einen Termin.</p></div></details>
+   <details name="faq"><summary>Wo seid ihr vor Ort im Einsatz?</summary><div class="faq-a"><p>Im ganzen Kreis Kleve, also in Goch, Kleve, Emmerich am Rhein, Geldern, Kevelaer, Kalkar, Rees, Straelen, Bedburg-Hau, Kranenburg, Weeze, Uedem, Issum, Kerken, Rheurdt und Wachtendonk. Dazu in den Kreisen Wesel, Viersen und Borken, im Rhein-Kreis Neuss sowie in Krefeld, Duisburg, Mönchengladbach und Düsseldorf.</p></div></details>
+   <details name="faq"><summary>Wie schnell seid ihr bei uns?</summary><div class="faq-a"><p>Im Kreis Kleve in der Regel noch am selben Tag. Vieles lösen wir schon vorher aus der Ferne, dann musst du gar nicht warten.</p></div></details>
+   <details name="faq"><summary>Arbeitet ihr nur am Niederrhein?</summary><div class="faq-a"><p>Nein. Wir betreuen Kunden in ganz Deutschland. Vor Ort sind wir vor allem am Niederrhein im Einsatz.</p></div></details>
+   <details name="faq"><summary>Helft ihr Praxen bei der TI und der IT-Sicherheitsrichtlinie?</summary><div class="faq-a"><p>Ja. Mit unserem Partner Telekonnekt binden wir deine Praxis an die <span class="lx" data-lx="ti">TI</span> an und betreuen sie. Bei der <span class="lx" data-lx="itsr">IT-Sicherheitsrichtlinie</span> zeigen wir dir, was für deine Praxis gilt, und setzen es mit dir um.</p></div></details>
+   <details name="faq"><summary>Kann ich bei euch in Goch vorbeikommen?</summary><div class="faq-a"><p>Gern. Unser Büro ist in der Von-Monschaw-Str. 12a in 47574 Goch. Vereinbare am besten vorher einen Termin.</p></div></details>
   </div>
  </div>
 </section>

@@ -37,7 +37,9 @@
     <li><a href="#datevfaq"><span>24</span>DATEV-FAQ Steuerberatung</a></li>
     <li><a href="#welle"><span>25</span>Welle Startseite</a></li>
     <li><a href="#begriff"><span>26</span>Gesundheitswesen oder Healthcare</a></li>
-    <li><a href="#aufraeumen"><span>27</span>Umschalter aufräumen</a></li>   </ol>
+    <li><a href="#aufraeumen"><span>27</span>Umschalter aufräumen</a></li>
+    <li class="ko-gt">Neu (30.11.2026)</li>
+    <li><a href="#fusskonzept"><span>29</span>Footer: wohin mit den Links</a></li>   </ol>
   </nav>
  </div>
 </section>
@@ -1722,8 +1724,51 @@
 </section>
 
 <!-- Entscheidungen (Leon 25.11.2026): Startwerte aus dem Projektstand; im Browser bzw. beim Speichern der Datei überschreibbar -->
+<!-- ================= 29 Footer neu ordnen (Leon 30.11.2026) ================= -->
+<section class="ab alt ko" id="fusskonzept">
+ <div class="wrap">
+  <div class="ko-kopf">
+   <div><div class="eb">Konzept 29 · Bausteine</div><h2>Footer: <b>wohin mit den Links</b>?</h2></div>
+   <div class="ko-worum">
+    <h3>Worum es geht</h3>
+    <p>Im heutigen Footer stehen Termin vereinbaren, Karriere, Newsletter, Lexikon und IT am Niederrhein als lose Zeile unter den Spalten. Leon: „Damit kann ich so nichts anfangen.“ Drei Wege, die Links sinnvoll einzuordnen. Alle Varianten sind auf jeder Seite umschaltbar (Panel „Footer (Konzept 29)“ oder <code>?fkv=1|2|3</code>).</p>
+   </div>
+  </div>
+
+  <div class="ko-wahl" role="group" aria-label="Variante Footer" data-wahl="fusskonzept">
+   <button type="button" data-v="A" class="on">A Mehr-Spalte</button>
+   <button type="button" data-v="B">B Termin-Button</button>
+   <button type="button" data-v="C">C Link-Spalten</button>
+  </div>
+
+  <div class="ko-var" data-teil="fusskonzept" data-v="A">
+   <div class="ko-fenster"><div class="ko-fl" aria-hidden="true"><i></i><i></i><i></i><span>Footer</span></div>
+    <img class="ko-bild" src="{{BILD:konzepte/fuss_k29_1.jpg}}" alt="Footer mit eigener Spalte „Mehr“"></div>
+   <div class="ko-erkl"><h3>A: Mehr-Spalte</h3><p>Die Links werden eine eigene Spalte „Mehr“, genauso aufgebaut wie Telefon, E-Mail und Adresse. Die Servicezeiten rutschen unter das Telefon, wo sie inhaltlich hingehören.</p>
+    <div class="ko-pk">Spricht dafür</div><ul><li>Ruhig und einheitlich, jede Angabe hat ihren Platz.</li><li>Kaum höher als heute.</li></ul>
+    <div class="ko-pk">Spricht dagegen</div><ul class="minus"><li>Termin vereinbaren ist nur ein Link unter vielen.</li></ul></div>
+  </div>
+  <div class="ko-var" data-teil="fusskonzept" data-v="B" hidden>
+   <div class="ko-fenster"><div class="ko-fl" aria-hidden="true"><i></i><i></i><i></i><span>Footer</span></div>
+    <img class="ko-bild" src="{{BILD:konzepte/fuss_k29_2.jpg}}" alt="Footer mit Termin-Button oben"></div>
+   <div class="ko-erkl"><h3>B: Termin als Button</h3><p>Oben im Footer eine klare Handlung: „Lieber persönlich sprechen?“ mit dem Button Termin vereinbaren. Karriere, Newsletter, Lexikon und IT am Niederrhein stehen klein in der unteren Zeile bei Impressum und Datenschutz.</p>
+    <div class="ko-pk">Spricht dafür</div><ul><li>Wer bis unten liest, bekommt noch einmal ein klares Angebot.</li><li>Die Spalten bleiben schlank.</li></ul>
+    <div class="ko-pk">Spricht dagegen</div><ul class="minus"><li>Etwas höher, die untere Zeile wird lang.</li><li>Doppelt sich mit „Jetzt beraten lassen“ direkt darüber.</li></ul></div>
+  </div>
+  <div class="ko-var" data-teil="fusskonzept" data-v="C" hidden>
+   <div class="ko-fenster"><div class="ko-fl" aria-hidden="true"><i></i><i></i><i></i><span>Footer</span></div>
+    <img class="ko-bild" src="{{BILD:konzepte/fuss_k29_3.jpg}}" alt="Footer mit Spalten Unternehmen und Service"></div>
+   <div class="ko-erkl"><h3>C: Zwei Link-Spalten</h3><p>Klassischer Footer: Kontakt (Telefon und E-Mail) und Adresse mit Servicezeiten, dazu zwei Listen „Unternehmen“ (Über uns, Team, Karriere, News, Newsletter) und „Service“ (Termin, Support, Ticket, Lexikon, IT am Niederrhein).</p>
+    <div class="ko-pk">Spricht dafür</div><ul><li>Jeder Link hat eine Überschrift, die sagt, wofür er ist.</li><li>Gut für Google: wichtige Seiten auf jeder Seite verlinkt.</li></ul>
+    <div class="ko-pk">Spricht dagegen</div><ul class="minus"><li>Mehr Links, wiederholt teils das Menü.</li></ul></div>
+  </div>
+
+  <div class="ko-empf"><b>Empfehlung</b><p>Variante C. Die Links bekommen eine Bedeutung („Unternehmen“, „Service“), der Footer wirkt aufgeräumt wie bei den meisten Firmenseiten, und Termin vereinbaren steht an der Stelle, an der man ihn sucht. Ist dir das zu viel, ist A die ruhigste Lösung.</p></div>
+ </div>
+</section>
+
 <script type="application/json" id="ko-entscheidungen">{"ticket":"B","kontaktformular":"A","cookies":"A","kopfleiste":"C","dunkelblau":"B","terminauswahl":"A","vorwahl":"B","herobuttons":"B","footer":"A","welle":"B","newsletter":"A","karriere":"ja","supportmail":"A","hauptbutton":"B","heroaufbau":"A","einstiege":"A","kurzkoepfe":"A","ablaeufe":"A","menschen":"A","telefonie":"A","datevfaq":"B","begriff":"A","stimmen":"C"}</script>
-<div id="ko-links" hidden data-startseite="{{LINK:startseite}}" data-gesundheitswesen="{{LINK:gesundheitswesen}}" data-arztpraxen="{{LINK:arztpraxen}}" data-kanzleien="{{LINK:kanzleien}}" data-unternehmen="{{LINK:unternehmen}}" data-datev="{{LINK:datev}}" data-ki="{{LINK:ki}}" data-karriere="{{LINK:karriere}}" data-newsletter="{{LINK:newsletter}}" data-newsbeitrag="{{LINK:newsbeitrag}}" data-termin="{{LINK:termin}}" data-support="{{LINK:support}}" data-wellen="{{LINK:wellen}}" data-kreiskleve="{{LINK:kreiskleve}}"></div>
+<div id="ko-links" hidden data-startseite="{{LINK:startseite}}" data-gesundheitswesen="{{LINK:gesundheitswesen}}" data-arztpraxen="{{LINK:arztpraxen}}" data-kanzleien="{{LINK:kanzleien}}" data-unternehmen="{{LINK:unternehmen}}" data-datev="{{LINK:datev}}" data-ki="{{LINK:ki}}" data-karriere="{{LINK:karriere}}" data-newsletter="{{LINK:newsletter}}" data-newsbeitrag="{{LINK:newsbeitrag}}" data-termin="{{LINK:termin}}" data-support="{{LINK:support}}" data-wellen="{{LINK:wellen}}"></div>
 </main>
 
 <!-- ================= Vorführung Cookie-Abfrage (liegt über der Seite, merkt sich nichts) ================= -->
