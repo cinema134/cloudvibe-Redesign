@@ -19,7 +19,8 @@
    <div class="eb">IT-Systemhaus am Niederrhein</div>
    <!-- Hero-Satz F entschieden (Leon 30.11.2026). bisher: „IT, die man <b>nicht merkt</b>, bis man sie braucht.“ -->
    <h1 class="h1-lang">Gute IT am&nbsp;Niederrhein.<br> <b>Wir sorgen&nbsp;dafür.</b></h1>
-   <p class="lead uz">Von Goch aus betreuen wir Praxen, Apotheken, Pflegeeinrichtungen, Kanzleien und Unternehmen am ganzen Niederrhein, und darüber hinaus in ganz NRW. Muss es vor Ort sein, kommen wir vorbei.</p>
+   <!-- Leon 30.11.2026: „Wir dürfen uns nicht zu sehr an die Region hängen“: das meiste läuft aus der Ferne, deutschlandweit -->
+   <p class="lead uz">Von Goch aus betreuen wir Praxen, Kanzleien und Unternehmen am ganzen Niederrhein. Das meiste lösen wir aus der Ferne, deshalb arbeiten wir für Kunden in ganz Deutschland. Und wenn es doch vor Ort sein muss, kommen wir vorbei.</p>
    <!-- Hero-Buttons (Leon 26.11.2026): Termin vereinbaren + E-Mail schreiben -->
    <div class="btns">
     <a class="btn termin" href="{{LINK:termin}}?art=erst">Termin vereinbaren</a>
@@ -46,25 +47,49 @@
  </div>
 </section>
 
-<!-- ================= Einsatzgebiet: Text und Orte (Karte entfernt, Leon 30.11.2026) ================= -->
-<section class="ab rg-karte" id="region">
- <div class="wrap rg-karte-in">
-  <div class="rg-karte-text">
-   <div class="eb">Aus Goch, für die Region</div>
-   <h2>Kurze Wege <b>zu dir</b>.</h2>
-   <p class="leise">Unser Büro liegt in Goch, mitten im Kreis Kleve. Von hier aus sind wir am ganzen Niederrhein schnell bei dir: nach Kleve sind es rund 12 Kilometer Luftlinie, nach Wesel rund 32, nach Krefeld und Duisburg rund 50.</p>
-   <div class="rg-orte-k">Hier sind wir im Einsatz</div>
-   <ul class="rg-chips">
-    <li><a href="{{LINK:kreiskleve}}">Kreis Kleve{{PFEIL}}</a></li>
-    <li><span>Kreis Wesel</span></li>
-    <li><span>Kreis Viersen</span></li>
-    <li><span>Kreis Borken</span></li>
-    <li><span>Rhein-Kreis Neuss</span></li>
-    <li><span>Krefeld</span></li>
-    <li><span>Duisburg</span></li>
-    <li><span>Mönchengladbach</span></li>
-    <li><span>Düsseldorf</span></li>
-   </ul>
+<!-- ================= Einsatzgebiet: Kreise und Städte am Niederrhein (Entfernungen = Luftlinie ab Goch aus Ortskoordinaten) ================= -->
+<section class="ab alt rg-gebiet" id="region">
+ <div class="wrap">
+  <div class="kopfzeile">
+   <div>
+    <div class="eb">Aus Goch, für die Region</div>
+    <h2>Unser Einsatzgebiet <b>am Niederrhein</b>.</h2>
+   </div>
+   <div class="rechts">
+    <p class="leise">Unser Büro liegt in Goch, mitten im Kreis Kleve. Am Niederrhein sind wir schnell vor Ort, wenn es nötig ist. Alles andere erledigen wir per <span class="lx" data-lx="fernwartung">Fernwartung</span>, für Kunden in ganz Deutschland.</p>
+   </div>
+  </div>
+  <div class="rg-orte rg-orte-3">
+   <div class="rg-ort glas">
+    <h3><a class="link-t" href="{{LINK:kreiskleve}}">Kreis Kleve</a> <small>unser Sitz</small></h3>
+    <p>Goch, Kleve, Emmerich, Geldern, Kevelaer und alle anderen Orte im Kreis. Muss es vor Ort sein, sind wir hier in der Regel noch am selben Tag bei dir.</p>
+    <p class="rg-nb"><a class="link-t" href="{{LINK:kreiskleve}}">Mehr zum Kreis Kleve{{PFEIL}}</a></p>
+   </div>
+   <div class="rg-ort glas">
+    <h3>Kreis Wesel <small>rund 20 bis 40 km</small></h3>
+    <p>Von Xanten über Wesel bis Moers betreuen wir Praxen, Kanzleien und Unternehmen vor Ort und per Fernwartung.</p>
+    <p class="rg-nb">Xanten rund 20 km, Wesel rund 32 km, Moers rund 41 km</p>
+   </div>
+   <div class="rg-ort glas">
+    <h3>Kreis Borken <small>rund 35 bis 50 km</small></h3>
+    <p>Im Westmünsterland, gleich hinter der Kreisgrenze, sind wir für unsere Kunden genauso im Einsatz.</p>
+    <p class="rg-nb">Bocholt rund 36 km, Borken rund 51 km</p>
+   </div>
+   <div class="rg-ort glas">
+    <h3>Krefeld, Viersen und Mönchengladbach <small>rund 50 bis 60 km</small></h3>
+    <p>Am linken Niederrhein südlich des Kreises Kleve: Termine vor Ort stimmen wir mit dir ab, vieles erledigen wir sofort aus der Ferne.</p>
+    <p class="rg-nb">Krefeld rund 48 km, Viersen rund 50 km, Mönchengladbach rund 58 km</p>
+   </div>
+   <div class="rg-ort glas">
+    <h3>Duisburg <small>rund 50 km</small></h3>
+    <p>Am Übergang zum Ruhrgebiet. Wir betreuen Betriebe vor Ort und per Fernwartung.</p>
+    <p class="rg-nb">Duisburg rund 50 km</p>
+   </div>
+   <div class="rg-ort glas">
+    <h3>Düsseldorf und Rhein-Kreis Neuss <small>rund 65 km</small></h3>
+    <p>Auch in der Landeshauptstadt und im Rhein-Kreis Neuss sind wir für unsere Kunden da.</p>
+    <p class="rg-nb">Düsseldorf rund 66 km, Neuss rund 65 km</p>
+   </div>
   </div>
  </div>
 </section>
@@ -104,54 +129,11 @@
  </div>
 </section>
 
-<!-- ================= Für wen wir arbeiten ================= -->
-<section class="ab alt" id="bereiche">
- <div class="wrap">
-  <div class="kopfzeile">
-   <div>
-    <div class="eb">Für wen wir arbeiten</div>
-    <h2>Drei Bereiche, <b>ein Team</b>.</h2>
-   </div>
-   <div class="rechts">
-    <p class="leise">Ob Praxis in Wesel, Kanzlei in Krefeld oder Betrieb in Kleve: Wir kennen die Programme und Abläufe deiner Branche.</p>
-   </div>
-  </div>
-  <div class="ukarten ukarten-3">
-   <a class="uk glas" href="{{LINK:gesundheitswesen}}"><div class="uk-txt"><h3>{{HC}}</h3><p>Arztpraxen, MVZ, Apotheken, Pflege und SAPV, mit Anbindung an die <span class="lx" data-lx="ti">TI</span>.</p></div><span class="go">{{PFEIL}}</span></a>
-   <a class="uk glas" href="{{LINK:kanzleien}}"><div class="uk-txt"><h3>Kanzleien</h3><p>Steuerberatung und Anwaltskanzleien, mit DATEV.</p></div><span class="go">{{PFEIL}}</span></a>
-   <a class="uk glas" href="{{LINK:unternehmen}}"><div class="uk-txt"><h3>Unternehmen</h3><p>Mittelstand, mit DATEV und SelectLine.</p></div><span class="go">{{PFEIL}}</span></a>
-  </div>
- </div>
-</section>
-
-<!-- ================= Vor Ort und aus der Ferne ================= -->
-<section class="ab liegt" id="einsatz">
- <div class="wrap">
-  <div class="kopfzeile">
-   <div>
-    <div class="eb">So helfen wir dir</div>
-    <h2>Vor Ort, wenn es sein muss. <b>Sonst sofort aus der Ferne.</b></h2>
-   </div>
-  </div>
-  <div class="liegt-raster glas">
-   <div class="lp">
-    <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
-    <div><h3>Per Fernwartung</h3><p>Die meisten Anliegen lösen wir direkt am Telefon und per Fernwartung, ohne Anfahrt.</p></div>
-   </div>
-   <div class="lp">
-    <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
-    <div><h3>Vor Ort am Niederrhein</h3><p>Neue Geräte, Netzwerk, Server oder Kartenterminals richten wir bei dir vor Ort ein.</p></div>
-   </div>
-   <div class="lp">
-    <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
-    <div><h3>In ganz NRW</h3><p>Auch außerhalb des Niederrheins betreuen wir Kunden in ganz Nordrhein-Westfalen.</p></div>
-   </div>
-  </div>
- </div>
-</section>
+<!-- ================= Managed Services kurz (wie auf der Startseite) ================= -->
+<!--@managed:alt-->
 
 <!-- ================= Häufige Fragen ================= -->
-<section class="ab alt rg-fragen" id="fragen">
+<section class="ab rg-fragen" id="fragen">
  <div class="wrap rg-fragen-in">
   <div class="rg-fragen-kopf">
    <div class="eb">Häufige Fragen</div>
@@ -161,29 +143,12 @@
   <div class="faq-liste">
    <details name="faq"><summary>Wo am Niederrhein seid ihr im Einsatz?</summary><div class="faq-a"><p>Im Kreis Kleve, im Kreis Wesel, im Kreis Viersen, im Kreis Borken und im Rhein-Kreis Neuss sowie in Krefeld, Duisburg, Mönchengladbach und Düsseldorf. Unser Büro ist in Goch.</p></div></details>
    <details name="faq"><summary>Kommt ihr auch zu uns in den Betrieb?</summary><div class="faq-a"><p>Ja. Wenn etwas vor Ort erledigt werden muss, zum Beispiel neue Geräte, Netzwerk oder Server, kommen wir vorbei. Vieles lösen wir vorher schon per <span class="lx" data-lx="fernwartung">Fernwartung</span>.</p></div></details>
-   <details name="faq"><summary>Arbeitet ihr nur am Niederrhein?</summary><div class="faq-a"><p>Nein. Wir betreuen Kunden in ganz Nordrhein-Westfalen und helfen deutschlandweit per Fernwartung.</p></div></details>
+   <details name="faq"><summary>Arbeitet ihr nur am Niederrhein?</summary><div class="faq-a"><p>Nein. Das meiste lösen wir per <span class="lx" data-lx="fernwartung">Fernwartung</span>, deshalb betreuen wir Kunden in ganz Deutschland. Vor Ort sind wir vor allem am Niederrhein und in Nordrhein-Westfalen im Einsatz.</p></div></details>
    <details name="faq"><summary>Wo finde ich euch?</summary><div class="faq-a"><p>Unser Büro ist in der Von-Monschaw-Str. 12a in 47574 Goch. Vereinbare am besten vorher einen Termin.</p></div></details>
   </div>
  </div>
 </section>
 
-<!-- ================= Abschluss ================= -->
-<section class="ab ue-ende" id="abschluss" data-name="Lerne uns kennen">
- <div class="wrap">
-  <div class="ue-ende-in glas">
-   <div class="ue-ende-text">
-    <div class="eb">Lerne uns kennen</div>
-    <h2>Lust auf ein <b>Gespräch</b>?</h2>
-    <p class="leise">Wir lernen dich und deinen Betrieb gern kennen. Unverbindlich, per Video, Telefon oder vor Ort am Niederrhein.</p>
-    <div class="btns"><a class="btn" href="{{LINK:termin}}?art=erst">Termin vereinbaren</a><a class="btn zw" href="mailto:kontakt@cloudvibe.de">E-Mail schreiben</a></div>
-   </div>
-   <nav class="ue-wege" aria-label="Mehr aus der Region">
-    <span class="ue-wege-k">Mehr aus der Region</span>
-    <a href="{{LINK:kreiskleve}}"><span><b>Kreis Kleve</b><small>Goch, Kleve, Emmerich, Geldern, Kevelaer.</small></span><span class="go">{{PFEIL}}</span></a>
-    <a href="{{LINK:ueber}}"><span><b>Über uns</b><small>Das Team in Goch.</small></span><span class="go">{{PFEIL}}</span></a>
-    <a href="{{LINK:referenzen}}"><span><b>Referenzen</b><small>Was Kundinnen und Kunden sagen.</small></span><span class="go">{{PFEIL}}</span></a>
-   </nav>
-  </div>
- </div>
-</section>
+<!-- ================= Jetzt beraten lassen (wie auf der Startseite) ================= -->
+<!--@kontakt-->
 </main>

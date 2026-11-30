@@ -1514,3 +1514,29 @@ const CV = (function () {
   return { $, Q, panelZeile, meineSenden, htmlNeu, stickyEinmal, setEdit, setBegriff, setDark, zeichne, flaeche, stillWelle, wellenNeu, baender, BAENDER, wert, merke, LOKAL, onDark: (f) => hoerer.dark.push(f),
     beimSpeichern: (f) => vorSpeichern.push(f), geaendert: () => setDirty(true) };
 })();
+
+/* ================= Mitlaufende Abschnittsköpfe nur bei genug Inhalt (Leon 30.11.2026) =================
+   „Häufige Fragen“ u. ä.: Der Kopf links läuft per position:sticky mit. Ist die rechte Spalte kaum länger als der Kopf,
+   wirkt das wie ein Fehler. Sticky bleibt nur, wenn die Nachbarspalte mindestens 320 px länger ist als der Kopf.
+   Neu berechnet bei Größenänderung und beim Auf- und Zuklappen (details). */
+(function () {
+  const SEL = '.faq-kopf,.ld-kopf,.alltag-kopf,.kz-fragen-kopf,.rg-fragen-kopf';
+  const MIN = 320;
+  function pruefe() {
+    document.querySelectorAll(SEL).forEach((k) => {
+      k.classList.remove('kein-sticky');
+      const p = k.parentElement; if (!p) return;
+      let lang = 0;
+      [...p.children].forEach((c) => { if (c !== k) lang = Math.max(lang, c.offsetHeight); });
+      k.classList.toggle('kein-sticky', lang - k.offsetHeight < MIN);
+    });
+  }
+  const st = document.createElement('style');
+  st.textContent = '.kein-sticky{position:static!important}';
+  document.head.appendChild(st);
+  let t; const spaeter = () => { clearTimeout(t); t = setTimeout(pruefe, 120); };
+  addEventListener('load', pruefe); addEventListener('resize', spaeter);
+  document.addEventListener('toggle', spaeter, true);
+  if (document.fonts) document.fonts.ready.then(pruefe);
+  pruefe();
+})();
