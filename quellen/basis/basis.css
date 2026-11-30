@@ -733,8 +733,15 @@ body .fuss.fv-k,body:not(.fussAlt) .fuss.fv-k{padding:44px 0 22px;font-size:14px
 /* Footer K aufgeräumt (Leon 30.11.2026): Einsatzgebiet unter Servicezeiten, eigene Zeile für © und Rechtliches */
 .fk-sp .fk-h2{margin-top:22px}
 .fk-gebiet{gap:8px}.fk-gebiet small{display:block;margin:0 0 2px}
-.fk-recht-zeile{margin-top:12px;padding-bottom:4px;font-size:13px}
-.fk-recht-zeile .fk-recht{gap:6px 20px}
+/* Wichtige Seiten unter den Spalten (nicht unter dem Logo), unten eine Zeile; Abstand zum Strich so groß, dass die Saison-Kugeln
+   unter den Social-Symbolen frei hängen (Leon 30.11.2026: „Trennstrich und Weihnachtskugeln berühren sich“) */
+.fk-in>.fk-links{grid-column:2/-1;margin-top:6px;font-size:13.5px}
+.fv-k .fk-unten{margin-top:44px}
+@media(max-width:1100px){.fk-in>.fk-links{grid-column:1/-1}
+ /* Logo-Zeile steht über den Spalten: Platz für die hängende Saison-Deko unter den Social-Symbolen */
+ body[class*="saison-"]:not(.saison-aus) .fv-k .fk-marke{margin-bottom:30px}}
+/* Tablet: die vier Spalten in einer Reihe, statt Servicezeiten allein in der zweiten */
+@media(max-width:1100px) and (min-width:701px){.fv-k .fk-in{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:1100px){.fk-in{grid-template-columns:repeat(3,minmax(0,1fr))}.fk-marke{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between}}
 @media(max-width:700px){.fk-in{grid-template-columns:1fr 1fr}.fk-unten{flex-direction:column;align-items:flex-start}}
 @media(max-width:440px){.fk-in{grid-template-columns:1fr}.fk-marke{flex-direction:column;align-items:flex-start}}
