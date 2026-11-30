@@ -54,8 +54,8 @@
      <!-- Leon 30.11.2026: Ticket muss auch allgemeine Anfragen zulassen (neues Gerät, neue E-Mail, Passwort vergessen …) -->
      <div class="feld tk-gruppe" data-gruppe="art">
       <div class="tk-art">
-       <label class="tk-opt"><input type="radio" name="tk-art" value="stoerung"><b>Etwas funktioniert nicht</b><small>Gerät, Programm, Internet oder Telefon macht Probleme.</small></label>
-       <label class="tk-opt"><input type="radio" name="tk-art" value="anfrage"><b>Ich brauche etwas</b><small>Passwort, neues Gerät, neue Person im Team, Zugang.</small></label>
+       <label class="tk-opt"><input type="radio" name="tk-art" value="stoerung"><b>Etwas funktioniert nicht</b><small>Eine Störung oder Fehlermeldung.</small></label>
+       <label class="tk-opt"><input type="radio" name="tk-art" value="anfrage"><b>Ich habe eine Anfrage</b><small>Ein Wunsch, eine Änderung oder eine Frage.</small></label>
       </div>
       <small class="tk-fm">Bitte auswählen.</small>
      </div>
@@ -128,7 +128,7 @@
        <span class="tk-chip"><input type="radio" name="tk-sym" value="Datenbank oder Server nicht erreichbar" aria-label="Datenbank oder Server nicht erreichbar"><span>Datenbank oder Server nicht erreichbar</span></span>
        <span class="tk-chip"><input type="radio" name="tk-sym" value="Etwas anderes" aria-label="Etwas anderes"><span>Etwas anderes</span></span>
       </div>
-      <small class="tk-tipp tk-sym-tipp" hidden>Mach am besten einen Screenshot von der Meldung: Windows-Taste, Umschalt und S gleichzeitig drücken. Im nächsten Schritt kannst du ihn anhängen.</small>
+      <small class="tk-tipp tk-sym-tipp" hidden>Mach am besten einen Screenshot von der Meldung: Windows-Taste, Umschalt und S gleichzeitig drücken. Im nächsten Schritt fügst du ihn mit Strg und V ein.</small>
       <div class="tk-alarm tk-alarm-sich" hidden>
        <span>Ruf uns bitte sofort direkt an und arbeite an diesem Gerät erst einmal nicht weiter. Das Ticket kannst du trotzdem abschicken.</span>
        <a class="btn zw" href="tel:{{SUPPORT_TEL}}">{{TEL}}{{SUPPORT}}</a>
@@ -172,6 +172,7 @@
       </div>
      </div>
 
+     <div class="feld tk-textfeld" hidden><label for="tk-text"><span class="tk-text-l">Noch etwas, das wir wissen sollten?</span> <span class="tk-pf tk-text-pf" hidden>*</span></label><textarea id="tk-text" rows="3" placeholder="Zum Beispiel die Meldung, die angezeigt wird, oder was du schon probiert hast."></textarea><small class="tk-fm">Beschreib kurz, was los ist. Ein, zwei Sätze reichen.</small></div>
      <div class="feld tk-gruppe" data-gruppe="dr" hidden>
       <label>Kannst du weiterarbeiten? <span class="tk-pf">*</span></label>
       <div class="tk-dr">
@@ -187,8 +188,7 @@
       </div>
      </div>
 
-     <div class="feld tk-textfeld" hidden><label for="tk-text"><span class="tk-text-l">Noch etwas, das wir wissen sollten?</span> <span class="tk-pf tk-text-pf" hidden>*</span></label><textarea id="tk-text" rows="3" placeholder="Zum Beispiel die Meldung, die angezeigt wird, oder was du schon probiert hast."></textarea><small class="tk-fm">Beschreib kurz, was los ist. Ein, zwei Sätze reichen.</small></div>
-     <div class="tk-akt"><span class="tk-pfl">* Pflichtfeld</span><button type="button" class="btn" data-weiter="2">Weiter{{PFEIL}}</button></div>
+     <div class="tk-akt"><button type="button" class="btn" data-weiter="2">Weiter{{PFEIL}}</button></div>
     </fieldset>
 
     <fieldset class="tk-s" data-s="2" hidden>
@@ -240,8 +240,18 @@
      <div class="tk-gitter tk-gitter-2">
       <div class="feld"><label for="tk-seit">Seit wann?</label>
        <select id="tk-seit"><option value="">Bitte wählen</option><option>Gerade eben</option><option>Seit heute</option><option>Seit ein paar Tagen</option><option>Kommt immer wieder</option></select></div>
-      <div class="feld"><label class="tk-datei" for="tk-bild"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.5l-8.6 8.6a5 5 0 0 1-7.1-7.1l8.6-8.6a3.3 3.3 0 0 1 4.7 4.7l-8.6 8.6a1.7 1.7 0 0 1-2.4-2.4l7.9-7.9"/></svg><span class="tk-datei-t">Foto oder Screenshot (optional)</span><input id="tk-bild" type="file" accept="image/*"></label></div>
+      <div class="feld"><span class="tk-dl" aria-hidden="true">Foto oder Screenshot</span><label class="tk-datei" for="tk-bild"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.5l-8.6 8.6a5 5 0 0 1-7.1-7.1l8.6-8.6a3.3 3.3 0 0 1 4.7 4.7l-8.6 8.6a1.7 1.7 0 0 1-2.4-2.4l7.9-7.9"/></svg><span class="tk-datei-t">Datei anhängen (optional)</span><input id="tk-bild" type="file" accept="image/*"></label></div>
      </div>
+     <!-- Hilfe Bildschirmfoto (Leon 30.11.2026: „kleine Hilfestellung, wie Kunden ein Bildschirmfoto machen“). Einfügen mit Strg+V wird im Skript angenommen. -->
+     <details class="tk-hilfe tk-foto">
+      <summary>So machst du ein Bildschirmfoto</summary>
+      <div class="tk-h-in">
+       <span><b>Windows:</b> Windows-Taste, Umschalt und S gleichzeitig drücken und den Bereich mit der Maus markieren. Danach hier einfach <b>Strg und V</b> drücken, das Bild wird angehängt.</span>
+       <span><b>Mac:</b> Befehlstaste, Umschalt und 4 gleichzeitig drücken und den Bereich markieren. Das Bild liegt danach auf dem Schreibtisch.</span>
+       <span><b>Handy:</b> Beim iPhone Seitentaste und Lauter-Taste kurz zusammen drücken, bei Android meist Ein/Aus und Leiser.</span>
+       <span>Geht es um ein Gerät wie Drucker oder Router, reicht auch ein Foto mit dem Handy.</span>
+      </div>
+     </details>
      <div class="tk-akt"><button type="button" class="btn leise-btn" data-weiter="1">Zurück</button><button type="button" class="btn" data-weiter="3">Weiter{{PFEIL}}</button></div>
     </fieldset>
 

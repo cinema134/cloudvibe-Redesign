@@ -11,7 +11,7 @@
   const B = document.body;
   const Q = new URLSearchParams(location.search);
   const mailOk = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
-  const DATEI_T = 'Foto oder Screenshot (optional)';
+  const DATEI_T = 'Datei anhängen (optional)';
   const SPEICHER = 'cloudvibe-ticket-kontakt';
 
   /* ---- Geräte aus dem Inventar (später Odoo: Code > Gerät, Betrieb, Standort). Unbekannte ?g=-Werte gelten als Gerätename der Desktop-Verknüpfung. ---- */
@@ -76,7 +76,6 @@
       $('.tk-fuer').hidden = !MIT_PERSON.includes(anf);
     }
     $('.tk-code').hidden = variante !== 'b' || art === 'anfrage';
-    $('.tk-text-l').textContent = art === 'anfrage' && !OHNE_TEXT.includes(anf) ? 'Was genau brauchst du?' : 'Noch etwas, das wir wissen sollten?';
     $('#tk-text').placeholder = (art === 'anfrage' && TIPP[anf]) || TIPP_STD;
     textPflicht();
     schrittleiste();
@@ -96,13 +95,22 @@
     if (dr.hidden) dr.classList.remove('fehlt');
     $('.tk-textfeld').hidden = !(stoerKlar || (art === 'anfrage' && !!anf));
   }
-  form.addEventListener('change', aufdecken);
+  form.addEventListener('change', (e) => {
+    aufdecken();
+    if (e.target.type === 'radio' && e.target.value === 'Etwas anderes') { textPflicht(); setTimeout(() => $('#tk-text').focus(), 60); }
+  });
+  $$('input[name="tk-konto"]').forEach((r) => r.addEventListener('change', textPflicht));
 
   // Freitext ist Pflicht bei „Etwas anderes“ und bei Anfragen, die sich nicht von selbst erklären
-  const textNoetig = () => gewaehlt('tk-kat') === 'Etwas anderes' || gewaehlt('tk-sym') === 'Etwas anderes'
+  const textNoetig = () => etwasAnderes()
     || (istAnfrage() && gewaehlt('tk-anf') !== '' && !OHNE_TEXT.includes(gewaehlt('tk-anf')));
+  // „Etwas anderes“ ist kein Wert, mit dem das Team arbeiten kann (Leon 30.11.2026): dann wird das Textfeld zur Pflicht-Eingabe mit eigener Frage
+  const etwasAnderes = () => ['tk-kat', 'tk-sym', 'tk-anf', 'tk-konto'].some((n) => gewaehlt(n) === 'Etwas anderes');
   function textPflicht() {
     $('.tk-text-pf').hidden = !textNoetig(); if (!textNoetig()) $('#tk-text').closest('.feld').classList.remove('fehlt');
+    const anf = gewaehlt('tk-anf');
+    $('.tk-text-l').textContent = etwasAnderes() ? (istAnfrage() ? 'Was brauchst du? Beschreib es kurz.' : 'Was ist los? Beschreib es kurz.')
+      : istAnfrage() && anf && !OHNE_TEXT.includes(anf) ? 'Was genau brauchst du?' : 'Noch etwas, das wir wissen sollten?';
     // Hinweise zur Folgefrage: Screenshot-Tipp bei Fehlermeldungen, sofort anrufen bei verdächtiger Mail
     const sym = gewaehlt('tk-sym');
     $('.tk-sym-tipp').hidden = !/^Fehlermeldung/.test(sym);
@@ -173,6 +181,19 @@
   $$('input[name="tk-dr"]').forEach((r) => r.addEventListener('change', alarm));
   // Dateiname anzeigen
   $('#tk-bild').addEventListener('change', (e) => { const f = e.target.files[0]; $('.tk-datei-t').textContent = f ? 'Angehängt: ' + f.name : DATEI_T; });
+  // Bildschirmfoto direkt einfügen (Strg+V) im Geräte-Schritt
+  document.addEventListener('paste', (e) => {
+    if (schritt !== 2 || $('.tk-s[data-s="2"]').hidden) return;
+    const bild = [...((e.clipboardData || {}).files || [])].find((f) => f.type.startsWith('image/'));
+    if (!bild) return;
+    e.preventDefault();
+    try {
+      const dt = new DataTransfer();
+      dt.items.add(new File([bild], bild.name && bild.name !== 'image.png' ? bild.name : 'bildschirmfoto.png', { type: bild.type }));
+      $('#tk-bild').files = dt.files;
+      $('#tk-bild').dispatchEvent(new Event('change'));
+    } catch (err) {}
+  });
 
   /* ---- Variante B: Geräte-Code ---- */
   function setzeGeraet(code) {

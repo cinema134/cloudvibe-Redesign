@@ -216,11 +216,16 @@ body.dark .tk-fm{color:#FF8D76}
 .tk-dr .tk-opt small{display:none}
 .tk-dr .tk-opt:has(input:checked) b{color:var(--blau-t)}
 .tk-textfeld textarea{min-height:0}
+.tk-textfeld{margin-bottom:22px}
+.tk-foto{margin-top:12px}
 .tk-stoer>.tk-gruppe,.tk-anf>*,.tk-textfeld,[data-gruppe="dr"]{animation:spRein .25s ease}
 .tk-sym .tk-chips{animation:spRein .25s ease}
 .tk-fuer{margin-bottom:22px}
 .tk-konto .tk-tipp{margin-top:4px}
-.tk-gitter-2{margin-top:22px}
+.tk-gitter-2{margin-top:22px;align-items:end}
+/* Anhang mit eigener Beschriftung, damit er auf einer Höhe mit „Seit wann?“ steht (Leon 30.11.2026) */
+.tk-dl{font:700 13px 'Mozilla Text',sans-serif;color:var(--muted);letter-spacing:.02em}
+.tk-gitter-2 .tk-datei{padding:14px 18px;min-height:52px}
 /* Hilfe „Wo finde ich das?“ */
 .tk-hilfe{margin-top:16px;border:1px solid var(--edge);border-radius:18px;background:color-mix(in srgb,var(--bg) 70%,transparent)}
 .tk-hilfe summary{display:flex;align-items:center;gap:10px;padding:13px 18px;cursor:pointer;list-style:none;font-weight:700;font-size:15px;color:var(--blau-t)}
@@ -245,6 +250,7 @@ body.dark .tk-fm{color:#FF8D76}
 .tk-code-z input{flex:1;min-width:0;text-transform:uppercase;letter-spacing:.06em}
 .tk-code-z .btn{flex:none}
 .tk-code .tk-hilfe{margin-top:12px}
+.tk-akt>.btn:only-child{margin-left:auto} /* Schritt 1 ohne „* Pflichtfeld“ (Leon: macht bei reiner Auswahl keinen Sinn) */
 .tk-merk{margin:22px 0 12px}
 .tk-kontakt+.tk-merk{margin-top:22px}
 @media(max-width:560px){
