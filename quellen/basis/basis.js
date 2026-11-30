@@ -1135,6 +1135,66 @@ const CV = (function () {
     }
     setTk(wert('tkText', ['logo', 'wort'].includes(Q.get('tktext')) ? Q.get('tktext') : null, 'wort'), false);
   }
+  // ---------- Konzepte 31 bis 33: optische Dopplungen je Seite (Leon 30.11.2026), Umschalter, Standard „bisher“ ----------
+  // Hilfe: Segment-Zeile im Panel „Diese Seite“; opts = [[wert, beschriftung], …]
+  const konzeptZeile = (titel, ziel, attr, opts, setz) => {
+    if (!inhSp) return;
+    const z = document.createElement('div');
+    z.className = 'stg-z'; if (ziel) z.dataset.ziel = ziel;
+    z.innerHTML = '<span>' + titel + '</span><div class="seg">' + opts.map(([v, t]) => '<button type="button" data-' + attr + '="' + v + '">' + t + '</button>').join('') + '</div>';
+    panelZeile(z);
+    z.querySelectorAll('[data-' + attr + ']').forEach((b) => (b.onclick = () => setz(b.dataset[attr], true)));
+  };
+  const segOn = (attr, v) => document.querySelectorAll('[data-' + attr + ']').forEach((b) => b.classList.toggle('on', b.dataset[attr] === v));
+  // K31 Leistungen im Detail: liste (bisher) | reiter (A) | karten (B), ?ld=
+  if (document.querySelector('.ld-liste')) {
+    document.querySelectorAll('.ld-liste').forEach((l) => {
+      const ds = [...l.querySelectorAll(':scope>details')];
+      const kopf = l.closest('.ld-in')?.querySelector('.ld-kopf');
+      if (!kopf || !ds.length) return;
+      // Reiter-Knöpfe: nur button/span (keine h/p/li, damit „Speichern“ nichts mitzählt)
+      const nav = document.createElement('div');
+      nav.className = 'ld-reiter'; nav.setAttribute('role', 'tablist'); nav.setAttribute('aria-label', 'Leistungen');
+      ds.forEach((d) => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'ld-r'; b.setAttribute('role', 'tab');
+        b.innerHTML = '<span>' + d.querySelector('summary h3').textContent + '</span>';
+        b.onclick = () => ds.forEach((x) => (x.open = x === d));
+        nav.appendChild(b);
+      });
+      kopf.appendChild(nav);
+      const mark = () => nav.querySelectorAll('.ld-r').forEach((b, i) => { b.classList.toggle('on', ds[i].open); b.setAttribute('aria-selected', ds[i].open); });
+      ds.forEach((d) => d.addEventListener('toggle', mark));
+      l._ldErster = () => { if (!ds.some((d) => d.open)) ds[0].open = true; mark(); };
+    });
+    const setLd = (v, m) => {
+      B.classList.toggle('ldReiter', v === 'reiter'); B.classList.toggle('ldKarten', v === 'karten');
+      if (v === 'reiter') document.querySelectorAll('.ld-liste').forEach((l) => l._ldErster && l._ldErster());
+      segOn('ldf', v); if (m) merke('ldForm', v);
+    };
+    konzeptZeile('Leistungen im Detail (Konzept 31)', '#' + (document.querySelector('.ld-liste').closest('section')?.id || ''), 'ldf', [['liste', 'Liste (bisher)'], ['reiter', 'A Reiter'], ['karten', 'B Karten']], setLd);
+    setLd(wert('ldForm', ['liste', 'reiter', 'karten'].includes(Q.get('ld')) ? Q.get('ld') : null, 'liste'), false);
+  }
+  // K32 Referenzen: drei Abschnitte (bisher) | ein Block mit Filter (A), ?refs=
+  const stFilter = document.getElementById('stimmen-filter');
+  if (stFilter) {
+    stFilter.querySelectorAll('[data-stf]').forEach((b) => (b.onclick = () => {
+      const f = b.dataset.stf;
+      stFilter.querySelectorAll('[data-stf]').forEach((x) => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
+      stFilter.querySelectorAll('.st[data-b]').forEach((s) => (s.hidden = f !== 'alle' && s.dataset.b !== f));
+    }));
+    const setRefs = (v, m) => { B.classList.toggle('refFilter', v === 'filter'); segOn('refs', v); if (m) merke('refsForm', v); };
+    konzeptZeile('Kundenstimmen (Konzept 32)', '#stimmen-gesundheit', 'refs', [['einzeln', 'Je Bereich (bisher)'], ['filter', 'A Filter']], setRefs);
+    setRefs(wert('refsForm', ['einzeln', 'filter'].includes(Q.get('refs')) ? Q.get('refs') : null, 'einzeln'), false);
+  }
+  // K33 Kachelreihen: Niederrhein „Für Praxen“ kacheln (bisher) | leiste (A); Unternehmen Hardware liste (bisher) | zeile (A), ?k33=a
+  const nrPraxen = document.querySelector('section#praxen .liegt-raster');
+  const unHw = document.querySelector('section.un-hw');
+  if (nrPraxen || unHw) {
+    const setK33 = (v, m) => { B.classList.toggle('k33a', v === 'a'); segOn('k33', v); if (m) merke('k33Form', v); };
+    konzeptZeile(nrPraxen ? 'Für Praxen (Konzept 33)' : 'Hardware (Konzept 33)', nrPraxen ? '#praxen' : '#hardware', 'k33', nrPraxen ? [['bisher', 'Kacheln (bisher)'], ['a', 'A Link-Leiste']] : [['bisher', 'Liste (bisher)'], ['a', 'A Symbolzeile']], setK33);
+    setK33(wert('k33Form', ['bisher', 'a'].includes(Q.get('k33')) ? Q.get('k33') : null, 'bisher'), false);
+  }
   if (document.querySelector('.hk-rechts')) {
     if (inhSp) {
       const z = document.createElement('div');

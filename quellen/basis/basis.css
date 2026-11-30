@@ -613,6 +613,77 @@ body.dark:not(.ldAlt) .ld-a{background:var(--bg2)}
 body:not(.ldAlt) .ld-a>div,body:not(.ldAlt) .ld-a>div+div{padding:0;border:0}
 body:not(.ldAlt) .ld-liste details[open] summary{padding-bottom:18px}
 @media(max-width:700px){body:not(.ldAlt) .ld-a{margin-right:0;padding:18px 20px}body:not(.ldAlt) .ld-a>div+div{border-top:0;padding-top:4px}}
+/* ---------- Konzept 31: Leistungen im Detail ohne Doppel-Optik zu den Häufigen Fragen (Leon 30.11.2026) ----------
+   body.ldReiter (A): links Reiter unter dem Kopf, rechts die offene Leistung als Karte; unter 1001 px bleibt es die Aufklapp-Liste.
+   body.ldKarten (B): Leistungen als Karten im Raster, die geöffnete Karte geht über die volle Breite. Standard: Liste (bisher). */
+.ld-reiter{display:none}
+@media(min-width:1001px){
+ body.ldReiter .ld-reiter{display:flex;flex-direction:column;gap:6px;margin-top:34px;max-width:400px}
+ body.ldReiter .ld-r{appearance:none;font:700 16px/1.35 Comfortaa,sans-serif;letter-spacing:-.005em;text-align:left;color:var(--muted);background:none;border:1px solid transparent;border-radius:16px;padding:15px 20px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:14px;transition:background .2s,color .2s,border-color .2s}
+ body.ldReiter .ld-r:after{content:"";flex:none;width:7px;height:7px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg);opacity:0;transition:opacity .2s}
+ body.ldReiter .ld-r:hover{color:var(--text)}
+ body.ldReiter .ld-r.on{color:var(--blau-t);background:color-mix(in srgb,var(--blue) 7%,var(--bg));border-color:color-mix(in srgb,var(--blue) 20%,transparent)}
+ body.ldReiter .ld-r.on:after{opacity:1}
+ body.ldReiter .ld-r:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+ body.ldReiter .ld-liste{border-top:0}
+ body.ldReiter .ld-liste details{display:none;border:0}
+ body.ldReiter .ld-liste details[open]{display:block;padding:clamp(30px,3vw,46px);border-radius:30px;background:var(--bg);border:1px solid var(--edge);box-shadow:var(--sh),var(--hi)}
+ body.ldReiter .ld-liste summary{pointer-events:none;grid-template-columns:1fr;padding:0 0 26px}
+ body.ldReiter .ld-liste summary:after{display:none}
+ body.ldReiter .ld-liste summary h3{font-size:clamp(24px,2vw,30px)}
+ body.ldReiter .ld-liste details[open] summary{padding-bottom:26px}
+ body.ldReiter .ld-a{display:block;margin:0;padding:0;border:0;border-radius:0;background:none}
+ body.ldReiter .ld-a>div,body.ldReiter .ld-a>div+div{display:grid;grid-template-columns:170px minmax(0,1fr);gap:20px;padding:18px 0;border-top:1px solid var(--edge)}
+ body.ldReiter .ld-a h4{margin:2px 0 0}
+ body.ldReiter .ld-a>div:last-child{margin-top:8px;padding:20px 22px;border:0;border-radius:18px;background:color-mix(in srgb,var(--blue) 5%,var(--bg))}
+ body.dark.ldReiter .ld-a>div:last-child{background:var(--bg2)}
+}
+body.ldKarten .ld-liste{border-top:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+body.ldKarten .ld-liste details{border:1px solid var(--edge);border-radius:24px;background:var(--bg);box-shadow:var(--sh),var(--hi);transition:border-color .2s}
+body.ldKarten .ld-liste details:hover{border-color:color-mix(in srgb,var(--blue) 35%,var(--edge))}
+body.ldKarten .ld-liste details[open]{border-color:color-mix(in srgb,var(--blue) 35%,var(--edge))}
+body.ldKarten .ld-a,body:not(.ldAlt).ldKarten .ld-a{display:flex;flex-direction:column;gap:14px}
+body.ldKarten .ld-liste summary{padding:24px 22px 24px 26px;align-items:start}
+body.ldKarten .ld-liste summary h3{font-size:clamp(18px,1.4vw,21px)}
+body.ldKarten .ld-liste summary .ld-k{font-size:15px}
+body.ldKarten .ld-liste details[open] summary{padding-bottom:16px}
+body.ldKarten .ld-a{margin:0 22px 24px 26px}
+@media(max-width:700px){body.ldKarten .ld-liste{grid-template-columns:1fr}}
+/* ---------- Konzept 32: Referenzen als ein Block mit Filter (body.refFilter), sonst drei Abschnitte je Bereich ---------- */
+.stimmen-alle{display:none}
+body.refFilter .stimmen-alle{display:block}
+body.refFilter section[id^="stimmen-"]:not(.stimmen-alle){display:none}
+.st-filter{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 clamp(28px,3vw,40px)}
+.st-filter button{appearance:none;font:700 15px/1 'Mozilla Text',sans-serif;color:var(--text);background:var(--bg);border:1px solid var(--edge);border-radius:100px;padding:12px 20px;cursor:pointer;transition:border-color .2s,background .2s,color .2s}
+.st-filter button:hover{border-color:var(--blue)}
+.st-filter button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.st-raster{columns:3 300px;column-gap:20px}
+.st-raster .st{break-inside:avoid;display:flex;flex-direction:column;gap:14px;margin:0 0 20px;padding:28px 28px 26px;border-radius:24px;background:var(--bg);border:1px solid var(--edge);box-shadow:var(--sh),var(--hi)}
+.st-raster .st[hidden]{display:none}
+.st-raster .st-q{position:static;width:28px;height:21px}
+.st-raster blockquote{margin:0;font-size:clamp(18px,1.35vw,20px)}
+.st-raster figcaption{flex-direction:column;align-items:flex-start;gap:4px}
+.st-raster .st-bsp{margin-top:6px}
+/* ---------- Konzept 33: Kachelreihen, die wie das Managed-Services-Band wirken (body.k33a) ----------
+   Niederrhein „Für Praxen“: Kacheln werden eine Leiste aus Link-Pillen. Unternehmen Hardware: Liste wird eine Symbolzeile. */
+body.k33a #praxen .liegt-raster{display:flex;flex-wrap:wrap;gap:12px;background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;overflow:visible}
+body.k33a #praxen .lp,body.k33a #praxen .lp:nth-child(n){display:flex;align-items:center;gap:12px;padding:13px 22px 13px 14px;border:1px solid var(--edge);border-radius:100px;background:var(--bg);box-shadow:var(--sh)}
+body.k33a #praxen .lp:hover{border-color:var(--blue)}
+body.k33a #praxen .lp .ic{width:34px;height:34px;padding:7px;border-radius:50%}
+body.k33a #praxen .lp h3{font-size:17px;margin:0}
+body.k33a #praxen .lp h3:after{content:" →";color:var(--blau-t)}
+body.k33a #praxen .lp p{display:none}
+.hw-liste .ic{display:none}
+body.k33a .un-hw-in{display:block}
+body.k33a .un-hw-in>div:first-child{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 clamp(40px,6vw,88px);align-items:end;margin-bottom:clamp(30px,3.4vw,46px)}
+body.k33a .un-hw-in>div:first-child .lead{grid-column:2;grid-row:1/span 2;margin:0;font-size:17px}
+/* bewusst ohne Fläche und Rahmen, damit es nicht wie das Managed-Services-Band auf derselben Seite aussieht */
+body.k33a .hw-liste{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px clamp(20px,2.6vw,40px);border:0}
+body.k33a .hw-liste li{display:grid;grid-template-columns:52px minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:16px;row-gap:4px;align-items:start;justify-content:start;padding:0;border:0}
+body.k33a .hw-liste .ic{display:block;grid-row:1/span 2;width:52px;height:52px;padding:13px;border-radius:50%;fill:none;stroke:var(--blue);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;background:color-mix(in srgb,var(--blue) 8%,transparent)}
+body.k33a .hw-liste b{font-size:20px;margin-top:2px}
+@media(max-width:1000px){body.k33a .un-hw-in>div:first-child{display:block}body.k33a .un-hw-in>div:first-child .lead{margin-top:20px}body.k33a .hw-liste{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){body.k33a .hw-liste{grid-template-columns:1fr}}
 /* ---------- Footer schlank (Leon 24.11.2026: zu voll; Spalte "cloudvibe" doppelte das Hauptmenü). Bisher: body.fussAlt ---------- */
 .f-links{display:none}
 body:not(.fussAlt) .fuss{padding-top:68px}

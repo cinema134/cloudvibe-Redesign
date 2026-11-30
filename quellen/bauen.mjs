@@ -118,8 +118,23 @@ function stimme(s, mitBranche) {
 }
 // <!--@stimmen:alle-->  Referenzseite: alle Stimmen, je Branche ein Abschnitt mit eigener Überschrift (Abschnitte abwechselnd hell/Fläche)
 const ALLE_KOPF = { gesundheit: ['{{HC}}', 'Aus Praxen, Apotheken <b>und Pflege</b>.'], kanzlei: ['Kanzleien', 'Aus Steuerberatung <b>und Anwaltskanzleien</b>.'], unternehmen: ['Unternehmen', 'Aus dem <b>Mittelstand</b>.'] };
+// Konzept 32 A (Leon 30.11.2026: drei gleiche Abschnitte untereinander wirken doppelt): ein Block mit Filter und Zitatkarten,
+// per Umschalter (body.refFilter) statt der drei Abschnitte sichtbar. Ohne Umschalter versteckt.
+function stimmenFilter() {
+  const da = Object.keys(ALLE_KOPF).filter((b) => STIMMEN.some((s) => s.branche === b));
+  return `<section class="ab stimmen-alle" id="stimmen-filter" data-name="Kundenstimmen mit Filter (Konzept 32 A)">
+ <div class="wrap">
+  <div class="kopfzeile">
+   <div><div class="eb">Kundenstimmen</div><h2>Aus Praxen, Kanzleien <b>und Unternehmen</b>.</h2></div>
+  </div>
+  <div class="st-filter" role="group" aria-label="Kundenstimmen filtern"><button type="button" data-stf="alle" class="on" aria-pressed="true">Alle</button>${da.map((b) => `<button type="button" data-stf="${b}" aria-pressed="false">${ALLE_KOPF[b][0]}</button>`).join('')}</div>
+  <div class="st-raster">
+${STIMMEN.filter((s) => da.includes(s.branche)).map((s) => stimme(s, true).replace('<figure class="st">', `<figure class="st" data-b="${s.branche}">`)).join('')}  </div>
+ </div>
+</section>`;
+}
 function stimmenAlle() {
-  return Object.entries(ALLE_KOPF).map(([b, [eb, h2]], i) => {
+  return stimmenFilter() + '\n' + Object.entries(ALLE_KOPF).map(([b, [eb, h2]], i) => {
     const liste = STIMMEN.filter((s) => s.branche === b);
     if (!liste.length) return '';
     return `<section class="ab stimmen${i % 2 ? ' alt' : ''}" id="stimmen-${b}">

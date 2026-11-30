@@ -41,6 +41,9 @@
     <li class="ko-gt">Neu (30.11.2026)</li>
     <li><a href="#fusskonzept"><span>29</span>Footer: wohin mit den Links</a></li>
     <li><a href="#ticketfuehrung"><span>30</span>Ticket ohne Rückfrage</a></li>
+    <li><a href="#ldform"><span>31</span>Leistungen im Detail</a></li>
+    <li><a href="#refsform"><span>32</span>Referenzen mit Filter</a></li>
+    <li><a href="#kachelreihen"><span>33</span>Kachelreihen entdoppeln</a></li>
    </ol>
   </nav>
  </div>
@@ -1803,6 +1806,102 @@
   </div>
 
   <div class="ko-empf"><b>Empfehlung</b><p>A jetzt umsetzen und B ergänzen, sobald Inventar und Aufkleber stehen. B baut auf A auf, es geht nichts verloren.</p></div>
+ </div>
+</section>
+
+<!-- ================= 31 bis 33: optische Dopplungen je Seite (Leon 30.11.2026: „eine Dopplung je Modul pro Seite wirkt komisch“)
+     Prüfung aller Inhaltsseiten als Gesamtansicht; Umschalter im Panel „Diese Seite“, Standard bleibt „bisher“, bis Leon wählt. ================= -->
+<section class="ab alt ko" id="ldform">
+ <div class="wrap">
+  <div class="ko-kopf">
+   <div><div class="eb">Konzept 31 · Bausteine</div><h2>Leistungen im Detail <b>ohne Doppel-Optik</b>.</h2></div>
+   <div class="ko-worum">
+    <h3>Worum es geht</h3>
+    <p>Auf sieben Seiten stehen „Leistungen im Detail“ und „Häufige Fragen“ im selben Aufbau: Kopf links, rechts eine Liste mit Plus-Zeichen. Auf Telematikinfrastruktur sogar direkt untereinander. Die Häufigen Fragen bleiben, wie sie sind; die Leistungen bekommen eine eigene Form. Betrifft Gesundheitswesen, Apotheken, Pflege, Telematikinfrastruktur, Kanzleien, Unternehmen, KI sowie Managed Services und Schulungen.</p>
+   </div>
+  </div>
+
+  <div class="ko-wahl" role="group" aria-label="Variante Leistungen im Detail" data-wahl="ldform">
+   <button type="button" data-v="A" class="on">A Reiter</button>
+   <button type="button" data-v="B">B Karten</button>
+  </div>
+
+  <div class="ko-var" data-teil="ldform" data-v="A">
+   <div class="ko-fenster"><div class="ko-fl" aria-hidden="true"><i></i><i></i><i></i><span>Apotheken · Leistungen im Detail</span></div>
+    <img class="ko-bild" src="{{BILD:konzepte/ld_k31_a.jpg}}" alt="Leistungen als Reiter links, die gewählte Leistung als Karte rechts"></div>
+   <div class="ko-erkl"><h3>A: Reiter mit Inhaltskarte</h3><p>Links unter dem Kopf stehen die Leistungen als Reiter, rechts die gewählte Leistung als Karte: Ausgangslage, Was wir tun und unten hervorgehoben „Was du davon hast“. Es ist immer eine Leistung offen. Auf dem Handy bleibt es die gewohnte Aufklapp-Liste.</p>
+    <div class="ko-pk">Spricht dafür</div><ul><li>Sieht klar anders aus als die Häufigen Fragen.</li><li>Die erste Leistung ist sofort sichtbar, ohne Klick.</li><li>Gleicher Inhalt, keine Texte neu.</li></ul>
+    <div class="ko-pk">Spricht dagegen</div><ul class="minus"><li>Die Höhe springt etwas, wenn Leistungen unterschiedlich lang sind.</li><li>Der Satz „Aufklappen zeigt …“ im Kopf passt dann nicht mehr ganz (bei Wahl anpassen).</li></ul></div>
+  </div>
+  <div class="ko-var" data-teil="ldform" data-v="B" hidden>
+   <div class="ko-fenster"><div class="ko-fl" aria-hidden="true"><i></i><i></i><i></i><span>Apotheken · Leistungen im Detail</span></div>
+    <img class="ko-bild" src="{{BILD:konzepte/ld_k31_b.jpg}}" alt="Leistungen als Karten im Raster, eine Karte aufgeklappt"></div>
+   <div class="ko-erkl"><h3>B: Karten im Raster</h3><p>Jede Leistung ist eine eigene Karte, zwei nebeneinander. Ein Klick öffnet die Karte nach unten, Ausgangslage, Was wir tun und Was du davon hast stehen dann untereinander.</p>
+    <div class="ko-pk">Spricht dafür</div><ul><li>Alle Leistungen auf einen Blick.</li><li>Funktioniert auf allen Größen gleich.</li></ul>
+    <div class="ko-pk">Spricht dagegen</div><ul class="minus"><li>Geöffnete Karten machen das Raster ungleichmäßig.</li><li>Nah an anderen Kartenreihen der Seiten (z. B. Managed Services).</li></ul></div>
+  </div>
+
+  <div class="ko-empf"><b>Empfehlung</b><p>Variante A. Sie ist am deutlichsten von den Häufigen Fragen zu unterscheiden, zeigt sofort Inhalt und bringt keine weitere Kartenreihe auf die Seiten.</p></div>
+ </div>
+</section>
+
+<section class="ab ko" id="refsform">
+ <div class="wrap">
+  <div class="ko-kopf">
+   <div><div class="eb">Konzept 32 · Bausteine</div><h2>Referenzen <b>in einem Block</b>.</h2></div>
+   <div class="ko-worum">
+    <h3>Worum es geht</h3>
+    <p>Die Referenzseite zeigt dreimal hintereinander denselben Abschnitt: Überschrift links, Zitate rechts, je einmal für Gesundheitswesen, Kanzleien und Unternehmen. Stattdessen ein Block mit allen Stimmen als Karten und einem Filter oben.</p>
+   </div>
+  </div>
+
+  <div class="ko-wahl" role="group" aria-label="Variante Referenzen" data-wahl="refsform">
+   <button type="button" data-v="A" class="on">A Filter</button>
+  </div>
+
+  <div class="ko-var" data-teil="refsform" data-v="A">
+   <div class="ko-fenster"><div class="ko-fl" aria-hidden="true"><i></i><i></i><i></i><span>Über uns · Referenzen</span></div>
+    <img class="ko-bild" src="{{BILD:konzepte/refs_k32_a.jpg}}" alt="Alle Kundenstimmen als Karten mit Filter Alle, Gesundheitswesen, Kanzleien, Unternehmen"></div>
+   <div class="ko-erkl"><h3>A: Ein Block mit Filter</h3><p>Oben die Filter Alle, {{HC}}, Kanzleien und Unternehmen, darunter alle Stimmen als Karten mit dem Bereich als kleiner Zeile. Ein Klick auf einen Bereich blendet die übrigen Karten aus. Die Stimmen kommen wie bisher aus einer Quelle, neue erscheinen automatisch.</p>
+    <div class="ko-pk">Spricht dafür</div><ul><li>Keine Wiederholung mehr, die Seite wird deutlich kürzer.</li><li>Wer nur seine Branche sucht, filtert mit einem Klick.</li><li>Wächst mit, wenn mehr freigegebene Stimmen dazukommen.</li></ul>
+    <div class="ko-pk">Spricht dagegen</div><ul class="minus"><li>Die eigenen Überschriften je Bereich entfallen.</li></ul></div>
+  </div>
+
+  <div class="ko-empf"><b>Empfehlung</b><p>Variante A übernehmen. Bisher (drei Abschnitte) bleibt per Umschalter zum Vergleich.</p></div>
+ </div>
+</section>
+
+<section class="ab alt ko" id="kachelreihen">
+ <div class="wrap">
+  <div class="ko-kopf">
+   <div><div class="eb">Konzept 33 · Bausteine</div><h2>Kachelreihen <b>entdoppeln</b>.</h2></div>
+   <div class="ko-worum">
+    <h3>Worum es geht</h3>
+    <p>Auf Niederrhein steht „Für Praxen“ als dreispaltige Kachelreihe direkt vor dem Managed-Services-Band, das genauso aussieht. Auf Unternehmen folgen Leistungen, Hardware, Kundenstimmen und Häufige Fragen alle als „Kopf links, Liste rechts“. Je ein Abschnitt bekommt eine andere Form, ohne neuen Text.</p>
+   </div>
+  </div>
+
+  <div class="ko-wahl" role="group" aria-label="Variante Kachelreihen" data-wahl="kachelreihen">
+   <button type="button" data-v="A" class="on">A Niederrhein</button>
+   <button type="button" data-v="B">B Unternehmen</button>
+  </div>
+
+  <div class="ko-var" data-teil="kachelreihen" data-v="A">
+   <div class="ko-fenster"><div class="ko-fl" aria-hidden="true"><i></i><i></i><i></i><span>Niederrhein · Für Praxen</span></div>
+    <img class="ko-bild" src="{{BILD:konzepte/kachel_k33_nr.jpg}}" alt="Für Praxen als Leiste mit drei Link-Pillen"></div>
+   <div class="ko-erkl"><h3>Niederrhein: Link-Leiste statt Kacheln</h3><p>„Für Praxen“ zeigt die drei Wege (Arztpraxen und MVZ, Telematikinfrastruktur, IT-Sicherheitsrichtlinie) als Pillen mit Pfeil. Die Erklärung steht schon im Text daneben, die Seiten dahinter erklären den Rest.</p>
+    <div class="ko-pk">Spricht dafür</div><ul><li>Kein zweites Band direkt vor Managed Services.</li><li>Kürzer, die Region bleibt im Vordergrund.</li></ul>
+    <div class="ko-pk">Spricht dagegen</div><ul class="minus"><li>Die kurzen Beschreibungen je Kachel entfallen.</li></ul></div>
+  </div>
+  <div class="ko-var" data-teil="kachelreihen" data-v="B" hidden>
+   <div class="ko-fenster"><div class="ko-fl" aria-hidden="true"><i></i><i></i><i></i><span>Unternehmen · Hardware und Netzwerke</span></div>
+    <img class="ko-bild" src="{{BILD:konzepte/kachel_k33_un.jpg}}" alt="Hardware und Netzwerke als Symbolzeile mit vier Geräten"></div>
+   <div class="ko-erkl"><h3>Unternehmen: Symbolzeile statt Liste</h3><p>Hardware und Netzwerke: Kopf und Text nebeneinander, darunter Server, Workstations, Switche und Firewalls mit Symbol in einer Zeile, bewusst ohne Fläche und Rahmen, damit es sich vom Managed-Services-Band unterscheidet.</p>
+    <div class="ko-pk">Spricht dafür</div><ul><li>Bricht die Folge aus vier gleichen „Kopf links, Liste rechts“-Abschnitten.</li><li>Gleicher Text, auf einen Blick erfassbar.</li></ul>
+    <div class="ko-pk">Spricht dagegen</div><ul class="minus"><li>Etwas weniger ruhig als die Liste.</li></ul></div>
+  </div>
+
+  <div class="ko-empf"><b>Empfehlung</b><p>Beides übernehmen. Mit Konzept 31 A sind dann auf Unternehmen nur noch Kundenstimmen und Häufige Fragen im Aufbau „Kopf links, Liste rechts“.</p></div>
  </div>
 </section>
 

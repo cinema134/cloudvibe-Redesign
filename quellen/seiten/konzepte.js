@@ -260,6 +260,10 @@
     begriff: { A: ['gesundheitswesen', '?begriff=Gesundheitswesen'], B: ['gesundheitswesen', '?begriff=Healthcare'] },
     fusskonzept: { _: ['startseite', ''] },
     ticketfuehrung: { A: ['ticket', '?tkv=a&schritt=1'], B: ['ticket', '?tkv=b&g=CV-4K7P'] },
+    // Konzepte 31 bis 33: optische Dopplungen je Seite (Leon 30.11.2026)
+    ldform: { A: ['apotheken', '?ld=reiter#details'], B: ['apotheken', '?ld=karten#details'] },
+    refsform: { A: ['referenzen', '?refs=filter#stimmen-filter'] },
+    kachelreihen: { A: ['niederrhein', '?k33=a#praxen'], B: ['unternehmen', '?k33=a#hardware'] },
   };
   // Konzepte ohne Varianten-Umschalter: Varianten von Hand, sonst nur „So umsetzen“
   const OPT = { kontaktformular: ['A', 'B'], cookies: ['A', 'B', 'C'], kopfleiste: ['A', 'B', 'C'] };

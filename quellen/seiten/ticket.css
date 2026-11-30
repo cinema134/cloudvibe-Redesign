@@ -218,6 +218,9 @@ body.dark .tk-fm{color:#FF8D76}
 .tk-textfeld textarea{min-height:0}
 .tk-textfeld{margin-bottom:22px}
 .tk-foto{margin-top:12px}
+/* Tasten als Tastensymbole (Leon 30.11.2026: „damit es jeder versteht“) */
+.tk-h-in .tk-tasten{display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap;vertical-align:middle;color:var(--muted)}
+.tk-h-in kbd{display:inline-block;min-width:26px;padding:3px 8px;border:1px solid var(--edge);border-bottom-width:3px;border-radius:7px;background:var(--bg);font:700 13px/1.3 'Mozilla Text',sans-serif;color:var(--text);text-align:center;white-space:nowrap}
 .tk-stoer>.tk-gruppe,.tk-anf>*,.tk-textfeld,[data-gruppe="dr"]{animation:spRein .25s ease}
 .tk-sym .tk-chips{animation:spRein .25s ease}
 .tk-fuer{margin-bottom:22px}
