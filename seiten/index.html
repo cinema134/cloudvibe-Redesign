@@ -3655,8 +3655,10 @@ const CV = (function () {
   };
   const reihe = (name, liste, el, key) => {
     const z = document.createElement('div');
+    // Leon 30.11.2026: „Kasten zu klein“: Titel oben, Knöpfe darunter mehrzeilig über die volle Breite
     z.className = 'stg-z'; z.dataset.ziel = '#top';
-    z.innerHTML = `<span>${name}</span><div class="seg" style="flex-wrap:wrap">${Object.entries(liste).map(([k, [t]]) => `<button type="button" data-${key}="${k}">${t}</button>`).join('')}</div>`;
+    z.style.cssText = 'flex-direction:column;align-items:stretch;gap:8px;padding:6px 0';
+    z.innerHTML = `<span>${name}</span><div class="seg" style="display:flex;flex-wrap:wrap;gap:2px;flex:1 1 auto;border-radius:18px">${Object.entries(liste).map(([k, [t]]) => `<button type="button" data-${key}="${k}">${t}</button>`).join('')}</div>`;
     CV.panelZeile(z);
     const setze = (v, m) => { if (!liste[v]) v = 'bisher'; el.innerHTML = liste[v][1]; z.querySelectorAll(`[data-${key}]`).forEach((b) => b.classList.toggle('on', b.dataset[key] === v)); if (m) CV.merke(key, v); };
     z.querySelectorAll(`[data-${key}]`).forEach((b) => (b.onclick = () => setze(b.dataset[key], true)));
