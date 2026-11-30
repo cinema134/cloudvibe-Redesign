@@ -1655,6 +1655,10 @@ body.dark .btr-p{background:color-mix(in srgb,var(--bg) 60%,var(--bg2));box-shad
 .rg-alle{margin-top:clamp(28px,3vw,40px)}
 @media(max-width:1100px){.rg-orte-3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
+/* Aus der Region, kompakt (Leon 30.11.2026): drei Fakten in einer Reihe (Baustein .orte aus arztpraxen.css) */
+.rg-kurz .orte.orte-3{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(24px,3vw,40px)}
+@media(max-width:700px){.rg-kurz .orte.orte-3{grid-template-columns:1fr}.rg-kurz .ort{border-left:0!important;padding-left:0!important;border-top:1px solid var(--edge)}.rg-kurz .ort:first-child{border-top:0}}
+
 /* Häufige Fragen: Kopf links, Liste rechts (wie Kanzleien) */
 .rg-fragen-in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(40px,6vw,88px);align-items:start}
 .rg-fragen-kopf{position:sticky;top:130px}
@@ -1792,58 +1796,22 @@ body.dark .btr-p{background:color-mix(in srgb,var(--bg) 60%,var(--bg2));box-shad
  </div>
 </section>
 
-<!-- ================= Orte im Kreis ================= -->
-<section class="ab alt" id="region">
+<!-- ================= Aus der Region (kompakt, Leon 30.11.2026: ohne Ortskacheln und Kilometer) ================= -->
+<section class="ab alt rg-kurz" id="region">
  <div class="wrap">
   <div class="kopfzeile">
    <div>
-    <div class="eb">Unsere Orte im Kreis</div>
-    <h2>Wo wir im Kreis Kleve <b>unterwegs sind</b>.</h2>
+    <div class="eb">Aus Goch, für den Kreis</div>
+    <h2>Kurze Wege, <b>schnell bei dir</b>.</h2>
    </div>
    <div class="rechts">
-    <p class="leise">Die fünf größten Städte im Kreis, mit den meisten Praxen, Kanzleien und Betrieben. Die Nachbarorte betreuen wir genauso.</p>
+    <p class="leise">Unser Büro ist in Goch, mitten im Kreis Kleve. Muss es vor Ort sein, sind wir in der Regel noch am selben Tag bei dir. Alles andere lösen wir per <span class="lx" data-lx="fernwartung">Fernwartung</span>.</p>
    </div>
   </div>
-  <div class="rg-orte">
-   <div class="rg-ort glas">
-    <h3>Goch <small>unser Sitz</small></h3>
-    <p>Hier sitzt das ganze Team: Technik, Support und Beratung in einem Büro. Für Betriebe in Goch sind wir am schnellsten da.</p>
-    <p class="rg-nb">Ganz in der Nähe: Weeze, Uedem, Bedburg-Hau</p>
-   </div>
-   <div class="rg-ort glas">
-    <h3>Kleve <small>rund 12 km</small></h3>
-    <p>Die Kreisstadt und die größte Stadt im Kreis. Für Arzt- und Zahnarztpraxen, Kanzleien und Unternehmen in Kleve betreuen wir IT und <span class="lx" data-lx="ti">TI</span> vor Ort und per Fernwartung.</p>
-    <p class="rg-nb">Ganz in der Nähe: Kranenburg, Bedburg-Hau</p>
-   </div>
-   <div class="rg-ort glas">
-    <h3>Emmerich am Rhein <small>rund 18 km</small></h3>
-    <p>Im Norden des Kreises, direkt an der Grenze zu den Niederlanden. Auch hier sind wir für Praxen und Betriebe vor Ort, wenn es nötig ist.</p>
-    <p class="rg-nb">Ganz in der Nähe: Rees, Kalkar</p>
-   </div>
-   <div class="rg-ort glas">
-    <h3>Kevelaer <small>rund 13 km</small></h3>
-    <p>Südlich von Goch, mit kurzem Weg über Weeze. Für Praxen, Apotheken und Unternehmen in Kevelaer sind wir schnell bei dir.</p>
-    <p class="rg-nb">Ganz in der Nähe: Weeze, Geldern</p>
-   </div>
-   <div class="rg-ort glas">
-    <h3>Geldern <small>rund 21 km</small></h3>
-    <p>Der Mittelpunkt im Süden des Kreises. Von hier aus betreuen wir auch Straelen, Issum, Kerken, Rheurdt und Wachtendonk.</p>
-    <p class="rg-nb">Ganz in der Nähe: Straelen, Issum, Kerken</p>
-   </div>
-   <div class="rg-ort glas">
-    <h3>Und darüber hinaus</h3>
-    <p>Wesel, Krefeld, Duisburg und der übrige Niederrhein gehören genauso zu unserem Gebiet. Per Fernwartung betreuen wir Kunden in ganz Deutschland.</p>
-    <p class="rg-nb"><a class="link-t" href="it-service-niederrhein.html">IT-Betreuung am Niederrhein<svg class="pf" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
-   </div>
-  <div class="rg-alle">
-   <div class="rg-orte-k">Alle 16 Orte im Kreis Kleve</div>
-   <ul class="rg-chips">
-    <li><span>Goch</span></li><li><span>Kleve</span></li><li><span>Emmerich am Rhein</span></li><li><span>Geldern</span></li>
-    <li><span>Kevelaer</span></li><li><span>Kalkar</span></li><li><span>Rees</span></li><li><span>Straelen</span></li>
-    <li><span>Bedburg-Hau</span></li><li><span>Kranenburg</span></li><li><span>Weeze</span></li><li><span>Uedem</span></li>
-    <li><span>Issum</span></li><li><span>Kerken</span></li><li><span>Rheurdt</span></li><li><span>Wachtendonk</span></li>
-   </ul>
-  </div>
+  <div class="orte orte-3">
+   <div class="ort"><span class="ort-n">Goch</span><span class="ort-a">Unser Team und Büro</span></div>
+   <div class="ort"><span class="ort-n">Am selben Tag</span><span class="ort-a">in der Regel vor Ort im Kreis</span></div>
+   <div class="ort"><span class="ort-n">Deutschlandweit</span><span class="ort-a">per Fernwartung</span></div>
   </div>
  </div>
 </section>
