@@ -280,6 +280,23 @@ function mitZusatz(id, seite, html) {
 }
 
 let nlbNr = 0;
+// Abschnitt einer anderen Quellseite übernehmen (30.11.2026, Regionsseiten = Module der Startseite):
+// <!--@von:startseite#news--> setzt <section … id="news">…</section> aus seiten/startseite.html ein;
+// :alt bzw. :hell erzwingt den Hintergrund (Klasse alt an/aus), damit sich Fläche und hell abwechseln.
+function vonSeite(html) {
+  return html.replace(/<!--@von:([\w-]+)#([\w-]+)(?::(alt|hell))?-->/g, (m, quelle, sid, bg) => {
+    const q = lies('seiten', quelle + '.html');
+    const a = q.search(new RegExp('<section[^>]*\\bid="' + sid + '"'));
+    if (a < 0) throw new Error('Abschnitt nicht gefunden: ' + quelle + '#' + sid);
+    let s = q.slice(a, q.indexOf('</section>', a) + '</section>'.length);
+    if (bg) s = s.replace(/^<section class="([^"]*)"/, (x, k) => {
+      const kl = k.split(/\s+/).filter((c) => c && c !== 'alt');
+      if (bg === 'alt') kl.splice(1, 0, 'alt');
+      return '<section class="' + kl.join(' ') + '"';
+    });
+    return `<!-- übernommen aus seiten/${quelle}.html#${sid} -->\n` + s;
+  });
+}
 function baue(id, seite) {
   if (UEB && !uebName(id)) return;
   const vv = 'v' + String(seite.version).padStart(2, '0');
@@ -291,7 +308,7 @@ function baue(id, seite) {
   const css = lies('assets', 'schriften.css') + lies('basis', 'basis.css') + vorlagen + teil(q + '.css');
   const body =
     lies('basis', 'kopf.html') +
-    mitZusatz(id, seite, teil(q + '.html'))
+    mitZusatz(id, seite, vonSeite(teil(q + '.html')))
       .replace('<!--@kontakt-->', lies('basis', 'kontakt.html'))
       .replace('<!--@kontakt:aus-->', lies('basis', 'kontakt.html').replace('<section class="ab kontakt"', '<section class="ab kontakt mod-aus"')) // Kontakt als Modul, anfangs aus (Startseite minimal, Leon 24.11.2026)
       .replace('<!--@abschluss-->', lies('basis', 'abschluss.html')) // kurzer Abschluss statt Formular
