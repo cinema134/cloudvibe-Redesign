@@ -207,3 +207,37 @@
     setTimeout(() => (b.textContent = old), 1400);
   };
 })();
+
+/* Hero-Satz und Zeile darüber (Leon 30.11.2026: „Hero-Satz genauer anschauen, welche Alternativen es gibt, plus den Text IT-Dienstleister · Niederrhein“).
+   Zum Vergleichen als Umschalter unter „Diese Seite“; Standard bleibt der bisherige Satz. ?herosatz=bisher|a|b|c|d, ?herozeile=bisher|a|b|c|d.
+   Hinweis: im Bearbeiten-Modus mit einer Variante gespeichert landet deren Text in der Datei. */
+(function () {
+  if (typeof CV === 'undefined') return;
+  const h1 = document.querySelector('.hero .tile h1'), eb = h1 && h1.previousElementSibling;
+  if (!h1 || !eb || !eb.classList.contains('eb')) return;
+  const SATZ = {
+    bisher: ['Bisher', h1.innerHTML],
+    a: ['A Unsere Sache', 'Deine IT. <b>Unsere Sache.</b>'],
+    b: ['B Einfach läuft', 'IT, die man <b>nicht merkt</b>, weil sie einfach&nbsp;läuft.'],
+    c: ['C Für wen', 'IT-Betreuung für <b>Praxen, Kanzleien</b> und&nbsp;Unternehmen.'],
+    d: ['D Kümmern', 'Wir kümmern uns <b>um deine IT</b>. Du dich um deine&nbsp;Arbeit.'],
+  };
+  const ZEILE = {
+    bisher: ['Bisher', eb.innerHTML],
+    a: ['A Goch, Kreis Kleve', 'IT-Betreuung aus Goch · Kreis Kleve'],
+    b: ['B Goch, Niederrhein', 'IT-Dienstleister aus Goch · Niederrhein'],
+    c: ['C Systemhaus', 'IT-Systemhaus · Goch am Niederrhein'],
+    d: ['D Managed Services', 'Managed Services · Goch · Kreis Kleve'],
+  };
+  const reihe = (name, liste, el, key) => {
+    const z = document.createElement('div');
+    z.className = 'stg-z'; z.dataset.ziel = '#top';
+    z.innerHTML = `<span>${name}</span><div class="seg" style="flex-wrap:wrap">${Object.entries(liste).map(([k, [t]]) => `<button type="button" data-${key}="${k}">${t}</button>`).join('')}</div>`;
+    CV.panelZeile(z);
+    const setze = (v, m) => { if (!liste[v]) v = 'bisher'; el.innerHTML = liste[v][1]; z.querySelectorAll(`[data-${key}]`).forEach((b) => b.classList.toggle('on', b.dataset[key] === v)); if (m) CV.merke(key, v); };
+    z.querySelectorAll(`[data-${key}]`).forEach((b) => (b.onclick = () => setze(b.dataset[key], true)));
+    setze(CV.wert(key, CV.Q.get(key), 'bisher'), false);
+  };
+  reihe('Hero-Satz (Vergleich)', SATZ, h1, 'herosatz');
+  reihe('Zeile über dem Hero-Satz', ZEILE, eb, 'herozeile');
+})();

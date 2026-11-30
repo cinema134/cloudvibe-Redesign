@@ -57,6 +57,12 @@
       t: 'Liste der Geräte und Programme', e: 'Nur was bekannt ist, lässt sich aktuell halten und schützen. Die Liste ist auch die Grundlage für Updates und Lizenzen.' },
     { id: 'team', f: 'Weiß dein Team, wie man <b>gefälschte E-Mails</b> erkennt?', s: 'Sogenanntes Phishing: Mails, die zu einem Klick oder zur Eingabe von Passwörtern verleiten sollen.',
       t: 'Team schulen', e: 'Wer weiß, woran man Phishing erkennt, klickt seltener auf den falschen Link. Eine kurze Schulung im Jahr macht hier viel aus.' },
+    // NIS2 (Leon 30.11.2026: „super wichtiges Thema, auch mit Blick auf den Selbsttest“). Schwellen laut KBV-PraxisInfo und BSI #nis2know; Ja = Betroffenheit geklärt.
+    // Praxis: Hinweis auf die IT-Sicherheitsrichtlinie, die für alle Praxen gilt. Kanzleien sind als Branche nicht erfasst, daher ohne Frage.
+    { id: 'nis2', f: 'Wisst ihr, ob eure Praxis unter <b>NIS2</b> fällt?', s: 'Seit Dezember 2025 gelten neue Pflichten zur IT-Sicherheit, für Praxen und MVZ ab 50 Beschäftigten oder ab 10 Millionen Euro Jahresumsatz und Bilanzsumme.', when: (a, b) => b === 'praxis',
+      t: 'NIS2-Betroffenheit klären', e: 'Wer unter NIS2 fällt, muss sich beim BSI registrieren, Risiken systematisch angehen und Sicherheitsvorfälle melden. Kleinere Praxen sind meist nicht direkt betroffen, für alle Praxen gilt aber die IT-Sicherheitsrichtlinie. Wir klären mit dir, was für deine Praxis gilt.' },
+    { id: 'nis2b', f: 'Wisst ihr, ob euer Betrieb unter <b>NIS2</b> fällt?', s: 'Seit Dezember 2025 gelten neue Pflichten zur IT-Sicherheit für Betriebe bestimmter Branchen, darunter das Gesundheitswesen, ab 50 Beschäftigten oder ab 10 Millionen Euro Jahresumsatz und Bilanzsumme.', when: (a, b) => b === 'apotheke' || b === 'pflege' || b === 'unternehmen' || b === 'sonst',
+      t: 'NIS2-Betroffenheit klären', e: 'Wer unter NIS2 fällt, muss sich beim BSI registrieren, Risiken systematisch angehen und Sicherheitsvorfälle melden. Ob das für dich gilt, hängt von Branche und Größe ab. Wir klären das gemeinsam mit dir.' },
     { id: 'notfall', f: 'Gibt es einen <b>schriftlichen Plan</b> für den Fall, dass die IT ausfällt?', s: 'Wer tut was, wen ruft man an, wie läuft der Betrieb weiter.',
       t: 'Notfallplan festhalten', e: 'Wenn die IT ausfällt, hilft ein kurzer Plan: wer was tut, wen man anruft und wie der Betrieb weiterläuft. Er spart im Ernstfall die wichtigsten Stunden.' },
   ];
@@ -163,7 +169,7 @@
 
   function auswertung(L) {
     const { offen, stufe } = bewertung(L), b = BRANCHEN[branche];
-    const im = gesund() ? 'Im Praxis-Check' : 'Im Gespräch';
+    const im = gesund() ? 'Im Sicherheits-Check' : 'Im Gespräch';
     const u = URTEIL[stufe];
     const op = (q) => `<span class="stw-op"><b>${esc(q.t)}</b><span>${esc(q.e)}</span></span>`;
     const erste = offen.slice(0, 3), rest = offen.slice(3);

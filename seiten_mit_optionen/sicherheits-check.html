@@ -1562,7 +1562,8 @@ const LEX = {
   best: { t: 'beSt', b: 'Recht', d: 'Besonderes elektronisches Steuerberaterpostfach: das Postfach der Steuerberaterinnen und Steuerberater für den elektronischen Rechtsverkehr, zum Beispiel mit Finanzgerichten.' },
   bebpo: { t: 'beBPo', b: 'Recht', d: 'Besonderes elektronisches Behördenpostfach: das Postfach von Behörden und Körperschaften des öffentlichen Rechts für den elektronischen Rechtsverkehr.' },
   ebo: { t: 'eBO', b: 'Recht', d: 'Elektronisches Bürger- und Organisationenpostfach: damit können Unternehmen, Verbände und Privatpersonen elektronisch mit Gerichten kommunizieren.' },
-  nis2: { t: 'NIS2', b: 'Recht', d: 'EU-Richtlinie für mehr Cybersicherheit. Sie verpflichtet deutlich mehr Unternehmen als bisher zu Schutzmaßnahmen und zur Meldung von Sicherheitsvorfällen. Ob ein Betrieb betroffen ist, hängt von Branche und Größe ab.' },
+  // Quellen: KBV-PraxisInfo „Gesetzliche Vorgaben für Cybersicherheit“, BSI #nis2know; in Deutschland seit 6.12.2025 (NIS-2-Umsetzungsgesetz)
+  nis2: { t: 'NIS2', b: 'Recht', d: 'EU-Richtlinie für mehr Cybersicherheit, in Deutschland seit Dezember 2025 in Kraft. Betroffen sind Betriebe bestimmter Branchen, darunter das Gesundheitswesen, ab 50 Beschäftigten oder ab 10 Millionen Euro Jahresumsatz und Bilanzsumme. Sie müssen sich beim BSI registrieren, Risiken systematisch angehen und Sicherheitsvorfälle melden.' },
   dsgvo: { t: 'DSGVO', b: 'Recht', d: 'Datenschutz-Grundverordnung: das EU-Gesetz zum Schutz personenbezogener Daten. Es gilt für jeden Betrieb, der Daten von Kundinnen, Patienten oder Mitarbeitenden verarbeitet.' },
   gobd: { t: 'GoBD', b: 'Recht', d: 'Vorgaben der Finanzverwaltung, wie Bücher, Aufzeichnungen und Belege elektronisch geführt und aufbewahrt werden, damit sie steuerlich anerkannt sind.' },
   m365: { t: 'Microsoft 365', b: 'Software', d: 'Das Paket von Microsoft aus Office-Programmen, E-Mail, Teams und Cloud-Speicher. Wir richten es ein und betreuen es.' },
@@ -3148,6 +3149,12 @@ const CV = (function () {
       t: 'Liste der Geräte und Programme', e: 'Nur was bekannt ist, lässt sich aktuell halten und schützen. Die Liste ist auch die Grundlage für Updates und Lizenzen.' },
     { id: 'team', f: 'Weiß dein Team, wie man <b>gefälschte E-Mails</b> erkennt?', s: 'Sogenanntes Phishing: Mails, die zu einem Klick oder zur Eingabe von Passwörtern verleiten sollen.',
       t: 'Team schulen', e: 'Wer weiß, woran man Phishing erkennt, klickt seltener auf den falschen Link. Eine kurze Schulung im Jahr macht hier viel aus.' },
+    // NIS2 (Leon 30.11.2026: „super wichtiges Thema, auch mit Blick auf den Selbsttest“). Schwellen laut KBV-PraxisInfo und BSI #nis2know; Ja = Betroffenheit geklärt.
+    // Praxis: Hinweis auf die IT-Sicherheitsrichtlinie, die für alle Praxen gilt. Kanzleien sind als Branche nicht erfasst, daher ohne Frage.
+    { id: 'nis2', f: 'Wisst ihr, ob eure Praxis unter <b>NIS2</b> fällt?', s: 'Seit Dezember 2025 gelten neue Pflichten zur IT-Sicherheit, für Praxen und MVZ ab 50 Beschäftigten oder ab 10 Millionen Euro Jahresumsatz und Bilanzsumme.', when: (a, b) => b === 'praxis',
+      t: 'NIS2-Betroffenheit klären', e: 'Wer unter NIS2 fällt, muss sich beim BSI registrieren, Risiken systematisch angehen und Sicherheitsvorfälle melden. Kleinere Praxen sind meist nicht direkt betroffen, für alle Praxen gilt aber die IT-Sicherheitsrichtlinie. Wir klären mit dir, was für deine Praxis gilt.' },
+    { id: 'nis2b', f: 'Wisst ihr, ob euer Betrieb unter <b>NIS2</b> fällt?', s: 'Seit Dezember 2025 gelten neue Pflichten zur IT-Sicherheit für Betriebe bestimmter Branchen, darunter das Gesundheitswesen, ab 50 Beschäftigten oder ab 10 Millionen Euro Jahresumsatz und Bilanzsumme.', when: (a, b) => b === 'apotheke' || b === 'pflege' || b === 'unternehmen' || b === 'sonst',
+      t: 'NIS2-Betroffenheit klären', e: 'Wer unter NIS2 fällt, muss sich beim BSI registrieren, Risiken systematisch angehen und Sicherheitsvorfälle melden. Ob das für dich gilt, hängt von Branche und Größe ab. Wir klären das gemeinsam mit dir.' },
     { id: 'notfall', f: 'Gibt es einen <b>schriftlichen Plan</b> für den Fall, dass die IT ausfällt?', s: 'Wer tut was, wen ruft man an, wie läuft der Betrieb weiter.',
       t: 'Notfallplan festhalten', e: 'Wenn die IT ausfällt, hilft ein kurzer Plan: wer was tut, wen man anruft und wie der Betrieb weiterläuft. Er spart im Ernstfall die wichtigsten Stunden.' },
   ];
@@ -3254,7 +3261,7 @@ const CV = (function () {
 
   function auswertung(L) {
     const { offen, stufe } = bewertung(L), b = BRANCHEN[branche];
-    const im = gesund() ? 'Im Praxis-Check' : 'Im Gespräch';
+    const im = gesund() ? 'Im Sicherheits-Check' : 'Im Gespräch';
     const u = URTEIL[stufe];
     const op = (q) => `<span class="stw-op"><b>${esc(q.t)}</b><span>${esc(q.e)}</span></span>`;
     const erste = offen.slice(0, 3), rest = offen.slice(3);
