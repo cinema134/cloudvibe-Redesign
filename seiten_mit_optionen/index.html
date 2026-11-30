@@ -1486,8 +1486,11 @@ body.kTicket .tile .ticket{display:none}
  </aside>
  <div class="hero-in wrap">
   <div class="tile">
-   <div class="eb">IT-Dienstleister · Niederrhein</div>
-   <h1>IT, die man <b>nicht merkt</b>, bis man sie&nbsp;braucht.</h1>
+   <!-- Leon 30.11.2026: Zeile regionsneutral (Region steht auf den Standortseiten), Wortlaut „IT-Systemhaus, aber nicht so dünn“, Varianten per ?herozeile=a–d.
+        bisher: „IT-Dienstleister · Niederrhein“ -->
+   <div class="eb">IT-Systemhaus für Praxen, Kanzleien &amp; Unternehmen</div>
+   <!-- Hero-Satz F entschieden (Leon 30.11.2026). bisher: „IT, die man <b>nicht merkt</b>, bis man sie braucht.“ -->
+   <h1>Gute IT fällt nicht&nbsp;auf.<br> <b>Wir sorgen&nbsp;dafür.</b></h1>
    <!-- Unterzeile 2, entschieden (Leon, 23.11.2026) -->
    <!-- bisher: „Betrieb, Datensicherung und Sicherheit für <span class="hc">Gesundheitswesen</span>, Kanzleien und Unternehmen. Per Fernwartung deutschlandweit, vor Ort am Niederrhein.“ (Leon 27.11.2026: liest sich nicht sauber, doppelt mit So arbeiten wir) -->
    <p class="lead uz">Wir kümmern uns um die IT für <span class="hc">Gesundheitswesen</span>, Kanzleien und Unternehmen, damit du dich auf deine Arbeit konzentrieren kannst und nicht auf die Technik.</p>
@@ -3662,30 +3665,19 @@ const CV = (function () {
 })();
 
 /* Hero-Satz und Zeile darüber (Leon 30.11.2026: „Hero-Satz genauer anschauen, welche Alternativen es gibt, plus den Text IT-Dienstleister · Niederrhein“).
-   Zum Vergleichen als Umschalter unter „Diese Seite“; Standard bleibt der bisherige Satz. ?herosatz=bisher|a|b|c|d, ?herozeile=bisher|a|b|c|d.
+   Hero-Satz seit 30.11.2026 fest (F). Zeile als Umschalter unter „Diese Seite“: ?herozeile=a|b|c|d (Standard a).
    Hinweis: im Bearbeiten-Modus mit einer Variante gespeichert landet deren Text in der Datei. */
 (function () {
   if (typeof CV === 'undefined') return;
   const h1 = document.querySelector('.hero .tile h1'), eb = h1 && h1.previousElementSibling;
   if (!h1 || !eb || !eb.classList.contains('eb')) return;
-  const SATZ = {
-    bisher: ['Bisher', h1.innerHTML],
-    a: ['A Unsere Sache', 'Deine IT. <b>Unsere Sache.</b>'],
-    b: ['B Einfach läuft', 'IT, die man <b>nicht merkt</b>, weil sie einfach&nbsp;läuft.'],
-    c: ['C Für wen', 'IT-Betreuung für <b>Praxen, Kanzleien</b> und&nbsp;Unternehmen.'],
-    d: ['D Kümmern', 'Wir kümmern uns <b>um deine IT</b>. Du dich um deine&nbsp;Arbeit.'],
-    // Vorschläge aus dem Team (Leon 30.11.2026), in Du-Form
-    e: ['E Und wenn nicht', 'IT, die läuft. <b>Und wenn nicht, sind wir&nbsp;da.</b>'],
-    f: ['F Fällt nicht auf', 'Gute IT fällt nicht auf. <b>Wir sorgen&nbsp;dafür.</b>'],
-    g: ['G Einfach läuft', 'IT, die einfach läuft. <b>Wir kümmern uns</b>, damit du es nicht&nbsp;musst.'],
-    h: ['H Hintergrund', 'IT im Hintergrund. <b>Wir im Vordergrund</b>, wenn es&nbsp;zählt.'],
-  };
+  // Hero-Satz F entschieden (Leon 30.11.2026), steht fest in startseite.html; Umschalter „Hero-Satz“ entfernt.
+  // Zeile: regionsneutral (Leon 30.11.2026: „IT-Systemhaus find ich nicht schlecht, aber noch etwas dünn“).
   const ZEILE = {
-    bisher: ['Bisher', eb.innerHTML],
-    a: ['A Goch, Kreis Kleve', 'IT-Betreuung aus Goch · Kreis Kleve'],
-    b: ['B Goch, Niederrhein', 'IT-Dienstleister aus Goch · Niederrhein'],
-    c: ['C Systemhaus', 'IT-Systemhaus · Goch am Niederrhein'],
-    d: ['D Managed Services', 'Managed Services · Goch · Kreis Kleve'],
+    a: ['A Für wen', eb.innerHTML],
+    b: ['B Leistungen', 'IT-Systemhaus · Betreuung, Sicherheit &amp; Support'],
+    c: ['C Managed Services', 'IT-Systemhaus &amp; Managed Services'],
+    d: ['D Alltag', 'Dein IT-Systemhaus für den Arbeitsalltag'],
   };
   const reihe = (name, liste, el, key) => {
     const z = document.createElement('div');
@@ -3694,11 +3686,10 @@ const CV = (function () {
     z.style.cssText = 'flex-direction:column;align-items:stretch;gap:8px;padding:6px 0';
     z.innerHTML = `<span>${name}</span><div class="seg" style="display:flex;flex-wrap:wrap;gap:2px;flex:1 1 auto;border-radius:18px">${Object.entries(liste).map(([k, [t]]) => `<button type="button" data-${key}="${k}">${t}</button>`).join('')}</div>`;
     CV.panelZeile(z);
-    const setze = (v, m) => { if (!liste[v]) v = 'bisher'; el.innerHTML = liste[v][1]; z.querySelectorAll(`[data-${key}]`).forEach((b) => b.classList.toggle('on', b.dataset[key] === v)); if (m) CV.merke(key, v); };
+    const setze = (v, m) => { if (!liste[v]) v = 'a'; el.innerHTML = liste[v][1]; z.querySelectorAll(`[data-${key}]`).forEach((b) => b.classList.toggle('on', b.dataset[key] === v)); if (m) CV.merke(key, v); };
     z.querySelectorAll(`[data-${key}]`).forEach((b) => (b.onclick = () => setze(b.dataset[key], true)));
-    setze(CV.wert(key, CV.Q.get(key), 'bisher'), false);
+    setze(CV.wert(key, CV.Q.get(key), 'a'), false);
   };
-  reihe('Hero-Satz (Vergleich)', SATZ, h1, 'herosatz');
   reihe('Zeile über dem Hero-Satz', ZEILE, eb, 'herozeile');
 })();
 </script>
