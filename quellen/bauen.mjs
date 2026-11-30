@@ -318,7 +318,9 @@ function baue(id, seite) {
       }) +
     lies('basis', 'fuss.html') +
     (seite.regler ? lies('basis', 'steuerung_start.html') : lies('basis', 'steuerung.html'));
-  const js = lies('basis', 'lexikon.js') + '\n' + lies('basis', 'basis.js') + '\n' + teil(q + '.js');
+  // "skript" in seiten.json: JS von Vorlagenseiten mitnehmen (z. B. Regionsseiten im Startseiten-Aufbau: "startseite"), 30.11.2026
+  const skripte = (seite.skript || '').split(',').map((s) => s.trim()).filter(Boolean).map((s) => teil(s + '.js') + '\n').join('');
+  const js = lies('basis', 'lexikon.js') + '\n' + lies('basis', 'basis.js') + '\n' + skripte + teil(q + '.js');
   let html = `<!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <!--@seo-->

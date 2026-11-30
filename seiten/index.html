@@ -3635,6 +3635,8 @@ const CV = (function () {
    Hinweis: im Bearbeiten-Modus mit einer Variante gespeichert landet deren Text in der Datei. */
 (function () {
   if (typeof CV === 'undefined') return;
+  // nur auf der Startseite (Regionsseiten nutzen startseite.js mit, haben aber eine eigene Zeile)
+  if (typeof CV_SEITE_ID !== 'undefined' && CV_SEITE_ID !== 'startseite') return;
   const h1 = document.querySelector('.hero .tile h1'), eb = h1 && h1.previousElementSibling;
   if (!h1 || !eb || !eb.classList.contains('eb')) return;
   // Hero-Satz F entschieden (Leon 30.11.2026), steht fest in startseite.html; Umschalter „Hero-Satz“ entfernt.

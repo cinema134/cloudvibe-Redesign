@@ -258,7 +258,6 @@
     dunkelblau: { A: ['arztpraxen', '?dunkel=1'], B: ['arztpraxen', '?dunkel=1'] }, datevfaq: { _: ['datev', '?fuer=unternehmen#faq'] },
     welle: { A: ['startseite', '?welle=aktuell'], B: ['startseite', ''] },
     begriff: { A: ['gesundheitswesen', '?begriff=Gesundheitswesen'], B: ['gesundheitswesen', '?begriff=Healthcare'] },
-    umkreis: { A: ['kreiskleve', '?rkarte=karte#region'], B: ['kreiskleve', '?rkarte=liste#region'] },
   };
   // Konzepte ohne Varianten-Umschalter: Varianten von Hand, sonst nur „So umsetzen“
   const OPT = { kontaktformular: ['A', 'B'], cookies: ['A', 'B', 'C'], kopfleiste: ['A', 'B', 'C'] };

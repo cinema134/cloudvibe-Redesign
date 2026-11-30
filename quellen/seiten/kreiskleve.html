@@ -3,21 +3,50 @@
      Genauer als „Niederrhein“: die Orte im Kreis mit der höchsten Unternehmens- und Arztdichte (Kreisstadt Kleve, Goch, Emmerich, Geldern, Kevelaer)
      als eigene Abschnitte statt eigener Stadtseiten (Doorway-Risiko). „In der Regel noch am selben Tag vor Ort“ freigegeben (Leon 30.11.2026).
      Entfernungen = Luftlinie ab Goch aus Ortskoordinaten (assets/karten/karten.mjs). Keine Kundennamen. -->
-<section class="uhero" id="top">
- <div class="wrap uhero-in hk hk-solo">
-  <div class="hk-karte glas">
-  <nav class="krumen" aria-label="Pfad"><a href="{{LINK:startseite}}">Startseite</a><span>/</span><a href="{{LINK:niederrhein}}">Niederrhein</a><span>/</span>Kreis Kleve</nav>
-  <h1>IT-Betreuung im <b>Kreis Kleve</b>.</h1>
-  <p class="lead">Unser Büro ist in Goch. Für Praxen, Kanzleien und Unternehmen im Kreis Kleve heißt das kurze Wege: Muss es vor Ort sein, sind wir in der Regel noch am selben Tag bei dir.</p>
-  <div class="btns">
-   <a class="btn termin" href="{{LINK:termin}}?art=erst">Termin vereinbaren</a>
-   <a class="btn zw" href="mailto:kontakt@cloudvibe.de">E-Mail schreiben</a>
-  </div>
-  </div>
+<!-- ================= Hero wie auf der Startseite (Aufbau aus seiten/startseite.html übernommen, 30.11.2026) ================= -->
+<section class="hero" id="top">
+ <canvas id="cv" aria-hidden="true"></canvas>
+ <!-- Folge uns als schmale Leiste am linken Rand (Variante, Umschalter "Social") -->
+ <aside class="sozial-hero" aria-label="Folge uns">
+  <span class="sh-t">Folge uns</span><i class="sh-l"></i>
+  <a href="#" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z"/></svg></a>
+  <a href="#" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.900 1.4-3.900 4v2.2H7.8v3h2.6V21z"/></svg></a>
+  <a href="#" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.3a4.7 4.7 0 1 0 0 9.4 4.7 4.7 0 0 0 0-9.4zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0zM12 4.6c2.4 0 2.7 0 3.6.1 2.4.1 3.6 1.3 3.7 3.7.1.9.1 1.2.1 3.6s0 2.7-.1 3.6c-.1 2.4-1.3 3.6-3.7 3.7-.9.1-1.2.1-3.6.1s-2.7 0-3.6-.1c-2.4-.1-3.6-1.3-3.7-3.7-.1-.9-.1-1.2-.1-3.6s0-2.7.1-3.6C4.7 6 5.9 4.8 8.4 4.7c.9-.1 1.2-.1 3.6-.1zM12 3c-2.4 0-2.7 0-3.7.1C5 3.2 3.2 5 3.1 8.3 3 9.3 3 9.6 3 12s0 2.7.1 3.7c.1 3.3 1.9 5.1 5.2 5.200 1 .1 1.3.1 3.7.1s2.7 0 3.7-.1c3.3-.1 5.1-1.9 5.2-5.2.1-1 .1-1.3.1-3.7s0-2.7-.1-3.7c-.1-3.3-1.9-5.1-5.2-5.2C14.7 3 14.4 3 12 3z"/></svg></a>
+  <a href="#" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.5 2.5 0 0 0-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3z"/></svg></a>
+ </aside>
+ <div class="hero-in wrap">
+  <div class="tile">
+   <div class="eb">IT-Systemhaus im Kreis Kleve</div>
+   <!-- Hero-Satz F entschieden (Leon 30.11.2026). bisher: „IT, die man <b>nicht merkt</b>, bis man sie braucht.“ -->
+   <h1>Gute IT im Kreis&nbsp;Kleve.<br> <b>Wir sorgen&nbsp;dafür.</b></h1>
+   <p class="lead uz">Unser Büro ist in Goch. Für Praxen, Kanzleien und Unternehmen im Kreis Kleve heißt das kurze Wege: Muss es vor Ort sein, sind wir in der Regel noch am selben Tag bei dir.</p>
+   <!-- Hero-Buttons (Leon 26.11.2026): Termin vereinbaren + E-Mail schreiben -->
+   <div class="btns">
+    <a class="btn termin" href="{{LINK:termin}}?art=erst">Termin vereinbaren</a>
+    {{CHECKBTN}}<!-- Leon 26.11.2026: Selbsttest statt E-Mail im Hero (Variante A) -->
+   </div>
+    <!-- Zeile „Schon Kunde und etwas klemmt?“ entfernt (Leon 26.11.2026: Ticket steht oben in der Leiste) -->
+ </div>
+
+  <!-- Kachel-Einstieg: drei gleichwertig nebeneinander (Variante A, entschieden 20.11.2026) -->
+  <nav class="einstieg" aria-label="Einstieg nach Zielgruppe">
+   <a class="ek" href="{{LINK:gesundheitswesen}}" data-sz-w="k2" data-sz-o="a" style="--sz-r:24px;--sz-nr:76px">
+    <div class="ek-txt"><h3>{{HC}}</h3><span>Arztpraxen, MVZ, Apotheken, Pflege und SAPV</span></div>
+    <span class="go">{{PFEIL}}</span>
+   </a>
+   <a class="ek" href="{{LINK:kanzleien}}" data-sz-w="k3" style="--sz-r:18px">
+    <div class="ek-txt"><h3>Kanzleien</h3><span>Steuerberatung und Anwaltskanzleien</span></div>
+    <span class="go">{{PFEIL}}</span>
+   </a>
+   <a class="ek" href="{{LINK:unternehmen}}" data-sz-o="b" style="--sz-nr:76px">
+    <div class="ek-txt"><h3>Unternehmen</h3><span>Mittelstand, mit DATEV und SelectLine</span></div>
+    <span class="go">{{PFEIL}}</span>
+   </a>
+  </nav>
  </div>
 </section>
 
-<!-- ================= Umkreis-Karte (neuer Baustein, Konzept 28) ================= -->
+<!-- ================= Einsatzgebiet: Text und Orte (Karte entfernt, Leon 30.11.2026) ================= -->
 <section class="ab rg-karte" id="region">
  <div class="wrap rg-karte-in">
   <div class="rg-karte-text">
@@ -32,10 +61,6 @@
     <li><span>Issum</span></li><li><span>Kerken</span></li><li><span>Rheurdt</span></li><li><span>Wachtendonk</span></li>
    </ul>
   </div>
-  <figure class="rg-fig glas">
-   <!--@karte:kreis-kleve-->
-   <figcaption>Lage der Orte, Ringe in 10 und 20 Kilometer Luftlinie um Goch.</figcaption>
-  </figure>
  </div>
 </section>
 
@@ -111,6 +136,41 @@
     <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
     <div><h3>IT-Sicherheitsrichtlinie</h3><p>Mit dem Sicherheits-Check siehst du, wo deine Praxis bei den Vorgaben nach § 390 SGB V steht.</p></div>
    </a>
+  </div>
+ </div>
+</section>
+
+<!-- ================= So arbeiten wir (wie auf der Startseite) ================= -->
+<section class="ab arbeit" id="arbeit">
+ <div class="glow"></div>
+ <div class="wrap arbeit-in">
+  <div class="arbeit-text">
+   <div class="eb">So arbeiten wir</div>
+   <h2>Vier Dinge, auf die du <b>dich verlassen kannst</b>.</h2>
+   <!-- Leon 26.11.2026: neutral für alle Bereiche (bisher: „Im Gesundheitswesen übernehmen wir mit unserem starken Partner Telekonnekt auch die TI-Anbindung.“) -->
+   <p class="leise arbeit-notiz">Egal ob Praxis, Apotheke, Pflege, Kanzlei oder Unternehmen: Darauf kannst du dich bei uns verlassen.</p>
+  </div>
+  <div class="arbeit-punkte">
+   <div class="ap">
+    <svg class="ap-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>
+    <h3>Ein Team für alles</h3>
+    <p>Server, Arbeitsplätze, Datensicherung und Sicherheit liegen bei uns. Du hast einen Ansprechpartner statt vieler Dienstleister.</p>
+   </div>
+   <div class="ap">
+    <svg class="ap-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M9 10l2 2 4-4"/></svg>
+    <h3>Schnell zur Stelle</h3>
+    <p>Meist helfen wir sofort per <span class="lx" data-lx="fernwartung">Fernwartung</span>. Am Niederrhein kommen wir auch zu dir.</p>
+   </div>
+   <div class="ap">
+    <svg class="ap-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
+    <h3>Klare Zusagen</h3>
+    <p>Was wir dir zusichern, steht schriftlich im <span class="lx" data-lx="sla">SLA</span>. Verständlich und ohne Kleingedrucktes.</p>
+   </div>
+   <div class="ap">
+    <svg class="ap-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z"/><path d="M9 11h.01M12 11h.01M15 11h.01"/></svg>
+    <h3>Verständlich erklärt</h3>
+    <p>Wir sagen dir, was wir tun und warum. Fachbegriffe erklären wir im <a class="link-t" href="{{LINK:lexikon}}">Lexikon</a>.</p>
+   </div>
   </div>
  </div>
 </section>

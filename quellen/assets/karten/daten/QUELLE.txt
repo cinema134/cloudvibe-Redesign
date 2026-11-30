@@ -1,0 +1,1 @@
+Geodaten: © OpenStreetMap-Mitwirkende, Lizenz ODbL (https://www.openstreetmap.org/copyright). Geholt 2026-11-30 über Nominatim und Overpass.

@@ -227,23 +227,27 @@
       "titel": "Niederrhein",
       "version": 1,
       "aktiv": "ueber",
-      "stil": "arztpraxen,ueber",
+      "stil": "startseite,arztpraxen,ueber",
       "pfad": "/it-service-niederrhein",
       "seoTitel": "IT-Service am Niederrhein aus Goch | cloudvibe",
       "beschreibung": "IT-Betreuung am Niederrhein für Praxen, Kanzleien und Unternehmen: von Goch aus vor Ort in den Kreisen Kleve, Wesel und Viersen, in Krefeld und Duisburg.",
-      "leistung": "IT-Betreuung am Niederrhein für Praxen, Kanzleien und Unternehmen"
+      "leistung": "IT-Betreuung am Niederrhein für Praxen, Kanzleien und Unternehmen",
+      "skript": "startseite",
+      "regler": true
     },
     "kreiskleve": {
       "datei": "Kreis-Kleve",
       "titel": "Kreis Kleve",
       "version": 1,
       "aktiv": "ueber",
-      "stil": "arztpraxen,ueber,niederrhein",
+      "stil": "startseite,arztpraxen,ueber,niederrhein",
       "pfad": "/it-service-kreis-kleve",
       "eltern": "niederrhein",
       "seoTitel": "IT-Service im Kreis Kleve: Goch, Kleve, Emmerich | cloudvibe",
       "beschreibung": "IT-Betreuung für Arztpraxen, Kanzleien und Unternehmen im Kreis Kleve: Büro in Goch, vor Ort in Kleve, Emmerich, Geldern und Kevelaer meist am selben Tag.",
-      "leistung": "IT-Betreuung im Kreis Kleve für Arztpraxen, Kanzleien und Unternehmen"
+      "leistung": "IT-Betreuung im Kreis Kleve für Arztpraxen, Kanzleien und Unternehmen",
+      "skript": "startseite",
+      "regler": true
     },
     "news": {
       "datei": "News",

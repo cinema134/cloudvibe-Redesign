@@ -1171,6 +1171,234 @@ body.dark .sz-ns{opacity:.5}
 @keyframes szOhr{0%,80%,100%{transform:rotate(0)}86%{transform:rotate(-14deg)}92%{transform:rotate(4deg)}}
 @media(prefers-reduced-motion:reduce),(max-width:700px){.sz-pendel,.sz-ohr{animation:none}}
 
+/* ================= Startseite ================= */
+:root{--gx:36px}
+/* Logo-Größe steht zentral in basis.css (gilt für alle Seiten) */
+
+/* ---------- Hero (wie v07: Verlauf, Körnung, bewegte Welle, Milchglas D) ---------- */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;background:linear-gradient(180deg,#fff 0%,#F4F7FC 55%,#E6EDF8 100%)}
+body.dark .hero{background:linear-gradient(180deg,#0B0D10 0%,#0E131C 60%,#142033 100%)}
+.hero:before{content:"";position:absolute;inset:0;opacity:.07;mix-blend-mode:multiply;pointer-events:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .1  0 0 0 0 .15  0 0 0 0 .3  0 0 0 .9 0'/></filter><rect width='220' height='220' filter='url(%23n)'/></svg>")}
+body.dark .hero:before{mix-blend-mode:screen;opacity:.05}
+.hero.nograin:before{display:none}
+#cv{position:absolute;inset:0;width:100%;height:100%}
+.hero-in{position:relative;z-index:5;padding:172px 0 44px}
+.tile{position:relative;max-width:620px;padding:34px 30px 32px}
+.tile:before{content:"";position:absolute;inset:-26px calc(var(--gx)*-1);z-index:-1;border-radius:44px;background:color-mix(in srgb,var(--bg) 74%,transparent);backdrop-filter:blur(34px) saturate(1.15);-webkit-backdrop-filter:blur(34px) saturate(1.15);box-shadow:0 36px 80px -46px rgba(20,30,60,.2)}
+/* Dunkel: Kachel durchlässiger und weniger weichgezeichnet, damit die Welle wie im Hellen durchschimmert; feine helle Kante */
+body.dark .tile:before{background:color-mix(in srgb,var(--bg) 50%,transparent);backdrop-filter:blur(22px) saturate(1.3);-webkit-backdrop-filter:blur(22px) saturate(1.3);box-shadow:0 36px 80px -40px rgba(0,0,0,.8),inset 0 1px rgba(255,255,255,.08),inset 0 0 0 1px rgba(255,255,255,.05)}
+body.dark .ek{background:color-mix(in srgb,var(--bg) 55%,transparent)}
+.tile .eb{font-size:15px;margin-bottom:22px}
+.tile h1{font-size:clamp(34px,3.8vw,56px);margin-bottom:20px}.tile .lead{font-size:18px}
+.uz{max-width:560px}
+.tile .btns{margin-top:32px}
+.tile .ticket{margin-top:18px;padding-top:16px;border-top:1px solid var(--edge)}
+/* Servicezeiten als dezente Info unter "Ticket schreiben" (Variante, Umschalter "Zeiten") */
+.tile .zeiten{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:13.5px;color:var(--muted)}
+.tile .zeiten svg{flex:none;opacity:.8}
+
+/* ---------- Kachel-Einstieg ---------- */
+/* Abstand zur Hero-Kachel größer (Leon, 23.11.2026): sichtbare Lücke ≈ 46 px, bei allen Kachelformen gleich
+   (die Glasfläche der Hero-Kachel ragt 26 px über den Text hinaus, die Wolken-Wölbungen reichen bis an die Oberkante). */
+.einstieg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:72px calc(var(--gx)*-1) 0}
+.ek{position:relative;border-radius:26px;background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(28px) saturate(1.2);-webkit-backdrop-filter:blur(28px) saturate(1.2);border:1px solid var(--edge);box-shadow:0 30px 60px -40px rgba(20,30,60,.35),var(--hi);transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+body.dark .ek{box-shadow:0 30px 60px -36px rgba(0,0,0,.9),var(--hi)}
+.ek{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;padding:26px 22px 24px 28px;min-height:132px}
+.ek:hover{transform:translateY(-3px);box-shadow:0 40px 70px -42px rgba(20,30,60,.45),var(--hi)}
+.ek-txt h3{font-size:23px;margin-bottom:8px}.ek .go{align-self:flex-end}
+.ek-txt>span{display:block;font-size:15px;line-height:1.45;color:var(--muted)}
+.ek:hover h3{color:var(--blau-t)}
+.ek h3{transition:color .25s}
+
+/* ---------- Kachelform zur Probe (Leon, 23.11.2026), zweiter Versuch: Umschalter "Kachelform", ?kf=W|L ----------
+   Echte Wolkenform aus einem Stück: Die Kontur jeder Kachel wird per Skript passend zur Größe berechnet
+   (drei Wölbungen oben, unten ruhig gerundet). Gezeichnet als SVG hinter dem Inhalt (Glasfläche, Rand, Schatten),
+   die Unschärfe dahinter ist auf dieselbe Kontur zugeschnitten. W = Wolke, L = Wolke leicht (flachere Wölbungen). */
+.ek-wolke{display:none}
+body.kfW .ek,body.kfL .ek{background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;isolation:isolate}
+body.kfW .ek{padding-top:56px}
+body.kfL .ek{padding-top:42px}
+body.kfW .ek:hover,body.kfL .ek:hover{box-shadow:none}
+body.kfW .ek:before,body.kfL .ek:before{content:"";position:absolute;inset:0;z-index:-2;clip-path:var(--wolke);-webkit-backdrop-filter:blur(28px) saturate(1.2);backdrop-filter:blur(28px) saturate(1.2)}
+body.kfW .ek-wolke,body.kfL .ek-wolke{display:block;position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:visible;pointer-events:none}
+.ek-wolke path{fill:color-mix(in srgb,var(--bg) 72%,transparent);stroke:var(--edge);stroke-width:1;filter:drop-shadow(0 26px 28px rgba(20,30,60,.16));transition:fill .3s}
+.ek:hover .ek-wolke path{fill:color-mix(in srgb,var(--bg) 86%,transparent)}
+body.dark .ek-wolke path{fill:color-mix(in srgb,#1B2433 70%,transparent);filter:drop-shadow(0 26px 30px rgba(0,0,0,.7))}
+body.dark .ek:hover .ek-wolke path{fill:color-mix(in srgb,#1B2433 86%,transparent)}
+@media(max-width:900px){body.kfW .einstieg,body.kfL .einstieg{gap:30px}}
+
+/* ---------- Folge uns: Leiste am rechten Hero-Rand (Variante) ---------- */
+/* Größe +18 % (Leon, 20.11.2026) */
+/* höher gesetzt und Strich 40 → 16 px (Leon 26.11.2026), damit unter dem YouTube-Button Platz für die Weihnachtskugel bleibt */
+.sozial-hero{position:absolute;right:24px;top:calc(50% - 36px);transform:translateY(-50%);z-index:6;display:flex;flex-direction:column;align-items:center;gap:14px}
+.sh-t{writing-mode:vertical-rl;transform:rotate(180deg);font:700 14.5px Comfortaa,sans-serif;letter-spacing:.04em;color:var(--muted)}
+.sh-l{display:block;width:1px;height:16px;background:color-mix(in srgb,var(--text) 18%,transparent)}
+.sozial-hero a{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid var(--edge);background:color-mix(in srgb,var(--bg) 60%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--text);transition:background .25s,color .25s,border-color .25s}
+.sozial-hero a:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+.sozial-hero svg{width:18px;height:18px;fill:currentColor}
+body.shAus .sozial-hero{display:none}
+@media(max-width:1280px){.sozial-hero{display:none}}
+
+/* Abschnitt 2 entschieden: "So arbeiten wir" (Leon, 23.11.2026). Hero -> Managed Services (hell) -> So arbeiten wir (Fläche) -> Stimmen -> News -> Kontakt */
+.ms{padding-top:clamp(84px,9vw,132px)}
+.ms .glow{display:none}
+
+body.stmAus .stimmen-start{display:none}
+/* "Menschen dahinter" erst mit Fotos (Standard aus). Ist er an, bekommt er die Fläche und die News werden hell,
+   damit der Wechsel hell/Fläche erhalten bleibt (Leon, 23.11.2026). */
+body.tmAus .team{display:none}
+
+
+
+/* ---------- So arbeiten wir ---------- */
+.arbeit-in{position:relative;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(40px,6vw,96px);align-items:start}
+.arbeit-text h2{margin-bottom:26px}
+.arbeit-notiz{max-width:400px;padding-top:20px;border-top:1px solid var(--edge)}
+.arbeit-punkte{display:grid;grid-template-columns:1fr 1fr}
+.ap{padding:30px 34px 34px 0}
+.ap:nth-child(even){padding:30px 0 34px 34px;border-left:1px solid var(--edge)}
+.ap:nth-child(n+3){border-top:1px solid var(--edge)}
+.ap-ic{width:26px;height:26px;fill:none;stroke:var(--blue);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-bottom:18px}
+.ap h3{font-size:20px;margin-bottom:10px}
+.ap p{font-size:15.5px;line-height:1.6;color:var(--muted)}
+
+/* ---------- Managed Services ---------- */
+.ms .wrap{position:relative}
+.ms-band{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:hidden}
+.ms-p{position:relative;padding:34px 30px 38px;transition:background .3s}
+.ms-p+.ms-p{border-left:1px solid var(--edge)}
+.ms-p:hover{background:color-mix(in srgb,var(--blue) 5%,transparent)}
+.ms-p h3{font-size:20px;margin-bottom:10px;transition:color .25s}
+.ms-p:hover h3{color:var(--blau-t)}
+.ms-p p{font-size:15px;line-height:1.55;color:var(--muted)}
+
+/* ---------- Menschen dahinter ---------- */
+.team{padding-bottom:calc(clamp(72px,8vw,120px) + 44px)}
+.team-in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(40px,6vw,88px);align-items:center}
+.team-text .lead{margin:26px 0 28px}
+.team-hinweis{margin-top:30px;font-size:13.5px}
+.portraits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.pt:nth-child(even){transform:translateY(44px)}
+
+.pt figcaption{display:flex;flex-direction:column;gap:8px;margin-top:16px}.pt figcaption i{display:block;height:9px;border-radius:9px;background:color-mix(in srgb,var(--text) 10%,transparent);width:70%}.pt figcaption i+i{width:46%;opacity:.7}.team-ph{grid-column:1/-1;margin-top:60px;font-size:15px}
+
+/* ---------- News-Teaser ---------- */
+/* News-Karte (.nk) und .news-reihe liegen in basis.css (auch News-Übersicht und Beitragsseite) */
+
+/* ---------- Breiten ---------- */
+@media(max-width:1330px){:root{--gx:0px}.tile{padding:44px 40px 46px}}
+/* Niedrige Bildschirme (Laptops 900/864 px hoch): Hero rückt zusammen, damit Hero-Kachel und die drei Kacheln
+   samt größerem Abstand ganz auf den ersten Bildschirm passen (Leon, 23.11.2026). Ab 1000 px Höhe unverändert. */
+@media(min-width:901px) and (max-height:1000px){
+ .hero-in{padding:clamp(148px,17vh,172px) 0 clamp(22px,3vh,44px)}
+ .tile{padding-top:clamp(22px,3vh,34px);padding-bottom:clamp(20px,2.8vh,32px)}
+ .tile .eb{margin-bottom:clamp(12px,1.6vh,22px)}
+ .tile h1{font-size:clamp(34px,min(3.8vw,5.6vh),56px);margin-bottom:clamp(12px,1.6vh,20px)}
+ .tile .btns{margin-top:clamp(20px,2.6vh,32px)}
+ .tile .ticket{margin-top:clamp(12px,1.5vh,18px);padding-top:clamp(12px,1.5vh,16px)}
+ .einstieg{margin-top:clamp(60px,7.4vh,72px)}
+}
+@media(max-width:1100px){.ek-txt h3{font-size:21px}.ek{padding:26px 20px 24px 24px}}
+@media(max-width:1000px){
+ .team-in,.arbeit-in{grid-template-columns:1fr}
+ .ms-band{grid-template-columns:1fr 1fr}
+ .ms-p:nth-child(3){border-left:0}
+ .ms-p:nth-child(n+3){border-top:1px solid var(--edge)}
+ .news-reihe{grid-template-columns:1fr 1fr}
+ .news-reihe .nk:nth-child(3){display:none}
+}
+@media(max-width:900px){
+ .hero{min-height:0}
+ .hero-in{padding:124px 0 48px}
+ .tile{padding:34px 24px 38px}
+ .tile:before{inset:-14px -6px;border-radius:34px}
+ .einstieg{grid-template-columns:1fr}
+ .ek{min-height:0}
+}
+@media(max-width:560px){
+ .hero-in{padding-top:108px}
+ .ms-band{grid-template-columns:1fr}
+ .ms-p+.ms-p{border-left:0;border-top:1px solid var(--edge)}
+ .news-reihe{grid-template-columns:1fr}
+ .news-reihe .nk:nth-child(3){display:flex}
+ .portraits{grid-template-columns:1fr 1fr;gap:14px}
+ .arbeit-punkte{grid-template-columns:1fr}
+ .ap,.ap:nth-child(even){padding:26px 0 28px;border-left:0}
+ .ap+.ap{border-top:1px solid var(--edge)}
+ .pt:nth-child(even){transform:translateY(28px)}
+ .team{padding-bottom:calc(84px + 28px)}
+}
+
+/* ================= Module zur Probe (Leon 23.11.2026): Reihenfolge und Hintergründe per Skript ================= */
+main{display:flex;flex-direction:column}
+main>section{width:100%}
+.mod-aus{display:none!important}
+main>section.hell{background:var(--bg)}
+main>section.hell .glow{display:none}
+main>section.alt{background:var(--bg2)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* Partner: ruhige Logo-Reihe */
+.logo-reihe{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--edge);border-bottom:1px solid var(--edge)}
+.lr-logo{display:flex;align-items:center;justify-content:center;min-height:120px;padding:24px;font:700 clamp(20px,1.8vw,26px)/1 Comfortaa,sans-serif;letter-spacing:-.01em;color:color-mix(in srgb,var(--text) 46%,transparent);filter:grayscale(1);opacity:.85;transition:opacity .3s,filter .3s,color .3s}
+.lr-logo+.lr-logo{border-left:1px solid var(--edge)}
+.lr-logo:hover{opacity:1;filter:none;color:var(--text)}
+.lr-echt>*{max-height:34px;width:auto}
+/* Kunden: Typo-Reihe */
+.kunden-reihe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--edge)}
+.kd{display:flex;flex-direction:column;gap:6px;padding:28px 24px 30px 0;border-bottom:1px solid var(--edge)}
+.kd:not(:nth-child(3n+1)){padding-left:24px;border-left:1px solid var(--edge)}
+.kd b{font:300 clamp(22px,2vw,30px)/1.15 Comfortaa,sans-serif;letter-spacing:-.02em}
+.kd span{font-size:14px;color:var(--muted)}
+/* KI */
+.ki-in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(40px,6vw,88px);align-items:start}
+.ki-text{display:flex;flex-direction:column;gap:24px;align-items:flex-start}
+.ki-punkte{display:flex;flex-wrap:wrap;gap:0;border-top:1px solid var(--edge);border-bottom:1px solid var(--edge);width:100%}
+.ki-punkte span{flex:1 1 0;padding:16px 18px 16px 0;font:700 15px Comfortaa,sans-serif}
+.ki-punkte span+span{padding-left:18px;border-left:1px solid var(--edge)}
+/* Info fürs Team (PDF) */
+.ti-karte{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center;padding:clamp(30px,4.4vw,60px);border-radius:30px}
+.ti-text{display:flex;flex-direction:column;align-items:flex-start;gap:20px}
+.ti-text .btn svg{margin-right:8px}
+.ti-vorschau{list-style:none;border-top:1px solid var(--edge)}
+.ti-vorschau li{display:flex;flex-direction:column;gap:3px;padding:16px 0;border-bottom:1px solid var(--edge)}
+.ti-vorschau b{font:700 16px Comfortaa,sans-serif}
+.ti-vorschau span{font-size:14.5px;color:var(--muted)}
+/* Karriere */
+.kt-in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(40px,6vw,88px);align-items:start}
+.kt-in .btns{margin-top:24px}
+/* Newsletter */
+.newsletter{padding:clamp(56px,6vw,84px) 0}
+.nl-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.nl-in h2{font-size:clamp(26px,2.4vw,34px);margin-bottom:12px}
+.nl-form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 12px}
+.nl-form input{min-height:52px;padding:0 20px;border-radius:100px;border:1px solid var(--edge);background:var(--bg);color:var(--text);font:400 16px 'Mozilla Text',sans-serif}
+.nl-form small{grid-column:1/-1;font-size:13px;color:var(--muted)}
+/* Panel: Module */
+.stg-info{font-size:12.5px;color:var(--muted);margin:-4px 0 10px}
+.mod-liste{list-style:none;display:flex;flex-direction:column;gap:2px}
+.mod-liste li{display:grid;grid-template-columns:minmax(0,1fr) 28px 28px auto;gap:6px;align-items:center;padding:6px 0;border-bottom:1px solid var(--edge);font-size:14px}
+.mod-pf{width:28px;height:28px;border-radius:50%;border:1px solid var(--edge);background:none;color:var(--text);cursor:pointer;font-size:13px}
+.mod-pf:disabled{opacity:.3;cursor:default}
+.mod-pf:not(:disabled):hover{background:var(--blue);border-color:var(--blue);color:#fff}
+@media(max-width:1000px){.ki-in,.kt-in,.ti-karte,.nl-in{grid-template-columns:1fr}.logo-reihe{grid-template-columns:repeat(3,minmax(0,1fr))}.lr-logo:nth-child(4){border-left:0}.lr-logo:nth-child(n+4){border-top:1px solid var(--edge)}}
+@media(max-width:600px){.logo-reihe{grid-template-columns:1fr 1fr}.lr-logo:nth-child(n){border-left:0;border-top:1px solid var(--edge);min-height:90px}.lr-logo:nth-child(even){border-left:1px solid var(--edge)}.lr-logo:first-child{border-top:0}.kunden-reihe{grid-template-columns:1fr 1fr}.kd:nth-child(n){padding-left:0;border-left:0}.kd:nth-child(even){padding-left:18px;border-left:1px solid var(--edge)}.ki-punkte span{flex-basis:100%;padding-left:0!important;border-left:0!important}.ki-punkte span+span{border-top:1px solid var(--edge)}.nl-form{grid-template-columns:1fr}}
+.lr-echt .logo-maske{display:block;height:30px;width:auto;background:#181A7A;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center}
+body.dark .lr-echt .logo-maske{background:#fff}
+
+/* ---------- Einstellungen: Welle durchschalten statt Regler (Leon 24.11.2026) ---------- */
+.stg-welle{display:grid;gap:6px}
+.stg-welle button{display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:9px 14px;border-radius:14px;border:1px solid var(--edge);background:transparent;color:var(--text);text-align:left;cursor:pointer;transition:border-color .2s,background .2s}
+.stg-welle button b{font:700 14px 'Mozilla Text',sans-serif}
+.stg-welle button small{font-size:12.5px;color:var(--muted)}
+.stg-welle button:hover{border-color:color-mix(in srgb,var(--blue) 45%,transparent)}
+.stg-welle button.on{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 7%,transparent)}
+.stg-welle button.on b{color:var(--blau-t)}
+.stg-welle-nav{display:flex;gap:6px;margin-top:8px}
+.stg-welle-nav button{flex:1;padding:8px 10px;border-radius:100px;border:1px solid var(--edge);background:transparent;color:var(--text);font:700 13px 'Mozilla Text',sans-serif;cursor:pointer}
+.stg-welle-nav button:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+/* Leon 24.11.2026: Ticket steht oben in der Leiste, die Zeile 'Schon Kunde und etwas klemmt?' im Hero ist dann doppelt (bei Haupt-Button Termin bleibt sie) */
+body.kTicket .tile .ticket{display:none}
+
 /* ================= Arztpraxen (Vorlage für Apotheken, Pflege, TI, Praxis-Check) ================= */
 .uhero h1{max-width:860px}
 
@@ -1387,37 +1615,22 @@ body.dark .btr-p{background:color-mix(in srgb,var(--bg) 60%,var(--bg2));box-shad
  .portraits{grid-template-columns:1fr 1fr}
 }
 /* ================= Regionsseiten Niederrhein und Kreis Kleve (30.11.2026) =================
-   Neuer Baustein „Umkreis-Karte“ (Konzept 28): Text und Orte links, Karte rechts in einer Glaskachel.
-   Karte als Inline-SVG aus echten Koordinaten (assets/karten/karten.mjs), Farben hier, damit Hell und Dunkel stimmen. */
-.rg-karte-in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(36px,5vw,80px);align-items:center}
+   Aufbau wie die Startseite (Hero, Einstiege, So arbeiten wir: CSS/JS aus startseite.*), Mehrwert in den Modulen.
+   Karte entfernt (Leon 30.11.2026). Hier nur die regionalen Module. */
+
+/* Einsatzgebiet: links Text, rechts die Orte als Chips */
+.rg-karte-text{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:clamp(36px,5vw,80px);align-items:start}
+.rg-karte-text>.eb,.rg-karte-text>h2,.rg-karte-text>.leise{grid-column:1}
+.rg-karte-text>.rg-orte-k{grid-column:2;grid-row:1}
+.rg-karte-text>.rg-chips{grid-column:2;grid-row:2/span 2;align-self:start}
 .rg-karte-text .leise{margin-top:18px}
-.rg-orte-k{margin-top:28px;font:700 13px/1.3 "Mozilla Text",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-.rg-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;padding:0;list-style:none}
+.rg-orte-k{font:700 13px/1.3 "Mozilla Text",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.rg-chips{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 0;padding:0;list-style:none}
 .rg-chips li{margin:0;padding:0}
 .rg-chips li::before{display:none}
-.rg-chips span,.rg-chips a{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border:1px solid var(--edge);border-radius:100px;background:var(--bg);font:700 14px/1.2 "Mozilla Text",sans-serif;color:var(--text);text-decoration:none}
+.rg-chips span,.rg-chips a{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border:1px solid var(--edge);border-radius:100px;background:var(--glass);backdrop-filter:blur(12px);font:700 15px/1.2 "Mozilla Text",sans-serif;color:var(--text);text-decoration:none}
 .rg-chips a{border-color:var(--blue);color:var(--blau-t)}
 .rg-chips a:hover{background:var(--blue);color:#fff}
-.rg-fig{margin:0;padding:clamp(14px,1.6vw,22px);border-radius:30px;width:100%;max-width:500px;justify-self:end}
-.rg-fig .rk{display:block;width:100%;height:auto}
-.rg-fig figcaption{margin-top:12px;font:400 13px/1.45 "Mozilla Text",sans-serif;color:var(--muted)}
-/* Kartenfarben */
-.rk-flaeche{fill:color-mix(in srgb,var(--blue) 5%,var(--bg))}
-.rk-ring{fill:color-mix(in srgb,var(--blue) 7%,transparent);stroke:color-mix(in srgb,var(--blue) 35%,transparent);stroke-width:1;stroke-dasharray:3 4}
-.rk-ring.aussen{fill:color-mix(in srgb,var(--blue) 5%,transparent);stroke:var(--blue);stroke-width:1.2;stroke-dasharray:5 4}
-.rk-km{font:700 11px "Mozilla Text",sans-serif;fill:var(--blau-t)}
-.rk-rhein{fill:none;stroke:color-mix(in srgb,var(--blue) 45%,var(--bg));stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
-.rk-fluss{font:italic 400 12px "Mozilla Text",sans-serif;fill:var(--blau-t)}
-.rk-land{font:700 11px "Mozilla Text",sans-serif;letter-spacing:.12em;text-transform:uppercase;fill:var(--muted);opacity:.7}
-.rk-ort{fill:var(--text)}
-.rk-name{font:400 12px "Mozilla Text",sans-serif;fill:var(--text)}
-.rk-name.gross{font-weight:700;font-size:13px}
-.rk-name.sitz{font:700 17px Comfortaa,sans-serif}
-.rk-sitz{fill:#2EB329}
-.rk-sitz-hof{fill:color-mix(in srgb,#2EB329 25%,transparent)}
-/* Variante B „nur Orte“ (Konzept 28): Karte ausgeblendet, Text über die volle Breite */
-body.rkListe .rg-fig{display:none}
-body.rkListe .rg-karte-in{grid-template-columns:1fr}
 
 /* Orte im Kreis (Kreis Kleve): Kacheln mit Entfernung */
 .rg-orte{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:clamp(28px,3vw,44px)}
@@ -1433,7 +1646,9 @@ body.rkListe .rg-karte-in{grid-template-columns:1fr}
 .rg-fragen-kopf .leise{margin-top:20px}
 
 @media (max-width:980px){
- .rg-karte-in,.rg-fragen-in{grid-template-columns:1fr}
+ .rg-karte-text,.rg-fragen-in{grid-template-columns:1fr}
+ .rg-karte-text>.rg-orte-k,.rg-karte-text>.rg-chips{grid-column:1;grid-row:auto}
+ .rg-karte-text>.rg-orte-k{margin-top:28px}
  .rg-fragen-kopf{position:static}
 }
 @media (max-width:700px){
@@ -1519,21 +1734,50 @@ body.rkListe .rg-karte-in{grid-template-columns:1fr}
      Genauer als „Niederrhein“: die Orte im Kreis mit der höchsten Unternehmens- und Arztdichte (Kreisstadt Kleve, Goch, Emmerich, Geldern, Kevelaer)
      als eigene Abschnitte statt eigener Stadtseiten (Doorway-Risiko). „In der Regel noch am selben Tag vor Ort“ freigegeben (Leon 30.11.2026).
      Entfernungen = Luftlinie ab Goch aus Ortskoordinaten (assets/karten/karten.mjs). Keine Kundennamen. -->
-<section class="uhero" id="top">
- <div class="wrap uhero-in hk hk-solo">
-  <div class="hk-karte glas">
-  <nav class="krumen" aria-label="Pfad"><a href="index.html">Startseite</a><span>/</span><a href="it-service-niederrhein.html">Niederrhein</a><span>/</span>Kreis Kleve</nav>
-  <h1>IT-Betreuung im <b>Kreis Kleve</b>.</h1>
-  <p class="lead">Unser Büro ist in Goch. Für Praxen, Kanzleien und Unternehmen im Kreis Kleve heißt das kurze Wege: Muss es vor Ort sein, sind wir in der Regel noch am selben Tag bei dir.</p>
-  <div class="btns">
-   <a class="btn termin" href="termin.html?art=erst">Termin vereinbaren</a>
-   <a class="btn zw" href="mailto:kontakt@cloudvibe.de">E-Mail schreiben</a>
-  </div>
-  </div>
+<!-- ================= Hero wie auf der Startseite (Aufbau aus seiten/startseite.html übernommen, 30.11.2026) ================= -->
+<section class="hero" id="top">
+ <canvas id="cv" aria-hidden="true"></canvas>
+ <!-- Folge uns als schmale Leiste am linken Rand (Variante, Umschalter "Social") -->
+ <aside class="sozial-hero" aria-label="Folge uns">
+  <span class="sh-t">Folge uns</span><i class="sh-l"></i>
+  <a href="#" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z"/></svg></a>
+  <a href="#" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.900 1.4-3.900 4v2.2H7.8v3h2.6V21z"/></svg></a>
+  <a href="#" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.3a4.7 4.7 0 1 0 0 9.4 4.7 4.7 0 0 0 0-9.4zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0zM12 4.6c2.4 0 2.7 0 3.6.1 2.4.1 3.6 1.3 3.7 3.7.1.9.1 1.2.1 3.6s0 2.7-.1 3.6c-.1 2.4-1.3 3.6-3.7 3.7-.9.1-1.2.1-3.6.1s-2.7 0-3.6-.1c-2.4-.1-3.6-1.3-3.7-3.7-.1-.9-.1-1.2-.1-3.6s0-2.7.1-3.6C4.7 6 5.9 4.8 8.4 4.7c.9-.1 1.2-.1 3.6-.1zM12 3c-2.4 0-2.7 0-3.7.1C5 3.2 3.2 5 3.1 8.3 3 9.3 3 9.6 3 12s0 2.7.1 3.7c.1 3.3 1.9 5.1 5.2 5.200 1 .1 1.3.1 3.7.1s2.7 0 3.7-.1c3.3-.1 5.1-1.9 5.2-5.2.1-1 .1-1.3.1-3.7s0-2.7-.1-3.7c-.1-3.3-1.9-5.1-5.2-5.2C14.7 3 14.4 3 12 3z"/></svg></a>
+  <a href="#" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.5 2.5 0 0 0-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3z"/></svg></a>
+ </aside>
+ <div class="hero-in wrap">
+  <div class="tile">
+   <div class="eb">IT-Systemhaus im Kreis Kleve</div>
+   <!-- Hero-Satz F entschieden (Leon 30.11.2026). bisher: „IT, die man <b>nicht merkt</b>, bis man sie braucht.“ -->
+   <h1>Gute IT im Kreis&nbsp;Kleve.<br> <b>Wir sorgen&nbsp;dafür.</b></h1>
+   <p class="lead uz">Unser Büro ist in Goch. Für Praxen, Kanzleien und Unternehmen im Kreis Kleve heißt das kurze Wege: Muss es vor Ort sein, sind wir in der Regel noch am selben Tag bei dir.</p>
+   <!-- Hero-Buttons (Leon 26.11.2026): Termin vereinbaren + E-Mail schreiben -->
+   <div class="btns">
+    <a class="btn termin" href="termin.html?art=erst">Termin vereinbaren</a>
+    <a class="btn zw selbsttest-btn" href="sicherheits-check.html#selbsttest"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-4.5"/></svg>Selbsttest starten</a><!-- Leon 26.11.2026: Selbsttest statt E-Mail im Hero (Variante A) -->
+   </div>
+    <!-- Zeile „Schon Kunde und etwas klemmt?“ entfernt (Leon 26.11.2026: Ticket steht oben in der Leiste) -->
+ </div>
+
+  <!-- Kachel-Einstieg: drei gleichwertig nebeneinander (Variante A, entschieden 20.11.2026) -->
+  <nav class="einstieg" aria-label="Einstieg nach Zielgruppe">
+   <a class="ek" href="gesundheitswesen.html" data-sz-w="k2" data-sz-o="a" style="--sz-r:24px;--sz-nr:76px">
+    <div class="ek-txt"><h3><span class="hc">Gesundheitswesen</span></h3><span>Arztpraxen, MVZ, Apotheken, Pflege und SAPV</span></div>
+    <span class="go"><svg class="pf" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+   </a>
+   <a class="ek" href="kanzleien.html" data-sz-w="k3" style="--sz-r:18px">
+    <div class="ek-txt"><h3>Kanzleien</h3><span>Steuerberatung und Anwaltskanzleien</span></div>
+    <span class="go"><svg class="pf" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+   </a>
+   <a class="ek" href="unternehmen.html" data-sz-o="b" style="--sz-nr:76px">
+    <div class="ek-txt"><h3>Unternehmen</h3><span>Mittelstand, mit DATEV und SelectLine</span></div>
+    <span class="go"><svg class="pf" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+   </a>
+  </nav>
  </div>
 </section>
 
-<!-- ================= Umkreis-Karte (neuer Baustein, Konzept 28) ================= -->
+<!-- ================= Einsatzgebiet: Text und Orte (Karte entfernt, Leon 30.11.2026) ================= -->
 <section class="ab rg-karte" id="region">
  <div class="wrap rg-karte-in">
   <div class="rg-karte-text">
@@ -1548,34 +1792,6 @@ body.rkListe .rg-karte-in{grid-template-columns:1fr}
     <li><span>Issum</span></li><li><span>Kerken</span></li><li><span>Rheurdt</span></li><li><span>Wachtendonk</span></li>
    </ul>
   </div>
-  <figure class="rg-fig glas">
-   <svg class="rk" viewBox="0 0 460 620" role="img" aria-labelledby="kreis-kleve-t"><title id="kreis-kleve-t">Karte Kreis Kleve: Goch und die Orte im Kreis, mit Ringen in 10 und 20 Kilometer Entfernung</title>
-<rect class="rk-flaeche" x="0" y="0" width="460" height="620" rx="18"/>
-<circle class="rk-ring" cx="172.1" cy="257.7" r="107.2"/>
-<text class="rk-km" x="172.1" y="357.9" text-anchor="middle">10 km</text>
-<circle class="rk-ring aussen" cx="172.1" cy="257.7" r="214.4"/>
-<text class="rk-km" x="172.1" y="465.1" text-anchor="middle">20 km</text>
-<polyline class="rk-rhein" points="690,953.8 571.3,834.6 625.8,801.6 593.5,715.4 545.3,649.8 571.3,596.2 593.5,530.6 541.6,441.2 526.8,357.7 497.1,292.1 408.1,268.3 371,214.6 348.7,170.5 289.4,119.2 233.7,79.9 178.1,53.7 111.3,35.8 14.8,11.9"/>
-<text class="rk-fluss" x="304.8" y="119.2">Rhein</text>
-<circle class="rk-ort gross" cx="154.8" cy="133.5" r="4.5"/><text class="rk-name gross" x="163.8" y="138">Kleve</text>
-<circle class="rk-ort gross" cx="235.6" cy="72.8" r="4.5"/><text class="rk-name gross" x="244.6" y="77.3">Emmerich am Rhein</text>
-<circle class="rk-ort gross" cx="292" cy="454" r="4.5"/><text class="rk-name gross" x="301" y="458.5">Geldern</text>
-<circle class="rk-ort gross" cx="236.2" cy="377.6" r="4.5"/><text class="rk-name gross" x="245.2" y="382.1">Kevelaer</text>
-<circle class="rk-ort" cx="269" cy="192.1" r="3"/><text class="rk-name" x="278" y="196.6">Kalkar</text>
-<circle class="rk-ort" cx="347.1" cy="165.3" r="3"/><text class="rk-name" x="356.1" y="169.8">Rees</text>
-<circle class="rk-ort" cx="197.9" cy="325.9" r="3"/><text class="rk-name" x="188.9" y="330.4" text-anchor="end">Weeze</text>
-<circle class="rk-ort" cx="249.4" cy="545.1" r="3"/><text class="rk-name" x="240.4" y="549.6" text-anchor="end">Straelen</text>
-<circle class="rk-ort" cx="185.9" cy="162.3" r="3"/><text class="rk-name" x="185.9" y="178.3" text-anchor="middle">Bedburg-Hau</text>
-<circle class="rk-ort" cx="256" cy="280.2" r="3"/><text class="rk-name" x="265" y="284.7">Uedem</text>
-<circle class="rk-ort" cx="57.9" cy="133.5" r="3"/><text class="rk-name" x="57.9" y="149.5" text-anchor="middle">Kranenburg</text>
-<circle class="rk-ort" cx="366.8" cy="430.5" r="3"/><text class="rk-name" x="375.8" y="435">Issum</text>
-<circle class="rk-ort" cx="361.3" cy="543.7" r="3"/><text class="rk-name" x="370.3" y="548.2">Kerken</text>
-<circle class="rk-ort" cx="302.7" cy="584.2" r="3"/><text class="rk-name" x="293.7" y="588.7" text-anchor="end">Wachtendonk</text>
-<circle class="rk-ort" cx="397.7" cy="518.7" r="3"/><text class="rk-name" x="406.7" y="523.2">Rheurdt</text>
-<circle class="rk-sitz-hof" cx="172.1" cy="257.7" r="13"/><circle class="rk-sitz" cx="172.1" cy="257.7" r="7"/><text class="rk-name sitz" x="188.1" y="262.7">Goch</text>
-</svg>
-   <figcaption>Lage der Orte, Ringe in 10 und 20 Kilometer Luftlinie um Goch.</figcaption>
-  </figure>
  </div>
 </section>
 
@@ -1651,6 +1867,41 @@ body.rkListe .rg-karte-in{grid-template-columns:1fr}
     <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
     <div><h3>IT-Sicherheitsrichtlinie</h3><p>Mit dem Sicherheits-Check siehst du, wo deine Praxis bei den Vorgaben nach § 390 SGB V steht.</p></div>
    </a>
+  </div>
+ </div>
+</section>
+
+<!-- ================= So arbeiten wir (wie auf der Startseite) ================= -->
+<section class="ab arbeit" id="arbeit">
+ <div class="glow"></div>
+ <div class="wrap arbeit-in">
+  <div class="arbeit-text">
+   <div class="eb">So arbeiten wir</div>
+   <h2>Vier Dinge, auf die du <b>dich verlassen kannst</b>.</h2>
+   <!-- Leon 26.11.2026: neutral für alle Bereiche (bisher: „Im Gesundheitswesen übernehmen wir mit unserem starken Partner Telekonnekt auch die TI-Anbindung.“) -->
+   <p class="leise arbeit-notiz">Egal ob Praxis, Apotheke, Pflege, Kanzlei oder Unternehmen: Darauf kannst du dich bei uns verlassen.</p>
+  </div>
+  <div class="arbeit-punkte">
+   <div class="ap">
+    <svg class="ap-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>
+    <h3>Ein Team für alles</h3>
+    <p>Server, Arbeitsplätze, Datensicherung und Sicherheit liegen bei uns. Du hast einen Ansprechpartner statt vieler Dienstleister.</p>
+   </div>
+   <div class="ap">
+    <svg class="ap-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M9 10l2 2 4-4"/></svg>
+    <h3>Schnell zur Stelle</h3>
+    <p>Meist helfen wir sofort per <span class="lx" data-lx="fernwartung">Fernwartung</span>. Am Niederrhein kommen wir auch zu dir.</p>
+   </div>
+   <div class="ap">
+    <svg class="ap-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
+    <h3>Klare Zusagen</h3>
+    <p>Was wir dir zusichern, steht schriftlich im <span class="lx" data-lx="sla">SLA</span>. Verständlich und ohne Kleingedrucktes.</p>
+   </div>
+   <div class="ap">
+    <svg class="ap-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z"/><path d="M9 11h.01M12 11h.01M15 11h.01"/></svg>
+    <h3>Verständlich erklärt</h3>
+    <p>Wir sagen dir, was wir tun und warum. Fachbegriffe erklären wir im <a class="link-t" href="lexikon.html">Lexikon</a>.</p>
+   </div>
   </div>
  </div>
 </section>
@@ -3460,24 +3711,246 @@ const CV = (function () {
     beimSpeichern: (f) => vorSpeichern.push(f), geaendert: () => setDirty(true) };
 })();
 
-/* Umkreis-Karte, Konzept 28 (30.11.2026): Variante A „Karte und Orte“ (Standard) | B „nur Orte“ (Karte aus).
-   Panel „Diese Seite“ → „Umkreis-Karte“, Adresse ?rkarte=karte|liste, Option rkarte (gilt für Niederrhein und Kreis Kleve). */
+/* ================= Startseite: Hero-Welle, Regler, Varianten ================= */
+(function () {
+  const { $, Q } = CV;
+  const B = document.body, R = document.documentElement;
+
+  /* ---- An/Aus-Schalter der Startseite (Kacheln, Unterzeile und Abschnitt 2 sind entschieden) ----
+     [Datenattribut, Klasse bei "aus", Standard, Adress-Parameter] */
+  const SCHALTER = [
+    ['sh', 'shAus', 'an', 'sh'],   // "Folge uns"-Leiste im Hero: fest an (Leon, Abstimmung 24.11.2026)
+  ];
+  /* ---- Kachelform zur Probe: S Standard, W Wolke, L Wolke leicht (?kf=W|L) ----
+     Kontur aus einem Stück: unten gerundete Ecken, oben drei aneinanderliegende Wölbungen (links klein,
+     Mitte groß, rechts mittel), passend zur jeweiligen Kachelgröße neu berechnet. */
+  const NS = 'http://www.w3.org/2000/svg';
+  let kf = 'S';
+  function wolkenPfad(W, H, top, f) {
+    const r = 26, y0 = top, n = (v) => +v.toFixed(1);
+    // Wölbungen [von, bis, Höhe] in Anteilen der Breite, von rechts nach links
+    const b = [[0.86, 0.60, 24 * f], [0.60, 0.28, 34 * f], [0.28, 0.10, 19 * f]];
+    let d = `M${r},${H} L${n(W - r)},${H} A${r},${r} 0 0 0 ${W},${n(H - r)} L${W},${n(y0 + r)} A${r},${r} 0 0 0 ${n(W - r)},${y0}`;
+    b.forEach(([a, z, h]) => {
+      const x2 = W * a, x1 = W * z, c = (x2 - x1) / 2, R = (c * c + h * h) / (2 * h);
+      d += ` L${n(x2)},${y0} A${n(R)},${n(R)} 0 0 0 ${n(x1)},${y0}`;
+    });
+    return d + ` L${r},${y0} A${r},${r} 0 0 0 0,${n(y0 + r)} L0,${n(H - r)} A${r},${r} 0 0 0 ${r},${H} Z`;
+  }
+  const kacheln = [...document.querySelectorAll('.einstieg .ek')];
+  kacheln.forEach((k) => {
+    const s = document.createElementNS(NS, 'svg');
+    s.setAttribute('class', 'ek-wolke'); s.setAttribute('aria-hidden', 'true');
+    s.appendChild(document.createElementNS(NS, 'path'));
+    k.prepend(s);
+  });
+  function wolken() {
+    if (kf === 'S') return;
+    const f = kf === 'L' ? 0.55 : 1, top = kf === 'L' ? 20 : 36;
+    kacheln.forEach((k) => {
+      const W = k.offsetWidth, H = k.offsetHeight, d = wolkenPfad(W, H, top, f), s = k.firstChild;
+      s.setAttribute('viewBox', `0 0 ${W} ${H}`);
+      s.firstChild.setAttribute('d', d);
+      k.style.setProperty('--wolke', `path("${d}")`);
+    });
+  }
+  new ResizeObserver(wolken).observe(document.querySelector('.einstieg'));
+  function setKf(v) {
+    kf = v;
+    B.classList.remove('kfW', 'kfL');
+    if (v !== 'S') B.classList.add('kf' + v);
+    document.querySelectorAll('[data-kf]').forEach((x) => x.classList.toggle('on', x.dataset.kf === v));
+    requestAnimationFrame(wolken);
+  }
+  document.querySelectorAll('[data-kf]').forEach((x) => (x.onclick = () => setKf(x.dataset.kf)));
+  setKf(['W', 'L'].includes(Q.get('kf')) ? Q.get('kf') : 'S');
+  const setzer = { kf: () => setKf('S') };
+  SCHALTER.forEach(([a, kl, std, q]) => {
+    const set = (v) => {
+      B.classList.toggle(kl, v === 'aus');
+      document.querySelectorAll(`[data-${a}]`).forEach((x) => x.classList.toggle('on', x.dataset[a] === v));
+    };
+    document.querySelectorAll(`[data-${a}]`).forEach((x) => (x.onclick = () => set(x.dataset[a])));
+    set(['an', 'aus'].includes(Q.get(q)) ? Q.get(q) : std);
+    setzer[a] = () => set(std);
+  });
+
+  /* ---- Bewegte Welle im Hero ----
+     Keine Wellen-Regler mehr (Leon 24.11.2026): In den Einstellungen wird nur noch durchgeschaltet zwischen
+     „Aktuell“ (feine Linien, Werte unten fest) und den Bänder-Varianten aus dem Team (CV.BAENDER in basis.js). ?welle=aktuell|seide|ruhig|zart|linien */
+  // Aktuelle Linien-Welle, Stand Leon 20.–24.11.2026: 30 Linien, Linienstärke 1,35 px, Lage 70 %, Mindestabstand 55 %, Bewegung 140 %
+  // Tempo 84 % (Prüfdokument 24.11.2026: „ca. 20 % mehr Geschwindigkeit“, vorher 70 %)
+  const LINIEN = { N: 30, hs: 1, am: 1, wo: 1, lw: 1.35, bp: 0.7, opm: 1, mi: 0.55, bw: 1.4, wl: 1, ng: 0, fb: 0, ra: 0, lv: 0, zb: 0 };
+  const WELLEN = { aktuell: { sp: 84 }, ...CV.BAENDER };
+  const REIHE = Object.keys(WELLEN);
+  let welle = 'aktuell', p = LINIEN, speed = 0.84, tt = 0, last = performance.now();
+  const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const f = CV.flaeche($('cv'));
+  const draw = () => {
+    const w = WELLEN[welle];
+    if (!w.band) return CV.zeichne(f.ctx, f.W, f.H, p, tt);
+    CV.baender(f.ctx, f.W, f.H, w.band, tt);
+    if (w.band.linien) CV.zeichne(f.ctx, f.W, f.H, p, tt, true);
+  };
+  function setWelle(id, start) {
+    if (!WELLEN[id]) id = 'aktuell';
+    welle = id;
+    const w = WELLEN[id];
+    speed = w.sp / 100;
+    p = { ...LINIEN, opm: (w.op || 100) / 100 };
+    document.querySelectorAll('[data-welle]').forEach((x) => x.classList.toggle('on', x.dataset.welle === id));
+    draw();
+    if (!start) { CV.merke('welle', id); CV.wellenNeu(); } // stehende Wellen (Kontaktblock) mitziehen
+  }
+  const wl = document.querySelector('.stg-welle');
+  if (wl) wl.insertAdjacentHTML('beforeend', Object.entries(CV.BAENDER).map(([id, x]) => `<button type="button" data-welle="${id}"><b>${x.t}</b><small>${x.b}</small></button>`).join(''));
+  document.querySelectorAll('[data-welle]').forEach((x) => (x.onclick = () => setWelle(x.dataset.welle)));
+  document.querySelectorAll('[data-wschritt]').forEach((x) => (x.onclick = () => setWelle(REIHE[(REIHE.indexOf(welle) + +x.dataset.wschritt + REIHE.length) % REIHE.length])));
+  addEventListener('resize', () => { f.rs(); draw(); });
+  CV.onDark(draw);
+  function frame(now) {
+    const dt = Math.min(0.1, (now - last) / 1000);
+    last = now;
+    if (!still) tt += dt * speed * 0.5;
+    draw();
+    if (!still) requestAnimationFrame(frame);
+  }
+  setWelle(CV.wert('welle', Q.get('welle'), 'origRuhig'), true); // Standard Bänder „Original ruhig“ (Konzept 25 B, Leon 26.11.2026) // Adresse > im Browser gemerkt > für alle festgelegt > Standard
+  requestAnimationFrame(frame);
+
+  /* ---- Gemerkte Körnung und Logo anwenden (gilt auch ohne Panel, wenn für alle festgelegt) ---- */
+  if (CV.wert('koernung', null, true) === false) $('top').classList.add('nograin');
+  if (CV.wert('logoFrei', null, true) === false) B.classList.remove('lgB');
+  ['lgs', 'lga'].forEach((k) => { const v = CV.wert(k, null, null); if (v != null) R.style.setProperty(k === 'lgs' ? '--lgh' : '--lga', v + 'px'); });
+
+  /* ---- Logo-Regler (bleiben) ---- */
+  if (!$('lgs')) return; // ohne Einstellungs-Panel (Übergabe-Fassung) gibt es keine Regler
+  if ($('top').classList.contains('nograin')) $('gr').classList.remove('on');
+  if (!B.classList.contains('lgB')) $('lgb').classList.remove('on');
+  const map = {
+    lgs: (v) => R.style.setProperty('--lgh', v + 'px'),
+    lga: (v) => R.style.setProperty('--lga', v + 'px'),
+  };
+  let reglerBereit = false; // Startwerte nicht merken, erst Änderungen
+  // Zahlenfelder: tippen, Pfeiltasten (Shift = 10er, Alt = 0,1er), Werte über das Reglerende hinaus
+  // [id, Einheit, Faktor Regler->Anzeige, Nachkommastellen, Grenzen der Eingabe]
+  const W = [['lgs', 'px', 1, 1, 10, 500], ['lga', 'px', 1, 1, 0, 1000]];
+  const LIM = {};
+  const fz = (v, d) => String(+(+v).toFixed(d));
+  W.forEach(([id, u, k, d, lo, hi]) => {
+    const r = $(id);
+    LIM[id] = [r.min, r.max];
+    r.step = 'any';
+    const n = document.createElement('input');
+    n.type = 'text'; n.inputMode = 'decimal'; n.className = 'v';
+    n.setAttribute('aria-label', r.parentNode.firstChild.textContent.trim());
+    r.parentNode.insertBefore(n, r);
+    if (u) { const s = document.createElement('span'); s.className = 'u'; s.textContent = u; r.parentNode.insertBefore(s, r); }
+    const apply = (val, live) => {
+      let x = parseFloat(String(val).replace(',', '.'));
+      if (!isFinite(x)) { if (!live) n.value = fz(r.value * k, d); return; }
+      x = Math.min(hi, Math.max(lo, x));
+      const rv = x / k;
+      if (rv > +r.max) r.max = rv;
+      if (rv < +r.min) r.min = rv;
+      r.value = rv;
+      r.dispatchEvent(new Event('input'));
+      if (!live) n.value = fz(r.value * k, d);
+    };
+    n.addEventListener('input', () => apply(n.value, true));
+    n.addEventListener('change', () => apply(n.value, false));
+    n.addEventListener('blur', () => (n.value = fz(r.value * k, d)));
+    n.addEventListener('focus', () => n.select());
+    n.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { apply(n.value, false); n.select(); return; }
+      if (e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return;
+      e.preventDefault();
+      const st = e.shiftKey ? 10 : e.altKey ? 0.1 : 1;
+      const cur = parseFloat(String(n.value).replace(',', '.'));
+      const c = isFinite(cur) ? cur : r.value * k;
+      apply(+(c + (e.key === 'ArrowUp' ? st : -st)).toFixed(3), false);
+    });
+    const upd = () => { map[id](r.value); if (document.activeElement !== n) n.value = fz(r.value * k, d); if (reglerBereit) CV.merke(id, +r.value); };
+    r.addEventListener('input', upd);
+    r._upd = upd;
+    r._feld = () => (n.value = fz(r.value * k, d));
+    n.value = fz(r.value * k, d);
+  });
+  // Logo-Regler zeigen die aktuelle Größe der jeweiligen Breite an, solange nicht verstellt
+  function syncLogo() {
+    ['lgs', 'lga'].forEach((id) => {
+      $(id).value = parseFloat(getComputedStyle(R).getPropertyValue(id === 'lgs' ? '--lgh' : '--lga'));
+      $(id)._feld();
+    });
+  }
+  syncLogo();
+
+  reglerBereit = true;
+  $('lgb').onclick = (e) => { const an = B.classList.toggle('lgB'); e.currentTarget.classList.toggle('on', an); CV.merke('logoFrei', an); };
+  $('gr').onclick = (e) => { const an = !$('top').classList.toggle('nograin'); e.currentTarget.classList.toggle('on', an); CV.merke('koernung', an); };
+
+  $('rst').onclick = () => {
+    Object.keys(LIM).forEach((id) => { $(id).min = LIM[id][0]; $(id).max = LIM[id][1]; });
+    R.style.removeProperty('--lgh');
+    R.style.removeProperty('--lga');
+    R.style.removeProperty('--lgk'); if ($('lgk')) $('lgk').value = 50;
+    syncLogo();
+    B.classList.add('lgB'); $('lgb').classList.add('on');
+    $('top').classList.remove('nograin'); $('gr').classList.add('on');
+    CV.setDark(false);
+    Object.values(setzer).forEach((fn) => fn());
+    CV.setBegriff(BEGRIFF_START);
+    setWelle('origRuhig');
+    ['koernung', 'logoFrei', 'lgs', 'lga', 'lgk'].forEach((k) => CV.merke(k, null)); // gemerkte Werte verwerfen
+    tt = 0;
+  };
+
+  $('cpy').onclick = async (e) => {
+    const o = { welle };
+    ['lgs', 'lga', 'lgk'].forEach((k) => (o[k] = +$(k).value));
+    o.logoFrei = B.classList.contains('lgB');
+    o.koernung = $('gr').classList.contains('on');
+    o.dunkel = B.classList.contains('dark');
+    o.begriff = $('begriff').value;
+    const t = JSON.stringify(o);
+    try { await navigator.clipboard.writeText(t); }
+    catch (x) { const a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); document.execCommand('copy'); a.remove(); }
+    const b = e.currentTarget, old = b.textContent;
+    b.textContent = 'Kopiert';
+    setTimeout(() => (b.textContent = old), 1400);
+  };
+})();
+
+/* Hero-Satz und Zeile darüber (Leon 30.11.2026: „Hero-Satz genauer anschauen, welche Alternativen es gibt, plus den Text IT-Dienstleister · Niederrhein“).
+   Hero-Satz seit 30.11.2026 fest (F). Zeile als Umschalter unter „Diese Seite“: ?herozeile=a|b|c|d (Standard a).
+   Hinweis: im Bearbeiten-Modus mit einer Variante gespeichert landet deren Text in der Datei. */
 (function () {
   if (typeof CV === 'undefined') return;
-  const V = { karte: 'A Karte und Orte', liste: 'B Nur Orte' };
-  const z = document.createElement('div');
-  z.className = 'stg-z'; z.dataset.ziel = '#region';
-  z.style.cssText = 'flex-direction:column;align-items:stretch;gap:8px;padding:6px 0';
-  z.innerHTML = `<span>Umkreis-Karte</span><div class="seg" style="display:flex;flex-wrap:wrap;gap:2px;flex:1 1 auto;border-radius:18px">${Object.entries(V).map(([k, t]) => `<button type="button" data-rkarte="${k}">${t}</button>`).join('')}</div>`;
-  CV.panelZeile(z);
-  const setze = (v, m) => {
-    if (!V[v]) v = 'karte';
-    document.body.classList.toggle('rkListe', v === 'liste');
-    z.querySelectorAll('[data-rkarte]').forEach((b) => b.classList.toggle('on', b.dataset.rkarte === v));
-    if (m) CV.merke('rkarte', v);
+  // nur auf der Startseite (Regionsseiten nutzen startseite.js mit, haben aber eine eigene Zeile)
+  if (typeof CV_SEITE_ID !== 'undefined' && CV_SEITE_ID !== 'startseite') return;
+  const h1 = document.querySelector('.hero .tile h1'), eb = h1 && h1.previousElementSibling;
+  if (!h1 || !eb || !eb.classList.contains('eb')) return;
+  // Hero-Satz F entschieden (Leon 30.11.2026), steht fest in startseite.html; Umschalter „Hero-Satz“ entfernt.
+  // Zeile: regionsneutral (Leon 30.11.2026: „IT-Systemhaus find ich nicht schlecht, aber noch etwas dünn“).
+  const ZEILE = {
+    a: ['A Für wen', eb.innerHTML],
+    b: ['B Leistungen', 'IT-Systemhaus · Betreuung, Sicherheit &amp; Support'],
+    c: ['C Managed Services', 'IT-Systemhaus &amp; Managed Services'],
+    d: ['D Alltag', 'Dein IT-Systemhaus für den Arbeitsalltag'],
   };
-  z.querySelectorAll('[data-rkarte]').forEach((b) => (b.onclick = () => setze(b.dataset.rkarte, true)));
-  setze(CV.wert('rkarte', CV.Q.get('rkarte'), 'karte'), false);
+  const reihe = (name, liste, el, key) => {
+    const z = document.createElement('div');
+    // Leon 30.11.2026: „Kasten zu klein“: Titel oben, Knöpfe darunter mehrzeilig über die volle Breite
+    z.className = 'stg-z'; z.dataset.ziel = '#top';
+    z.style.cssText = 'flex-direction:column;align-items:stretch;gap:8px;padding:6px 0';
+    z.innerHTML = `<span>${name}</span><div class="seg" style="display:flex;flex-wrap:wrap;gap:2px;flex:1 1 auto;border-radius:18px">${Object.entries(liste).map(([k, [t]]) => `<button type="button" data-${key}="${k}">${t}</button>`).join('')}</div>`;
+    CV.panelZeile(z);
+    const setze = (v, m) => { if (!liste[v]) v = 'a'; el.innerHTML = liste[v][1]; z.querySelectorAll(`[data-${key}]`).forEach((b) => b.classList.toggle('on', b.dataset[key] === v)); if (m) CV.merke(key, v); };
+    z.querySelectorAll(`[data-${key}]`).forEach((b) => (b.onclick = () => setze(b.dataset[key], true)));
+    setze(CV.wert(key, CV.Q.get(key), 'a'), false);
+  };
+  reihe('Zeile über dem Hero-Satz', ZEILE, eb, 'herozeile');
 })();
+
 </script>
 </body></html>
