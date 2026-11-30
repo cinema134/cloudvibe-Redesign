@@ -18,6 +18,11 @@ body.dark .tile:before{background:color-mix(in srgb,var(--bg) 50%,transparent);b
 body.dark .ek{background:color-mix(in srgb,var(--bg) 55%,transparent)}
 .tile .eb{font-size:15px;margin-bottom:22px}
 .tile h1{font-size:clamp(34px,3.8vw,56px);margin-bottom:20px}.tile .lead{font-size:18px}
+/* Leon 30.11.2026 (90 % Zoom): ab ~1700 px wird die H1 56 px groß, „Gute IT fällt nicht auf.“ braucht dann 588 px, die Kachel bot nur 560.
+   Breite Fenster: Kachel 660 px (Innenbreite 600), damit die erste Zeile nicht umbricht. */
+@media(min-width:1600px){.tile{max-width:660px}}
+/* Längere erste Zeile (Regionsseite „Gute IT am Niederrhein.“): eine Stufe kleiner, damit sie nicht umbricht */
+.tile h1.h1-lang{font-size:clamp(32px,3.2vw,48px)}
 .uz{max-width:560px}
 .tile .btns{margin-top:32px}
 .tile .ticket{margin-top:18px;padding-top:16px;border-top:1px solid var(--edge)}
