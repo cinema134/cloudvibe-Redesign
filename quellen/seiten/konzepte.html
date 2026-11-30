@@ -37,7 +37,9 @@
     <li><a href="#datevfaq"><span>24</span>DATEV-FAQ Steuerberatung</a></li>
     <li><a href="#welle"><span>25</span>Welle Startseite</a></li>
     <li><a href="#begriff"><span>26</span>Gesundheitswesen oder Healthcare</a></li>
-    <li><a href="#aufraeumen"><span>27</span>Umschalter aufräumen</a></li>   </ol>
+    <li><a href="#aufraeumen"><span>27</span>Umschalter aufräumen</a></li>
+    <li class="ko-gt">Neue Bausteine</li>
+    <li><a href="#umkreis"><span>28</span>Umkreis-Karte</a></li>   </ol>
   </nav>
  </div>
 </section>
@@ -1722,8 +1724,44 @@
 </section>
 
 <!-- Entscheidungen (Leon 25.11.2026): Startwerte aus dem Projektstand; im Browser bzw. beim Speichern der Datei überschreibbar -->
+<!-- ================= 28 Umkreis-Karte (neuer Baustein, 30.11.2026) ================= -->
+<section class="ab alt ko" id="umkreis">
+ <div class="wrap">
+  <div class="ko-kopf">
+   <div><div class="eb">Konzept 28 · Neuer Baustein</div><h2>Umkreis-Karte: <b>wo wir vor Ort sind</b>.</h2></div>
+   <div class="ko-worum">
+    <h3>Worum es geht</h3>
+    <p>Für die neuen Regionsseiten Niederrhein und Kreis Kleve ein Baustein, der zeigt, wie nah wir sind: Text und Orte links, rechts eine Karte mit Goch in der Mitte und Entfernungsringen. Die Karte ist aus echten Koordinaten gezeichnet (keine Kartenkacheln, keine Lizenz), die Entfernungen sind Luftlinie. Leons Vorlage: „Kurze Wege zu deiner Praxis“ mit 50-km-Kreis.</p>
+   </div>
+  </div>
+
+  <div class="ko-wahl" role="group" aria-label="Variante Umkreis-Karte" data-wahl="umkreis">
+   <button type="button" data-v="A" class="on">A Karte und Orte</button>
+   <button type="button" data-v="B">B Nur Orte</button>
+  </div>
+
+  <div class="ko-var" data-teil="umkreis" data-v="A">
+   <div class="ko-fenster"><div class="ko-fl" aria-hidden="true"><i></i><i></i><i></i><span>cloudvibe.de/it-service-kreis-kleve</span></div>
+    <div class="ko-fi ko-rk"><div class="ko-rk-t"><span class="ko-rk-eb">Aus Goch, für den Kreis</span><span class="ko-rk-h">Von Goch aus <b>schnell bei dir</b>.</span><span class="ko-rk-c"><i>Goch</i><i>Kleve</i><i>Emmerich</i><i>Geldern</i><i>Kevelaer</i><i>…</i></span></div>
+     <div class="ko-rk-k"><!--@karte:kreis-kleve--></div></div></div>
+   <div class="ko-erkl"><h3>A: Karte und Orte</h3><p>Karte mit Goch als grünem Punkt, Ringe in 10 und 20 km (Kreis Kleve) bzw. 25 und 50 km (Niederrhein), Rhein als Orientierung. Links die Orte als Chips, der Kreis Kleve als Link.</p>
+    <div class="ko-pk">Spricht dafür</div><ul><li>Auf einen Blick sichtbar, wie nah wir sind.</li><li>Geografisch richtig, in Hell und Dunkel lesbar, ohne fremde Kartendienste (keine Cookies, keine Lizenz).</li></ul>
+    <div class="ko-pk">Spricht dagegen</div><ul class="minus"><li>Schematisch: keine Straßen und keine Kreisgrenzen.</li><li>Auf dem Handy rutscht die Karte unter den Text.</li></ul></div>
+  </div>
+  <div class="ko-var" data-teil="umkreis" data-v="B" hidden>
+   <div class="ko-fenster"><div class="ko-fl" aria-hidden="true"><i></i><i></i><i></i><span>cloudvibe.de/it-service-kreis-kleve</span></div>
+    <div class="ko-fi ko-rk nur"><div class="ko-rk-t"><span class="ko-rk-eb">Aus Goch, für den Kreis</span><span class="ko-rk-h">Von Goch aus <b>schnell bei dir</b>.</span><span class="ko-rk-c"><i>Goch</i><i>Kleve</i><i>Emmerich am Rhein</i><i>Geldern</i><i>Kevelaer</i><i>Kalkar</i><i>Rees</i><i>Straelen</i><i>Weeze</i><i>…</i></span></div></div></div>
+   <div class="ko-erkl"><h3>B: Nur Orte</h3><p>Derselbe Abschnitt ohne Karte, nur Text und Orte.</p>
+    <div class="ko-pk">Spricht dafür</div><ul><li>Schlicht, schnell erfasst.</li></ul>
+    <div class="ko-pk">Spricht dagegen</div><ul class="minus"><li>Nähe und Lage bleiben abstrakt, der Abschnitt wirkt wie eine Liste.</li></ul></div>
+  </div>
+
+  <div class="ko-empf"><b>Empfehlung</b><p>Variante A. Die Karte macht „kurze Wege“ sichtbar, und für Google zählen ohnehin die Ortsnamen im Text, die in beiden Varianten stehen. Auf den Seiten per Panel „Diese Seite → Umkreis-Karte“ oder <code>?rkarte=liste</code> umschaltbar.</p></div>
+ </div>
+</section>
+
 <script type="application/json" id="ko-entscheidungen">{"ticket":"B","kontaktformular":"A","cookies":"A","kopfleiste":"C","dunkelblau":"B","terminauswahl":"A","vorwahl":"B","herobuttons":"B","footer":"A","welle":"B","newsletter":"A","karriere":"ja","supportmail":"A","hauptbutton":"B","heroaufbau":"A","einstiege":"A","kurzkoepfe":"A","ablaeufe":"A","menschen":"A","telefonie":"A","datevfaq":"B","begriff":"A","stimmen":"C"}</script>
-<div id="ko-links" hidden data-startseite="{{LINK:startseite}}" data-gesundheitswesen="{{LINK:gesundheitswesen}}" data-arztpraxen="{{LINK:arztpraxen}}" data-kanzleien="{{LINK:kanzleien}}" data-unternehmen="{{LINK:unternehmen}}" data-datev="{{LINK:datev}}" data-ki="{{LINK:ki}}" data-karriere="{{LINK:karriere}}" data-newsletter="{{LINK:newsletter}}" data-newsbeitrag="{{LINK:newsbeitrag}}" data-termin="{{LINK:termin}}" data-support="{{LINK:support}}" data-wellen="{{LINK:wellen}}"></div>
+<div id="ko-links" hidden data-startseite="{{LINK:startseite}}" data-gesundheitswesen="{{LINK:gesundheitswesen}}" data-arztpraxen="{{LINK:arztpraxen}}" data-kanzleien="{{LINK:kanzleien}}" data-unternehmen="{{LINK:unternehmen}}" data-datev="{{LINK:datev}}" data-ki="{{LINK:ki}}" data-karriere="{{LINK:karriere}}" data-newsletter="{{LINK:newsletter}}" data-newsbeitrag="{{LINK:newsbeitrag}}" data-termin="{{LINK:termin}}" data-support="{{LINK:support}}" data-wellen="{{LINK:wellen}}" data-kreiskleve="{{LINK:kreiskleve}}"></div>
 </main>
 
 <!-- ================= Vorführung Cookie-Abfrage (liegt über der Seite, merkt sich nichts) ================= -->

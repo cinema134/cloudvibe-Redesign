@@ -1,0 +1,23 @@
+<svg class="rk" viewBox="0 0 520 638" role="img" aria-labelledby="niederrhein-t"><title id="niederrhein-t">Karte Niederrhein: Goch und die Orte im Einsatzgebiet, mit Ringen in 25 und 50 Kilometer Entfernung</title>
+<rect class="rk-flaeche" x="0" y="0" width="520" height="638" rx="18"/>
+<circle class="rk-ring" cx="118.7" cy="193.8" r="177.2"/>
+<text class="rk-km" x="118.7" y="364" text-anchor="middle">25 km</text>
+<circle class="rk-ring aussen" cx="118.7" cy="193.8" r="354.3"/>
+<text class="rk-km" x="118.7" y="541.1" text-anchor="middle">50 km</text>
+<polyline class="rk-rhein" points="461.1,653.8 382.6,575 418.7,553.2 397.4,496.2 365.5,452.9 382.6,417.5 397.4,374.1 363,315.1 353.2,259.9 333.6,216.6 274.7,200.9 250.2,165.4 235.5,136.3 196.2,102.4 159.4,76.4 122.6,59.1 78.5,47.3 14.7,31.5"/>
+<text class="rk-fluss" x="390.6" y="338.7">Rhein</text>
+<circle class="rk-ort gross" cx="107.2" cy="111.8" r="4.5"/><text class="rk-name gross" x="98.2" y="116.3" text-anchor="end">Kleve</text>
+<circle class="rk-ort" cx="160.7" cy="71.8" r="3"/><text class="rk-name" x="169.7" y="76.3">Emmerich am Rhein</text>
+<circle class="rk-ort gross" cx="342.3" cy="213.8" r="4.5"/><text class="rk-name gross" x="351.3" y="218.3">Wesel</text>
+<circle class="rk-ort gross" cx="317.2" cy="470" r="4.5"/><text class="rk-name gross" x="326.2" y="474.5">Krefeld</text>
+<circle class="rk-ort" cx="231.4" cy="531.2" r="3"/><text class="rk-name" x="222.4" y="535.7" text-anchor="end">Viersen</text>
+<circle class="rk-ort gross" cx="255.9" cy="578.9" r="4.5"/><text class="rk-name gross" x="246.9" y="583.4" text-anchor="end">Mönchengladbach</text>
+<circle class="rk-ort gross" cx="413.2" cy="390.4" r="4.5"/><text class="rk-name gross" x="422.2" y="394.9">Duisburg</text>
+<circle class="rk-ort gross" cx="418.7" cy="553.2" r="4.5"/><text class="rk-name gross" x="427.7" y="557.7">Düsseldorf</text>
+<circle class="rk-ort" cx="376.7" cy="571.7" r="3"/><text class="rk-name" x="385.7" y="576.2">Neuss</text>
+<circle class="rk-ort" cx="460.2" cy="67.7" r="3"/><text class="rk-name" x="469.2" y="72.2">Borken</text>
+<circle class="rk-ort" cx="198" cy="323.6" r="3"/><text class="rk-name" x="189" y="328.1" text-anchor="end">Geldern</text>
+<circle class="rk-ort" cx="346.5" cy="376.8" r="3"/><text class="rk-name" x="355.5" y="381.3">Moers</text>
+<circle class="rk-ort" cx="341.1" cy="71.8" r="3"/><text class="rk-name" x="350.1" y="76.3">Bocholt</text>
+<circle class="rk-sitz-hof" cx="118.7" cy="193.8" r="13"/><circle class="rk-sitz" cx="118.7" cy="193.8" r="7"/><text class="rk-name sitz" x="134.7" y="198.8">Goch</text>
+</svg>

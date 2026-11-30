@@ -1,0 +1,54 @@
+/* ================= Regionsseiten Niederrhein und Kreis Kleve (30.11.2026) =================
+   Neuer Baustein „Umkreis-Karte“ (Konzept 28): Text und Orte links, Karte rechts in einer Glaskachel.
+   Karte als Inline-SVG aus echten Koordinaten (assets/karten/karten.mjs), Farben hier, damit Hell und Dunkel stimmen. */
+.rg-karte-in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(36px,5vw,80px);align-items:center}
+.rg-karte-text .leise{margin-top:18px}
+.rg-orte-k{margin-top:28px;font:700 13px/1.3 "Mozilla Text",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.rg-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;padding:0;list-style:none}
+.rg-chips li{margin:0;padding:0}
+.rg-chips li::before{display:none}
+.rg-chips span,.rg-chips a{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border:1px solid var(--edge);border-radius:100px;background:var(--bg);font:700 14px/1.2 "Mozilla Text",sans-serif;color:var(--text);text-decoration:none}
+.rg-chips a{border-color:var(--blue);color:var(--blau-t)}
+.rg-chips a:hover{background:var(--blue);color:#fff}
+.rg-fig{margin:0;padding:clamp(14px,1.6vw,22px);border-radius:30px;width:100%;max-width:500px;justify-self:end}
+.rg-fig .rk{display:block;width:100%;height:auto}
+.rg-fig figcaption{margin-top:12px;font:400 13px/1.45 "Mozilla Text",sans-serif;color:var(--muted)}
+/* Kartenfarben */
+.rk-flaeche{fill:color-mix(in srgb,var(--blue) 5%,var(--bg))}
+.rk-ring{fill:color-mix(in srgb,var(--blue) 7%,transparent);stroke:color-mix(in srgb,var(--blue) 35%,transparent);stroke-width:1;stroke-dasharray:3 4}
+.rk-ring.aussen{fill:color-mix(in srgb,var(--blue) 5%,transparent);stroke:var(--blue);stroke-width:1.2;stroke-dasharray:5 4}
+.rk-km{font:700 11px "Mozilla Text",sans-serif;fill:var(--blau-t)}
+.rk-rhein{fill:none;stroke:color-mix(in srgb,var(--blue) 45%,var(--bg));stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.rk-fluss{font:italic 400 12px "Mozilla Text",sans-serif;fill:var(--blau-t)}
+.rk-land{font:700 11px "Mozilla Text",sans-serif;letter-spacing:.12em;text-transform:uppercase;fill:var(--muted);opacity:.7}
+.rk-ort{fill:var(--text)}
+.rk-name{font:400 12px "Mozilla Text",sans-serif;fill:var(--text)}
+.rk-name.gross{font-weight:700;font-size:13px}
+.rk-name.sitz{font:700 17px Comfortaa,sans-serif}
+.rk-sitz{fill:#2EB329}
+.rk-sitz-hof{fill:color-mix(in srgb,#2EB329 25%,transparent)}
+/* Variante B „nur Orte“ (Konzept 28): Karte ausgeblendet, Text über die volle Breite */
+body.rkListe .rg-fig{display:none}
+body.rkListe .rg-karte-in{grid-template-columns:1fr}
+
+/* Orte im Kreis (Kreis Kleve): Kacheln mit Entfernung */
+.rg-orte{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:clamp(28px,3vw,44px)}
+.rg-ort{padding:26px 28px;border-radius:24px}
+.rg-ort h3{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.rg-ort h3 small{font:700 13px/1.2 "Mozilla Text",sans-serif;color:var(--blau-t);white-space:nowrap}
+.rg-ort p{margin-top:10px}
+.rg-ort .rg-nb{margin-top:12px;font-size:14px;color:var(--muted)}
+
+/* Häufige Fragen: Kopf links, Liste rechts (wie Kanzleien) */
+.rg-fragen-in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(40px,6vw,88px);align-items:start}
+.rg-fragen-kopf{position:sticky;top:130px}
+.rg-fragen-kopf .leise{margin-top:20px}
+
+@media (max-width:980px){
+ .rg-karte-in,.rg-fragen-in{grid-template-columns:1fr}
+ .rg-fragen-kopf{position:static}
+}
+@media (max-width:700px){
+ .rg-orte{grid-template-columns:1fr}
+ .rg-ort{padding:22px}
+}

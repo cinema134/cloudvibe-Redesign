@@ -722,3 +722,26 @@ body.dark .br-flaeche{background:linear-gradient(180deg,#0B0D10 0%,#0E131C 60%,#
 .ko-senden-b:hover{border-color:var(--blue);color:var(--blau-t)}
 .ko-senden-b:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .ko-senden-t{font-size:13.5px;color:var(--muted)}
+/* Konzept 28 Umkreis-Karte (30.11.2026): Vorschau; Kartenfarben wie seiten/niederrhein.css */
+.ko-rk{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center;padding:18px}
+.ko-rk.nur{grid-template-columns:1fr}
+.ko-rk-t{display:flex;flex-direction:column;gap:8px}
+.ko-rk-eb{font:700 10px "Mozilla Text",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.ko-rk-h{font:300 20px/1.15 Comfortaa,sans-serif}
+.ko-rk-h b{font-weight:700;color:var(--blau-t)}
+.ko-rk-c{display:flex;flex-wrap:wrap;gap:4px}
+.ko-rk-c i{font:700 10px "Mozilla Text",sans-serif;font-style:normal;padding:3px 8px;border:1px solid var(--edge);border-radius:100px}
+.ko-rk-k .rk{display:block;width:100%;height:auto;max-height:260px}
+.rk-flaeche{fill:color-mix(in srgb,var(--blue) 5%,var(--bg))}
+.rk-ring{fill:color-mix(in srgb,var(--blue) 7%,transparent);stroke:color-mix(in srgb,var(--blue) 35%,transparent);stroke-width:1;stroke-dasharray:3 4}
+.rk-ring.aussen{fill:color-mix(in srgb,var(--blue) 5%,transparent);stroke:var(--blue);stroke-width:1.2;stroke-dasharray:5 4}
+.rk-km{font:700 11px "Mozilla Text",sans-serif;fill:var(--blau-t)}
+.rk-rhein{fill:none;stroke:color-mix(in srgb,var(--blue) 45%,var(--bg));stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.rk-fluss{font:italic 400 12px "Mozilla Text",sans-serif;fill:var(--blau-t)}
+.rk-land{font:700 11px "Mozilla Text",sans-serif;letter-spacing:.12em;text-transform:uppercase;fill:var(--muted);opacity:.7}
+.rk-ort{fill:var(--text)}
+.rk-name{font:400 12px "Mozilla Text",sans-serif;fill:var(--text)}
+.rk-name.gross{font-weight:700;font-size:13px}
+.rk-name.sitz{font:700 17px Comfortaa,sans-serif}
+.rk-sitz{fill:#2EB329}
+.rk-sitz-hof{fill:color-mix(in srgb,#2EB329 25%,transparent)}

@@ -1,0 +1,25 @@
+<svg class="rk" viewBox="0 0 460 620" role="img" aria-labelledby="kreis-kleve-t"><title id="kreis-kleve-t">Karte Kreis Kleve: Goch und die Orte im Kreis, mit Ringen in 10 und 20 Kilometer Entfernung</title>
+<rect class="rk-flaeche" x="0" y="0" width="460" height="620" rx="18"/>
+<circle class="rk-ring" cx="172.1" cy="257.7" r="107.2"/>
+<text class="rk-km" x="172.1" y="357.9" text-anchor="middle">10 km</text>
+<circle class="rk-ring aussen" cx="172.1" cy="257.7" r="214.4"/>
+<text class="rk-km" x="172.1" y="465.1" text-anchor="middle">20 km</text>
+<polyline class="rk-rhein" points="690,953.8 571.3,834.6 625.8,801.6 593.5,715.4 545.3,649.8 571.3,596.2 593.5,530.6 541.6,441.2 526.8,357.7 497.1,292.1 408.1,268.3 371,214.6 348.7,170.5 289.4,119.2 233.7,79.9 178.1,53.7 111.3,35.8 14.8,11.9"/>
+<text class="rk-fluss" x="304.8" y="119.2">Rhein</text>
+<circle class="rk-ort gross" cx="154.8" cy="133.5" r="4.5"/><text class="rk-name gross" x="163.8" y="138">Kleve</text>
+<circle class="rk-ort gross" cx="235.6" cy="72.8" r="4.5"/><text class="rk-name gross" x="244.6" y="77.3">Emmerich am Rhein</text>
+<circle class="rk-ort gross" cx="292" cy="454" r="4.5"/><text class="rk-name gross" x="301" y="458.5">Geldern</text>
+<circle class="rk-ort gross" cx="236.2" cy="377.6" r="4.5"/><text class="rk-name gross" x="245.2" y="382.1">Kevelaer</text>
+<circle class="rk-ort" cx="269" cy="192.1" r="3"/><text class="rk-name" x="278" y="196.6">Kalkar</text>
+<circle class="rk-ort" cx="347.1" cy="165.3" r="3"/><text class="rk-name" x="356.1" y="169.8">Rees</text>
+<circle class="rk-ort" cx="197.9" cy="325.9" r="3"/><text class="rk-name" x="188.9" y="330.4" text-anchor="end">Weeze</text>
+<circle class="rk-ort" cx="249.4" cy="545.1" r="3"/><text class="rk-name" x="240.4" y="549.6" text-anchor="end">Straelen</text>
+<circle class="rk-ort" cx="185.9" cy="162.3" r="3"/><text class="rk-name" x="185.9" y="178.3" text-anchor="middle">Bedburg-Hau</text>
+<circle class="rk-ort" cx="256" cy="280.2" r="3"/><text class="rk-name" x="265" y="284.7">Uedem</text>
+<circle class="rk-ort" cx="57.9" cy="133.5" r="3"/><text class="rk-name" x="57.9" y="149.5" text-anchor="middle">Kranenburg</text>
+<circle class="rk-ort" cx="366.8" cy="430.5" r="3"/><text class="rk-name" x="375.8" y="435">Issum</text>
+<circle class="rk-ort" cx="361.3" cy="543.7" r="3"/><text class="rk-name" x="370.3" y="548.2">Kerken</text>
+<circle class="rk-ort" cx="302.7" cy="584.2" r="3"/><text class="rk-name" x="293.7" y="588.7" text-anchor="end">Wachtendonk</text>
+<circle class="rk-ort" cx="397.7" cy="518.7" r="3"/><text class="rk-name" x="406.7" y="523.2">Rheurdt</text>
+<circle class="rk-sitz-hof" cx="172.1" cy="257.7" r="13"/><circle class="rk-sitz" cx="172.1" cy="257.7" r="7"/><text class="rk-name sitz" x="188.1" y="262.7">Goch</text>
+</svg>
