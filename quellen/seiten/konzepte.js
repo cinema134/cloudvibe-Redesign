@@ -259,6 +259,7 @@
     welle: { A: ['startseite', '?welle=aktuell'], B: ['startseite', ''] },
     begriff: { A: ['gesundheitswesen', '?begriff=Gesundheitswesen'], B: ['gesundheitswesen', '?begriff=Healthcare'] },
     fusskonzept: { _: ['startseite', ''] },
+    ticketfuehrung: { A: ['ticket', '?tkv=a&schritt=1'], B: ['ticket', '?tkv=b&g=CV-4K7P'] },
   };
   // Konzepte ohne Varianten-Umschalter: Varianten von Hand, sonst nur „So umsetzen“
   const OPT = { kontaktformular: ['A', 'B'], cookies: ['A', 'B', 'C'], kopfleiste: ['A', 'B', 'C'] };

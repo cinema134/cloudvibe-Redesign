@@ -1,71 +1,266 @@
-/* Support: geführtes Ticket in drei Schritten (aus Konzepte übernommen, alles simuliert, nichts wird gesendet).
-   Hinweis: Es entstehen keine neuen p/li/h-Elemente in main, damit "Bearbeiten und Speichern" stimmig bleibt.
-   Zum Prüfen: ?schritt=2|3|fertig (füllt Beispielangaben), dazu &dringend=betrieb für den Anruf-Hinweis. */
+/* Ticket: geführt in drei Schritten (Problem > Gerät > Kontakt), alles simuliert, nichts wird gesendet.
+   Umbau 30.11.2026 (Leon: „A bauen, B als Alternative einbauen zum Zeigen“).
+   A Feinschliff (Standard) · B Geräte-Code (Panel „Ticket“ bzw. ?tkv=b): Code vom Aufkleber oder ?g=CODE belegt das Gerät vor, Schritt 2 entfällt.
+   Hinweis: Es entstehen keine neuen p/li/h-Elemente in main, damit "Bearbeiten und Speichern" stimmig bleibt (Folgefragen und Hilfen stehen fest im HTML).
+   Zum Prüfen: ?schritt=2|3|fertig (füllt Beispielangaben), &dringend=betrieb, &gemerkt=1 (Kontakt gemerkt), &tkv=b&g=CV-4K7P (Gerät erkannt). */
 (function () {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const tk = $('#tk'), form = $('.tk-form');
   if (!tk || !form) return;
+  const B = document.body;
+  const Q = new URLSearchParams(location.search);
   const mailOk = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
-  const DATEI_T = 'Screenshot anhängen (optional)';
+  const DATEI_T = 'Foto oder Screenshot (optional)';
+  const SPEICHER = 'cloudvibe-ticket-kontakt';
+
+  /* ---- Geräte aus dem Inventar (später Odoo: Code > Gerät, Betrieb, Standort). Unbekannte ?g=-Werte gelten als Gerätename der Desktop-Verknüpfung. ---- */
+  const INVENTAR = {
+    'CV-4K7P': { name: 'Drucker Empfang', kat: 'Drucker', betrieb: 'Praxis Dr. Beispiel', ort: 'Empfang links' },
+    'CV-8M2D': { name: 'PC Behandlung 2', kat: 'Arbeitsplatz', betrieb: 'Praxis Dr. Beispiel', ort: 'Behandlung 2' },
+  };
+  let geraet = null; // erkanntes Gerät (nur Variante B)
+  let variante = 'a';
 
   /* ---- Pflichtfelder ---- */
   function pruefe(feld, ok) { (feld.closest('.feld') || feld).classList.toggle('fehlt', !ok); return ok; }
   const feldOk = (i) => pruefe(i, i.type === 'email' ? mailOk(i.value) : i.value.trim() !== '');
-  form.addEventListener('input', (e) => { const f = e.target.closest('.feld.fehlt'); if (f && !f.classList.contains('tk-gruppe')) f.classList.remove('fehlt'); });
+  form.addEventListener('input', (e) => {
+    const f = e.target.closest('.feld.fehlt');
+    if (f && !f.classList.contains('tk-gruppe')) f.classList.remove('fehlt');
+    if (e.target.matches('#tk-geraet,#tk-ort')) $$('.tk-eins').forEach((x) => x.classList.remove('fehlt'));
+  });
   form.addEventListener('change', (e) => { const g = e.target.closest('.tk-gruppe.fehlt'); if (g) g.classList.remove('fehlt'); });
+
+  const gewaehlt = (n) => ($(`input[name="${n}"]:checked`) || {}).value || '';
+  const kontaktGemerkt = () => !$('.tk-gemerkt').hidden;
+
+  /* ---- Folgefrage und Hilfe je Bereich ---- */
+  function bereich(kat) {
+    const sym = $('.tk-sym');
+    const gruppe = $$('.tk-chips[data-fuer]', sym).find((g) => g.dataset.fuer === kat);
+    sym.hidden = !gruppe;
+    $$('.tk-chips[data-fuer]', sym).forEach((g) => {
+      const an = g === gruppe;
+      g.hidden = !an;
+      $$('input', g).forEach((i) => { i.disabled = !an; if (!an) i.checked = false; });
+    });
+    sym.classList.remove('fehlt');
+    // Hilfe „Wo finde ich das?“ passend zum Bereich (sonst Arbeitsplatz)
+    const h = $$('.tk-h').find((x) => x.dataset.fuer === kat) || $('.tk-h[data-fuer="Arbeitsplatz"]');
+    $$('.tk-h').forEach((x) => (x.hidden = x !== h));
+    textPflicht();
+  }
+  /* ---- Störung oder Anfrage (Leon 30.11.2026: auch „neues Gerät“, „neue E-Mail“, „Passwort vergessen“) ---- */
+  const istAnfrage = () => gewaehlt('tk-art') === 'anfrage';
+  const MIT_PERSON = ['Neue Person im Team', 'Person verlässt das Team', 'Neues Gerät', 'Neue E-Mail-Adresse oder Postfach', 'Zugang oder Berechtigung'];
+  const OHNE_TEXT = ['Passwort vergessen oder gesperrt', 'Neue Person im Team', 'Person verlässt das Team'];
+  const TIPP = {
+    'Neue Person im Team': 'Zum Beispiel: braucht PC, E-Mail und Zugang zur Praxissoftware wie Frau Müller.',
+    'Person verlässt das Team': 'Zum Beispiel: letzter Arbeitstag, Postfach an wen weiterleiten, Gerät zurück an wen.',
+    'Neues Gerät': 'Zum Beispiel: Laptop für die Verwaltung, ersetzt den alten PC am Empfang.',
+    'Neue E-Mail-Adresse oder Postfach': 'Zum Beispiel: Adresse rezeption@…, Zugriff für Empfang und Chefin.',
+    'Zugang oder Berechtigung': 'Zum Beispiel: Zugriff auf den Ordner Buchhaltung oder auf DATEV.',
+    'Software installieren': 'Welches Programm, auf welchem PC?',
+    'Frage oder Beratung': 'Worum geht es? Wir melden uns mit einer Antwort oder einem Terminvorschlag.',
+  };
+  const TIPP_STD = 'Zum Beispiel die Meldung, die angezeigt wird, oder was du schon probiert hast.';
+  const sichtbar = (el) => !el.closest('[hidden]');
+  function schalte(el, an) { el.hidden = !an; $$('input', el).forEach((i) => { if (i.type === 'radio') { i.disabled = !an; if (!an) i.checked = false; } }); el.classList.remove('fehlt'); $$('.fehlt', el).forEach((x) => x.classList.remove('fehlt')); }
+  function anliegen() {
+    const art = gewaehlt('tk-art'), anf = gewaehlt('tk-anf');
+    schalte($('.tk-stoer'), art === 'stoerung');
+    schalte($('.tk-anf'), art === 'anfrage');
+    if (art === 'anfrage') {
+      schalte($('.tk-konto'), anf === 'Passwort vergessen oder gesperrt');
+      $('.tk-fuer').hidden = !MIT_PERSON.includes(anf);
+    }
+    $('.tk-code').hidden = variante !== 'b' || art === 'anfrage';
+    $('.tk-text-l').textContent = art === 'anfrage' && !OHNE_TEXT.includes(anf) ? 'Was genau brauchst du?' : 'Noch etwas, das wir wissen sollten?';
+    $('#tk-text').placeholder = (art === 'anfrage' && TIPP[anf]) || TIPP_STD;
+    textPflicht();
+    schrittleiste();
+    aufdecken();
+  }
+  $$('input[name="tk-art"],input[name="tk-anf"]').forEach((r) => r.addEventListener('change', anliegen));
+
+  /* Nicht überladen (Leon 30.11.2026: „darf nicht überladen wirken“): Schritt 1 zeigt immer nur die nächste Frage.
+     Weiterarbeiten und Freitext erscheinen erst, wenn klar ist, worum es geht. */
+  function aufdecken() {
+    const art = gewaehlt('tk-art'), anf = gewaehlt('tk-anf'), kat = gewaehlt('tk-kat'), sym = gewaehlt('tk-sym');
+    const pw = art === 'anfrage' && anf === 'Passwort vergessen oder gesperrt';
+    const stoerKlar = art === 'stoerung' && (!!sym || kat === 'Etwas anderes');
+    const dr = $('[data-gruppe="dr"]');
+    if (art !== 'stoerung' && !pw) { $$('input', dr).forEach((i) => (i.checked = false)); $('.tk-alarm:not(.tk-alarm-sich)').hidden = true; }
+    dr.hidden = !(stoerKlar || (pw && !!gewaehlt('tk-konto')));
+    if (dr.hidden) dr.classList.remove('fehlt');
+    $('.tk-textfeld').hidden = !(stoerKlar || (art === 'anfrage' && !!anf));
+  }
+  form.addEventListener('change', aufdecken);
+
+  // Freitext ist Pflicht bei „Etwas anderes“ und bei Anfragen, die sich nicht von selbst erklären
+  const textNoetig = () => gewaehlt('tk-kat') === 'Etwas anderes' || gewaehlt('tk-sym') === 'Etwas anderes'
+    || (istAnfrage() && gewaehlt('tk-anf') !== '' && !OHNE_TEXT.includes(gewaehlt('tk-anf')));
+  function textPflicht() {
+    $('.tk-text-pf').hidden = !textNoetig(); if (!textNoetig()) $('#tk-text').closest('.feld').classList.remove('fehlt');
+    // Hinweise zur Folgefrage: Screenshot-Tipp bei Fehlermeldungen, sofort anrufen bei verdächtiger Mail
+    const sym = gewaehlt('tk-sym');
+    $('.tk-sym-tipp').hidden = !/^Fehlermeldung/.test(sym);
+    $('.tk-alarm-sich').hidden = sym !== 'Verdächtige Mail geöffnet oder Link angeklickt';
+  }
+  $$('input[name="tk-kat"]').forEach((r) => r.addEventListener('change', () => bereich(r.value)));
+  $$('input[name="tk-sym"]').forEach((r) => r.addEventListener('change', textPflicht));
 
   /* ---- Schritte ---- */
   let schritt = 1;
+  const ohneGeraeteSchritt = () => istAnfrage() || (variante === 'b' && !!geraet);
+  function schrittleiste() {
+    const ohne = ohneGeraeteSchritt();
+    $$('.tk-schritte li').forEach((l) => {
+      const s = +l.dataset.s;
+      l.hidden = ohne && s === 2;
+      $('.tk-nr', l).textContent = '0' + (ohne && s === 3 ? 2 : s);
+    });
+  }
   function zeigeSchritt(n) {
+    if (n === 2 && ohneGeraeteSchritt()) n = schritt === 3 ? 1 : 3;
     schritt = n;
     $$('.tk-s', form).forEach((f) => (f.hidden = +f.dataset.s !== n));
     $('.tk-danke', form).hidden = true;
+    schrittleiste();
+    aufdecken();
     $$('.tk-schritte li').forEach((l) => {
       const s = +l.dataset.s;
       l.classList.toggle('on', s === n); l.classList.toggle('fertig', s < n);
       if (s === n) l.setAttribute('aria-current', 'step'); else l.removeAttribute('aria-current');
     });
-    if (n === 3) zusammenfassen();
   }
   function schrittOk(n) {
     const fs = $(`.tk-s[data-s="${n}"]`, form);
     let ok = true;
-    $$('input[required],textarea[required]', fs).forEach((i) => { if (!feldOk(i)) ok = false; });
-    $$('.tk-gruppe', fs).forEach((g) => { const gut = !!$('input:checked', g); g.classList.toggle('fehlt', !gut); if (!gut) ok = false; });
-    if (!ok) { const f = $('.fehlt input,.fehlt textarea', fs); if (f) f.focus(); }
+    if (n === 1) {
+      $$('.tk-gruppe', fs).forEach((g) => {
+        if (!sichtbar(g) || g.closest('.tk-code')) return;
+        const gut = !!$('input:checked', g); g.classList.toggle('fehlt', !gut); if (!gut) ok = false;
+      });
+      if (sichtbar($('#tk-person')) && !feldOk($('#tk-person'))) ok = false;
+      if (textNoetig() && !feldOk($('#tk-text'))) ok = false;
+    }
+    if (n === 2) {
+      const gut = $('#tk-geraet').value.trim() !== '' || $('#tk-ort').value.trim() !== '';
+      $$('.tk-eins').forEach((x) => x.classList.toggle('fehlt', !gut));
+      if (!gut) ok = false;
+    }
+    if (n === 3 && !kontaktGemerkt()) {
+      $$('input[required]', fs).forEach((i) => { if (!feldOk(i)) ok = false; });
+      const name = $('#tk-name');
+      if (name.value.trim() && !/\S+\s+\S+/.test(name.value.trim())) { pruefe(name, false); ok = false; }
+    }
+    if (!ok) { const f = $('.fehlt input:not([disabled]),.fehlt textarea', fs); if (f) f.focus(); }
     return ok;
   }
   const obenHalten = () => { if (tk.getBoundingClientRect().top < 0) tk.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
   $$('[data-weiter]', form).forEach((b) => b.addEventListener('click', () => {
-    const n = +b.dataset.weiter;
+    let n = +b.dataset.weiter;
     if (n > schritt && !schrittOk(schritt)) return;
+    if (n === 2 && ohneGeraeteSchritt()) n = n > schritt ? 3 : 1;
     zeigeSchritt(n);
     obenHalten();
   }));
 
   // Ganzer Betrieb steht: Hinweis zum Anrufen
-  const alarm = () => { const r = $('input[name="tk-dr"]:checked'); $('.tk-alarm').hidden = !r || r.value !== 'Ganzer Betrieb steht'; };
+  const alarm = () => { $('.tk-alarm:not(.tk-alarm-sich)').hidden = gewaehlt('tk-dr') !== 'Ganzer Betrieb steht'; };
   $$('input[name="tk-dr"]').forEach((r) => r.addEventListener('change', alarm));
   // Dateiname anzeigen
   $('#tk-bild').addEventListener('change', (e) => { const f = e.target.files[0]; $('.tk-datei-t').textContent = f ? 'Angehängt: ' + f.name : DATEI_T; });
 
+  /* ---- Variante B: Geräte-Code ---- */
+  function setzeGeraet(code) {
+    const c = (code || '').trim();
+    if (!c) { geraet = null; }
+    else {
+      const k = c.toUpperCase();
+      const g = INVENTAR[k];
+      if (g) geraet = Object.assign({ code: k }, g);
+      else if (/^CV-/i.test(c)) { pruefe($('#tk-code'), false); return false; }
+      else geraet = { code: '', name: c, kat: '', betrieb: '', ort: '', verknuepfung: true }; // Gerätename aus der Desktop-Verknüpfung
+    }
+    $('.tk-erkannt').hidden = !geraet;
+    $('.tk-code-ein').hidden = !!geraet;
+    if (geraet) {
+      $('#tkErkName').textContent = geraet.name;
+      $('#tkErkInfo').textContent = geraet.verknuepfung ? 'Von der Verknüpfung auf deinem PC' : [geraet.betrieb, 'Gerät ' + geraet.code].filter(Boolean).join(' · ');
+      $('#tk-geraet').value = geraet.code ? geraet.code + ' · ' + geraet.name : geraet.name;
+      if (geraet.ort) $('#tk-ort').value = geraet.ort;
+      if (geraet.betrieb && !$('#tk-firma').value) $('#tk-firma').value = geraet.betrieb;
+      const st = $('input[name="tk-art"][value="stoerung"]'); if (!st.checked) { st.checked = true; anliegen(); }
+      if (geraet.kat) { const r = $(`input[name="tk-kat"][value="${geraet.kat}"]`); if (r && !r.checked) { r.checked = true; bereich(geraet.kat); } }
+    }
+    schrittleiste();
+    return true;
+  }
+  $('[data-code-ok]').addEventListener('click', () => setzeGeraet($('#tk-code').value));
+  $('#tk-code').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); setzeGeraet($('#tk-code').value); } });
+  $('[data-code-weg]').addEventListener('click', () => {
+    geraet = null; $('#tk-code').value = ''; $('#tk-geraet').value = ''; $('#tk-ort').value = '';
+    $('.tk-erkannt').hidden = true; $('.tk-code-ein').hidden = false; schrittleiste(); $('#tk-code').focus();
+  });
+
+  function setVariante(v, merken) {
+    variante = v === 'b' ? 'b' : 'a';
+    B.classList.toggle('tkB', variante === 'b');
+    $('.tk-code').hidden = variante !== 'b' || istAnfrage();
+    $$('[data-tkv]').forEach((x) => x.classList.toggle('on', x.dataset.tkv === variante));
+    if (merken && typeof CV !== 'undefined') CV.merke('tkv', variante);
+    if (schritt === 2 && ohneGeraeteSchritt()) zeigeSchritt(1); else schrittleiste();
+  }
+  if (typeof CV !== 'undefined' && CV.panelZeile) {
+    const z = document.createElement('div');
+    z.className = 'stg-z'; z.dataset.ziel = '#ticket';
+    z.innerHTML = '<span>Ticket (Konzept)</span><div class="seg"><button type="button" data-tkv="a" class="on">A Feinschliff</button><button type="button" data-tkv="b">B Geräte-Code</button></div>';
+    CV.panelZeile(z);
+    z.querySelectorAll('[data-tkv]').forEach((x) => (x.onclick = () => setVariante(x.dataset.tkv, true)));
+  }
+
+  /* ---- Kontakt auf diesem Gerät merken ---- */
+  function zeigeGemerkt(k) {
+    const an = !!k;
+    $('.tk-gemerkt').hidden = !an;
+    $('.tk-kontakt').hidden = an;
+    $('.tk-merk').hidden = an;
+    if (an) {
+      ['firma', 'name', 'tel', 'mail'].forEach((f) => { $('#tk-' + f).value = k[f] || ''; });
+      $('#tkGemName').textContent = k.name;
+      $('#tkGemInfo').textContent = [k.firma, k.tel].filter(Boolean).join(' · ');
+    }
+  }
+  function ladeKontakt() { try { return JSON.parse(localStorage.getItem(SPEICHER) || 'null'); } catch (e) { return null; } }
+  $('[data-gem-weg]').addEventListener('click', () => {
+    try { localStorage.removeItem(SPEICHER); } catch (e) {}
+    zeigeGemerkt(null); ['name', 'tel', 'mail'].forEach((f) => { $('#tk-' + f).value = ''; });
+    $('#tk-merk').checked = true; $('#tk-name').focus();
+  });
+
   function zusammenfassen() {
     const z = $('.tk-zus');
     const wert = (s) => { const el = $(s); return el ? el.value.trim() : ''; };
-    const gewaehlt = (n) => ($(`input[name="${n}"]:checked`) || {}).value || '';
+    const anf = istAnfrage();
     const zeilen = [
-      ['Firma, Praxis oder Kanzlei', wert('#tk-firma')], ['Name', [wert('#tk-vor'), wert('#tk-nach')].filter(Boolean).join(' ')],
-      ['Rückrufnummer', wert('#tk-tel')], ['E-Mail', wert('#tk-mail')],
-      ['Betroffen', gewaehlt('tk-kat')], ['Dringlichkeit', gewaehlt('tk-dr')],
-      ['Gerät oder ID', wert('#tk-geraet')], ['Seit wann', wert('#tk-seit')], ['Beschreibung', wert('#tk-text')],
-      ['Screenshot', $('#tk-bild').files[0] ? $('#tk-bild').files[0].name : (tk.dataset.demoBild || '')],
-    ];
+      anf ? ['Anliegen', [gewaehlt('tk-anf'), gewaehlt('tk-konto')].filter(Boolean).join(': ')]
+          : ['Betroffen', [gewaehlt('tk-kat'), gewaehlt('tk-sym')].filter((x) => x && x !== 'Etwas anderes').join(': ') || gewaehlt('tk-kat')],
+      ['Für wen', anf && sichtbar($('#tk-person')) ? wert('#tk-person') : ''],
+      ['Bis wann', anf && sichtbar($('#tk-bis')) ? wert('#tk-bis') : ''],
+      ['Weiterarbeiten', gewaehlt('tk-dr')],
+      ['Gerät', anf ? '' : wert('#tk-geraet')], ['Standort', anf ? '' : wert('#tk-ort')],
+      ['Seit wann', anf ? '' : wert('#tk-seit')], ['Hinweis', wert('#tk-text')],
+      ['Anhang', $('#tk-bild').files[0] ? $('#tk-bild').files[0].name : (tk.dataset.demoBild || '')],
+      ['Gemeldet von', [wert('#tk-name'), wert('#tk-firma')].filter(Boolean).join(', ')],
+    ].filter(([, v]) => v);
     z.textContent = '';
     zeilen.forEach(([k, v]) => {
       const d = document.createElement('div');
       const a = document.createElement('span'); a.className = 'k'; a.textContent = k;
-      const b = document.createElement('span'); b.className = 'v' + (v ? '' : ' leer'); b.textContent = v || 'keine Angabe';
+      const b = document.createElement('span'); b.className = 'v'; b.textContent = v;
       d.append(a, b); z.appendChild(d);
     });
   }
@@ -73,9 +268,15 @@
   /* ---- Senden (simuliert) und Bestätigung mit Beispiel-Ticketnummer ---- */
   form.addEventListener('submit', (e) => {
     e.preventDefault();
+    if (!schrittOk(3)) return;
     const ds = $('#tk-ds');
     $('.tk-ds-fm').classList.toggle('an', !ds.checked);
     if (!ds.checked) return;
+    if (!kontaktGemerkt() && $('#tk-merk').checked) {
+      const k = {}; ['firma', 'name', 'tel', 'mail'].forEach((f) => { k[f] = $('#tk-' + f).value.trim(); });
+      try { localStorage.setItem(SPEICHER, JSON.stringify(k)); } catch (err) {}
+    }
+    zusammenfassen();
     $$('.tk-s', form).forEach((f) => (f.hidden = true));
     $$('.tk-schritte li').forEach((l) => { l.classList.remove('on'); l.classList.add('fertig'); l.removeAttribute('aria-current'); });
     $('#tkNr').textContent = 'CV-48217'; // Beispielnummer, später vergibt Odoo Helpdesk die echte
@@ -86,32 +287,59 @@
     obenHalten();
   });
   $('[data-neu]', form).addEventListener('click', () => {
+    const k = ladeKontakt();
     form.reset(); delete tk.dataset.demoBild;
-    $('.tk-alarm').hidden = true; $('.tk-datei-t').textContent = DATEI_T; $('.tk-ds-fm').classList.remove('an');
+    $$('.tk-alarm').forEach((x) => (x.hidden = true)); $('.tk-datei-t').textContent = DATEI_T; $('.tk-ds-fm').classList.remove('an');
     $$('.fehlt', form).forEach((f) => f.classList.remove('fehlt'));
+    bereich(''); anliegen(); geraet = null; $('.tk-erkannt').hidden = true; $('.tk-code-ein').hidden = false;
+    zeigeGemerkt(k);
     zeigeSchritt(1);
-    $('#tk-firma').focus();
+    $('input[name="tk-kat"]').focus();
   });
   $('#tk-ds').addEventListener('change', (e) => { if (e.target.checked) $('.tk-ds-fm').classList.remove('an'); });
 
   // Sprung aus "Ticket starten": erstes Feld fokussieren
-  $$('a[href="#ticket"]').forEach((a) => a.addEventListener('click', () => setTimeout(() => $('#tk-firma').focus({ preventScroll: true }), 650)));
+  $$('a[href="#ticket"]').forEach((a) => a.addEventListener('click', () => setTimeout(() => $('input[name="tk-kat"]').focus({ preventScroll: true }), 650)));
 
-  /* ---- Prüfhilfe über Adress-Parameter: ?schritt=2|3|fertig&dringend=betrieb ---- */
-  const Q = new URLSearchParams(location.search), ziel = Q.get('schritt');
-  if (ziel === '2' || ziel === '3' || ziel === 'fertig') {
-    const setze = (id, v) => { $(id).value = v; };
-    setze('#tk-firma', 'Praxis Dr. Beispiel'); setze('#tk-vor', 'Anna'); setze('#tk-nach', 'Beispiel');
-    setze('#tk-tel', '02823 123456'); setze('#tk-mail', 'anna@beispiel.de');
-    if (ziel !== '2' || Q.get('dringend')) {
-      const dr = Q.get('dringend') === 'betrieb' ? 'Ganzer Betrieb steht' : 'Ein Arbeitsplatz';
-      $('input[name="tk-dr"][value="' + dr + '"]').checked = true; alarm();
+  /* ---- Start ---- */
+  bereich(''); anliegen();
+  zeigeGemerkt(Q.get('gemerkt') === '1' ? { firma: 'Praxis Dr. Beispiel', name: 'Anna Beispiel', tel: '02823 123456', mail: 'anna@beispiel.de' } : ladeKontakt());
+  const tkv = ['a', 'b'].includes(Q.get('tkv')) ? Q.get('tkv') : null;
+  setVariante(typeof CV !== 'undefined' ? CV.wert('tkv', tkv, 'a') : (tkv || 'a'), false);
+  if (Q.get('g')) { if (variante !== 'b') setVariante('b', false); setzeGeraet(Q.get('g')); }
+  zeigeSchritt(1);
+
+  /* ---- Prüfhilfe über Adress-Parameter: ?schritt=1|2|3|fertig&dringend=betrieb, ?anfrage=1 (Anfrage „Neues Gerät“) ---- */
+  const ziel = Q.get('schritt');
+  const setze = (id, v) => { $(id).value = v; };
+  if (Q.get('anfrage') === '1') {
+    $('input[name="tk-art"][value="anfrage"]').checked = true; anliegen();
+    $('input[name="tk-anf"][value="Neues Gerät"]').checked = true; anliegen();
+    setze('#tk-person', 'Lena Schmitz'); setze('#tk-bis', 'Nächste Woche');
+    setze('#tk-text', 'Laptop für die neue Kollegin in der Verwaltung, mit Zugang zur Praxissoftware.');
+    if (ziel === '3' || ziel === 'fertig') {
+      if (!kontaktGemerkt()) { setze('#tk-firma', 'Praxis Dr. Beispiel'); setze('#tk-name', 'Anna Beispiel'); setze('#tk-tel', '02823 123456'); setze('#tk-mail', 'anna@beispiel.de'); $('#tk-merk').checked = false; }
+      zeigeSchritt(3);
+      if (ziel === 'fertig') { $('#tk-ds').checked = true; form.requestSubmit(); }
     }
+  } else if (ziel === '1') {
+    $('input[name="tk-art"][value="stoerung"]').checked = true; anliegen();
+    $('input[name="tk-kat"][value="Drucker"]').checked = true; bereich('Drucker');
+    $('.tk-chips[data-fuer="Drucker"] input').checked = true; textPflicht(); aufdecken();
+  } else if (ziel === '2' || ziel === '3' || ziel === 'fertig') {
+    $('input[name="tk-art"][value="stoerung"]').checked = true; anliegen();
+    const kat = geraet && geraet.kat ? geraet.kat : 'Drucker';
+    const r = $(`input[name="tk-kat"][value="${kat}"]`); r.checked = true; bereich(kat);
+    $(`.tk-chips[data-fuer="${kat}"] input`).checked = true;
+    const dr = Q.get('dringend') === 'betrieb' ? 'Ganzer Betrieb steht' : 'Ja, eingeschränkt';
+    $('input[name="tk-dr"][value="' + dr + '"]').checked = true; alarm();
     if (ziel !== '2') {
-      $('input[name="tk-kat"][value="Drucker"]').checked = true;
-      setze('#tk-geraet', 'PC-EMPFANG-01'); setze('#tk-seit', 'Seit heute');
-      setze('#tk-text', 'Beim Drucken kommt die Meldung „Drucker offline“. Der Drucker am Empfang zeigt keinen Fehler.');
+      if (!$('#tk-geraet').value) setze('#tk-geraet', 'Drucker am Empfang');
+      if (!$('#tk-ort').value) setze('#tk-ort', 'Empfang links');
+      setze('#tk-seit', 'Seit heute');
+      setze('#tk-text', 'Meldung „Drucker offline“, der Drucker selbst zeigt keinen Fehler.');
       tk.dataset.demoBild = 'fehlermeldung.png';
+      if (kontaktGemerkt() === false) { setze('#tk-firma', 'Praxis Dr. Beispiel'); setze('#tk-name', 'Anna Beispiel'); setze('#tk-tel', '02823 123456'); setze('#tk-mail', 'anna@beispiel.de'); $('#tk-merk').checked = false; }
     }
     zeigeSchritt(ziel === '2' ? 2 : 3);
     if (ziel === 'fertig') { $('#tk-ds').checked = true; form.requestSubmit(); }

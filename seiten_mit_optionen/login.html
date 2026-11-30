@@ -1394,6 +1394,55 @@ body.dark .tk-fm{color:#FF8D76}
 .tk-schritte{border-top:0}
 .tk-schritte li:first-child{padding-top:4px}
 
+/* ================= Umbau 30.11.2026: A Feinschliff (Standard) und B Geräte-Code (body.tkB) ================= */
+.tk-art{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tk-art .tk-opt b{font:700 16px/1.3 Comfortaa,sans-serif}
+/* Weiterarbeiten als ruhige Pillen-Zeile statt Karten (Leon: „darf nicht überladen wirken“) */
+.tk-dr{display:flex;flex-wrap:wrap;gap:8px}
+.tk-dr .tk-opt{padding:9px 16px;border-radius:100px}
+.tk-dr .tk-opt b{font-size:15px;margin:0;color:var(--muted)}
+.tk-dr .tk-opt small{display:none}
+.tk-dr .tk-opt:has(input:checked) b{color:var(--blau-t)}
+.tk-textfeld textarea{min-height:0}
+.tk-stoer>.tk-gruppe,.tk-anf>*,.tk-textfeld,[data-gruppe="dr"]{animation:spRein .25s ease}
+.tk-sym .tk-chips{animation:spRein .25s ease}
+.tk-fuer{margin-bottom:22px}
+.tk-konto .tk-tipp{margin-top:4px}
+.tk-gitter-2{margin-top:22px}
+/* Hilfe „Wo finde ich das?“ */
+.tk-hilfe{margin-top:16px;border:1px solid var(--edge);border-radius:18px;background:color-mix(in srgb,var(--bg) 70%,transparent)}
+.tk-hilfe summary{display:flex;align-items:center;gap:10px;padding:13px 18px;cursor:pointer;list-style:none;font-weight:700;font-size:15px;color:var(--blau-t)}
+.tk-hilfe summary::-webkit-details-marker{display:none}
+.tk-hilfe summary:before{content:"?";display:grid;place-items:center;width:22px;height:22px;flex:none;border-radius:50%;background:color-mix(in srgb,var(--blue) 10%,transparent);font:700 13px Comfortaa,sans-serif}
+.tk-hilfe summary:after{content:"";width:8px;height:8px;margin-left:auto;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .2s}
+.tk-hilfe[open] summary:after{transform:rotate(-135deg) translateY(-2px)}
+.tk-h-in{padding:0 18px 16px 50px}
+.tk-h-in,.tk-h{display:grid;gap:8px}
+.tk-h-in span{font-size:14.5px;line-height:1.55;color:var(--muted)}
+.tk-h-in b{color:var(--text)}
+/* Gerät erkannt / Kontakt gemerkt */
+.tk-erkannt,.tk-gemerkt{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:18px;background:var(--gbg);margin-bottom:22px}
+.tk-erk-ic{display:grid;place-items:center;width:34px;height:34px;flex:none;border-radius:50%;background:var(--bg);color:var(--gt)}
+.tk-erk-ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.tk-erk-t{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
+.tk-erk-t b{font-size:15.5px;color:var(--text)}
+.tk-erk-t span{font-size:14px;color:var(--muted)}
+.tk-link{flex:none;border:0;background:none;padding:4px 0;font:700 14px 'Mozilla Text',sans-serif;color:var(--blau-t);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.tk-code{margin-bottom:24px;padding-bottom:24px;border-bottom:1px solid var(--edge)}
+.tk-code-z{display:flex;gap:10px}
+.tk-code-z input{flex:1;min-width:0;text-transform:uppercase;letter-spacing:.06em}
+.tk-code-z .btn{flex:none}
+.tk-code .tk-hilfe{margin-top:12px}
+.tk-merk{margin:22px 0 12px}
+.tk-kontakt+.tk-merk{margin-top:22px}
+@media(max-width:560px){
+ .tk-art{grid-template-columns:minmax(0,1fr)}
+ .tk-h-in{padding-left:18px}
+ .tk-erkannt,.tk-gemerkt{flex-wrap:wrap}
+ .tk-erkannt .tk-link{flex-basis:100%;text-align:left;padding-left:48px}
+ .tk-gemerkt .tk-link{flex-basis:100%;text-align:left}
+}
+
 /* ================= Login Kundenportal (/login), baut auf ticket.css auf ================= */
 .lg-in{display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:clamp(40px,7vw,120px);align-items:start}
 .lg-karte{padding:clamp(26px,3.6vw,46px);border-radius:34px}

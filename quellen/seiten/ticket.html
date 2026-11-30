@@ -1,10 +1,15 @@
 <main>
-<!-- ================= Ticket eröffnen: eigene, losgelöste Seite (Leon 23.11.2026). Nur das Formular, keine weiteren Abschnitte. ================= -->
+<!-- ================= Ticket eröffnen: eigene, losgelöste Seite (Leon 23.11.2026). Nur das Formular, keine weiteren Abschnitte. =================
+     Umbau 30.11.2026 (Leon: „A bauen, B als Alternative einbauen zum Zeigen“): Ziel sind Tickets ohne Rückfrage, schneller als eine eigene Mail.
+     A Feinschliff (Standard): Problem > Gerät > Kontakt, Folgefragen je Bereich, Hilfen „Wo finde ich das?“, Kontakt auf dem Gerät merken.
+     B Geräte-Code (Umschalter ?tkv=b): Aufkleber mit QR-Code und Kurzcode bzw. Desktop-Verknüpfung öffnen /support/ticket?g=CODE, Gerät ist dann bekannt, Schritt 2 entfällt.
+     Recherche-Quellen: Atlassian Forms (bedingte Felder je Anfrageart), ManageEngine/Freshworks (QR-Aufkleber füllt Gerät vor), Datto RMM (Ticket aus dem Tray mit Screenshot),
+     GLPI/ITIL (Kunde nennt Dringlichkeit), Baymard (Zahl der Felder wichtiger als Zahl der Schritte). -->
 <section class="uhero tk-hero" id="top">
  <div class="wrap uhero-in">
   <nav class="krumen" aria-label="Pfad"><a href="{{LINK:startseite}}">Startseite</a><span>/</span><a href="{{LINK:support}}">Support</a><span>/</span>Ticket eröffnen</nav>
   <h1>Ticket <b>eröffnen</b>.</h1>
-  <p class="lead">Drei kurze Schritte, dann liegt alles bei uns, was wir zum Lösen brauchen. Pflichtfelder sind markiert.</p>
+  <p class="lead">Ein paar Klicks, dann liegt alles bei uns, was wir zum Lösen brauchen. Pflichtfelder sind markiert.</p>
  </div>
 </section>
 
@@ -13,27 +18,49 @@
   <div class="tk glas" id="tk">
    <div class="tk-seite">
     <ol class="tk-schritte" aria-label="Fortschritt">
-     <li class="on" data-s="1"><span class="tk-nr">01</span><b>Wer bist du?</b></li>
-     <li data-s="2"><span class="tk-nr">02</span><b>Was ist los?</b></li>
-     <li data-s="3"><span class="tk-nr">03</span><b>Prüfen und senden</b></li>
+     <li class="on" data-s="1"><span class="tk-nr">01</span><b>Worum geht es?</b></li>
+     <li data-s="2"><span class="tk-nr">02</span><b>Welches Gerät?</b></li>
+     <li data-s="3"><span class="tk-nr">03</span><b>Wer meldet sich?</b></li>
     </ol>
    </div>
 
    <form class="tk-form" novalidate>
     <fieldset class="tk-s" data-s="1">
-     <legend>Wer bist du?</legend>
-     <div class="tk-gitter">
-      <div class="feld voll"><label for="tk-firma">Firma, Praxis oder Kanzlei <span class="tk-pf">*</span></label><input id="tk-firma" required autocomplete="organization"><small class="tk-fm">Bitte ausfüllen.</small></div>
-      <div class="feld"><label for="tk-vor">Vorname <span class="tk-pf">*</span></label><input id="tk-vor" required autocomplete="given-name"><small class="tk-fm">Bitte ausfüllen.</small></div>
-      <div class="feld"><label for="tk-nach">Nachname <span class="tk-pf">*</span></label><input id="tk-nach" required autocomplete="family-name"><small class="tk-fm">Bitte ausfüllen.</small></div>
-      <div class="feld"><label for="tk-tel">Rückrufnummer <span class="tk-pf">*</span></label><input id="tk-tel" type="tel" required autocomplete="tel"><small class="tk-fm">Damit wir dich zurückrufen können.</small></div>
-      <div class="feld"><label for="tk-mail">E-Mail <span class="tk-pf">*</span></label><input id="tk-mail" type="email" required autocomplete="email"><small class="tk-fm">Bitte eine gültige E-Mail-Adresse.</small></div>
+     <legend>Worum geht es?</legend>
+     <!-- Nur Variante B: Gerät über Aufkleber-Code oder Desktop-Verknüpfung -->
+     <div class="tk-code" hidden>
+      <div class="tk-erkannt" hidden>
+       <span class="tk-erk-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+       <span class="tk-erk-t"><b id="tkErkName">Drucker Empfang</b><span id="tkErkInfo">Praxis Dr. Beispiel · Gerät CV-4K7P</span></span>
+       <button type="button" class="tk-link" data-code-weg>Anderes Gerät</button>
+      </div>
+      <div class="tk-code-ein">
+       <div class="feld"><label for="tk-code">Geräte-Code vom Aufkleber</label>
+        <div class="tk-code-z"><input id="tk-code" placeholder="CV-4K7P" autocomplete="off" spellcheck="false"><button type="button" class="btn leise-btn" data-code-ok>Übernehmen</button></div>
+        <small class="tk-fm">Diesen Code kennen wir nicht. Prüf ihn oder lass das Feld leer.</small>
+       </div>
+       <details class="tk-hilfe">
+        <summary>Wo finde ich den Code?</summary>
+        <div class="tk-h-in">
+         <span>Jedes Gerät, das wir betreuen, hat einen kleinen Aufkleber mit QR-Code und einem Code wie <b>CV-4K7P</b>. Er klebt meist vorn oder an der Seite, beim Laptop unten.</span>
+         <span>Halte die Handykamera auf den QR-Code. Dann öffnet sich dieses Formular und das Gerät ist schon eingetragen.</span>
+         <span>Am PC geht es noch schneller: Die Verknüpfung <b>cloudvibe Hilfe</b> auf dem Desktop öffnet das Ticket für genau diesen PC.</span>
+         <span>Kein Aufkleber da? Dann lass das Feld leer und beschreib das Gerät im nächsten Schritt.</span>
+        </div>
+       </details>
+      </div>
      </div>
-     <div class="tk-akt"><span class="tk-pfl">* Pflichtfeld</span><button type="button" class="btn" data-weiter="2">Weiter{{PFEIL}}</button></div>
-    </fieldset>
 
-    <fieldset class="tk-s" data-s="2" hidden>
-     <legend>Was ist los?</legend>
+     <!-- Leon 30.11.2026: Ticket muss auch allgemeine Anfragen zulassen (neues Gerät, neue E-Mail, Passwort vergessen …) -->
+     <div class="feld tk-gruppe" data-gruppe="art">
+      <div class="tk-art">
+       <label class="tk-opt"><input type="radio" name="tk-art" value="stoerung"><b>Etwas funktioniert nicht</b><small>Gerät, Programm, Internet oder Telefon macht Probleme.</small></label>
+       <label class="tk-opt"><input type="radio" name="tk-art" value="anfrage"><b>Ich brauche etwas</b><small>Passwort, neues Gerät, neue Person im Team, Zugang.</small></label>
+      </div>
+      <small class="tk-fm">Bitte auswählen.</small>
+     </div>
+
+     <div class="tk-stoer" hidden>
      <div class="feld tk-gruppe" data-gruppe="kat">
       <label>Was ist betroffen? <span class="tk-pf">*</span></label>
       <div class="tk-chips">
@@ -43,16 +70,114 @@
        <span class="tk-chip"><input type="radio" name="tk-kat" value="Netzwerk oder Internet" aria-label="Netzwerk oder Internet"><span>Netzwerk oder Internet</span></span>
        <span class="tk-chip"><input type="radio" name="tk-kat" value="Telefonie" aria-label="Telefonie"><span>Telefonie</span></span>
        <span class="tk-chip"><input type="radio" name="tk-kat" value="TI oder Kartenterminal" aria-label="TI oder Kartenterminal"><span>TI oder Kartenterminal</span></span>
-       <span class="tk-chip"><input type="radio" name="tk-kat" value="DATEV oder SelectLine" aria-label="DATEV oder SelectLine"><span>DATEV oder SelectLine</span></span>
-       <span class="tk-chip"><input type="radio" name="tk-kat" value="Sonstiges" aria-label="Sonstiges"><span>Sonstiges</span></span>
+       <span class="tk-chip"><input type="radio" name="tk-kat" value="Software" aria-label="Software, zum Beispiel DATEV oder SelectLine"><span>Software</span></span>
+       <span class="tk-chip"><input type="radio" name="tk-kat" value="Etwas anderes" aria-label="Etwas anderes"><span>Etwas anderes</span></span>
       </div>
       <small class="tk-fm">Bitte einen Bereich wählen.</small>
      </div>
-     <div class="feld tk-gruppe" data-gruppe="dr">
-      <label>Wie dringend? <span class="tk-pf">*</span></label>
+
+     <!-- Folgefrage je Bereich (alle Gruppen stehen fest im HTML, das Skript blendet nur ein und aus) -->
+     <div class="feld tk-gruppe tk-sym" data-gruppe="sym" hidden>
+      <label>Was passiert genau? <span class="tk-pf">*</span></label>
+      <div class="tk-chips" data-fuer="Arbeitsplatz">
+       <span class="tk-chip"><input type="radio" name="tk-sym" value="Startet nicht oder hängt" aria-label="Startet nicht oder hängt"><span>Startet nicht oder hängt</span></span>
+       <span class="tk-chip"><input type="radio" name="tk-sym" value="Anmeldung klappt nicht" aria-label="Anmeldung klappt nicht"><span>Anmeldung klappt nicht</span></span>
+       <span class="tk-chip"><input type="radio" name="tk-sym" value="Kein Zugriff auf Netzlaufwerk oder Ordner" aria-label="Kein Zugriff auf Netzlaufwerk oder Ordner"><span>Kein Zugriff auf Netzlaufwerk oder Ordner</span></span>
+       <span class="tk-chip"><input type="radio" name="tk-sym" value="Fehlermeldung" aria-label="Fehlermeldung"><span>Fehlermeldung</span></span>
+       <span class="tk-chip"><input type="radio" name="tk-sym" value="Sehr langsam" aria-label="Sehr langsam"><span>Sehr langsam</span></span>
+       <span class="tk-chip"><input type="radio" name="tk-sym" value="Etwas anderes" aria-label="Etwas anderes"><span>Etwas anderes</span></span>
+      </div>
+      <div class="tk-chips" data-fuer="Drucker">
+       <span class="tk-chip"><input type="radio" name="tk-sym" value="Offline oder nicht erreichbar" aria-label="Offline oder nicht erreichbar"><span>Offline oder nicht erreichbar</span></span>
+       <span class="tk-chip"><input type="radio" name="tk-sym" value="Druckauftrag hängt in der Warteschlange" aria-label="Druckauftrag hängt in der Warteschlange"><span>Druckauftrag hängt in der Warteschlange</span></span>
+       <span class="tk-chip"><input type="radio" name="tk-sym" value="Fehlermeldung am Drucker oder PC" aria-label="Fehlermeldung am Drucker oder PC"><span>Fehlermeldung am Drucker oder PC</span></span>
+       <span class="tk-chip"><input type="radio" name="tk-sym" value="Scannen in E-Mail oder Ordner klappt nicht" aria-label="Scannen in E-Mail oder Ordner klappt nicht"><span>Scannen in E-Mail oder Ordner klappt nicht</span></span>
+       <span class="tk-chip"><input type="radio" name="tk-sym" value="Etwas anderes" aria-label="Etwas anderes"><span>Etwas anderes</span></span>
+      </div>
+      <div class="tk-chips" data-fuer="E-Mail">
+       <span class="tk-chip"><input type="radio" name="tk-sym" value="Mails kommen nicht an oder gehen nicht raus" aria-label="Mails kommen nicht an oder gehen nicht raus"><span>Mails kommen nicht an oder gehen nicht raus</span></span>
+       <span class="tk-chip"><input type="radio" name="tk-sym" value="Outlook startet nicht oder fragt ständig nach dem Passwort" aria-label="Outlook startet nicht oder fragt ständig nach dem Passwort"><span>Outlook startet nicht oder fragt ständig nach dem Passwort</span></span>
+       <span class="tk-chip"><input type="radio" name="tk-sym" value="Verdächtige Mail geöffnet oder Link angeklickt" aria-label="Verdächtige Mail geöffnet oder Link angeklickt"><span>Verdächtige Mail geöffnet oder Link angeklickt</span></span>
+       <span class="tk-chip"><input type="radio" name="tk-sym" value="Postfach voll" aria-label="Postfach voll"><span>Postfach voll</span></span>
+       <span class="tk-chip"><input type="radio" name="tk-sym" value="Etwas anderes" aria-label="Etwas anderes"><span>Etwas anderes</span></span>
+      </div>
+      <div class="tk-chips" data-fuer="Netzwerk oder Internet">
+       <span class="tk-chip"><input type="radio" name="tk-sym" value="Kein Internet" aria-label="Kein Internet"><span>Kein Internet</span></span>
+       <span class="tk-chip"><input type="radio" name="tk-sym" value="Server oder Netzlaufwerk nicht erreichbar" aria-label="Server oder Netzlaufwerk nicht erreichbar"><span>Server oder Netzlaufwerk nicht erreichbar</span></span>
+       <span class="tk-chip"><input type="radio" name="tk-sym" value="WLAN weg oder bricht ab" aria-label="WLAN weg oder bricht ab"><span>WLAN weg oder bricht ab</span></span>
+       <span class="tk-chip"><input type="radio" name="tk-sym" value="Homeoffice oder VPN klappt nicht" aria-label="Homeoffice oder VPN klappt nicht"><span>Homeoffice oder VPN klappt nicht</span></span>
+       <span class="tk-chip"><input type="radio" name="tk-sym" value="Etwas anderes" aria-label="Etwas anderes"><span>Etwas anderes</span></span>
+      </div>
+      <div class="tk-chips" data-fuer="Telefonie">
+       <span class="tk-chip"><input type="radio" name="tk-sym" value="Kein Freizeichen, Anlage tot" aria-label="Kein Freizeichen, Anlage tot"><span>Kein Freizeichen, Anlage tot</span></span>
+       <span class="tk-chip"><input type="radio" name="tk-sym" value="Wir sind nicht erreichbar" aria-label="Wir sind nicht erreichbar"><span>Wir sind nicht erreichbar</span></span>
+       <span class="tk-chip"><input type="radio" name="tk-sym" value="Telefon meldet sich nicht an" aria-label="Telefon meldet sich nicht an"><span>Telefon meldet sich nicht an</span></span>
+       <span class="tk-chip"><input type="radio" name="tk-sym" value="Etwas anderes" aria-label="Etwas anderes"><span>Etwas anderes</span></span>
+      </div>
+      <div class="tk-chips" data-fuer="TI oder Kartenterminal">
+       <span class="tk-chip"><input type="radio" name="tk-sym" value="Keine Verbindung zur TI oder zum Konnektor" aria-label="Keine Verbindung zur TI oder zum Konnektor"><span>Keine Verbindung zur TI oder zum Konnektor</span></span>
+       <span class="tk-chip"><input type="radio" name="tk-sym" value="Karte wird nicht gelesen" aria-label="Karte wird nicht gelesen"><span>Karte wird nicht gelesen</span></span>
+       <span class="tk-chip"><input type="radio" name="tk-sym" value="E-Rezept, eAU oder KIM mit Fehler" aria-label="E-Rezept, eAU oder KIM mit Fehler"><span>E-Rezept, eAU oder KIM mit Fehler</span></span>
+       <span class="tk-chip"><input type="radio" name="tk-sym" value="Etwas anderes" aria-label="Etwas anderes"><span>Etwas anderes</span></span>
+      </div>
+      <div class="tk-chips" data-fuer="Software">
+       <span class="tk-chip"><input type="radio" name="tk-sym" value="Startet nicht" aria-label="Startet nicht"><span>Startet nicht</span></span>
+       <span class="tk-chip"><input type="radio" name="tk-sym" value="Fehlermeldung" aria-label="Fehlermeldung"><span>Fehlermeldung</span></span>
+       <span class="tk-chip"><input type="radio" name="tk-sym" value="Update fehlgeschlagen" aria-label="Update fehlgeschlagen"><span>Update fehlgeschlagen</span></span>
+       <span class="tk-chip"><input type="radio" name="tk-sym" value="Lizenz abgelaufen" aria-label="Lizenz abgelaufen"><span>Lizenz abgelaufen</span></span>
+       <span class="tk-chip"><input type="radio" name="tk-sym" value="Datenbank oder Server nicht erreichbar" aria-label="Datenbank oder Server nicht erreichbar"><span>Datenbank oder Server nicht erreichbar</span></span>
+       <span class="tk-chip"><input type="radio" name="tk-sym" value="Etwas anderes" aria-label="Etwas anderes"><span>Etwas anderes</span></span>
+      </div>
+      <small class="tk-tipp tk-sym-tipp" hidden>Mach am besten einen Screenshot von der Meldung: Windows-Taste, Umschalt und S gleichzeitig drücken. Im nächsten Schritt kannst du ihn anhängen.</small>
+      <div class="tk-alarm tk-alarm-sich" hidden>
+       <span>Ruf uns bitte sofort direkt an und arbeite an diesem Gerät erst einmal nicht weiter. Das Ticket kannst du trotzdem abschicken.</span>
+       <a class="btn zw" href="tel:{{SUPPORT_TEL}}">{{TEL}}{{SUPPORT}}</a>
+      </div>
+      <small class="tk-fm">Bitte auswählen.</small>
+     </div>
+     </div>
+
+     <!-- Anfragen: keine Störung, kein Geräte-Schritt -->
+     <div class="tk-anf" hidden>
+      <div class="feld tk-gruppe" data-gruppe="anf">
+       <label>Was brauchst du? <span class="tk-pf">*</span></label>
+       <div class="tk-chips">
+        <span class="tk-chip"><input type="radio" name="tk-anf" value="Passwort vergessen oder gesperrt" aria-label="Passwort vergessen oder gesperrt"><span>Passwort vergessen oder gesperrt</span></span>
+        <span class="tk-chip"><input type="radio" name="tk-anf" value="Neue Person im Team" aria-label="Neue Person im Team"><span>Neue Person im Team</span></span>
+        <span class="tk-chip"><input type="radio" name="tk-anf" value="Person verlässt das Team" aria-label="Person verlässt das Team"><span>Person verlässt das Team</span></span>
+        <span class="tk-chip"><input type="radio" name="tk-anf" value="Neues Gerät" aria-label="Neues Gerät"><span>Neues Gerät</span></span>
+        <span class="tk-chip"><input type="radio" name="tk-anf" value="Neue E-Mail-Adresse oder Postfach" aria-label="Neue E-Mail-Adresse oder Postfach"><span>Neue E-Mail-Adresse oder Postfach</span></span>
+        <span class="tk-chip"><input type="radio" name="tk-anf" value="Zugang oder Berechtigung" aria-label="Zugang oder Berechtigung"><span>Zugang oder Berechtigung</span></span>
+        <span class="tk-chip"><input type="radio" name="tk-anf" value="Software installieren" aria-label="Software installieren"><span>Software installieren</span></span>
+        <span class="tk-chip"><input type="radio" name="tk-anf" value="Frage oder Beratung" aria-label="Frage oder Beratung"><span>Frage oder Beratung</span></span>
+        <span class="tk-chip"><input type="radio" name="tk-anf" value="Etwas anderes" aria-label="Etwas anderes"><span>Etwas anderes</span></span>
+       </div>
+       <small class="tk-fm">Bitte auswählen.</small>
+      </div>
+      <div class="feld tk-gruppe tk-konto" data-gruppe="konto" hidden>
+       <label>Für welches Konto? <span class="tk-pf">*</span></label>
+       <div class="tk-chips">
+        <span class="tk-chip"><input type="radio" name="tk-konto" value="Windows-Anmeldung" aria-label="Windows-Anmeldung"><span>Windows-Anmeldung</span></span>
+        <span class="tk-chip"><input type="radio" name="tk-konto" value="E-Mail" aria-label="E-Mail"><span>E-Mail</span></span>
+        <span class="tk-chip"><input type="radio" name="tk-konto" value="Praxis- oder Kanzleisoftware" aria-label="Praxis- oder Kanzleisoftware"><span>Praxis- oder Kanzleisoftware</span></span>
+        <span class="tk-chip"><input type="radio" name="tk-konto" value="Etwas anderes" aria-label="Etwas anderes"><span>Etwas anderes</span></span>
+       </div>
+       <small class="tk-tipp">Schick uns nie ein Passwort, auch nicht hier im Ticket.</small>
+       <small class="tk-fm">Bitte auswählen.</small>
+      </div>
+      <div class="tk-gitter tk-fuer" hidden>
+       <div class="feld"><label for="tk-person">Für wen? <span class="tk-pf">*</span></label><input id="tk-person" placeholder="Vor- und Nachname"><small class="tk-fm">Bitte den Namen der Person.</small></div>
+       <div class="feld"><label for="tk-bis">Bis wann?</label>
+        <select id="tk-bis"><option value="">Ohne festen Termin</option><option>Heute noch</option><option>In den nächsten Tagen</option><option>Nächste Woche</option><option>Zu einem bestimmten Datum</option></select></div>
+      </div>
+     </div>
+
+     <div class="feld tk-gruppe" data-gruppe="dr" hidden>
+      <label>Kannst du weiterarbeiten? <span class="tk-pf">*</span></label>
       <div class="tk-dr">
-       <label class="tk-opt"><input type="radio" name="tk-dr" value="Ein Arbeitsplatz"><b>Ein Arbeitsplatz</b><small>Nur ein Gerät oder eine Person ist betroffen.</small></label>
-       <label class="tk-opt"><input type="radio" name="tk-dr" value="Mehrere Arbeitsplätze"><b>Mehrere Arbeitsplätze</b><small>Ein Teil des Teams kann nicht richtig arbeiten.</small></label>
+       <label class="tk-opt"><input type="radio" name="tk-dr" value="Ja, eingeschränkt"><b>Ja, eingeschränkt</b><small>Es nervt, aber es geht.</small></label>
+       <label class="tk-opt"><input type="radio" name="tk-dr" value="Nein, nur ich"><b>Nein, nur ich</b><small>Ein Gerät oder eine Person.</small></label>
+       <label class="tk-opt"><input type="radio" name="tk-dr" value="Nein, mehrere"><b>Nein, mehrere</b><small>Ein Teil des Teams steht.</small></label>
        <label class="tk-opt"><input type="radio" name="tk-dr" value="Ganzer Betrieb steht"><b>Ganzer Betrieb steht</b><small>Niemand kann arbeiten.</small></label>
       </div>
       <small class="tk-fm">Bitte auswählen.</small>
@@ -61,19 +186,78 @@
        <a class="btn zw" href="tel:{{SUPPORT_TEL}}">{{TEL}}{{SUPPORT}}</a>
       </div>
      </div>
+
+     <div class="feld tk-textfeld" hidden><label for="tk-text"><span class="tk-text-l">Noch etwas, das wir wissen sollten?</span> <span class="tk-pf tk-text-pf" hidden>*</span></label><textarea id="tk-text" rows="3" placeholder="Zum Beispiel die Meldung, die angezeigt wird, oder was du schon probiert hast."></textarea><small class="tk-fm">Beschreib kurz, was los ist. Ein, zwei Sätze reichen.</small></div>
+     <div class="tk-akt"><span class="tk-pfl">* Pflichtfeld</span><button type="button" class="btn" data-weiter="2">Weiter{{PFEIL}}</button></div>
+    </fieldset>
+
+    <fieldset class="tk-s" data-s="2" hidden>
+     <legend>Welches Gerät?</legend>
      <div class="tk-gitter">
-      <div class="feld"><label for="tk-geraet">Gerätename oder Fernwartungs-ID</label><input id="tk-geraet"><small class="tk-tipp">Steht auf dem Aufkleber am Gerät oder im RustDesk-Fenster.</small></div>
+      <div class="feld tk-eins"><label for="tk-geraet">Gerätename oder RustDesk-ID</label><input id="tk-geraet" autocomplete="off" spellcheck="false" placeholder="PC-EMPFANG-01"><small class="tk-fm">Gerätename oder Standort, eins von beiden brauchen wir.</small></div>
+      <div class="feld tk-eins"><label for="tk-ort">Oder: Wo steht es?</label><input id="tk-ort" placeholder="Empfang links, Behandlung 2"></div>
+     </div>
+
+     <details class="tk-hilfe">
+      <summary>Wo finde ich das?</summary>
+      <div class="tk-h-in">
+       <div class="tk-h" data-fuer="Arbeitsplatz">
+        <span><b>Windows:</b> Windows-Taste drücken, „Info“ eintippen und den Treffer „Info zu Ihrem PC“ öffnen. Oben steht der Gerätename.</span>
+        <span><b>Mac:</b> Apfel-Menü, Systemeinstellungen, Allgemein, Info. Dort steht der Name.</span>
+        <span><b>RustDesk:</b> Ist RustDesk offen, steht die ID groß im Fenster links.</span>
+        <span>Oft klebt der Name auch auf einem Aufkleber am Gehäuse oder unter dem Laptop.</span>
+       </div>
+       <div class="tk-h" data-fuer="Drucker" hidden>
+        <span><b>Marke und Modell</b> stehen meist vorn oben oder neben dem Display, zum Beispiel „MFC“ mit einer Nummer.</span>
+        <span><b>Den Namen</b> siehst du beim Drucken in der Druckerauswahl am PC.</span>
+        <span>Steht der Drucker mehrfach im Betrieb, hilft der Standort am meisten, zum Beispiel „Empfang links“.</span>
+        <span>Ein Foto vom Display oder vom Typenschild hinten am Gerät reicht uns auch.</span>
+       </div>
+       <div class="tk-h" data-fuer="E-Mail" hidden>
+        <span>Sag uns, <b>an welchem PC oder Handy</b> es passiert. Den PC-Namen findest du so: Windows-Taste drücken, „Info“ eintippen, oben steht der Gerätename.</span>
+        <span>Betrifft es alle Geräte, schreib einfach „alle“ in den Standort.</span>
+       </div>
+       <div class="tk-h" data-fuer="Netzwerk oder Internet" hidden>
+        <span>Fehlt das Internet überall, schreib „alle“ in den Standort. Einen Gerätenamen brauchen wir dann nicht.</span>
+        <span>Ein Foto von den <b>Leuchten am Router</b> oder an der Firewall hilft uns sehr. Die Geräte stehen meist im Technikschrank oder Serverraum.</span>
+       </div>
+       <div class="tk-h" data-fuer="Telefonie" hidden>
+        <span><b>Das Modell</b> steht meist auf der Unterseite des Telefons. Die eigene Durchwahl zeigt oft das Display.</span>
+        <span>Nenn uns den Platz, zum Beispiel „Anmeldung“ oder „Büro Chefin“.</span>
+       </div>
+       <div class="tk-h" data-fuer="TI oder Kartenterminal" hidden>
+        <span><b>Kartenterminal:</b> Das Typenschild klebt auf der Unterseite. Wichtig ist vor allem, an welchem Platz es steht.</span>
+        <span>Kommt eine Meldung in der Praxissoftware, schick uns am besten einen Screenshot: Windows-Taste, Umschalt und S gleichzeitig drücken.</span>
+       </div>
+       <div class="tk-h" data-fuer="Software" hidden>
+        <span><b>Welcher PC?</b> Windows-Taste drücken, „Info“ eintippen, oben steht der Gerätename.</span>
+        <span><b>Welches Programm?</b> Schreib es gern in den Standort, zum Beispiel „DATEV, Platz Buchhaltung“.</span>
+        <span>Eine Fehlermeldung am besten als Screenshot: Windows-Taste, Umschalt und S gleichzeitig drücken.</span>
+       </div>
+      </div>
+     </details>
+
+     <div class="tk-gitter tk-gitter-2">
       <div class="feld"><label for="tk-seit">Seit wann?</label>
        <select id="tk-seit"><option value="">Bitte wählen</option><option>Gerade eben</option><option>Seit heute</option><option>Seit ein paar Tagen</option><option>Kommt immer wieder</option></select></div>
-      <div class="feld voll"><label for="tk-text">Was passiert genau? <span class="tk-pf">*</span></label><textarea id="tk-text" required placeholder="Zum Beispiel: Beim Drucken kommt die Meldung „Drucker offline“, der Drucker am Empfang zeigt keinen Fehler."></textarea><small class="tk-fm">Ein, zwei Sätze helfen uns sehr.</small></div>
-      <div class="feld voll"><label class="tk-datei" for="tk-bild"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.5l-8.6 8.6a5 5 0 0 1-7.1-7.1l8.6-8.6a3.3 3.3 0 0 1 4.7 4.7l-8.6 8.6a1.7 1.7 0 0 1-2.4-2.4l7.9-7.9"/></svg><span class="tk-datei-t">Screenshot anhängen (optional)</span><input id="tk-bild" type="file" accept="image/*"></label></div>
+      <div class="feld"><label class="tk-datei" for="tk-bild"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.5l-8.6 8.6a5 5 0 0 1-7.1-7.1l8.6-8.6a3.3 3.3 0 0 1 4.7 4.7l-8.6 8.6a1.7 1.7 0 0 1-2.4-2.4l7.9-7.9"/></svg><span class="tk-datei-t">Foto oder Screenshot (optional)</span><input id="tk-bild" type="file" accept="image/*"></label></div>
      </div>
      <div class="tk-akt"><button type="button" class="btn leise-btn" data-weiter="1">Zurück</button><button type="button" class="btn" data-weiter="3">Weiter{{PFEIL}}</button></div>
     </fieldset>
 
     <fieldset class="tk-s" data-s="3" hidden>
-     <legend>Passt alles?</legend>
-     <div class="tk-zus" aria-live="polite"></div>
+     <legend>Wer meldet sich?</legend>
+     <div class="tk-gemerkt" hidden>
+      <span class="tk-erk-t"><b id="tkGemName">Anna Beispiel</b><span id="tkGemInfo">Praxis Dr. Beispiel · 02823 123456</span></span>
+      <button type="button" class="tk-link" data-gem-weg>Nicht du? Ändern</button>
+     </div>
+     <div class="tk-gitter tk-kontakt">
+      <div class="feld voll"><label for="tk-firma">Praxis, Kanzlei oder Firma <span class="tk-pf">*</span></label><input id="tk-firma" required autocomplete="organization"><small class="tk-fm">Bitte ausfüllen.</small></div>
+      <div class="feld voll"><label for="tk-name">Dein Vor- und Nachname <span class="tk-pf">*</span></label><input id="tk-name" required autocomplete="name"><small class="tk-tipp">Bitte deinen eigenen Namen, nicht „Empfang“ oder „Team“. So wissen wir, wen wir zurückrufen.</small><small class="tk-fm">Bitte deinen Vor- und Nachnamen.</small></div>
+      <div class="feld"><label for="tk-tel">Rückrufnummer <span class="tk-pf">*</span></label><input id="tk-tel" type="tel" required autocomplete="tel"><small class="tk-fm">Damit wir dich zurückrufen können.</small></div>
+      <div class="feld"><label for="tk-mail">E-Mail <span class="tk-pf">*</span></label><input id="tk-mail" type="email" required autocomplete="email"><small class="tk-fm">Bitte eine gültige E-Mail-Adresse.</small></div>
+     </div>
+     <label class="check tk-merk"><input type="checkbox" id="tk-merk" checked> <span>Meine Angaben auf diesem Gerät merken. Beim nächsten Ticket sind sie schon ausgefüllt.</span></label>
      <label class="check tk-ds"><input type="checkbox" id="tk-ds"> <span>Ich bin einverstanden, dass ihr meine Angaben zur Bearbeitung des Tickets verwendet. Mehr dazu in der <a class="link-t" href="#">Datenschutzerklärung</a>. <span class="tk-pf">*</span></span></label>
      <small class="tk-fm tk-ds-fm">Bitte bestätigen.</small>
      <div class="tk-akt"><button type="button" class="btn leise-btn" data-weiter="2">Zurück</button><button type="submit" class="btn">Ticket senden</button></div>
@@ -83,6 +267,7 @@
      <span class="tk-haken" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
      <div class="tk-mt">Danke, dein Ticket ist <b>bei uns</b>.</div>
      <div class="tk-nummer"><span>Deine Ticketnummer</span><b id="tkNr">CV-48217</b></div>
+     <div class="tk-zus" aria-live="polite"></div>
      <div class="tk-ml" id="tkMl">Du bekommst gleich eine Bestätigung per E-Mail. Wir melden uns unter deiner Rückrufnummer. Den Stand siehst du jederzeit im Kundenportal.</div>
      <button type="button" class="btn leise-btn" data-neu>Neues Ticket</button>
     </div>

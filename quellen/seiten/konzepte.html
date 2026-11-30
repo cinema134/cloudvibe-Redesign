@@ -39,7 +39,9 @@
     <li><a href="#begriff"><span>26</span>Gesundheitswesen oder Healthcare</a></li>
     <li><a href="#aufraeumen"><span>27</span>Umschalter aufräumen</a></li>
     <li class="ko-gt">Neu (30.11.2026)</li>
-    <li><a href="#fusskonzept"><span>29</span>Footer: wohin mit den Links</a></li>   </ol>
+    <li><a href="#fusskonzept"><span>29</span>Footer: wohin mit den Links</a></li>
+    <li><a href="#ticketfuehrung"><span>30</span>Ticket ohne Rückfrage</a></li>
+   </ol>
   </nav>
  </div>
 </section>
@@ -1767,8 +1769,45 @@
  </div>
 </section>
 
-<script type="application/json" id="ko-entscheidungen">{"ticket":"B","kontaktformular":"A","cookies":"A","kopfleiste":"C","dunkelblau":"B","terminauswahl":"A","vorwahl":"B","herobuttons":"B","footer":"A","welle":"B","newsletter":"A","karriere":"ja","supportmail":"A","hauptbutton":"B","heroaufbau":"A","einstiege":"A","kurzkoepfe":"A","ablaeufe":"A","menschen":"A","telefonie":"A","datevfaq":"B","begriff":"A","stimmen":"C","fusskonzept":"A"}</script>
-<div id="ko-links" hidden data-startseite="{{LINK:startseite}}" data-gesundheitswesen="{{LINK:gesundheitswesen}}" data-arztpraxen="{{LINK:arztpraxen}}" data-kanzleien="{{LINK:kanzleien}}" data-unternehmen="{{LINK:unternehmen}}" data-datev="{{LINK:datev}}" data-ki="{{LINK:ki}}" data-karriere="{{LINK:karriere}}" data-newsletter="{{LINK:newsletter}}" data-newsbeitrag="{{LINK:newsbeitrag}}" data-termin="{{LINK:termin}}" data-support="{{LINK:support}}" data-wellen="{{LINK:wellen}}"></div>
+<!-- ================= 30 Geführtes Ticket ohne Rückfrage (Leon 30.11.2026: „A bauen, B als Alternative einbauen zum Zeigen. C ist keine Lösung.“) =================
+     Quellen der Recherche: Atlassian Forms (bedingte Felder je Anfrageart), ManageEngine und Freshworks (QR-Aufkleber füllt das Gerät vor),
+     Datto RMM (Ticket aus dem Tray mit Screenshot), GLPI/ITIL (Kunde nennt die Dringlichkeit), Baymard (Zahl der Felder wichtiger als Zahl der Schritte). -->
+<section class="ab ko" id="ticketfuehrung">
+ <div class="wrap">
+  <div class="ko-kopf">
+   <div><div class="eb">Konzept 30 · Werkzeuge</div><h2>Ticket <b>ohne Rückfrage</b>.</h2></div>
+   <div class="ko-worum">
+    <h3>Worum es geht</h3>
+    <p>Viele Anfragen kommen aus Sammelpostfächern ohne Namen, nennen nur „PC“ oder „Drucker“ oder sind zu allgemein. Dann müssen wir erst nachfragen. Das geführte Ticket fragt deshalb gezielt: Störung oder Anfrage, was genau passiert, welches Gerät und wer sich meldet. Trotzdem soll es schneller gehen als eine eigene Mail. Entschieden (Leon 30.11.2026): A ist Standard, B bleibt als Umschalter zum Zeigen. Ein Kundenportal mit Geräteliste ist verworfen.</p>
+   </div>
+  </div>
+
+  <div class="ko-wahl" role="group" aria-label="Variante Ticket ohne Rückfrage" data-wahl="ticketfuehrung">
+   <button type="button" data-v="A" class="on">A Geführt</button>
+   <button type="button" data-v="B">B Geräte-Code</button>
+  </div>
+
+  <div class="ko-var" data-teil="ticketfuehrung" data-v="A">
+   <div class="ko-fenster"><div class="ko-fl" aria-hidden="true"><i></i><i></i><i></i><span>cloudvibe.de/support/ticket</span></div>
+    <img class="ko-bild" src="{{BILD:konzepte/ticket_k30_a.jpg}}" alt="Geführtes Ticket: Störung oder Anfrage, Bereich, Folgefrage und Weiterarbeiten"></div>
+   <div class="ko-erkl"><h3>A: Geführt in drei Schritten</h3><p>Es erscheint immer nur die nächste Frage, damit nichts überladen wirkt. Zuerst Störung oder Anfrage. Bei einer Störung folgen Bereich, eine Folgefrage je Bereich und „Kannst du weiterarbeiten?“. Danach das Gerät: Gerätename, RustDesk-ID oder einfach der Standort, mit Hilfen „Wo finde ich das?“ je Bereich. Anfragen wie neues Gerät, neue Person oder Passwort überspringen diesen Schritt. Am Ende Name und Rückrufnummer, die das Ticket auf Wunsch fürs nächste Mal merkt.</p>
+    <div class="ko-pk">Spricht dafür</div><ul><li>Läuft sofort, ohne Vorarbeit beim Kunden.</li><li>Fast alles per Antippen, Freitext nur wenn nötig.</li><li>Kein Sammelname mehr, es meldet sich immer eine Person mit Rückrufnummer.</li></ul>
+    <div class="ko-pk">Spricht dagegen</div><ul class="minus"><li>Ein Gerät ohne Namen bleibt manchmal ungenau, zum Beispiel bei zwei gleichen Druckern.</li></ul></div>
+  </div>
+  <div class="ko-var" data-teil="ticketfuehrung" data-v="B" hidden>
+   <div class="ko-fenster"><div class="ko-fl" aria-hidden="true"><i></i><i></i><i></i><span>cloudvibe.de/support/ticket?g=CV-4K7P</span></div>
+    <img class="ko-bild" src="{{BILD:konzepte/ticket_k30_b.jpg}}" alt="Ticket mit erkanntem Gerät aus dem Aufkleber-Code"></div>
+   <div class="ko-erkl"><h3>B: Geräte-Code vom Aufkleber</h3><p>Jedes betreute Gerät bekommt einen Aufkleber mit QR-Code und Kurzcode. Scannen oder Code eintippen, dann sind Gerät, Betrieb und Standort schon eingetragen und der Geräte-Schritt fällt weg. Am PC öffnet eine Verknüpfung „cloudvibe Hilfe“ das Ticket mit dem Gerätenamen. Ohne Code läuft alles wie A.</p>
+    <div class="ko-pk">Spricht dafür</div><ul><li>Das Gerät ist immer eindeutig.</li><li>Am Handy am schnellsten, gerade bei Druckern.</li></ul>
+    <div class="ko-pk">Spricht dagegen</div><ul class="minus"><li>Braucht ein Inventar mit Codes im Ticketsystem, Aufkleber vor Ort und die Verknüpfung auf den PCs.</li></ul></div>
+  </div>
+
+  <div class="ko-empf"><b>Empfehlung</b><p>A jetzt umsetzen und B ergänzen, sobald Inventar und Aufkleber stehen. B baut auf A auf, es geht nichts verloren.</p></div>
+ </div>
+</section>
+
+<script type="application/json" id="ko-entscheidungen">{"ticket":"B","kontaktformular":"A","cookies":"A","kopfleiste":"C","dunkelblau":"B","terminauswahl":"A","vorwahl":"B","herobuttons":"B","footer":"A","welle":"B","newsletter":"A","karriere":"ja","supportmail":"A","hauptbutton":"B","heroaufbau":"A","einstiege":"A","kurzkoepfe":"A","ablaeufe":"A","menschen":"A","telefonie":"A","datevfaq":"B","begriff":"A","stimmen":"C","fusskonzept":"A","ticketfuehrung":"A"}</script>
+<div id="ko-links" hidden data-startseite="{{LINK:startseite}}" data-gesundheitswesen="{{LINK:gesundheitswesen}}" data-arztpraxen="{{LINK:arztpraxen}}" data-kanzleien="{{LINK:kanzleien}}" data-unternehmen="{{LINK:unternehmen}}" data-datev="{{LINK:datev}}" data-ki="{{LINK:ki}}" data-karriere="{{LINK:karriere}}" data-newsletter="{{LINK:newsletter}}" data-newsbeitrag="{{LINK:newsbeitrag}}" data-termin="{{LINK:termin}}" data-support="{{LINK:support}}" data-ticket="{{LINK:ticket}}" data-wellen="{{LINK:wellen}}"></div>
 </main>
 
 <!-- ================= Vorführung Cookie-Abfrage (liegt über der Seite, merkt sich nichts) ================= -->
