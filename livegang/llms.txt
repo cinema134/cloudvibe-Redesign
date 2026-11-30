@@ -1,6 +1,6 @@
 # cloudvibe GmbH
 
-> IT-Dienstleister aus Goch am Niederrhein mit einem siebenköpfigen Team. Betreut Arztpraxen, Zahnarztpraxen und MVZ, Apotheken, Pflegeeinrichtungen und SAPV-Teams, Kanzleien und Steuerberatung sowie mittelständische Unternehmen. Vor Ort in Goch, Kleve, im Kreis Kleve und am Niederrhein, per Fernwartung deutschlandweit.
+> IT-Dienstleister aus Goch am Niederrhein mit einem siebenköpfigen Team. Betreut Arztpraxen, Zahnarztpraxen und MVZ, Apotheken, Pflegeeinrichtungen und SAPV-Teams, Kanzleien und Steuerberatung sowie mittelständische Unternehmen. Vor Ort am ganzen Niederrhein, Kunden in ganz Deutschland.
 
 - Schwerpunkt Gesundheitswesen: Anbindung an die Telematikinfrastruktur (Konnektor oder TI-Gateway, Kartenterminals, KIM) als Partner von Telekonnekt.
 - Managed Services: Datensicherung, Infrastruktur, Hardware und Netzwerke, IT-Sicherheit, laufend betreut mit schriftlichem SLA.
@@ -27,7 +27,7 @@
 - [Schulungen: Word, Excel und Cybersecurity](https://cloudvibe.de/leistungen/schulungen): IT-Schulungen für dein Team: Grundlagen in Word und Excel und Cybersecurity, damit Phishing erkannt wird. Vor Ort am Niederrhein oder online. Aus Goch.
 
 ## Über cloudvibe
-- [Über uns: IT-Team aus Goch am Niederrhein](https://cloudvibe.de/ueber-uns): cloudvibe aus Goch: siebenköpfiges IT-Team für Praxen, Apotheken, Pflege, Kanzleien und Unternehmen. Vor Ort im Kreis Kleve, Fernwartung bundesweit.
+- [Über uns: IT-Team aus Goch am Niederrhein](https://cloudvibe.de/ueber-uns): cloudvibe aus Goch: siebenköpfiges IT-Team für Praxen, Apotheken, Pflege, Kanzleien und Unternehmen. Vor Ort am Niederrhein, Kunden bundesweit.
 - [Team: Die Menschen hinter cloudvibe in Goch](https://cloudvibe.de/ueber-uns/team): Lerne das Team von cloudvibe kennen: sieben Menschen in Goch, die deine IT betreuen. Fester Ansprechpartner, Fernwartung bundesweit, vor Ort am Niederrhein.
 - [Referenzen: Was Kunden über cloudvibe sagen](https://cloudvibe.de/ueber-uns/referenzen): Kundenstimmen aus Praxen, Apotheken, Pflegeeinrichtungen, Kanzleien und Unternehmen über die IT-Betreuung von cloudvibe aus Goch am Niederrhein.
 - [News: IT-Sicherheit, Backup, TI und DATEV](https://cloudvibe.de/news): Kurze Beiträge von cloudvibe zu IT-Sicherheit, Datensicherung, Telematikinfrastruktur und DATEV. Für Praxen, Kanzleien und Unternehmen, verständlich erklärt.

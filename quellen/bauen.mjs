@@ -210,8 +210,8 @@ function seoKopf(id, seite, html) {
     '@type': 'ProfessionalService', '@id': D + '/#firma', name: 'cloudvibe GmbH', legalName: 'cloudvibe GmbH', alternateName: 'cloudvibe',
     slogan: 'Your IT. Our business.', url: D + '/', email: 'kontakt@cloudvibe.de', telephone: tel(cfg.sales), vatID: 'DE358683658',
     address: { '@type': 'PostalAddress', streetAddress: 'Von-Monschaw-Str. 12a', postalCode: '47574', addressLocality: 'Goch', addressRegion: 'Nordrhein-Westfalen', addressCountry: 'DE' },
-    // Einsatzgebiet (Leon 27.11.2026: Kreis Kleve mit Blick auf den Niederrhein; Fernwartung deutschlandweit)
-    areaServed: [{ '@type': 'City', name: 'Goch' }, { '@type': 'City', name: 'Kleve' }, { '@type': 'AdministrativeArea', name: 'Kreis Kleve' }, { '@type': 'AdministrativeArea', name: 'Niederrhein' }, { '@type': 'Country', name: 'Deutschland' }],
+    // Einsatzgebiet (Leon 30.11.2026: nur Niederrhein, „Kreis Kleve“ raus; Kunden deutschlandweit)
+    areaServed: [{ '@type': 'City', name: 'Goch' }, { '@type': 'City', name: 'Kleve' }, { '@type': 'AdministrativeArea', name: 'Niederrhein' }, { '@type': 'Country', name: 'Deutschland' }],
     numberOfEmployees: { '@type': 'QuantitativeValue', value: 7 },
     openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '08:00', closes: '17:00' }],
     contactPoint: [
@@ -427,7 +427,7 @@ if (UEB) {
     const gruppe = (ids) => oeffentlich.filter(([id]) => ids.includes(id)).map(([, s]) => `- [${s.seoTitel ? s.seoTitel.replace(/ \| cloudvibe.*$/, '') : s.titel}](${D}${s.pfad}): ${s.beschreibung || ''}`).join('\n');
     fs.writeFileSync(path.join(LG, 'llms.txt'), `# cloudvibe GmbH
 
-> IT-Dienstleister aus Goch am Niederrhein mit einem siebenköpfigen Team. Betreut Arztpraxen, Zahnarztpraxen und MVZ, Apotheken, Pflegeeinrichtungen und SAPV-Teams, Kanzleien und Steuerberatung sowie mittelständische Unternehmen. Vor Ort in Goch, Kleve, im Kreis Kleve und am Niederrhein, per Fernwartung deutschlandweit.
+> IT-Dienstleister aus Goch am Niederrhein mit einem siebenköpfigen Team. Betreut Arztpraxen, Zahnarztpraxen und MVZ, Apotheken, Pflegeeinrichtungen und SAPV-Teams, Kanzleien und Steuerberatung sowie mittelständische Unternehmen. Vor Ort am ganzen Niederrhein, Kunden in ganz Deutschland.
 
 - Schwerpunkt Gesundheitswesen: Anbindung an die Telematikinfrastruktur (Konnektor oder TI-Gateway, Kartenterminals, KIM) als Partner von Telekonnekt.
 - Managed Services: Datensicherung, Infrastruktur, Hardware und Netzwerke, IT-Sicherheit, laufend betreut mit schriftlichem SLA.

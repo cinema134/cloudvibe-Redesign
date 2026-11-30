@@ -1,8 +1,10 @@
 <main>
-<!-- ================= Regionsseite Niederrhein und Kreis Kleve (Leon 30.11.2026) =================
-     Eine Regionsseite statt zwei: Kreis Kleve (eigene Seite bis v07) ist hier aufgegangen, /it-service-kreis-kleve leitet per 301 hierher.
+<!-- ================= Regionsseite Niederrhein (Leon 30.11.2026) =================
+     Nur Niederrhein: „Kreis Kleve“ komplett raus (Leon: entweder oder, beides klingt nach Kompromiss). Die frühere Seite Kreis Kleve (bis v07)
+     ist hier aufgegangen, /it-service-kreis-kleve leitet per 301 hierher. Deutschland muss hier nicht vorkommen (dafür ist die Startseite da).
      Startseite bleibt regionsneutral. Aufbau wie Startseite, Mehrwert in „Nah dran“, „Für Praxen“ und den Häufigen Fragen.
-     Keine Kundennamen (stehen unter Kundenstimmen), keine Kilometerangaben, Fernwartung nicht herausstellen (Standard). -->
+     Keine Kundennamen (stehen unter Kundenstimmen), keine Kilometerangaben, keine Karten, Fernwartung nicht herausstellen (Standard).
+     Am selben Tag vor Ort gilt für den ganzen Niederrhein (Leon), muss aber nicht prominent stehen: nur in den Häufigen Fragen. -->
 <!-- ================= Hero wie auf der Startseite (Aufbau aus seiten/startseite.html übernommen, 30.11.2026) ================= -->
 <section class="hero" id="top">
  <canvas id="cv" aria-hidden="true"></canvas>
@@ -19,7 +21,7 @@
    <div class="eb">IT-Systemhaus am Niederrhein</div>
    <!-- Hero-Satz F entschieden (Leon 30.11.2026). bisher: „IT, die man <b>nicht merkt</b>, bis man sie braucht.“ -->
    <h1 class="h1-lang">Gute IT am&nbsp;Niederrhein.<br> <b>Wir sorgen&nbsp;dafür.</b></h1>
-   <p class="lead uz">Von Goch aus betreuen wir Praxen, Kanzleien und Unternehmen am Niederrhein und im Kreis Kleve, und Kunden in ganz Deutschland. Muss es vor Ort sein, sind wir schnell bei dir.</p>
+   <p class="lead uz">Von Goch aus betreuen wir Praxen, Kanzleien und Unternehmen am ganzen Niederrhein. Muss es vor Ort sein, sind wir schnell bei dir.</p>
    <!-- Hero-Buttons (Leon 26.11.2026): Termin vereinbaren + E-Mail schreiben -->
    <div class="btns">
     <a class="btn termin" href="{{LINK:termin}}?art=erst">Termin vereinbaren</a>
@@ -55,13 +57,13 @@
     <h2>Ein Team, das <b>vorbeikommt</b>.</h2>
    </div>
    <div class="rechts">
-    <p class="leise">Wir sitzen in Goch, mitten im Kreis Kleve. Wenn etwas vor Ort erledigt werden muss, sind wir schnell da: im Kreis Kleve in der Regel noch am selben Tag, am übrigen Niederrhein, wann immer es nötig ist.</p>
+    <p class="leise">Unser Team sitzt in Goch. Wenn etwas vor Ort erledigt werden muss, sind wir schnell bei dir, am ganzen Niederrhein.</p>
    </div>
   </div>
   <div class="orte orte-3">
    <div class="ort"><span class="ort-n">Goch</span><span class="ort-a">Unser Team, persönlich erreichbar</span></div>
-   <div class="ort"><span class="ort-n">Am selben Tag</span><span class="ort-a">in der Regel vor Ort im Kreis Kleve</span></div>
-   <div class="ort"><span class="ort-n">Ganz Deutschland</span><span class="ort-a">betreuen wir genauso</span></div>
+   <div class="ort"><span class="ort-n">Schnell vor Ort</span><span class="ort-a">am ganzen Niederrhein</span></div>
+   <div class="ort"><span class="ort-n">Bei dir oder bei uns</span><span class="ort-a">Beratung vor Ort oder im Büro in Goch</span></div>
   </div>
  </div>
 </section>
@@ -109,7 +111,7 @@
 
 <!--@stimmen:start:aus-->
 
-<!-- ================= Häufige Fragen (Niederrhein und Kreis Kleve zusammengeführt) ================= -->
+<!-- ================= Häufige Fragen (nur Niederrhein; „Arbeitet ihr nur am Niederrhein?“ raus, Leon 30.11.2026) ================= -->
 <section class="ab alt rg-fragen" id="fragen">
  <div class="wrap rg-fragen-in">
   <div class="rg-fragen-kopf">
@@ -118,9 +120,8 @@
    <p class="leise">Kurz beantwortet. Alles Weitere klären wir im Gespräch.</p>
   </div>
   <div class="faq-liste">
-   <details name="faq"><summary>Wo seid ihr vor Ort im Einsatz?</summary><div class="faq-a"><p>Im ganzen Kreis Kleve, also in Goch, Kleve, Emmerich am Rhein, Geldern, Kevelaer, Kalkar, Rees, Straelen, Bedburg-Hau, Kranenburg, Weeze, Uedem, Issum, Kerken, Rheurdt und Wachtendonk. Dazu in den Kreisen Wesel, Viersen und Borken, im Rhein-Kreis Neuss sowie in Krefeld, Duisburg, Mönchengladbach und Düsseldorf.</p></div></details>
-   <details name="faq"><summary>Wie schnell seid ihr bei uns?</summary><div class="faq-a"><p>Im Kreis Kleve in der Regel noch am selben Tag. Vieles lösen wir schon vorher aus der Ferne, dann musst du gar nicht warten.</p></div></details>
-   <details name="faq"><summary>Arbeitet ihr nur am Niederrhein?</summary><div class="faq-a"><p>Nein. Wir betreuen Kunden in ganz Deutschland. Vor Ort sind wir vor allem am Niederrhein im Einsatz.</p></div></details>
+   <details name="faq"><summary>Wo seid ihr vor Ort im Einsatz?</summary><div class="faq-a"><p>Am ganzen Niederrhein, zum Beispiel in Goch, Kleve, Emmerich am Rhein, Geldern, Kevelaer, Kalkar, Rees, Straelen, Bedburg-Hau, Kranenburg, Weeze, Uedem, Issum, Kerken, Rheurdt und Wachtendonk, in den Kreisen Wesel, Viersen und Borken, im Rhein-Kreis Neuss sowie in Krefeld, Duisburg, Mönchengladbach und Düsseldorf.</p></div></details>
+   <details name="faq"><summary>Wie schnell seid ihr bei uns?</summary><div class="faq-a"><p>In der Regel noch am selben Tag. Vieles lösen wir schon vorher aus der Ferne, dann musst du gar nicht warten.</p></div></details>
    <details name="faq"><summary>Helft ihr Praxen bei der TI und der IT-Sicherheitsrichtlinie?</summary><div class="faq-a"><p>Ja. Mit unserem Partner Telekonnekt binden wir deine Praxis an die <span class="lx" data-lx="ti">TI</span> an und betreuen sie. Bei der <span class="lx" data-lx="itsr">IT-Sicherheitsrichtlinie</span> zeigen wir dir, was für deine Praxis gilt, und setzen es mit dir um.</p></div></details>
    <details name="faq"><summary>Kann ich bei euch in Goch vorbeikommen?</summary><div class="faq-a"><p>Gern. Unser Büro ist in der Von-Monschaw-Str. 12a in 47574 Goch. Vereinbare am besten vorher einen Termin.</p></div></details>
   </div>
