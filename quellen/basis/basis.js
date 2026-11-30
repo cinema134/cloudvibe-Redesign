@@ -1480,7 +1480,11 @@ const CV = (function () {
         a.style.removeProperty('--sz-dy');
         const z = a.querySelector('.sz-logo'); if (!z || !z.offsetHeight) return;
         if (scrollY > 0 && a.classList.contains('lgOut')) return; // freies Logo nur oben auf der Seite sichtbar
-        const oben = z.getBoundingClientRect().top;
+        // Leon 30.11.2026 (Logo unter der Leiste): während die Leiste einfährt (kopfRein, translateY), lag sie scheinbar über dem Rand
+        // und das Logo wurde um ~80 px nach unten geschoben. Deshalb die Verschiebung der Leiste herausrechnen (Lage wie nach der Animation).
+        const k = a.closest('.kopf');
+        const verschub = k ? k.getBoundingClientRect().top - k.offsetTop : 0;
+        const oben = z.getBoundingClientRect().top - verschub;
         if (oben < 2) a.style.setProperty('--sz-dy', Math.ceil(2 - oben) + 'px');
       });
     };
