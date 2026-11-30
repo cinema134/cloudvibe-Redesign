@@ -1512,6 +1512,16 @@ body.dark .tk-fm{color:#FF8D76}
 .tk-code-z input{flex:1;min-width:0;text-transform:uppercase;letter-spacing:.06em}
 .tk-code-z .btn{flex:none}
 .tk-code .tk-hilfe{margin-top:12px}
+/* Ohne Schrittleiste (Leon 30.11.2026: 01/02/03 entfernen, Inhalt der Karte größer) */
+.tk.tk-voll{grid-template-columns:minmax(0,1fr);padding:clamp(28px,4.5vw,64px)}
+.tk-voll .tk-form legend{font-size:clamp(24px,2.3vw,32px);margin-bottom:28px}
+.tk-voll .tk-art .tk-opt{padding:20px 22px}
+.tk-voll .tk-art .tk-opt b{font-size:clamp(17px,1.4vw,19px)}
+.tk-voll .tk-art .tk-opt small{font-size:14.5px}
+.tk-voll .feld>label,.tk-voll .tk-dl{font-size:14px}
+.tk-voll .tk-chip>span{padding:11px 18px;font-size:16px}
+.tk-voll .tk-dr .tk-opt{padding:11px 18px}
+.tk-voll .tk-dr .tk-opt b{font-size:16px}
 .tk-akt>.btn:only-child{margin-left:auto} /* Schritt 1 ohne „* Pflichtfeld“ (Leon: macht bei reiner Auswahl keinen Sinn) */
 .tk-merk{margin:22px 0 12px}
 .tk-kontakt+.tk-merk{margin-top:22px}
