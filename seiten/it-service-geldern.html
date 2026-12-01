@@ -1774,6 +1774,16 @@ body.dark .ob-zusage{background:var(--bg2)}
 .ob-quelle{font-size:12.5px;color:var(--muted);margin:0}
 .ob-text p{margin:0 0 16px;line-height:1.7;color:var(--muted)}
 .ob-text p:first-child{color:var(--text);font-size:clamp(17px,1.3vw,19px)}
+/* Fassung 3 (Leon 01.12.2026): Leistungen statt Ortsbeschreibung, je Zeile Link zur Leistungsseite */
+.ob-leist{list-style:none;margin:20px 0 30px;padding:0;border-top:1px solid var(--edge)}
+.ob-leist li{border-bottom:1px solid var(--edge)}
+.ob-leist a{display:grid;grid-template-columns:minmax(0,1fr) 24px;gap:4px 18px;align-items:center;padding:16px 4px;color:inherit;text-decoration:none}
+.ob-leist b{font:700 17px/1.3 Comfortaa,sans-serif;color:var(--text);transition:color .2s}
+.ob-leist span{grid-column:1;font-size:15px;line-height:1.5;color:var(--muted)}
+.ob-leist i{grid-column:2;grid-row:1/span 2;font-style:normal;color:var(--blau-t);transition:transform .2s}
+.ob-leist a:hover b{color:var(--blau-t)}
+.ob-leist a:hover i{transform:translateX(3px)}
+.ob-leist a:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:8px}
 .ob-haken{list-style:none;margin:22px 0 28px;padding:0;display:grid;gap:12px}
 .ob-haken li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;align-items:start;line-height:1.5}
 .ob-haken li:before{content:"";width:22px;height:22px;margin-top:1px;border-radius:50%;background:var(--gruen-f,#E8F5E7) no-repeat center/12px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231E8A1A' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")}
@@ -1913,18 +1923,18 @@ body.ortB .ob-gebiet{display:grid}
   <div class="ob-karte glas">
    <div class="ob-kopf">
     <div class="eb">IT-Service in Geldern</div>
-    <h2>Mittelzentrum im Südkreis. <b>Gut betreut.</b></h2>
+    <h2>Praxis, Pflege, Kanzlei: <b>IT aus einer Hand</b>.</h2>
     <!-- Zahlen (Einwohner, Beschäftigte) raus, Leon 01.12.2026: „interessiert ein lokales Unternehmen nicht“; nur die Zusage bleibt -->
     <div class="ob-zusage"><b>Am selben Tag</b><span>in der Regel vor Ort in Geldern</span></div>
    </div>
    <div class="ob-text">
-    <p>Geldern versorgt als Mittelzentrum ein großes Umland mit Schulen, Ärzten, Krankenhaus, Reha und Pflege, dazu Handel und Dienstleistung.</p>
-    <p>Für Praxen, Pflegeeinrichtungen, Kanzleien und Betriebe in Geldern, Veert, Kapellen, Walbeck und den übrigen Ortschaften übernehmen wir die IT: Arbeitsplätze, Server, Datensicherung und die Anbindung an die Telematikinfrastruktur.</p>
-    <ul class="ob-haken">
-     <li><span><b>Praxen und Pflege:</b> IT und TI aus einer Hand</span></li>
-     <li><span><b>Kanzleien:</b> sicher arbeiten, auch von zu Hause</span></li>
-     <li><span><b>Gewerbe:</b> Netzwerk und Server betreut</span></li>
-     <li><span><b>Erstgespräch</b> bei dir in Geldern oder bei uns im Büro</span></li>
+    <!-- Fassung 3 (Leon 01.12.2026): keine Ortsbeschreibung mehr, sondern was wir umsetzen. Vorher: Ortsbeschreibung + Häkchen. -->
+    <p>Wir betreuen Praxen, Pflegeeinrichtungen, Kanzleien und Betriebe. Von der TI-Anbindung bis zum Server, mit einem Ansprechpartner.</p>
+    <ul class="ob-leist">
+     <li><a href="gesundheitswesen-arztpraxen.html"><b>Praxis-IT und TI</b><span>Arbeitsplätze, Praxisserver und Anbindung an die TI.</span><i aria-hidden="true"><svg class="pf" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></li>
+     <li><a href="gesundheitswesen-pflegeeinrichtungen.html"><b>Pflege und SAPV</b><span>Tablets, WLAN und sicherer Zugriff, im Haus und unterwegs.</span><i aria-hidden="true"><svg class="pf" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></li>
+     <li><a href="kanzleien.html"><b>Kanzlei-IT</b><span>Sicher arbeiten, auch von zu Hause.</span><i aria-hidden="true"><svg class="pf" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></li>
+     <li><a href="managed-services.html"><b>Managed Services</b><span>Server, Netzwerk und Datensicherung, laufend im Blick.</span><i aria-hidden="true"><svg class="pf" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></li>
     </ul>
     <div class="btns"><a class="btn" href="termin.html?art=erst">Termin in Geldern vereinbaren</a><a class="link" href="it-service-niederrhein.html">Alle Orte am Niederrhein<svg class="pf" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
    </div>
