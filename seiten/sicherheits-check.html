@@ -1460,6 +1460,7 @@ body.dark .stw-fm{color:#FF8A80}
      <li>Kurzes Vorgespräch zu deinem Betrieb und deiner Technik</li>
      <li>Der Check vor Ort am Niederrhein oder per <span class="lx" data-lx="fernwartung">Fernwartung</span></li>
      <li>Wir gehen die Übersicht mit dir durch</li>
+     <li>Für Praxen: wo du bei der <span class="lx" data-lx="itsr">IT-Sicherheitsrichtlinie</span> stehst</li><!-- Leon 01.12.2026: Richtlinie nur als Check, keine Umsetzung zusagen -->
     </ul>
     <a class="btn pc-termin" href="termin.html?art=erst" data-gesund="termin.html?art=check">Termin vereinbaren</a>
    </div>
@@ -1606,7 +1607,7 @@ const LEX = {
   selectline: { t: 'SelectLine', b: 'Software', d: 'Kaufmännische Software für den Mittelstand, mit Modulen für Warenwirtschaft, Rechnungswesen und Produktion.' },
   // SEO/GEO (27.11.2026): Begriffe, nach denen unsere Zielgruppen suchen. Reine Begriffserklärungen, keine Leistungszusage, keine Fristen.
   eau: { t: 'eAU', b: 'Gesundheitswesen', d: 'Elektronische Arbeitsunfähigkeitsbescheinigung: Die Praxis übermittelt die Krankschreibung über die Telematikinfrastruktur direkt an die Krankenkasse.' },
-  itsr: { t: 'IT-Sicherheitsrichtlinie (Praxen)', b: 'Gesundheitswesen', d: 'Verbindliche Vorgaben der Kassenärztlichen und der Kassenzahnärztlichen Bundesvereinigung (KBV, KZBV) zur IT-Sicherheit in Arzt- und Zahnarztpraxen, gestaffelt nach Größe der Praxis.' },
+  itsr: { t: 'IT-Sicherheitsrichtlinie (Praxen)', b: 'Gesundheitswesen', d: 'Verbindliche Vorgaben der Kassenärztlichen und der Kassenzahnärztlichen Bundesvereinigung (KBV, KZBV) zur IT-Sicherheit in Arzt- und Zahnarztpraxen nach § 390 SGB V, gestaffelt nach Größe der Praxis.' },
   erv: { t: 'Elektronischer Rechtsverkehr', b: 'Recht', d: 'Die elektronische Kommunikation mit Gerichten und Behörden. Dafür gibt es eigene sichere Postfächer, zum Beispiel beA, beN, beSt, beBPo und eBO.' },
   bea: { t: 'beA', b: 'Recht', d: 'Besonderes elektronisches Anwaltspostfach: das Postfach der Rechtsanwältinnen und Rechtsanwälte für den elektronischen Rechtsverkehr mit Gerichten und Behörden.' },
   ben: { t: 'beN', b: 'Recht', d: 'Besonderes elektronisches Notarpostfach: das Postfach der Notarinnen und Notare für den elektronischen Rechtsverkehr.' },
@@ -1615,6 +1616,7 @@ const LEX = {
   ebo: { t: 'eBO', b: 'Recht', d: 'Elektronisches Bürger- und Organisationenpostfach: damit können Unternehmen, Verbände und Privatpersonen elektronisch mit Gerichten kommunizieren.' },
   // Quellen: KBV-PraxisInfo „Gesetzliche Vorgaben für Cybersicherheit“, BSI #nis2know; in Deutschland seit 6.12.2025 (NIS-2-Umsetzungsgesetz)
   nis2: { t: 'NIS2', b: 'Recht', d: 'EU-Richtlinie für mehr Cybersicherheit, in Deutschland seit Dezember 2025 in Kraft. Betroffen sind Betriebe bestimmter Branchen, darunter das Gesundheitswesen, ab 50 Beschäftigten oder ab 10 Millionen Euro Jahresumsatz und Bilanzsumme. Sie müssen sich beim BSI registrieren, Risiken systematisch angehen und Sicherheitsvorfälle melden.' },
+  avv: { t: 'Auftragsverarbeitungsvertrag (AVV)', b: 'Recht', d: 'Vertrag nach Art. 28 DSGVO, den ein Betrieb mit jedem Dienstleister schließt, der in seinem Auftrag personenbezogene Daten verarbeitet, zum Beispiel mit seinem IT-Dienstleister. Er regelt, wofür die Daten genutzt werden dürfen und wie sie geschützt sind.' },
   dsgvo: { t: 'DSGVO', b: 'Recht', d: 'Datenschutz-Grundverordnung: das EU-Gesetz zum Schutz personenbezogener Daten. Es gilt für jeden Betrieb, der Daten von Kundinnen, Patienten oder Mitarbeitenden verarbeitet.' },
   gobd: { t: 'GoBD', b: 'Recht', d: 'Vorgaben der Finanzverwaltung, wie Bücher, Aufzeichnungen und Belege elektronisch geführt und aufbewahrt werden, damit sie steuerlich anerkannt sind.' },
   m365: { t: 'Microsoft 365', b: 'Software', d: 'Das Paket von Microsoft aus Office-Programmen, E-Mail, Teams und Cloud-Speicher. Wir richten es ein und betreuen es.' },
@@ -3271,7 +3273,7 @@ const CV = (function () {
     // NIS2 (Leon 30.11.2026: „super wichtiges Thema, auch mit Blick auf den Selbsttest“). Schwellen laut KBV-PraxisInfo und BSI #nis2know; Ja = Betroffenheit geklärt.
     // Praxis: Hinweis auf die IT-Sicherheitsrichtlinie, die für alle Praxen gilt. Kanzleien sind als Branche nicht erfasst, daher ohne Frage.
     { id: 'nis2', f: 'Wisst ihr, ob eure Praxis unter <b>NIS2</b> fällt?', s: 'Seit Dezember 2025 gelten neue Pflichten zur IT-Sicherheit, für Praxen und MVZ ab 50 Beschäftigten oder ab 10 Millionen Euro Jahresumsatz und Bilanzsumme.', when: (a, b) => b === 'praxis',
-      t: 'NIS2-Betroffenheit klären', e: 'Wer unter NIS2 fällt, muss sich beim BSI registrieren, Risiken systematisch angehen und Sicherheitsvorfälle melden. Kleinere Praxen sind meist nicht direkt betroffen, für alle Praxen gilt aber die IT-Sicherheitsrichtlinie. Wir klären mit dir, was für deine Praxis gilt.' },
+      t: 'NIS2-Betroffenheit klären', e: 'Wer unter NIS2 fällt, muss sich beim BSI registrieren, Risiken systematisch angehen und Sicherheitsvorfälle melden. Kleinere Praxen sind meist nicht direkt betroffen, für alle Praxen gilt aber die IT-Sicherheitsrichtlinie. Im Sicherheits-Check zeigen wir dir, was davon für deine Praxis gilt und wo sie steht.' },
     { id: 'nis2b', f: 'Wisst ihr, ob euer Betrieb unter <b>NIS2</b> fällt?', s: 'Seit Dezember 2025 gelten neue Pflichten zur IT-Sicherheit für Betriebe bestimmter Branchen, darunter das Gesundheitswesen, ab 50 Beschäftigten oder ab 10 Millionen Euro Jahresumsatz und Bilanzsumme.', when: (a, b) => b === 'apotheke' || b === 'pflege' || b === 'unternehmen' || b === 'sonst',
       t: 'NIS2-Betroffenheit klären', e: 'Wer unter NIS2 fällt, muss sich beim BSI registrieren, Risiken systematisch angehen und Sicherheitsvorfälle melden. Ob das für dich gilt, hängt von Branche und Größe ab. Wir klären das gemeinsam mit dir.' },
     { id: 'notfall', f: 'Gibt es einen <b>schriftlichen Plan</b> für den Fall, dass die IT ausfällt?', s: 'Wer tut was, wen ruft man an, wie läuft der Betrieb weiter.',

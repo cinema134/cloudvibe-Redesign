@@ -235,7 +235,8 @@ function seoKopf(id, seite, html) {
   if (seite.leistung) graph.push({ '@type': 'Service', name: seite.leistung, serviceType: seite.leistung, description: seite.beschreibung, provider: { '@id': D + '/#firma' }, areaServed: firma.areaServed, url });
   // FAQ automatisch aus der Seite: <details><summary> (FAQ-Baustein) und .fr h3+p (Kanzleien)
   const faq = [];
-  for (const m of html.matchAll(/<details[^>]*><summary>([\s\S]*?)<\/summary><div class="faq-a">([\s\S]*?)<\/div><\/details>/g)) faq.push([m[1], m[2]]);
+  // nur <details name="faq"> (sonst greift die Regel auch „Leistungen im Detail“ ab), Kommentare vor </details> erlaubt (Chat 19)
+  for (const m of html.matchAll(/<details[^>]*name="faq"[^>]*><summary>((?:(?!<\/summary>)[\s\S])*?)<\/summary>\s*<div class="faq-a">([\s\S]*?)<\/div>\s*(?:<!--[\s\S]*?-->\s*)*<\/details>/g)) faq.push([m[1], m[2]]);
   for (const m of html.matchAll(/<div class="fr">\s*<h3>([\s\S]*?)<\/h3>\s*<p>([\s\S]*?)<\/p>/g)) faq.push([m[1], m[2]]);
   if (faq.length) graph.push({ '@type': 'FAQPage', '@id': url + '#faq', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: textAus(q), acceptedAnswer: { '@type': 'Answer', text: textAus(a) } })) });
   const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
