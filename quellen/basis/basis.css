@@ -1224,8 +1224,15 @@ body.dark.tkLogo .tk-l .logo-maske{background:#fff}
 .fuss .sozial-r .sz-fk svg{width:20px;height:auto}
 .fuss .sozial-r .sz-fn svg{width:60px;height:37px}
 /* Osternest (Leon 27.11.2026, Umschalter C/D): unten Platz für Schatten, daher tiefer gesetzt und etwas höher */
-.saison-ostern .sz-liegt{bottom:calc(100% - 11px)}
-.saison-ostern .sz-liegt svg{height:64px}
+.saison-ostern.oDeko-nest .sz-liegt{bottom:calc(100% - 11px)}
+.saison-ostern.oDeko-nest .sz-liegt svg{height:64px}
+/* Osterdeko A (Konzept 38): Weidenkätzchen-Zweig liegt wie der Tannenzweig auf der Kante (gleiche Größe 58 px), Eier stehen auf der Kante */
+.saison-ostern.oDeko-a .sz-liegt{bottom:calc(100% - 13px)}
+body.dark .sz-ast{stroke:#A3846A} /* Zweig im Dunkeln sonst kaum sichtbar */
+.stg-z.sz-stg{flex-wrap:wrap;row-gap:6px} /* Panel-Zeilen Saison/Osterdeko: Knöpfe rutschen bei Platzmangel unter die Beschriftung (vorher lief „Weihnachten“ aus dem Panel) */
+/* Osterdeko B: hängende Eier im Kontaktblock etwas weg von der Rundung */
+.saison-ostern.oDeko-b .kontakt-in>.sz-oben{right:var(--sz-r,72px)}
+.saison-ostern.oDeko-b .hk-karte>.sz-oben{right:var(--sz-r,44px)}
 .saison-karneval .sz-liegt{bottom:calc(100% - 6px)}
 .saison-karneval .sz-liegt svg{height:50px}
 .sz-ns{opacity:.16}

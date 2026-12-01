@@ -268,6 +268,9 @@
     ticketkarte: { A: ['ticket', '?tkdeko=welle'], B: ['ticket', ''], C: ['ticket', '?tkdeko=beides'] },
     // Konzept 36 Termin Schritt für Schritt (Leon 01.12.2026)
     terminfuehrung: { A: ['termin', '?tmf=gefuehrt&tmftag=kalender&tmfweg=angaben'], B: ['termin', ''], C: ['termin', '?tmf=gefuehrt&tmfweg=eigen'], D: ['termin', '?tmf=gefuehrt&tmfweg=zeit'] },
+    // Konzept 37 Websites für Kunden, neuer Baustein „Website-Vorschau“ (Leon 01.12.2026)
+    webvorschau: { A: ['websites', '?webform=a#vorschau'], B: ['websites', '?webform=b#vorschau'], C: ['websites', '?webform=c#vorschau'] },
+    osterdeko: { A: ['ueber', '?saison=ostern&osterdeko=a'], B: ['ueber', '?saison=ostern&osterdeko=b'], C: ['ueber', '?saison=ostern&osterdeko=nest'] },
   };
   // Konzepte ohne Varianten-Umschalter: Varianten von Hand, sonst nur „So umsetzen“
   const OPT = { kontaktformular: ['A', 'B'], cookies: ['A', 'B', 'C'], kopfleiste: ['A', 'B', 'C'] };

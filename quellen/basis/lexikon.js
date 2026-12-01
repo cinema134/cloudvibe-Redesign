@@ -26,6 +26,7 @@ const LEX = {
   selectline: { t: 'SelectLine', b: 'Software', d: 'Kaufmännische Software für den Mittelstand, mit Modulen für Warenwirtschaft, Rechnungswesen und Produktion.' },
   // SEO/GEO (27.11.2026): Begriffe, nach denen unsere Zielgruppen suchen. Reine Begriffserklärungen, keine Leistungszusage, keine Fristen.
   eau: { t: 'eAU', b: 'Gesundheitswesen', d: 'Elektronische Arbeitsunfähigkeitsbescheinigung: Die Praxis übermittelt die Krankschreibung über die Telematikinfrastruktur direkt an die Krankenkasse.' },
+  pvs: { t: 'Praxisverwaltungssystem (PVS)', b: 'Gesundheitswesen', d: 'Die Software, mit der eine Arzt- oder Zahnarztpraxis Patientendaten, Termine, Abrechnung und Dokumentation verwaltet.' },
   itsr: { t: 'IT-Sicherheitsrichtlinie (Praxen)', b: 'Gesundheitswesen', d: 'Verbindliche Vorgaben der Kassenärztlichen und der Kassenzahnärztlichen Bundesvereinigung (KBV, KZBV) zur IT-Sicherheit in Arzt- und Zahnarztpraxen nach § 390 SGB V, gestaffelt nach Größe der Praxis.' },
   erv: { t: 'Elektronischer Rechtsverkehr', b: 'Recht', d: 'Die elektronische Kommunikation mit Gerichten und Behörden. Dafür gibt es eigene sichere Postfächer, zum Beispiel beA, beN, beSt, beBPo und eBO.' },
   bea: { t: 'beA', b: 'Recht', d: 'Besonderes elektronisches Anwaltspostfach: das Postfach der Rechtsanwältinnen und Rechtsanwälte für den elektronischen Rechtsverkehr mit Gerichten und Behörden.' },

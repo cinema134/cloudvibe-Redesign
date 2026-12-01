@@ -1,0 +1,173 @@
+
+/* ================= Websites für Kunden (Vorlage KI / Arztpraxen) ================= */
+/* „Für wen“: Kacheln sind Links */
+#fuer-wen .lp{color:inherit;transition:background .2s}
+#fuer-wen .lp:hover{background:color-mix(in srgb,var(--blue) 4%,transparent)}
+#fuer-wen .lp:hover h3{color:var(--blau-t)}
+
+/* ================= Konzept 37: neuer Baustein „Website-Vorschau“ (?webform=a|b|c) ================= */
+.wsb-v{display:none}
+.wsb [hidden]{display:none!important}
+body.wbA .wsb-v[data-wb="a"],body.wbB .wsb-v[data-wb="b"],body.wbC .wsb-v[data-wb="c"]{display:block}
+.wsb .kopfzeile{margin-bottom:clamp(32px,3.6vw,52px)}
+
+/* Fensterleiste wie auf der Konzepte-Seite, ohne Domain */
+.wsb-fl{display:flex;align-items:center;gap:7px;height:40px;padding:0 16px;border-bottom:1px solid var(--edge);background:color-mix(in srgb,var(--bg) 55%,transparent)}
+.wsb-fl i{width:9px;height:9px;border-radius:50%;background:color-mix(in srgb,var(--text) 16%,transparent)}
+.wsb-fl span{display:inline-flex;align-items:center;gap:6px;margin-left:12px;padding:4px 14px;border-radius:100px;background:color-mix(in srgb,var(--text) 5%,transparent);font-size:12.5px;color:var(--muted)}
+.wsb-fl svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2}
+
+/* gemeinsame Mini-Website (neu) */
+.wn-kopf{display:flex;align-items:center;gap:18px;padding:16px 26px;border-bottom:1px solid var(--edge)}
+.wn-kopf>b{font:700 15px Comfortaa,sans-serif;color:var(--text)}
+.wn-nav{display:flex;gap:16px;margin-left:auto;font-size:13px;color:var(--muted)}
+.wn-btn{display:inline-flex;align-items:center;padding:7px 14px;border-radius:100px;background:var(--blue);color:#fff;font:700 12.5px 'Mozilla Text',sans-serif;white-space:nowrap}
+.wn-btn.gross{padding:11px 20px;font-size:14px}
+.wn-btn.zw{background:transparent;color:var(--text);box-shadow:inset 0 0 0 1px var(--edge)}
+.wn-h1{font:300 clamp(22px,2.3vw,32px)/1.12 Comfortaa,sans-serif;letter-spacing:-.02em;color:var(--text)}
+.wn-h1 b{font-weight:700;color:var(--blau-t)}
+
+/* ---------- A: Vorher/Nachher ---------- */
+.wsb-vn{overflow:hidden;padding:0}
+.wsb-vn-buehne{position:relative;height:clamp(380px,34vw,460px);overflow:hidden}
+.wsb-alt,.wsb-neu{position:absolute;inset:0}
+.wsb-alt{background:#EDEBE4;color:#333;font:13px/1.4 Georgia,'Times New Roman',serif}
+.wa-kopf{padding:14px 20px;background:#6B7F99;color:#fff;font-size:18px}
+.wa-leiste{display:flex;flex-wrap:wrap;gap:2px;background:#C9CFD8;padding:4px}
+.wa-leiste span{padding:4px 10px;background:#DDE2E8;font:12px Verdana,sans-serif;color:#1F3A93;text-decoration:underline}
+.wa-rumpf{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;padding:18px 20px}
+.wa-links{display:grid;gap:8px;align-content:start}
+.wa-links i{height:12px;background:#C9CFD8}
+.wa-text{display:grid;gap:8px;align-content:start;max-width:520px}
+.wa-text i{height:8px;background:#CFCBC0}
+.wa-text i.k{width:70%}
+.wa-text p{font-size:12.5px}
+.wa-text table{border-collapse:collapse;font:11px Verdana,sans-serif;width:180px}
+.wa-text td{border:1px solid #AAA;padding:3px 6px;background:#F7F5EF}
+.wsb-neu{background:var(--bg);clip-path:inset(0 0 0 var(--pos));display:flex;flex-direction:column}
+.wn-hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center;padding:clamp(26px,3vw,40px) 26px 24px;background:var(--bg2)}
+.wn-buch{display:grid;gap:10px;justify-items:start;padding:18px 20px;border-radius:18px;border:1px solid var(--edge);background:var(--bg);box-shadow:var(--sh2)}
+.wn-buch>b{font-size:14px}
+.wn-slot{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.wn-slot em{font-style:normal;font-size:12.5px;color:var(--muted);width:72px}
+.wn-slot i{font-style:normal;font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:9px;border:1px solid var(--edge);color:var(--blau-t)}
+.wn-hero p{margin:12px 0 18px;font-size:14px;color:var(--muted);max-width:420px}
+.wn-btns{display:flex;flex-wrap:wrap;gap:10px}
+.wn-karten{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:18px 26px 26px}
+.wn-karten div{display:grid;gap:8px;padding:16px;border-radius:16px;border:1px solid var(--edge);background:var(--bg)}
+.wn-karten b{font-size:13.5px}
+.wn-karten i,.wb-k i.z{height:7px;border-radius:4px;background:color-mix(in srgb,var(--text) 10%,transparent)}
+.wn-karten i.k,.wb-k i.z.k{width:60%}
+.wsb-griff{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;background:var(--blue);pointer-events:none;z-index:2}
+.wsb-griff svg{position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;padding:11px;border-radius:50%;background:var(--blue);fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;box-shadow:0 8px 20px -8px rgba(20,40,90,.6)}
+.wsb-mk{position:absolute;bottom:14px;z-index:2;padding:5px 12px;border-radius:100px;font:700 12.5px 'Mozilla Text',sans-serif;pointer-events:none}
+.wsb-mk-l{left:14px;background:rgba(0,0,0,.55);color:#fff}
+.wsb-mk-r{right:14px;background:var(--blue);color:#fff}
+.wsb-regler{position:absolute;inset:0;z-index:3;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;-webkit-appearance:none;appearance:none}
+.wsb-regler:focus-visible{opacity:.001}
+.wsb-vn-buehne:has(.wsb-regler:focus-visible) .wsb-griff svg{outline:3px solid color-mix(in srgb,var(--blue) 40%,transparent);outline-offset:3px}
+.wsb-punkte{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px clamp(24px,3vw,44px);margin:26px 0 0;padding:0}
+.wsb-punkte li{font-size:15px;color:var(--muted);padding-top:16px;border-top:1px solid var(--edge)}
+.wsb-punkte b{color:var(--text)}
+
+/* ---------- B: Weg eines Online-Termins ---------- */
+.wsb-weg{display:grid;grid-template-columns:minmax(0,1fr) clamp(90px,9vw,140px) minmax(0,1fr);align-items:center}
+.ww-site,.ww-kal{overflow:hidden;padding:0}
+.ww-in{padding:22px 26px 26px}
+.ww-t{font:700 18px Comfortaa,sans-serif;margin-bottom:16px}
+.ww-l{font-size:13px;font-weight:700;color:var(--muted);margin:14px 0 8px}
+.ww-arten,.ww-zeiten{display:flex;flex-wrap:wrap;gap:8px}
+.ww-zeiten{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.ww-arten button,.ww-zeiten button{font:700 14px 'Mozilla Text',sans-serif;padding:10px 14px;border-radius:12px;border:1px solid var(--edge);background:var(--bg);color:var(--text);cursor:pointer;transition:border-color .2s,background .2s,color .2s}
+.ww-arten button{border-radius:100px;padding:8px 14px;font-size:13.5px}
+.ww-arten button.on{border-color:var(--blue);color:var(--blau-t);background:color-mix(in srgb,var(--blue) 8%,var(--bg))}
+.ww-zeiten button:hover{border-color:var(--blue);color:var(--blau-t)}
+.ww-zeiten button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.ww-zeiten button:disabled{cursor:default}
+.ww-ok{display:flex;align-items:center;gap:10px;margin-top:16px;padding:12px 14px;border-radius:14px;background:var(--gbg);color:var(--gt);font-size:14px;font-weight:700}
+.ww-ok svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.ww-bahn{position:relative;height:100%;min-height:120px;display:grid;place-items:center}
+.ww-linie{position:absolute;left:8px;right:8px;top:50%;border-top:2px dashed var(--edge)}
+.ww-punkt{position:absolute;top:50%;left:8px;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:var(--blue);opacity:0;box-shadow:0 0 0 6px color-mix(in srgb,var(--blue) 18%,transparent)}
+.wsb-weg.laeuft .ww-punkt{animation:wwLauf 1.1s ease-in-out forwards}
+@keyframes wwLauf{0%{left:8px;opacity:1}90%{opacity:1}100%{left:calc(100% - 22px);opacity:0}}
+.ww-schild{position:relative;z-index:1;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:100px;border:1px solid var(--edge);background:var(--bg);font:700 12.5px 'Mozilla Text',sans-serif;color:var(--muted);margin-top:56px}
+.ww-schild svg{width:14px;height:14px;fill:none;stroke:var(--blau-t);stroke-width:2;stroke-linejoin:round}
+.ww-kk{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:14px 22px;border-bottom:1px solid var(--edge);background:color-mix(in srgb,var(--bg) 55%,transparent)}
+.ww-kk b{font:700 15px Comfortaa,sans-serif}
+.ww-kk span{font-size:13px;color:var(--muted)}
+.ww-tag{list-style:none;margin:0;padding:10px 22px 14px}
+.ww-tag li{display:grid;grid-template-columns:54px minmax(0,1fr);align-items:center;gap:12px;padding:5px 0;border-bottom:1px solid var(--edge)}
+.ww-tag li:last-child{border-bottom:0}
+.ww-tag time{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.ww-tag span{display:block;padding:6px 12px;border-radius:10px;font-size:13px}
+.ww-tag .bel{background:color-mix(in srgb,var(--text) 6%,transparent);color:var(--muted)}
+.ww-tag .frei{color:color-mix(in srgb,var(--muted) 70%,transparent);border:1px dashed var(--edge)}
+.ww-tag .neu{background:color-mix(in srgb,var(--blue) 12%,var(--bg));color:var(--blau-t);font-weight:700;border:1px solid color-mix(in srgb,var(--blue) 45%,transparent);animation:wwRein .5s ease-out}
+@keyframes wwRein{from{transform:translateX(-10px);opacity:0}to{transform:none;opacity:1}}
+.ww-neu{margin:0 22px 18px;background:none;border:0;padding:0;cursor:pointer;font:700 14px 'Mozilla Text',sans-serif}
+.ww-legende{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px clamp(24px,3vw,44px);margin-top:28px}
+.ww-legende p{font-size:15px;color:var(--muted);padding-top:16px;border-top:1px solid var(--edge)}
+.ww-legende b{display:block;color:var(--text);margin-bottom:4px}
+
+/* ---------- C: Bausteine zuschalten ---------- */
+.wsb-bau{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:clamp(22px,3vw,40px);align-items:start}
+.wb-schalter{padding:8px 24px}
+.wb-z{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--edge);cursor:pointer}
+.wb-z:last-child{border-bottom:0}
+.wb-z span{display:grid;gap:2px}
+.wb-z b{font-size:15.5px}
+.wb-z small{font-size:13.5px;color:var(--muted)}
+.wb-z input{-webkit-appearance:none;appearance:none;flex:none;position:relative;width:46px;height:26px;border-radius:100px;background:color-mix(in srgb,var(--text) 16%,transparent);cursor:pointer;transition:background .2s;margin:0}
+.wb-z input::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+.wb-z input:checked{background:var(--blue)}
+.wb-z input:checked::after{transform:translateX(20px)}
+.wb-z input:disabled{opacity:.4;cursor:default}
+.wb-z input:focus-visible{outline:3px solid color-mix(in srgb,var(--blue) 40%,transparent);outline-offset:2px}
+.wb-site{overflow:hidden;padding:0}
+.wb-in{--wbs:1}
+.wb-hero{padding:26px 26px 6px}
+.wb-hero p{margin-top:10px;font-size:calc(14px * var(--wbs));color:var(--muted)}
+.wb-raster{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:18px 26px 26px}
+.wb-k{display:grid;gap:8px;align-content:start;padding:16px;border-radius:16px;border:1px solid var(--edge);background:var(--bg);animation:wwRein .35s ease-out}
+.wb-k b{font-size:calc(13.5px * var(--wbs))}
+.wb-k i.f{height:24px;border-radius:8px;border:1px solid var(--edge)}
+.wb-k .wn-btn{justify-self:start}
+.wb-slots{display:flex;gap:6px;flex-wrap:wrap}
+.wb-slots i{font-style:normal;font-size:calc(12.5px * var(--wbs));font-weight:700;padding:5px 10px;border-radius:9px;border:1px solid var(--edge);color:var(--blau-t)}
+.wb-pvs{display:none;align-items:center;gap:6px;font-style:normal;font-size:calc(12.5px * var(--wbs));font-weight:700;color:var(--gt)}
+.wb-pvs svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.wb-site:not(.mit-termin) .wb-termin,.wb-site:not(.mit-form) .wb-form{display:none}
+.wb-site.mit-pvs .wb-pvs{display:inline-flex}
+.wb-site.mit-gross .wb-in{--wbs:1.2}
+.wb-site.mit-gross .wn-h1{font-size:clamp(26px,2.7vw,38px)}
+.wb-site.mit-gross .wn-nav{font-size:15px}
+
+/* ---------- schmal ---------- */
+@media(max-width:1000px){
+ .wsb-weg{grid-template-columns:1fr;gap:0}
+ .ww-bahn{min-height:96px}
+ .ww-linie{left:50%;right:auto;top:8px;bottom:8px;border-top:0;border-left:2px dashed var(--edge)}
+ .ww-punkt{left:50%;top:8px;margin:0 0 0 -7px}
+ @keyframes wwLauf{0%{top:8px;opacity:1}90%{opacity:1}100%{top:calc(100% - 22px);opacity:0}}
+ .ww-schild{margin-top:0}
+ .wsb-bau{grid-template-columns:1fr}
+}
+@media(max-width:700px){
+ .wsb-punkte,.ww-legende{grid-template-columns:1fr}
+ .wsb-vn-buehne{height:440px}
+ .wa-rumpf{grid-template-columns:1fr}
+ .wa-links{display:none}
+ .wn-nav{display:none}
+ .wn-hero{grid-template-columns:1fr;gap:16px}
+ .wn-hero p{margin:8px 0 12px}
+ .wn-buch{padding:12px 14px}
+ .wn-slot em{width:auto}
+ .wn-karten{grid-template-columns:1fr;gap:8px;padding:14px 18px 18px}
+ .wn-karten div{padding:10px 14px}
+ .wn-karten i{display:none}
+ .wn-hero,.wn-kopf{padding-left:18px;padding-right:18px}
+ .ww-in{padding:18px}
+ .wb-raster{grid-template-columns:1fr;padding:14px 18px 18px}
+ .wb-hero{padding:20px 18px 4px}
+}

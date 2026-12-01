@@ -30,12 +30,14 @@ function ohr(bx, by, tx, ty, w) {
   // Leon 26.11.2026: braun mit pinker Innenseite statt weiß
   return `<path d="${aussen}" fill="#A9774F" stroke="#7E5434" stroke-width="5" stroke-linejoin="round"/><path d="${innen}" fill="#F2AFC2"/>`;
 }
+const OHR_B = 84; // Ohrbreite; vorher 64 (Leon 01.12.2026: etwas breiter)
 function svgOhren(P) {
   const y = (v) => v + P;
   const [b1x, b1y] = pt(118, 104), [b2x, b2y] = pt(118, 76);
   // nur außerhalb der Wolke sichtbar (Leon: „scheinen noch leicht durch“): Maske schneidet alles innerhalb des Bogens weg
   return `<defs><mask id="aussen" maskUnits="userSpaceOnUse" x="-100" y="-500" width="1700" height="1600"><rect x="-100" y="-500" width="1700" height="1600" fill="#fff"/><circle cx="${C.x}" cy="${y(C.y)}" r="130" fill="#000"/></mask></defs>
-  <g mask="url(#aussen)">${ohr(b1x, y(b1y), b1x - 95, y(b1y - 210), 64) + ohr(b2x, y(b2y), b2x - 20, y(b2y - 225), 64)}</g>`;
+  <!-- Leon 01.12.2026: „Die Ohren beim Logo würde ich etwas breiter machen“: Breite 84 statt 64 (alte Fassung: ohr(…, 64) bei beiden Ohren, Datei logo_ostern_schmal*.png) -->
+  <g mask="url(#aussen)">${ohr(b1x, y(b1y), b1x - 95, y(b1y - 210), OHR_B) + ohr(b2x, y(b2y), b2x - 20, y(b2y - 225), OHR_B)}</g>`;
 }
 // Gesicht im freien Feld des großen Bogens (über der ersten Ziffernreihe): Nase mittig, Augen links/rechts davon
 function svgNase(P) {

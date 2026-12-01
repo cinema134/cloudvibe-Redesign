@@ -47,6 +47,8 @@
     <li><a href="#ortblock"><span>34</span>Ortsblock für Ortsseiten</a></li>
     <li><a href="#ticketkarte"><span>35</span>Ticket-Karte lebendiger</a></li>
     <li><a href="#terminfuehrung"><span>36</span>Termin Schritt für Schritt</a></li>
+    <li><a href="#webvorschau"><span>37</span>Websites für Kunden</a></li>
+    <li><a href="#osterdeko"><span>38</span>Osterdeko</a></li>
    </ol>
   </nav>
  </div>
@@ -2055,8 +2057,100 @@
  </div>
 </section>
 
+<!-- ================= 37 Websites für Kunden (Leon 01.12.2026: „Unter Leistungen benötigen wir noch einen Punkt, dass wir für Kunden Websites anbieten …
+     Terminplanungsmodul und PVS-Integration … etwas Neues als die Standard-Module“). Neue Seite seiten/websites.*, Pfad /websites.
+     Umschalter auf der Seite: Panel „Website-Vorschau (Konzept)“ bzw. ?webform=a|b|c, Standard b. Bilder: ?webdemo=gebucht (B) bzw. ?webdemo=alle (C). ================= -->
+<section class="ab alt ko" id="webvorschau">
+ <div class="wrap">
+  <div class="ko-kopf">
+   <div><div class="eb">Konzept 37 · Leistungen</div><h2>Websites <b>für Kunden</b>.</h2></div>
+   <div class="ko-worum">
+    <h3>Worum es geht</h3>
+    <p>Neue Leistungsseite „Websites“ unter Leistungen: neue Website entwickeln, bestehende modernisieren, Online-Terminbuchung einbinden und an das Praxisverwaltungssystem anbinden. Der Aufbau folgt den anderen Leistungsseiten (Ausgangslage, Leistungen im Detail, Für wen, So starten wir, Häufige Fragen, Kontakt). Neu ist ein eigener Baustein, der die Leistung zeigt statt sie nur zu beschreiben. Dafür gibt es drei Varianten, auf der Seite im Panel umschaltbar.</p>
+   </div>
+  </div>
+
+  <div class="ko-wahl" role="group" aria-label="Variante Website-Vorschau" data-wahl="webform">
+   <button type="button" data-v="A" class="on">A Vorher/Nachher</button>
+   <button type="button" data-v="B">B Terminweg</button>
+   <button type="button" data-v="C">C Bausteine zuschalten</button>
+  </div>
+
+  <div class="ko-var" data-teil="webform" data-v="A">
+   <div class="ko-fenster"><div class="ko-fl" aria-hidden="true"><i></i><i></i><i></i><span>cloudvibe.de/websites</span></div>
+    <img class="ko-bild" src="{{BILD:konzepte/web_k37_a.jpg}}" alt="Browserfenster mit Schieberegler: links eine alte Praxis-Website, rechts dieselbe Praxis modernisiert mit freien Terminen"></div>
+   <div class="ko-erkl"><h3>A: Vorher und nachher</h3><p>Ein Browserfenster mit Schieberegler. Links eine Website, wie viele sie heute noch haben, rechts dieselbe Praxis modernisiert, mit freien Terminen direkt auf der ersten Seite. Darunter drei kurze Punkte, was sich ändert.</p>
+    <div class="ko-pk">Spricht dafür</div><ul><li>Zeigt sofort, was Modernisieren heißt.</li><li>Lädt zum Ausprobieren ein, auch am Handy.</li></ul>
+    <div class="ko-pk">Spricht dagegen</div><ul class="minus"><li>Zeigt nur die Gestaltung, nicht die Anbindung ans PVS.</li><li>Wer eine alte Website hat, kann sich darin wiedererkennen.</li></ul></div>
+  </div>
+  <div class="ko-var" data-teil="webform" data-v="B" hidden>
+   <div class="ko-fenster"><div class="ko-fl" aria-hidden="true"><i></i><i></i><i></i><span>cloudvibe.de/websites</span></div>
+    <img class="ko-bild" src="{{BILD:konzepte/web_k37_b.jpg}}" alt="Links eine Terminbuchung auf der Praxis-Website, rechts der Kalender der Praxis mit dem neuen Online-Termin"></div>
+   <div class="ko-erkl"><h3>B: Weg eines Online-Termins</h3><p>Links die Terminbuchung auf der Website, rechts der Kalender der Praxis, dazwischen die Anbindung. Wer eine Uhrzeit wählt, sieht einen Punkt hinüberlaufen, und der Termin steht im Kalender. Darunter drei Sätze zu den drei Stationen. Zur PVS-Anbindung steht nur, dass wir prüfen, welche Anbindung dein PVS bietet.</p>
+    <div class="ko-pk">Spricht dafür</div><ul><li>Zeigt genau das, was uns von einer Webagentur unterscheidet: Website und Praxis-IT aus einer Hand.</li><li>Erklärt die PVS-Anbindung ohne Fachbegriffe.</li></ul>
+    <div class="ko-pk">Spricht dagegen</div><ul class="minus"><li>Spricht vor allem Praxen an, Kanzleien und Unternehmen weniger.</li></ul></div>
+  </div>
+  <div class="ko-var" data-teil="webform" data-v="C" hidden>
+   <div class="ko-fenster"><div class="ko-fl" aria-hidden="true"><i></i><i></i><i></i><span>cloudvibe.de/websites</span></div>
+    <img class="ko-bild" src="{{BILD:konzepte/web_k37_c.jpg}}" alt="Schalter für Terminbuchung, PVS-Anbindung, Kontaktformular und größere Schrift neben einer Mini-Website"></div>
+   <div class="ko-erkl"><h3>C: Bausteine zuschalten</h3><p>Links vier Schalter (Online-Terminbuchung, Anbindung ans PVS, Kontaktformular, größere Schrift), rechts eine kleine Website, die sich beim Umschalten sofort verändert.</p>
+    <div class="ko-pk">Spricht dafür</div><ul><li>Macht deutlich, dass jede Website nur bekommt, was der Betrieb braucht.</li><li>Passt für Praxen, Kanzleien und Unternehmen.</li></ul>
+    <div class="ko-pk">Spricht dagegen</div><ul class="minus"><li>Am Handy stehen Schalter und Website untereinander, die Änderung sieht man erst nach dem Scrollen.</li><li>Wirkt eher wie ein Baukasten als wie eine Beratung.</li></ul></div>
+  </div>
+
+  <div class="ko-empf"><b>Empfehlung</b><p>Variante B. Der Weg vom Klick auf der Website bis in den Praxiskalender ist genau das „Neue“ statt der Standard-Module und zeigt den Vorteil eines IT-Systemhauses gegenüber einer reinen Webagentur. A passt gut als Ergänzung weiter unten, falls Modernisieren stärker betont werden soll.</p></div>
+ </div>
+</section>
+
+<!-- ================= 38 Osterdeko (Leon 01.12.2026: „Die Eier-Nester gefallen mir nicht. Sie wirken an sich wertig, liegen aber auf dem cloudvibe-Design
+     recht blöd auf den Karten. Alternativ machen wir es so wie bei der Weihnachtsdeko.“). Umschalter auf allen Seiten: Design → Saison → „Osterdeko (Konzept 38)“
+     bzw. ?osterdeko=a|b|nest (Option osterDeko), Standard A. Zum Ansehen mit ?saison=ostern. Code: basis.js Block „Saison“ (kaetzchen, hEi, EIER), basis.css .oDeko-*.
+     Bilder: Über uns, 1440 px, hell. Mit umgesetzt (ohne Umschalter): Hasenohren am Logo breiter, Karneval-Luftschlangen dezenter. ================= -->
+<section class="ab ko" id="osterdeko">
+ <div class="wrap">
+  <div class="ko-kopf">
+   <div><div class="eb">Konzept 38 · Saison</div><h2>Osterdeko <b>wie Weihnachten</b>.</h2></div>
+   <div class="ko-worum">
+    <h3>Worum es geht</h3>
+    <p>Die Osternester wirken für sich wertig, liegen aber wie ein Fremdkörper auf den Glas-Karten. Zu Weihnachten passt es besser: ein flacher Zweig liegt auf der Kante, die Kugeln hängen an Fäden. Zwei Wege, Ostern genauso ruhig zu gestalten, in hellen Blau-, Grün- und Cremetönen statt bunt. Die Nester bleiben zum Vergleich schaltbar, bis du entschieden hast. Der Hase am YouTube-Button bleibt in allen Varianten.</p>
+   </div>
+  </div>
+
+  <div class="ko-wahl" role="group" aria-label="Variante Osterdeko" data-wahl="osterdeko">
+   <button type="button" data-v="A" class="on">A Zweig mit Eiern</button>
+   <button type="button" data-v="B">B Nur hängende Eier</button>
+   <button type="button" data-v="C">Bisher: Nest</button>
+  </div>
+
+  <div class="ko-var" data-teil="osterdeko" data-v="A">
+   <div class="ko-fenster"><div class="ko-fl" aria-hidden="true"><i></i><i></i><i></i><span>cloudvibe.de/ueber-uns</span></div>
+    <img class="ko-bild" src="{{BILD:konzepte/saison_k38_a.jpg}}" alt="Hero-Kachel mit liegendem Weidenkätzchen-Zweig und zwei kleinen Eiern auf der Kante, rechts oben zwei hängende Eier"></div>
+   <div class="ko-erkl"><h3>A: Zweig mit Eiern</h3><p>Ein Weidenkätzchen-Zweig mit zwei kleinen Eiern liegt dort auf der Kante, wo zu Weihnachten der Tannenzweig liegt. Auf den markierten Karten hängen Eier an Fäden mit kleiner Schleife, im Footer hängen sie unter den Symbolen wie die Kugeln.</p>
+    <div class="ko-pk">Spricht dafür</div><ul><li>Gleicher Aufbau wie Weihnachten, die Saisons wirken wie aus einem Guss.</li><li>Flach und schmal, liegt ruhig auf der Kante statt darauf zu thronen.</li></ul>
+    <div class="ko-pk">Spricht dagegen</div><ul class="minus"><li>Auf kleinen Bildschirmen ist der Zweig fein, die Kätzchen sind dann nur angedeutet.</li></ul></div>
+  </div>
+  <div class="ko-var" data-teil="osterdeko" data-v="B" hidden>
+   <div class="ko-fenster"><div class="ko-fl" aria-hidden="true"><i></i><i></i><i></i><span>cloudvibe.de/ueber-uns</span></div>
+    <img class="ko-bild" src="{{BILD:konzepte/saison_k38_b.jpg}}" alt="Hero-Kachel ohne Liegendes, rechts oben hängen drei Eier an Fäden"></div>
+   <div class="ko-erkl"><h3>B: Nur hängende Eier</h3><p>Nichts liegt auf den Kanten. In Hero-Kachel und Kontaktblock hängen oben rechts drei Eier an Fäden, auf den markierten Karten und im Footer wie bei A.</p>
+    <div class="ko-pk">Spricht dafür</div><ul><li>Am ruhigsten, die Kanten der Karten bleiben frei.</li><li>Ein einziges Motiv auf der ganzen Website.</li></ul>
+    <div class="ko-pk">Spricht dagegen</div><ul class="minus"><li>Weniger österlich als mit Zweig, die Eier sind klein.</li><li>Weicht vom Aufbau zu Weihnachten ab.</li></ul></div>
+  </div>
+  <div class="ko-var" data-teil="osterdeko" data-v="C" hidden>
+   <div class="ko-fenster"><div class="ko-fl" aria-hidden="true"><i></i><i></i><i></i><span>cloudvibe.de/ueber-uns</span></div>
+    <img class="ko-bild" src="{{BILD:konzepte/saison_k38_nest.jpg}}" alt="Hero-Kachel mit Strohnest und drei Eiern auf der Kante"></div>
+   <div class="ko-erkl"><h3>Bisher: Nest</h3><p>Das Strohnest mit drei Eiern auf der Kante von Hero-Kachel und Kontaktblock, kleinere Nester unten in markierten Karten und ein großes Nest im Footer.</p>
+    <div class="ko-pk">Spricht dafür</div><ul><li>Sofort als Ostern erkennbar.</li></ul>
+    <div class="ko-pk">Spricht dagegen</div><ul class="minus"><li>Wirkt auf den Glas-Karten aufgesetzt.</li><li>Kräftiger als die übrige Saison-Deko.</li></ul></div>
+  </div>
+
+  <div class="ko-empf"><b>Empfehlung</b><p>Variante A. Sie folgt dem Aufbau, der sich zu Weihnachten bewährt hat, bleibt flach und zurückhaltend und ist trotzdem klar als Ostern erkennbar.</p></div>
+ </div>
+</section>
+
+
 <script type="application/json" id="ko-entscheidungen">{"ticket":"B","kontaktformular":"A","cookies":"A","kopfleiste":"C","dunkelblau":"B","terminauswahl":"A","vorwahl":"B","herobuttons":"B","footer":"A","welle":"B","newsletter":"A","karriere":"ja","supportmail":"A","hauptbutton":"B","heroaufbau":"A","einstiege":"A","kurzkoepfe":"A","ablaeufe":"A","menschen":"A","telefonie":"A","datevfaq":"B","begriff":"A","stimmen":"C","fusskonzept":"A","ticketfuehrung":"A","ldform":"A","refsform":"A","kachelreihen":"A","ortblock":"A","ticketkarte":"B","terminfuehrung":"B"}</script>
-<div id="ko-links" hidden data-startseite="{{LINK:startseite}}" data-gesundheitswesen="{{LINK:gesundheitswesen}}" data-arztpraxen="{{LINK:arztpraxen}}" data-kanzleien="{{LINK:kanzleien}}" data-unternehmen="{{LINK:unternehmen}}" data-datev="{{LINK:datev}}" data-ki="{{LINK:ki}}" data-karriere="{{LINK:karriere}}" data-newsletter="{{LINK:newsletter}}" data-newsbeitrag="{{LINK:newsbeitrag}}" data-termin="{{LINK:termin}}" data-support="{{LINK:support}}" data-ticket="{{LINK:ticket}}" data-wellen="{{LINK:wellen}}"></div>
+<div id="ko-links" hidden data-startseite="{{LINK:startseite}}" data-gesundheitswesen="{{LINK:gesundheitswesen}}" data-arztpraxen="{{LINK:arztpraxen}}" data-kanzleien="{{LINK:kanzleien}}" data-unternehmen="{{LINK:unternehmen}}" data-datev="{{LINK:datev}}" data-ki="{{LINK:ki}}" data-karriere="{{LINK:karriere}}" data-newsletter="{{LINK:newsletter}}" data-newsbeitrag="{{LINK:newsbeitrag}}" data-termin="{{LINK:termin}}" data-support="{{LINK:support}}" data-ticket="{{LINK:ticket}}" data-wellen="{{LINK:wellen}}" data-websites="{{LINK:websites}}"></div>
 </main>
 
 <!-- ================= Vorführung Cookie-Abfrage (liegt über der Seite, merkt sich nichts) ================= -->

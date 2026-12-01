@@ -1,0 +1,290 @@
+<main>
+<!-- ================= Websites für Kunden (Konzept 37, Leon 01.12.2026: „Unter Leistungen benötigen wir noch einen Punkt, dass wir für Kunden Websites anbieten …
+     Terminplanungsmodul und PVS-Integration … etwas Neues als die Standard-Module“). Vorlage: KI sicher nutzen. ================= -->
+<section class="uhero" id="top">
+ <div class="wrap uhero-in hk hk-solo">
+  <div class="hk-karte glas" data-sz-w="k2" style="--sz-r:44px">
+  <nav class="krumen" aria-label="Pfad"><a href="{{LINK:startseite}}">Startseite</a><span>/</span>Websites</nav>
+  <h1>Websites, die <b>für dich mitarbeiten</b>.</h1>
+  <p class="lead">Wir entwickeln deine neue Website oder bringen die bestehende auf den aktuellen Stand. Auf Wunsch mit Online-Terminbuchung und Anbindung an dein <span class="lx" data-lx="pvs">Praxisverwaltungssystem</span>, damit Termine dort landen, wo dein Team ohnehin plant.</p>
+  <div class="btns nur-alt">
+   <a class="btn termin" href="{{LINK:termin}}?art=erst">Termin vereinbaren</a>
+   {{MAILBTN}}
+  </div>
+  <div class="btns nur-neu">
+   <a class="btn" href="{{LINK:termin}}?art=erst">Erstgespräch vereinbaren</a>
+  </div>
+  </div>
+ </div>
+</section>
+
+<!-- ================= Ausgangslage ================= -->
+<section class="ab ti-kurz" id="heute">
+ <div class="wrap ti-kurz-in">
+  <div>
+   <div class="eb">Die Ausgangslage</div>
+   <h2>Die Website ist oft <b>die erste Anlaufstelle</b>.</h2>
+  </div>
+  <div class="ti-kurz-text">
+   <p class="lead">Wer eine Praxis, eine Kanzlei oder einen Betrieb sucht, schaut zuerst online. Dort entscheidet sich, ob jemand anruft, schreibt oder einen Termin bucht.</p>
+   <p class="leise">Viele Websites sind über Jahre gewachsen: am Handy schwer zu lesen, Sprechzeiten an drei Stellen, Termine nur per Telefon. Wir bauen neu oder modernisieren, was da ist, und verbinden die Website mit den Abläufen in deinem Betrieb.</p>
+  </div>
+ </div>
+</section>
+
+<!-- ================= Neuer Baustein (Konzept 37): Umschalter „Website-Baustein (Konzept)“ bzw. ?webform=a|b|c, Standard b.
+     A Vorher/Nachher als Schieberegler, B Weg eines Online-Termins bis in den Praxiskalender, C Bausteine zuschalten.
+     Inhalte im Fenster sind neutrale Füllwerte (keine Praxis, keine Domain, keine Hersteller). ================= -->
+<section class="ab alt wsb" id="vorschau" data-name="Website-Vorschau">
+ <div class="wrap">
+
+  <!-- ---------- A: Vorher/Nachher ---------- -->
+  <div class="wsb-v" data-wb="a">
+   <div class="kopfzeile">
+    <div>
+     <div class="eb">Vorher und nachher</div>
+     <h2>Gleiche Praxis, <b>neuer Auftritt</b>.</h2>
+    </div>
+    <div class="rechts">
+     <p class="leise">Zieh den Regler zur Seite: links eine Website, wie viele sie heute noch haben, rechts dieselben Inhalte modernisiert, mit Terminbuchung direkt auf der ersten Seite.</p>
+    </div>
+   </div>
+   <div class="wsb-vn glas">
+    <div class="wsb-fl" aria-hidden="true"><i></i><i></i><i></i><span><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Deine Praxis</span></div>
+    <div class="wsb-vn-buehne" style="--pos:50%">
+     <!-- alt -->
+     <div class="wsb-alt" aria-hidden="true">
+      <div class="wa-kopf"><b>Herzlich willkommen auf unserer Homepage</b></div>
+      <div class="wa-leiste"><span>Startseite</span><span>Team</span><span>Leistungen</span><span>Sprechzeiten</span><span>Anfahrt</span><span>Impressum</span></div>
+      <div class="wa-rumpf">
+       <div class="wa-links"><i></i><i></i><i></i><i></i><i></i></div>
+       <div class="wa-text">
+        <p><b>Aktuelles:</b> Bitte beachten Sie unsere geänderten Sprechzeiten.</p>
+        <i></i><i class="k"></i><i></i><i class="k"></i>
+        <p>Termine nur telefonisch während der Sprechzeiten.</p>
+        <table><tr><td>Mo</td><td>8 bis 12</td></tr><tr><td>Di</td><td>8 bis 12</td></tr><tr><td>Mi</td><td>8 bis 12</td></tr></table>
+       </div>
+      </div>
+     </div>
+     <!-- neu -->
+     <div class="wsb-neu" aria-hidden="true">
+      <div class="wn-kopf"><b>Deine Praxis</b><span class="wn-nav"><span>Team</span><span>Leistungen</span><span>Kontakt</span></span><span class="wn-btn">Termin buchen</span></div>
+      <div class="wn-hero">
+       <div>
+        <div class="wn-h1">Gut versorgt, <b>ohne Warteschleife</b>.</div>
+        <p>Termin online buchen, Sprechzeiten und Anfahrt auf einen Blick.</p>
+        <div class="wn-btns"><span class="wn-btn gross">Termin online buchen</span><span class="wn-btn zw">Anrufen</span></div>
+       </div>
+       <div class="wn-buch">
+        <b>Nächste freie Termine</b>
+        <span class="wn-slot"><em>Dienstag</em><i>08:30</i><i>10:45</i><i>14:00</i></span>
+        <span class="wn-slot"><em>Mittwoch</em><i>09:15</i><i>11:30</i></span>
+        <span class="wn-btn">Termin wählen</span>
+       </div>
+      </div>
+      <div class="wn-karten">
+       <div><b>Sprechzeiten</b><i></i><i class="k"></i></div>
+       <div><b>Anfahrt</b><i></i><i class="k"></i></div>
+       <div><b>Rezept und Überweisung</b><i></i><i class="k"></i></div>
+      </div>
+     </div>
+     <span class="wsb-griff" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
+     <span class="wsb-mk wsb-mk-l">Bisher</span><span class="wsb-mk wsb-mk-r">Modernisiert</span>
+     <input type="range" class="wsb-regler" min="0" max="100" value="50" aria-label="Vorher und nachher vergleichen">
+    </div>
+   </div>
+   <ul class="wsb-punkte">
+    <li><b>Am Handy gut lesbar</b>, weil sich die Seite jedem Bildschirm anpasst.</li>
+    <li><b>Das Wichtige zuerst:</b> Termin, Sprechzeiten, Anfahrt.</li>
+    <li><b>Aktuell und sicher</b>, mit verschlüsselter Verbindung und gepflegter Technik.</li>
+   </ul>
+  </div>
+
+  <!-- ---------- B: Weg eines Online-Termins ---------- -->
+  <div class="wsb-v" data-wb="b">
+   <div class="kopfzeile">
+    <div>
+     <div class="eb">So läuft ein Online-Termin</div>
+     <h2>Von der Website <b>direkt in deinen Kalender</b>.</h2>
+    </div>
+    <div class="rechts">
+     <p class="leise">Wähl eine Uhrzeit und sieh, wo der Termin ankommt. Welche Anbindung möglich ist, hängt von deinem <span class="lx" data-lx="pvs">PVS</span> ab. Wir prüfen das und richten sie ein.</p>
+    </div>
+   </div>
+   <div class="wsb-weg">
+    <div class="ww-site glas">
+     <div class="wsb-fl" aria-hidden="true"><i></i><i></i><i></i><span><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Deine Praxis</span></div>
+     <div class="ww-in">
+      <div class="ww-t">Termin online buchen</div>
+      <div class="ww-l">Worum geht es?</div>
+      <div class="ww-arten" role="group" aria-label="Anliegen">
+       <button type="button" class="on" data-art="Sprechstunde">Sprechstunde</button>
+       <button type="button" data-art="Vorsorge">Vorsorge</button>
+       <button type="button" data-art="Beratung">Beratung</button>
+      </div>
+      <div class="ww-l">Freie Zeiten am Dienstag</div>
+      <div class="ww-zeiten" role="group" aria-label="Uhrzeit wählen">
+       <button type="button" data-z="08:30">08:30</button>
+       <button type="button" data-z="09:15">09:15</button>
+       <button type="button" data-z="10:45">10:45</button>
+       <button type="button" data-z="14:00">14:00</button>
+       <button type="button" data-z="15:30">15:30</button>
+       <button type="button" data-z="16:15">16:15</button>
+      </div>
+      <div class="ww-ok" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>Gebucht. Die Bestätigung kommt per E-Mail.</span></div>
+     </div>
+    </div>
+    <div class="ww-bahn" aria-hidden="true">
+     <span class="ww-linie"></span><span class="ww-punkt"></span>
+     <span class="ww-schild"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/></svg>Anbindung</span>
+    </div>
+    <div class="ww-kal glas">
+     <div class="ww-kk"><b>Kalender in deiner Praxis</b><span>Dienstag</span></div>
+     <ol class="ww-tag">
+      <li data-z="08:00"><time>08:00</time><span class="bel">Belegt</span></li>
+      <li data-z="08:30"><time>08:30</time><span class="frei">frei</span></li>
+      <li data-z="09:15"><time>09:15</time><span class="frei">frei</span></li>
+      <li data-z="10:00"><time>10:00</time><span class="bel">Belegt</span></li>
+      <li data-z="10:45"><time>10:45</time><span class="frei">frei</span></li>
+      <li data-z="14:00"><time>14:00</time><span class="frei">frei</span></li>
+      <li data-z="15:30"><time>15:30</time><span class="frei">frei</span></li>
+      <li data-z="16:15"><time>16:15</time><span class="frei">frei</span></li>
+     </ol>
+     <button type="button" class="ww-neu link" hidden>Noch einmal ausprobieren</button>
+    </div>
+   </div>
+   <div class="ww-legende">
+    <p><b>Auf der Website</b> wählen Patientinnen und Patienten Anliegen und Uhrzeit, rund um die Uhr.</p>
+    <p><b>Über die Anbindung</b> sieht die Buchung nur Zeiten, die du freigibst, und meldet den Termin sicher weiter.</p>
+    <p><b>Im Praxiskalender</b> steht der Termin wie jeder andere. Niemand muss ihn abtippen.</p>
+   </div>
+  </div>
+
+  <!-- ---------- C: Bausteine zuschalten ---------- -->
+  <div class="wsb-v" data-wb="c">
+   <div class="kopfzeile">
+    <div>
+     <div class="eb">Deine Website, Stück für Stück</div>
+     <h2>Schalte zu, <b>was du brauchst</b>.</h2>
+    </div>
+    <div class="rechts">
+     <p class="leise">Jede Website bekommt nur die Bausteine, die zu deinem Betrieb passen. Probier aus, wie sich die Seite verändert.</p>
+    </div>
+   </div>
+   <div class="wsb-bau">
+    <div class="wb-schalter glas">
+     <label class="wb-z"><span><b>Online-Terminbuchung</b><small>Termine rund um die Uhr</small></span><input type="checkbox" role="switch" data-bs="termin" checked></label>
+     <label class="wb-z"><span><b>Anbindung ans PVS</b><small>Termine landen im Praxiskalender</small></span><input type="checkbox" role="switch" data-bs="pvs"></label>
+     <label class="wb-z"><span><b>Kontaktformular</b><small>Anfragen geordnet im Postfach</small></span><input type="checkbox" role="switch" data-bs="form"></label>
+     <label class="wb-z"><span><b>Größere Schrift</b><small>Leichter lesbar für alle</small></span><input type="checkbox" role="switch" data-bs="gross"></label>
+    </div>
+    <div class="wb-site glas" data-bs-termin>
+     <div class="wsb-fl" aria-hidden="true"><i></i><i></i><i></i><span><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Deine Praxis</span></div>
+     <div class="wb-in" aria-hidden="true">
+      <div class="wn-kopf"><b>Deine Praxis</b><span class="wn-nav"><span>Team</span><span>Leistungen</span><span>Kontakt</span></span></div>
+      <div class="wb-hero">
+       <div class="wn-h1">Gut versorgt, <b>ganz in deiner Nähe</b>.</div>
+       <p>Sprechzeiten, Anfahrt und alles Wichtige auf einen Blick.</p>
+      </div>
+      <div class="wb-raster">
+       <div class="wb-k wb-termin"><b>Termin buchen</b><span class="wb-slots"><i>08:30</i><i>10:45</i><i>14:00</i></span><em class="wb-pvs"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>landet direkt im Praxiskalender</em></div>
+       <div class="wb-k"><b>Sprechzeiten</b><i class="z"></i><i class="z k"></i><i class="z"></i></div>
+       <div class="wb-k wb-form"><b>Nachricht an die Praxis</b><i class="f"></i><i class="f"></i><span class="wn-btn">Senden</span></div>
+       <div class="wb-k"><b>Anfahrt</b><i class="z"></i><i class="z k"></i></div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+
+ </div>
+</section>
+
+<!-- ================= Leistungen im Detail ================= -->
+<section class="ab ld" id="leistungen">
+ <div class="wrap ld-in">
+  <div class="ld-kopf">
+   <div class="eb">Was wir tun</div>
+   <h2>Neu bauen, <b>modernisieren, anbinden</b>.</h2>
+   <p class="lead">Fünf Bausteine, die du einzeln oder zusammen nutzen kannst. Wähl einen Punkt, um zu sehen, was jeweils dahintersteckt.</p>
+  </div>
+  <div class="ld-liste">
+   <details name="ld"><summary><h3>Neue Website</h3><span class="ld-k">Von der Gliederung bis zum Start, passend zu deinem Betrieb.</span></summary>
+    <div class="ld-a"><div><h4>Ausgangslage</h4><p>Es gibt noch keine Website, oder die alte passt nicht mehr zu dem, was dein Betrieb heute ist.</p></div><div><h4>Was wir tun</h4><p>Wir klären mit dir, wer die Seite besucht und was diese Menschen suchen. Dann entwerfen wir Aufbau und Gestaltung, schreiben die Texte mit dir und setzen alles um.</p></div><div><h4>Was du davon hast</h4><p><b>Eine Website, die zu dir passt</b> und die du nicht selbst pflegen musst, wenn du nicht willst.</p></div></div></details>
+   <details name="ld"><summary><h3>Bestehende Website modernisieren</h3><span class="ld-k">Was gut ist, bleibt. Der Rest wird aufgeräumt.</span></summary>
+    <div class="ld-a"><div><h4>Ausgangslage</h4><p>Die Website ist über Jahre gewachsen, wirkt am Handy unübersichtlich oder die Technik ist nicht mehr auf dem aktuellen Stand.</p></div><div><h4>Was wir tun</h4><p>Wir sehen uns Inhalte, Technik und Aufbau an, übernehmen, was funktioniert, und bringen Gestaltung, Struktur und Technik auf den aktuellen Stand.</p></div><div><h4>Was du davon hast</h4><p><b>Ein frischer Auftritt</b>, ohne bei null anzufangen.</p></div></div></details>
+   <details name="ld"><summary><h3>Online-Terminbuchung</h3><span class="ld-k">Termine buchen, auch wenn das Telefon gerade besetzt ist.</span></summary>
+    <div class="ld-a"><div><h4>Ausgangslage</h4><p>Termine laufen fast nur übers Telefon. In den Stoßzeiten ist die Leitung dauerhaft belegt.</p></div><div><h4>Was wir tun</h4><p>Wir binden eine Terminbuchung in deine Website ein. Du legst fest, welche Terminarten und Zeiten online buchbar sind.</p></div><div><h4>Was du davon hast</h4><p><b>Weniger Anrufe für Standardtermine</b> und mehr Ruhe am Empfang.</p></div></div></details>
+   <details name="ld"><summary><h3>Anbindung an dein PVS</h3><span class="ld-k">Damit Online-Termine im Kalender der Praxis ankommen.</span></summary>
+    <div class="ld-a"><div><h4>Ausgangslage</h4><p>Online gebuchte Termine müssen von Hand in das <span class="lx" data-lx="pvs">Praxisverwaltungssystem</span> übertragen werden. Das kostet Zeit und führt zu Doppelbuchungen.</p></div><div><h4>Was wir tun</h4><p>Wir prüfen, welche Anbindung dein PVS bietet, und richten sie ein. Gibt es keine direkte Verbindung, suchen wir mit dir den nächstbesten Weg.</p></div><div><h4>Was du davon hast</h4><p><b>Ein Kalender statt zwei</b>, in dem alle Termine stehen.</p></div></div></details>
+   <details name="ld"><summary><h3>Hosting, Datenschutz und Betreuung</h3><span class="ld-k">Auch nach dem Start bleibt jemand zuständig.</span></summary>
+    <div class="ld-a"><div><h4>Ausgangslage</h4><p>Nach dem Start kümmert sich oft niemand mehr um Updates, Sicherheit und Inhalte.</p></div><div><h4>Was wir tun</h4><p>Wir sorgen für sicheres Hosting, eine verschlüsselte Verbindung, Updates und Datensicherung. Mit uns schließt du einen <span class="lx" data-lx="avv">Auftragsverarbeitungsvertrag (AVV)</span> nach Art.&nbsp;28 <span class="lx" data-lx="dsgvo">DSGVO</span>. Neue Inhalte pflegen wir auf Wunsch für dich ein.</p></div><div><h4>Was du davon hast</h4><p><b>Eine Website, die aktuell bleibt</b>, und eine feste Ansprechperson dafür.</p></div></div></details>
+  </div>
+ </div>
+</section>
+
+<!-- ================= Für wen ================= -->
+<section class="ab alt liegt" id="fuer-wen">
+ <div class="wrap">
+  <div class="kopfzeile">
+   <div>
+    <div class="eb">Für wen</div>
+    <h2>Für Praxen, Kanzleien <b>und Unternehmen</b>.</h2>
+   </div>
+   <div class="rechts">
+    <p class="leise">Wir kennen die Abläufe in unseren Branchen. Deshalb fragt deine Website nur das ab, was dein Team danach wirklich braucht.</p>
+   </div>
+  </div>
+  <div class="liegt-raster glas">
+   <a class="lp" href="{{LINK:gesundheitswesen}}">
+    <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/><path d="M9 12h6M12 9v6"/></svg>
+    <div><h3>{{HC}}</h3><p>Online-Termine, Rezeptwünsche und die Anbindung an das PVS deiner Praxis.</p></div>
+   </a>
+   <a class="lp" href="{{LINK:kanzleien}}">
+    <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 7h14M7 7l-3 7a3 3 0 0 0 6 0zM17 7l-3 7a3 3 0 0 0 6 0zM8 21h8"/></svg>
+    <div><h3>Kanzleien</h3><p>Erstberatung online anfragen, Unterlagen sicher übermitteln, klare Ansprechpersonen.</p></div>
+   </a>
+   <a class="lp" href="{{LINK:unternehmen}}">
+    <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/></svg>
+    <div><h3>Unternehmen</h3><p>Leistungen klar zeigen, Anfragen geordnet empfangen, Stellen ausschreiben.</p></div>
+   </a>
+  </div>
+ </div>
+</section>
+
+<!-- ================= So starten wir ================= -->
+<section class="ab start" id="start">
+ <div class="wrap">
+  <div class="st-kopf">
+   <div class="eb">So starten wir</div>
+   <h2>Vom ersten Gespräch <b>bis zum Start</b>.</h2>
+  </div>
+  <div class="st-reihe">
+   <div class="st-p"><span class="nr">01</span><h3>Gespräch</h3><p>Wir sprechen über deinen Betrieb, deine Besucher und das, was die Website leisten soll.</p></div>
+   <div class="st-p"><span class="nr">02</span><h3>Entwurf</h3><p>Du bekommst Aufbau und Gestaltung zum Ansehen und sagst uns, was passt.</p></div>
+   <div class="st-p"><span class="nr">03</span><h3>Umsetzung</h3><p>Wir bauen die Seite, binden Terminbuchung und Anbindung ein und testen alles mit dir.</p></div>
+   <div class="st-p"><span class="nr">04</span><h3>Start und Betreuung</h3><p>Die Website geht online. Danach halten wir sie aktuell und sicher.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="ab alt faq" id="faq">
+ <div class="wrap faq-in">
+  <div class="faq-kopf">
+   <div class="eb">Häufige Fragen</div>
+   <h2>Was Kunden <b>uns fragen</b>.</h2>
+   <p class="lead">Deine Frage ist nicht dabei? Schreib uns kurz, wir melden uns.</p>
+   <a class="link" href="#kontakt">Frage stellen{{PFEIL}}</a>
+  </div>
+  <div class="faq-liste">
+   <details name="faq"><summary>Könnt ihr unsere bestehende Website übernehmen?</summary><div class="faq-a"><p>Ja. Wir sehen uns Inhalte und Technik an und sagen dir, ob sich eine Modernisierung lohnt oder ein Neuaufbau sinnvoller ist. Gute Inhalte übernehmen wir in jedem Fall.</p></div></details>
+   <details name="faq"><summary>Funktioniert die Online-Terminbuchung mit unserem Praxisverwaltungssystem?</summary><div class="faq-a"><p>Das hängt vom <span class="lx" data-lx="pvs">PVS</span> ab. Wir prüfen, welche Anbindung dein PVS bietet, und richten sie ein. Gibt es keine direkte Verbindung, zeigen wir dir, wie Online-Termine trotzdem ohne Abtippen ankommen.</p></div></details>
+   <details name="faq"><summary>Können wir Inhalte selbst ändern?</summary><div class="faq-a"><p>Ja, wenn du möchtest. Wir richten die Website so ein, dass du Texte, Sprechzeiten oder Neuigkeiten selbst anpassen kannst. Du kannst uns die Pflege aber auch komplett überlassen.</p></div></details>
+   <details name="faq"><summary>Wo liegt unsere Website, und was ist mit dem Datenschutz?</summary><div class="faq-a"><p>Wir betreuen Hosting, Updates und die verschlüsselte Verbindung. Für die Daten, die über die Website hereinkommen, schließen wir mit dir einen <span class="lx" data-lx="avv">Auftragsverarbeitungsvertrag (AVV)</span> nach Art.&nbsp;28 <span class="lx" data-lx="dsgvo">DSGVO</span>. Die Texte zu Impressum und Datenschutz klärst du am besten mit deiner Rechtsberatung oder deinem Datenschutzbeauftragten.</p></div></details>
+  </div>
+ </div>
+</section>
+
+<!--@kontakt-->
+</main>
