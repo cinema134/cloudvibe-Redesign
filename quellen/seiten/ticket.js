@@ -282,6 +282,38 @@
     z.querySelectorAll('[data-tkv]').forEach((x) => (x.onclick = () => setVariante(x.dataset.tkv, true)));
   }
 
+  /* ---- Konzept: Ticket-Karte lebendiger (Leon 01.12.2026: „Welle oder farbige Symbole, die Karte wirkt noch recht leblos“) ----
+     Umschalter „Ticket-Karte“ bzw. ?tkdeko=ruhig|welle|farbe|beides, gemerkt als tkdeko. Standard ruhig (wie bisher). */
+  const DEKO = ['ruhig', 'welle', 'farbe', 'beides'];
+  function setDeko(v, merken) {
+    if (!DEKO.includes(v)) v = 'ruhig';
+    const welle = v === 'welle' || v === 'beides';
+    B.classList.toggle('tkdW', welle);
+    B.classList.toggle('tkdF', v === 'farbe' || v === 'beides');
+    if (welle && typeof CV !== 'undefined' && CV.stillWelle && !tk.querySelector(':scope>canvas.tk-welle')) {
+      const c = document.createElement('canvas');
+      c.className = 'welle tk-welle'; c.setAttribute('aria-hidden', 'true');
+      tk.prepend(c);
+      CV.stillWelle(c, { N: 22, hs: 0.9, lw: 1.1, bp: 0.78, opm: 0.32 }, 3.4, 0.34);
+    }
+    if (welle && typeof CV !== 'undefined' && CV.wellenNeu) setTimeout(CV.wellenNeu, 0);
+    $$('[data-tkd]').forEach((x) => x.classList.toggle('on', x.dataset.tkd === v));
+    if (merken && typeof CV !== 'undefined') CV.merke('tkdeko', v);
+  }
+  if (typeof CV !== 'undefined' && CV.panelZeile) {
+    const z = document.createElement('div');
+    z.className = 'stg-z'; z.dataset.ziel = '#ticket';
+    z.innerHTML = '<span>Ticket-Karte (Konzept)</span><div class="seg"><button type="button" data-tkd="ruhig" class="on">Ruhig</button><button type="button" data-tkd="welle">Welle</button><button type="button" data-tkd="farbe">Farbe</button><button type="button" data-tkd="beides">Beides</button></div>';
+    CV.panelZeile(z);
+    z.querySelectorAll('[data-tkd]').forEach((x) => (x.onclick = () => setDeko(x.dataset.tkd, true)));
+  }
+  {
+    const q = DEKO.includes(Q.get('tkdeko')) ? Q.get('tkdeko') : null;
+    setDeko(typeof CV !== 'undefined' ? CV.wert('tkdeko', q, 'ruhig') : (q || 'ruhig'), false);
+  }
+  // Die Welle wird beim Laden neu gezeichnet, nicht mitspeichern
+  if (typeof CV !== 'undefined' && CV.beimSpeichern) CV.beimSpeichern((d) => d.querySelectorAll('canvas.tk-welle').forEach((x) => x.remove()));
+
   /* ---- Kontakt auf diesem Gerät merken ---- */
   function zeigeGemerkt(k) {
     const an = !!k;

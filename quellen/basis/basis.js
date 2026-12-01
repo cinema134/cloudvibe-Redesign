@@ -1187,6 +1187,12 @@ const CV = (function () {
     konzeptZeile('Kundenstimmen (Konzept 32)', '#stimmen-gesundheit', 'refs', [['einzeln', 'Je Bereich (bisher)'], ['filter', 'A Filter']], setRefs);
     setRefs(wert('refsForm', ['einzeln', 'filter'].includes(Q.get('refs')) ? Q.get('refs') : null, 'einzeln'), false);
   }
+  // K34 Ortsblock (Ortsseiten, Leon 01.12.2026): A ohne | B mit Zeile Ortsteile und Gewerbegebiete, ?ortv=b
+  if (document.querySelector('.ortblock')) {
+    const setOrt = (v, m) => { B.classList.toggle('ortB', v === 'b'); segOn('ortv', v); if (m) merke('ortForm', v); };
+    konzeptZeile('Ortsblock (Konzept 34)', '#ort', 'ortv', [['a', 'A Text und Häkchen'], ['b', 'B mit Ortsteilen']], setOrt);
+    setOrt(wert('ortForm', ['a', 'b'].includes(Q.get('ortv')) ? Q.get('ortv') : null, 'a'), false);
+  }
   // K33 Kachelreihen: Niederrhein „Für Praxen“ kacheln (bisher) | leiste (A); Unternehmen Hardware liste (bisher) | zeile (A), ?k33=a
   const nrPraxen = document.querySelector('section#praxen .liegt-raster');
   const unHw = document.querySelector('section.un-hw');

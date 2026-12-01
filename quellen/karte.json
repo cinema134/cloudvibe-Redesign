@@ -98,6 +98,30 @@
         {
           "id": "niederrhein",
           "t": "Niederrhein"
+        },
+        {
+          "id": "kleve",
+          "t": "IT in Kleve"
+        },
+        {
+          "id": "emmerich",
+          "t": "IT in Emmerich"
+        },
+        {
+          "id": "kalkar",
+          "t": "IT in Kalkar"
+        },
+        {
+          "id": "goch",
+          "t": "IT in Goch"
+        },
+        {
+          "id": "kevelaer",
+          "t": "IT in Kevelaer"
+        },
+        {
+          "id": "geldern",
+          "t": "IT in Geldern"
         }
       ]
     }

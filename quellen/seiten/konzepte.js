@@ -264,6 +264,7 @@
     ldform: { A: ['apotheken', '?ld=reiter#details'], B: ['apotheken', '?ld=karten#details'] },
     refsform: { A: ['referenzen', '?refs=filter#stimmen-filter'] },
     kachelreihen: { A: ['niederrhein', '?k33=a#praxen'], B: ['unternehmen', '?k33=a#hardware'] },
+    ortblock: { A: ['kleve', '?ortv=a#ort'], B: ['kleve', '?ortv=b#ort'] },
   };
   // Konzepte ohne Varianten-Umschalter: Varianten von Hand, sonst nur „So umsetzen“
   const OPT = { kontaktformular: ['A', 'B'], cookies: ['A', 'B', 'C'], kopfleiste: ['A', 'B', 'C'] };

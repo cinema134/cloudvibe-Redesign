@@ -1,0 +1,107 @@
+<main>
+<!-- ================= Ortsseite Kleve (Leon 01.12.2026: sechs Ortsseiten zusätzlich zu Niederrhein, für lokale Suchen) =================
+     Hero wie Startseite/Niederrhein (übernommen, bei Änderungen am Startseiten-Hero nachziehen). Direkt darunter der Ortsblock (Konzept 34).
+     Eigener Text je Ort, keine Übernahme von Mitbewerbern. Keine Kilometer, keine Kundennamen, keine Landkarte, Fernwartung nicht herausstellen.
+     Quellen: IT.NRW Kommunalprofil Kleve (Stand 15.01.2026, Zahlen 31.12.2024), wtm-kleve.de/gewerbeflaechen und /strukturdaten, hochschule-rhein-waal.de -->
+<section class="hero" id="top">
+ <canvas id="cv" aria-hidden="true"></canvas>
+ <!-- Folge uns als schmale Leiste am linken Rand (Variante, Umschalter "Social") -->
+ <aside class="sozial-hero" aria-label="Folge uns">
+  <span class="sh-t">Folge uns</span><i class="sh-l"></i>
+  <a href="#" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z"/></svg></a>
+  <a href="#" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.900 1.4-3.900 4v2.2H7.8v3h2.6V21z"/></svg></a>
+  <a href="#" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.3a4.7 4.7 0 1 0 0 9.4 4.7 4.7 0 0 0 0-9.4zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0zM12 4.6c2.4 0 2.7 0 3.6.1 2.4.1 3.6 1.3 3.7 3.7.1.9.1 1.2.1 3.6s0 2.7-.1 3.6c-.1 2.4-1.3 3.6-3.7 3.7-.9.1-1.2.1-3.6.1s-2.7 0-3.6-.1c-2.4-.1-3.6-1.3-3.7-3.7-.1-.9-.1-1.2-.1-3.6s0-2.7.1-3.6C4.7 6 5.9 4.8 8.4 4.7c.9-.1 1.2-.1 3.6-.1zM12 3c-2.4 0-2.7 0-3.7.1C5 3.2 3.2 5 3.1 8.3 3 9.3 3 9.6 3 12s0 2.7.1 3.7c.1 3.3 1.9 5.1 5.2 5.200 1 .1 1.3.1 3.7.1s2.7 0 3.7-.1c3.3-.1 5.1-1.9 5.2-5.2.1-1 .1-1.3.1-3.7s0-2.7-.1-3.7c-.1-3.3-1.9-5.1-5.2-5.2C14.7 3 14.4 3 12 3z"/></svg></a>
+  <a href="#" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.5 2.5 0 0 0-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3z"/></svg></a>
+ </aside>
+ <div class="hero-in wrap">
+  <div class="tile">
+   <div class="eb">IT-Systemhaus in Kleve</div>
+   <!-- Hero-Satz F entschieden (Leon 30.11.2026). bisher: „IT, die man <b>nicht merkt</b>, bis man sie braucht.“ -->
+   <h1 class="h1-lang">Gute IT in&nbsp;Kleve.<br> <b>Wir sorgen&nbsp;dafür.</b></h1>
+   <p class="lead uz">Wir betreuen Praxen, Kanzleien und Unternehmen in Kleve. Muss es vor Ort sein, sind wir schnell bei dir.</p>
+   <!-- Hero-Buttons (Leon 26.11.2026): Termin vereinbaren + E-Mail schreiben -->
+   <div class="btns">
+    <a class="btn termin" href="{{LINK:termin}}?art=erst">Termin vereinbaren</a>
+    {{CHECKBTN}}<!-- Leon 26.11.2026: Selbsttest statt E-Mail im Hero (Variante A) -->
+   </div>
+    <!-- Zeile „Schon Kunde und etwas klemmt?“ entfernt (Leon 26.11.2026: Ticket steht oben in der Leiste) -->
+ </div>
+
+  <!-- Kachel-Einstieg: drei gleichwertig nebeneinander (Variante A, entschieden 20.11.2026) -->
+  <nav class="einstieg" aria-label="Einstieg nach Zielgruppe">
+   <a class="ek" href="{{LINK:gesundheitswesen}}" data-sz-w="k2" data-sz-o="a" style="--sz-r:24px;--sz-nr:76px">
+    <div class="ek-txt"><h3>{{HC}}</h3><span>Arztpraxen, MVZ, Apotheken, Pflege und SAPV</span></div>
+    <span class="go">{{PFEIL}}</span>
+   </a>
+   <a class="ek" href="{{LINK:kanzleien}}" data-sz-w="k3" style="--sz-r:18px">
+    <div class="ek-txt"><h3>Kanzleien</h3><span>Steuerberatung und Anwaltskanzleien</span></div>
+    <span class="go">{{PFEIL}}</span>
+   </a>
+   <a class="ek" href="{{LINK:unternehmen}}" data-sz-o="b" style="--sz-nr:76px">
+    <div class="ek-txt"><h3>Unternehmen</h3><span>Mittelstand, mit DATEV und SelectLine</span></div>
+    <span class="go">{{PFEIL}}</span>
+   </a>
+  </nav>
+ </div>
+</section>
+
+<!-- ================= Ortsblock (Konzept 34) ================= -->
+<section class="ab ortblock" id="ort" data-name="IT-Service in Kleve">
+ <div class="wrap">
+  <div class="ob-karte glas">
+   <div class="ob-kopf">
+    <div class="eb">IT-Service in Kleve</div>
+    <h2>Kreisstadt, Hochschulstadt, <b>Dienst&shy;leistungs&shy;stadt</b>.</h2>
+    <ul class="ob-zahlen"><li><b>53.028</b><span>Einwohner</span></li><li><b>23.508</b><span>Beschäftigte am Ort</span></li></ul>
+    <p class="ob-quelle">Zahlen: IT.NRW, Stand 31.12.2024</p>
+   </div>
+   <div class="ob-text">
+    <p>In Kleve arbeiten über 23.000 Menschen, die meisten davon in Dienstleistungen. Praxen, Kanzleien, Verwaltung und Handel brauchen IT, die jeden Tag zuverlässig läuft.</p>
+    <p>Ob in der Innenstadt, in Materborn oder in den Gewerbegebieten Nellenwardgen und Hammscher Hof: Unser Team aus Goch kümmert sich um Arbeitsplätze, Server, Datensicherung und Sicherheit. Für Praxen auch um die Anbindung an die Telematikinfrastruktur.</p>
+    <ul class="ob-haken">
+     <li><span><b>Praxen und MVZ:</b> Praxis-IT und TI aus einer Hand</span></li>
+     <li><span><b>Kanzleien:</b> Arbeitsplätze und DATEV-Umgebung betreut</span></li>
+     <li><span><b>Unternehmen:</b> Netzwerk, Server und Microsoft 365</span></li>
+     <li><span><b>Erstgespräch</b> bei dir in Kleve oder bei uns im Büro</span></li>
+    </ul>
+    <div class="btns"><a class="btn" href="{{LINK:termin}}?art=erst">Termin in Kleve vereinbaren</a><a class="link" href="{{LINK:niederrhein}}">Alle Orte am Niederrhein{{PFEIL}}</a></div>
+   </div>
+   <div class="ob-gebiet">
+    <div><h3>Gewerbegebiete</h3><ul class="ob-chips"><li>Nellenwardgen</li><li>Hammscher Hof</li><li>Querallee</li></ul></div>
+    <div><h3>Ortsteil</h3><ul class="ob-chips"><li>Materborn</li></ul></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ================= Standardmodule der Startseite ================= -->
+<!--@von:startseite#arbeit:alt-->
+
+<!--@von:startseite#leistungen:hell-->
+
+<!--@von:startseite#news:alt-->
+
+<!--@von:startseite#karriere:hell-->
+
+<!--@von:startseite#newsletter-->
+
+<!--@stimmen:start:aus-->
+
+<!-- ================= Häufige Fragen (Kleve) ================= -->
+<section class="ab alt rg-fragen" id="fragen">
+ <div class="wrap rg-fragen-in">
+  <div class="rg-fragen-kopf">
+   <div class="eb">Häufige Fragen</div>
+   <h2>IT in Kleve: <b>kurz beantwortet</b>.</h2>
+   <p class="leise">Alles Weitere klären wir im Gespräch.</p>
+  </div>
+  <div class="faq-liste">
+   <details name="faq"><summary>Kommt ihr für Termine nach Kleve?</summary><div class="faq-a"><p>Ja. Wähl bei der Terminbuchung „vor Ort“ und gib deine Adresse an, dann kommen wir zu dir nach Kleve.</p></div></details>
+   <details name="faq"><summary>Wie schnell seid ihr bei einer Störung in Kleve?</summary><div class="faq-a"><p>In der Regel noch am selben Tag. Vieles lösen wir schon vorher aus der Ferne, dann musst du gar nicht warten.</p></div></details>
+   <details name="faq"><summary>Betreut ihr auch Betriebe in Nellenwardgen und am Hammschen Hof?</summary><div class="faq-a"><p>Ja. Wir betreuen Unternehmen in den Klever Gewerbegebieten genauso wie Praxen und Kanzleien in der Stadt.</p></div></details>
+  </div>
+ </div>
+</section>
+
+<!--@kontakt-->
+</main>

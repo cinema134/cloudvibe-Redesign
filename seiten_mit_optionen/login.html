@@ -1554,6 +1554,32 @@ body.dark .tk-fm{color:#FF8D76}
  .tk-sym .tk-chips:not([hidden]){grid-template-columns:minmax(0,1fr)}
  .tk-fort{gap:10px}
 }
+/* ===== Konzept „Ticket-Karte lebendiger“ (Leon 01.12.2026), body.tkdW = Welle, body.tkdF = Farbe ===== */
+.tk{position:relative;overflow:hidden}
+.tk>canvas.tk-welle{display:none;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.75}
+body.tkdW .tk>canvas.tk-welle{display:block}
+.tk>.tk-fort,.tk>.tk-form{position:relative;z-index:1}
+body.tkdW .tk.tk-voll{padding-bottom:clamp(64px,7vw,110px)}
+/* Farbe: Symbole in getönten Flächen, Störung blau, Anfrage grün, Kacheln heben sich beim Zeigen */
+body.tkdF .tk-kacheln .tk-ki{width:54px;height:54px;padding:13px;border-radius:17px;background:color-mix(in srgb,var(--blue) 11%,transparent);color:var(--blau-t);stroke-width:1.7;transition:background .2s,color .2s}
+body.tkdF .tk-ans[data-a="anf"] .tk-ki{background:var(--gbg);color:var(--gt)}
+body.tkdF .tk-kacheln .tk-chip input:checked+span .tk-ki{background:var(--blue);color:#fff}
+body.tkdF .tk-ans[data-a="anf"] .tk-chip input:checked+span .tk-ki{background:var(--accent);color:#fff}
+body.tkdF .tk-kacheln .tk-chip>span,body.tkdF .tk-sym .tk-chip>span,body.tkdF .tk-art .tk-opt{transition:transform .2s,box-shadow .2s,border-color .2s,background .2s}
+body.tkdF .tk-kacheln .tk-chip:hover>span,body.tkdF .tk-sym .tk-chip:hover>span,body.tkdF .tk-art .tk-opt:hover{transform:translateY(-2px);box-shadow:0 10px 24px -14px color-mix(in srgb,var(--blue) 55%,transparent)}
+body.tkdF .tk-kacheln .tk-chip>span{color:var(--text)}
+body.tkdF .tk-art .tk-opt{position:relative;padding-left:88px;min-height:92px;display:flex;flex-direction:column;justify-content:center}
+body.tkdF .tk-art .tk-opt:before,body.tkdF .tk-art .tk-opt:after{content:"";position:absolute;left:22px;top:50%;width:50px;height:50px;margin-top:-25px;border-radius:16px}
+body.tkdF .tk-art .tk-opt:before{background:color-mix(in srgb,var(--blue) 11%,transparent)}
+body.tkdF .tk-art .tk-opt:after{left:35px;width:24px;height:24px;margin-top:-12px;border-radius:0;background:var(--blau-t);-webkit-mask:var(--tk-m) center/contain no-repeat;mask:var(--tk-m) center/contain no-repeat}
+body.tkdF .tk-art .tk-opt:first-child{--tk-m:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M12 9v4M12 16h.01'/><path d='M10.3 3.9L2.4 17.5A2 2 0 0 0 4.1 20.5h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z'/></svg>")}
+body.tkdF .tk-art .tk-opt:last-child{--tk-m:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M8 9h8M8 13h6'/><path d='M18 4a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-5l-5 3v-3H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3z'/></svg>")}
+body.tkdF .tk-art .tk-opt:last-child:before{background:var(--gbg)}
+body.tkdF .tk-art .tk-opt:last-child:after{background:var(--gt)}
+body.tkdF .tk-art .tk-opt:has(input:checked):before{background:var(--blue)}
+body.tkdF .tk-art .tk-opt:last-child:has(input:checked):before{background:var(--accent)}
+body.tkdF .tk-art .tk-opt:has(input:checked):after{background:#fff}
+@media(max-width:560px){body.tkdF .tk-kacheln .tk-ki{width:46px;height:46px;padding:11px}}
 .tk-akt>.btn:only-child{margin-left:auto} /* Schritt 1 ohne „* Pflichtfeld“ (Leon: macht bei reiner Auswahl keinen Sinn) */
 .tk-merk{margin:22px 0 12px}
 .tk-kontakt+.tk-merk{margin-top:22px}
@@ -1903,7 +1929,7 @@ body.dark .tk-fm{color:#FF8D76}
  </div>
 </div>
 
-<script>const BEGRIFF_START="Gesundheitswesen";const CV_SEITE_ID="login";const CV_SEITEN=[{"id":"gesundheitswesen","t":"Gesundheitswesen","e":"","f":"gesundheitswesen.html"},{"id":"arztpraxen","t":"Arztpraxen und MVZ","e":"gesundheitswesen","f":"gesundheitswesen-arztpraxen.html"},{"id":"apotheken","t":"Apotheken","e":"gesundheitswesen","f":"gesundheitswesen-apotheken.html"},{"id":"pflege","t":"Pflege und SAPV","e":"gesundheitswesen","f":"gesundheitswesen-pflegeeinrichtungen.html"},{"id":"ti","t":"Telematikinfrastruktur","e":"gesundheitswesen","f":"gesundheitswesen-telematikinfrastruktur.html"},{"id":"sicherheitscheck","t":"Sicherheits-Check","e":"","f":"sicherheits-check.html"},{"id":"kanzleien","t":"Kanzleien","e":"","f":"kanzleien.html"},{"id":"unternehmen","t":"Unternehmen","e":"","f":"unternehmen.html"},{"id":"datev","t":"DATEV","e":"managed","f":"leistungen-datev.html"},{"id":"selectline","t":"SelectLine","e":"managed","f":"leistungen-selectline.html"},{"id":"managed","t":"Managed Services","e":"","f":"managed-services.html"},{"id":"ki","t":"KI sicher nutzen","e":"","f":"ki-sicher-nutzen.html"},{"id":"schulungen","t":"Schulungen","e":"managed","f":"leistungen-schulungen.html"},{"id":"ueber","t":"Über uns","e":"","f":"ueber-uns.html"},{"id":"team","t":"Team","e":"ueber","f":"ueber-uns-team.html"},{"id":"referenzen","t":"Referenzen","e":"ueber","f":"ueber-uns-referenzen.html"},{"id":"karriere","t":"Karriere","e":"ueber","f":"ueber-uns-karriere.html"},{"id":"niederrhein","t":"Niederrhein","e":"","f":"it-service-niederrhein.html"},{"id":"news","t":"News","e":"","f":"news.html"},{"id":"newsletter","t":"Newsletter","e":"news","f":"news-newsletter.html"},{"id":"newsbeitrag","t":"Datensicherung in der Praxis","e":"news","f":"news-datensicherung-in-der-praxis.html"},{"id":"recht","t":"Impressum, Datenschutz, AGB","e":"","f":"impressum.html"},{"id":"lexikon","t":"Lexikon","e":"","f":"lexikon.html"},{"id":"termin","t":"Termin vereinbaren","e":"","f":"termin.html"},{"id":"support","t":"Support","e":"","f":"support.html"},{"id":"ticket","t":"Ticket eröffnen","e":"support","f":"support-ticket.html"},{"id":"login","t":"Kundenportal","e":"support","f":"login.html"}];</script>
+<script>const BEGRIFF_START="Gesundheitswesen";const CV_SEITE_ID="login";const CV_SEITEN=[{"id":"gesundheitswesen","t":"Gesundheitswesen","e":"","f":"gesundheitswesen.html"},{"id":"arztpraxen","t":"Arztpraxen und MVZ","e":"gesundheitswesen","f":"gesundheitswesen-arztpraxen.html"},{"id":"apotheken","t":"Apotheken","e":"gesundheitswesen","f":"gesundheitswesen-apotheken.html"},{"id":"pflege","t":"Pflege und SAPV","e":"gesundheitswesen","f":"gesundheitswesen-pflegeeinrichtungen.html"},{"id":"ti","t":"Telematikinfrastruktur","e":"gesundheitswesen","f":"gesundheitswesen-telematikinfrastruktur.html"},{"id":"sicherheitscheck","t":"Sicherheits-Check","e":"","f":"sicherheits-check.html"},{"id":"kanzleien","t":"Kanzleien","e":"","f":"kanzleien.html"},{"id":"unternehmen","t":"Unternehmen","e":"","f":"unternehmen.html"},{"id":"datev","t":"DATEV","e":"managed","f":"leistungen-datev.html"},{"id":"selectline","t":"SelectLine","e":"managed","f":"leistungen-selectline.html"},{"id":"managed","t":"Managed Services","e":"","f":"managed-services.html"},{"id":"ki","t":"KI sicher nutzen","e":"","f":"ki-sicher-nutzen.html"},{"id":"schulungen","t":"Schulungen","e":"managed","f":"leistungen-schulungen.html"},{"id":"ueber","t":"Über uns","e":"","f":"ueber-uns.html"},{"id":"team","t":"Team","e":"ueber","f":"ueber-uns-team.html"},{"id":"referenzen","t":"Referenzen","e":"ueber","f":"ueber-uns-referenzen.html"},{"id":"karriere","t":"Karriere","e":"ueber","f":"ueber-uns-karriere.html"},{"id":"niederrhein","t":"Niederrhein","e":"","f":"it-service-niederrhein.html"},{"id":"kleve","t":"Kleve","e":"niederrhein","f":"it-service-kleve.html"},{"id":"emmerich","t":"Emmerich am Rhein","e":"niederrhein","f":"it-service-emmerich.html"},{"id":"kalkar","t":"Kalkar","e":"niederrhein","f":"it-service-kalkar.html"},{"id":"goch","t":"Goch","e":"niederrhein","f":"it-service-goch.html"},{"id":"kevelaer","t":"Kevelaer","e":"niederrhein","f":"it-service-kevelaer.html"},{"id":"geldern","t":"Geldern","e":"niederrhein","f":"it-service-geldern.html"},{"id":"news","t":"News","e":"","f":"news.html"},{"id":"newsletter","t":"Newsletter","e":"news","f":"news-newsletter.html"},{"id":"newsbeitrag","t":"Datensicherung in der Praxis","e":"news","f":"news-datensicherung-in-der-praxis.html"},{"id":"recht","t":"Impressum, Datenschutz, AGB","e":"","f":"impressum.html"},{"id":"lexikon","t":"Lexikon","e":"","f":"lexikon.html"},{"id":"termin","t":"Termin vereinbaren","e":"","f":"termin.html"},{"id":"support","t":"Support","e":"","f":"support.html"},{"id":"ticket","t":"Ticket eröffnen","e":"support","f":"support-ticket.html"},{"id":"login","t":"Kundenportal","e":"support","f":"login.html"}];</script>
 <script>/* ================= Lexikon: Begriffe für die Erklärungen im Text =================
    Im Text: <span class="lx" data-lx="ti">Telematikinfrastruktur</span>
    Später speist dieselbe Liste die Lexikon-Seite. Keine Fristen oder Zahlen ohne Quelle. */
@@ -3138,6 +3164,12 @@ const CV = (function () {
     const setRefs = (v, m) => { B.classList.toggle('refFilter', v === 'filter'); segOn('refs', v); if (m) merke('refsForm', v); };
     konzeptZeile('Kundenstimmen (Konzept 32)', '#stimmen-gesundheit', 'refs', [['einzeln', 'Je Bereich (bisher)'], ['filter', 'A Filter']], setRefs);
     setRefs(wert('refsForm', ['einzeln', 'filter'].includes(Q.get('refs')) ? Q.get('refs') : null, 'einzeln'), false);
+  }
+  // K34 Ortsblock (Ortsseiten, Leon 01.12.2026): A ohne | B mit Zeile Ortsteile und Gewerbegebiete, ?ortv=b
+  if (document.querySelector('.ortblock')) {
+    const setOrt = (v, m) => { B.classList.toggle('ortB', v === 'b'); segOn('ortv', v); if (m) merke('ortForm', v); };
+    konzeptZeile('Ortsblock (Konzept 34)', '#ort', 'ortv', [['a', 'A Text und Häkchen'], ['b', 'B mit Ortsteilen']], setOrt);
+    setOrt(wert('ortForm', ['a', 'b'].includes(Q.get('ortv')) ? Q.get('ortv') : null, 'a'), false);
   }
   // K33 Kachelreihen: Niederrhein „Für Praxen“ kacheln (bisher) | leiste (A); Unternehmen Hardware liste (bisher) | zeile (A), ?k33=a
   const nrPraxen = document.querySelector('section#praxen .liegt-raster');
