@@ -263,6 +263,38 @@ body.dark .tk-fm{color:#FF8D76}
 .tk-voll .tk-chip>span{padding:11px 18px;font-size:16px}
 .tk-voll .tk-dr .tk-opt{padding:11px 18px}
 .tk-voll .tk-dr .tk-opt b{font-size:16px}
+/* Eine Frage pro Ansicht, Kacheln, Fortschritt (Leon 01.12.2026: Variante A mit kleiner Fortschrittsleiste) */
+.tk-fort{display:flex;align-items:center;gap:16px;margin-bottom:26px}
+.tk-fort-t{flex:none;font:700 13px 'Mozilla Text',sans-serif;color:var(--muted);letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.tk-fort-b{flex:1;height:6px;border-radius:6px;background:var(--edge);overflow:hidden}
+.tk-fort-b i{display:block;height:100%;width:8%;border-radius:6px;background:var(--blue);transition:width .35s ease}
+.tk-ans{animation:spRein .25s ease}
+.tk-ans[data-a="kat"] .tk-gruppe>label,.tk-ans[data-a="sym"] .tk-gruppe>label,.tk-ans[data-a="anf"] .tk-gruppe>label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tk-pfad{display:flex;flex-wrap:wrap;align-items:center;gap:4px 0;margin:-10px 0 18px;font-size:14px;color:var(--muted)}
+.tk-pfad-b{border:0;background:none;padding:2px 0;font:700 14px 'Mozilla Text',sans-serif;color:var(--blau-t);cursor:pointer;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--blue) 35%,transparent);text-underline-offset:3px}
+.tk-pfad-b:hover{text-decoration-color:currentColor}
+.tk-pfad-g{margin-left:18px;padding:3px 10px;border-radius:100px;background:var(--gbg);color:var(--gt);font-weight:700;font-size:13px}
+.tk-pfad-b+.tk-pfad-b:before{content:"›";display:inline-block;margin:0 10px;color:var(--muted);text-decoration:none}
+/* Kacheln mit Symbol (Bereich, Anfrage) */
+.tk.tk-voll{gap:0}
+.tk-chips.tk-kacheln{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.tk-ans[data-a="anf"] .tk-chips.tk-kacheln{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tk-kacheln .tk-chip{display:flex}
+.tk-voll .tk-kacheln .tk-chip>span{flex:1;flex-direction:column;justify-content:center;gap:10px;padding:22px 12px;border-radius:20px;text-align:center;line-height:1.3;font-size:15.5px}
+.tk-ki{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tk-kacheln .tk-chip:hover>span{border-color:color-mix(in srgb,var(--blue) 45%,transparent)}
+/* Folgefragen als breite Kacheln ohne Symbol */
+.tk-sym .tk-chips:not([hidden]){display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.tk-sym .tk-chip{display:flex}
+.tk-voll .tk-sym .tk-chip>span{flex:1;padding:16px 18px;border-radius:16px;line-height:1.35}
+.tk-s[data-s="1"] [data-weiter="2"]{margin-left:auto}
+.tk-ans[data-a="det"]>.tk-sym-tipp{display:block;margin-bottom:16px}
+.tk-ans[data-a="det"]>.tk-alarm-sich{margin:0 0 20px}
+@media(max-width:560px){
+ .tk-chips.tk-kacheln,.tk-ans[data-a="anf"] .tk-chips.tk-kacheln{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .tk-sym .tk-chips:not([hidden]){grid-template-columns:minmax(0,1fr)}
+ .tk-fort{gap:10px}
+}
 .tk-akt>.btn:only-child{margin-left:auto} /* Schritt 1 ohne „* Pflichtfeld“ (Leon: macht bei reiner Auswahl keinen Sinn) */
 .tk-merk{margin:22px 0 12px}
 .tk-kontakt+.tk-merk{margin-top:22px}

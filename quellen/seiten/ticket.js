@@ -67,14 +67,15 @@
   const TIPP_STD = 'Zum Beispiel die Meldung, die angezeigt wird, oder was du schon probiert hast.';
   const sichtbar = (el) => !el.closest('[hidden]');
   function schalte(el, an) { el.hidden = !an; $$('input', el).forEach((i) => { if (i.type === 'radio') { i.disabled = !an; if (!an) i.checked = false; } }); el.classList.remove('fehlt'); $$('.fehlt', el).forEach((x) => x.classList.remove('fehlt')); }
+  const leere = (n) => $$(`input[name="${n}"]`).forEach((i) => (i.checked = false));
   function anliegen() {
-    const art = gewaehlt('tk-art'), anf = gewaehlt('tk-anf');
-    schalte($('.tk-stoer'), art === 'stoerung');
-    schalte($('.tk-anf'), art === 'anfrage');
-    if (art === 'anfrage') {
-      schalte($('.tk-konto'), anf === 'Passwort vergessen oder gesperrt');
-      $('.tk-fuer').hidden = !MIT_PERSON.includes(anf);
-    }
+    const art = gewaehlt('tk-art');
+    // Die jeweils andere Richtung zurücksetzen
+    if (art === 'anfrage') { leere('tk-kat'); leere('tk-sym'); bereich(''); }
+    if (art === 'stoerung') { leere('tk-anf'); leere('tk-konto'); }
+    const anf = gewaehlt('tk-anf');
+    schalte($('.tk-konto'), art === 'anfrage' && anf === 'Passwort vergessen oder gesperrt');
+    $('.tk-fuer').hidden = !(art === 'anfrage' && MIT_PERSON.includes(anf));
     $('.tk-code').hidden = variante !== 'b' || art === 'anfrage';
     $('#tk-text').placeholder = (art === 'anfrage' && TIPP[anf]) || TIPP_STD;
     textPflicht();
@@ -86,19 +87,68 @@
   /* Nicht überladen (Leon 30.11.2026: „darf nicht überladen wirken“): Schritt 1 zeigt immer nur die nächste Frage.
      Weiterarbeiten und Freitext erscheinen erst, wenn klar ist, worum es geht. */
   function aufdecken() {
-    const art = gewaehlt('tk-art'), anf = gewaehlt('tk-anf'), kat = gewaehlt('tk-kat'), sym = gewaehlt('tk-sym');
+    const art = gewaehlt('tk-art'), anf = gewaehlt('tk-anf');
     const pw = art === 'anfrage' && anf === 'Passwort vergessen oder gesperrt';
-    const stoerKlar = art === 'stoerung' && (!!sym || kat === 'Etwas anderes');
     const dr = $('[data-gruppe="dr"]');
     if (art !== 'stoerung' && !pw) { $$('input', dr).forEach((i) => (i.checked = false)); $('.tk-alarm:not(.tk-alarm-sich)').hidden = true; }
-    dr.hidden = !(stoerKlar || (pw && !!gewaehlt('tk-konto')));
+    dr.hidden = !(art === 'stoerung' || pw);
     if (dr.hidden) dr.classList.remove('fehlt');
-    $('.tk-textfeld').hidden = !(stoerKlar || (art === 'anfrage' && !!anf));
   }
-  form.addEventListener('change', (e) => {
-    aufdecken();
-    if (e.target.type === 'radio' && e.target.value === 'Etwas anderes') { textPflicht(); setTimeout(() => $('#tk-text').focus(), 60); }
-  });
+  form.addEventListener('change', aufdecken);
+
+  /* ---- Eine Frage pro Ansicht mit Kacheln und Fortschrittsleiste (Leon 01.12.2026: Variante A) ----
+     Antippen einer Kachel führt direkt weiter, oben steht der bisherige Weg zum Ändern. */
+  let ansicht = 'art';
+  const FRAGE = { art: 'Worum geht es?', kat: 'Was ist betroffen?', sym: 'Was passiert genau?', anf: 'Was brauchst du?', det: 'Noch kurz ein paar Angaben' };
+  function ablauf1() {
+    if (gewaehlt('tk-art') === 'anfrage') return ['art', 'anf', 'det'];
+    if (gewaehlt('tk-kat') === 'Etwas anderes') return ['art', 'kat', 'det'];
+    return ['art', 'kat', 'sym', 'det'];
+  }
+  function pfad() {
+    const p = $('.tk-pfad'); p.textContent = '';
+    const l = ablauf1(), i = l.indexOf(ansicht);
+    const art = gewaehlt('tk-art');
+    const wert = { art: art === 'anfrage' ? 'Anfrage' : art ? 'Störung' : '', kat: gewaehlt('tk-kat'), sym: gewaehlt('tk-sym'), anf: gewaehlt('tk-anf') };
+    l.slice(0, Math.max(0, i)).forEach((a) => {
+      if (!wert[a]) return;
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'tk-pfad-b'; b.textContent = wert[a]; b.title = 'Ändern';
+      b.addEventListener('click', () => zeigeAnsicht(a));
+      p.appendChild(b);
+    });
+    // Variante B: erkanntes Gerät bleibt sichtbar
+    if (variante === 'b' && geraet && ansicht !== 'art') {
+      const g = document.createElement('span');
+      g.className = 'tk-pfad-g'; g.textContent = 'Gerät: ' + geraet.name;
+      p.appendChild(g);
+    }
+    p.hidden = !p.children.length;
+  }
+  function fortschritt(fertig) {
+    const l = ablauf1();
+    const gesamt = l.length + (ohneGeraeteSchritt() ? 0 : 1) + 1;
+    const nr = schritt === 1 ? l.indexOf(ansicht) + 1 : schritt === 2 ? l.length + 1 : gesamt;
+    $('.tk-fort-t').textContent = fertig ? 'Geschafft' : nr === gesamt ? 'Letzter Schritt' : `Schritt ${nr} von ${gesamt}`;
+    $('.tk-fort-b i').style.width = (fertig ? 100 : Math.round((nr - 1) / gesamt * 100 + 100 / gesamt / 2)) + '%';
+  }
+  function zeigeAnsicht(a, fokus) {
+    ansicht = a;
+    $$('.tk-ans').forEach((x) => (x.hidden = x.dataset.a !== a));
+    $('.tk-leg').textContent = FRAGE[a];
+    $('[data-zurueck]').hidden = a === 'art';
+    $('.tk-s[data-s="1"] [data-weiter="2"]').hidden = a !== 'det';
+    if (a === 'det') { aufdecken(); textPflicht(); if (fokus && textNoetig()) setTimeout(() => $('#tk-text').focus({ preventScroll: true }), 60); }
+    pfad(); fortschritt();
+  }
+  function weiterAnsicht() {
+    const l = ablauf1(), i = l.indexOf(ansicht);
+    if (i > -1 && i < l.length - 1) { zeigeAnsicht(l[i + 1], true); obenHalten(); }
+  }
+  $('[data-zurueck]').addEventListener('click', () => { const l = ablauf1(), i = l.indexOf(ansicht); zeigeAnsicht(l[Math.max(0, i - 1)]); });
+  // Antippen führt weiter (auch, wenn dieselbe Kachel noch einmal gewählt wird)
+  $$('input[name="tk-art"],input[name="tk-kat"],input[name="tk-sym"],input[name="tk-anf"]').forEach((r) =>
+    r.addEventListener('click', () => setTimeout(weiterAnsicht, 160)));
   $$('input[name="tk-konto"]').forEach((r) => r.addEventListener('change', textPflicht));
 
   // Freitext ist Pflicht bei „Etwas anderes“ und bei Anfragen, die sich nicht von selbst erklären
@@ -122,26 +172,14 @@
   /* ---- Schritte ---- */
   let schritt = 1;
   const ohneGeraeteSchritt = () => istAnfrage() || (variante === 'b' && !!geraet);
-  function schrittleiste() {
-    const ohne = ohneGeraeteSchritt();
-    $$('.tk-schritte li').forEach((l) => {
-      const s = +l.dataset.s;
-      l.hidden = ohne && s === 2;
-      $('.tk-nr', l).textContent = '0' + (ohne && s === 3 ? 2 : s);
-    });
-  }
+  function schrittleiste() { fortschritt(); }
   function zeigeSchritt(n) {
     if (n === 2 && ohneGeraeteSchritt()) n = schritt === 3 ? 1 : 3;
     schritt = n;
     $$('.tk-s', form).forEach((f) => (f.hidden = +f.dataset.s !== n));
     $('.tk-danke', form).hidden = true;
-    schrittleiste();
     aufdecken();
-    $$('.tk-schritte li').forEach((l) => {
-      const s = +l.dataset.s;
-      l.classList.toggle('on', s === n); l.classList.toggle('fertig', s < n);
-      if (s === n) l.setAttribute('aria-current', 'step'); else l.removeAttribute('aria-current');
-    });
+    if (n === 1) zeigeAnsicht(ansicht); else fortschritt();
   }
   function schrittOk(n) {
     const fs = $(`.tk-s[data-s="${n}"]`, form);
@@ -216,6 +254,7 @@
       if (geraet.betrieb && !$('#tk-firma').value) $('#tk-firma').value = geraet.betrieb;
       const st = $('input[name="tk-art"][value="stoerung"]'); if (!st.checked) { st.checked = true; anliegen(); }
       if (geraet.kat) { const r = $(`input[name="tk-kat"][value="${geraet.kat}"]`); if (r && !r.checked) { r.checked = true; bereich(geraet.kat); } }
+      ansicht = geraet.kat ? 'sym' : 'kat'; if (schritt === 1) zeigeAnsicht(ansicht);
     }
     schrittleiste();
     return true;
@@ -299,7 +338,7 @@
     }
     zusammenfassen();
     $$('.tk-s', form).forEach((f) => (f.hidden = true));
-    $$('.tk-schritte li').forEach((l) => { l.classList.remove('on'); l.classList.add('fertig'); l.removeAttribute('aria-current'); });
+    fortschritt(true);
     $('#tkNr').textContent = 'CV-48217'; // Beispielnummer, später vergibt Odoo Helpdesk die echte
     $('#tkMl').textContent = `Du bekommst gleich eine Bestätigung an ${$('#tk-mail').value.trim()}. Wir melden uns unter ${$('#tk-tel').value.trim()}. Den Stand siehst du jederzeit im Kundenportal.`;
     const d = $('.tk-danke', form);
@@ -312,15 +351,15 @@
     form.reset(); delete tk.dataset.demoBild;
     $$('.tk-alarm').forEach((x) => (x.hidden = true)); $('.tk-datei-t').textContent = DATEI_T; $('.tk-ds-fm').classList.remove('an');
     $$('.fehlt', form).forEach((f) => f.classList.remove('fehlt'));
-    bereich(''); anliegen(); geraet = null; $('.tk-erkannt').hidden = true; $('.tk-code-ein').hidden = false;
+    ansicht = 'art'; bereich(''); anliegen(); geraet = null; $('.tk-erkannt').hidden = true; $('.tk-code-ein').hidden = false;
     zeigeGemerkt(k);
     zeigeSchritt(1);
-    $('input[name="tk-kat"]').focus();
+    $('input[name="tk-art"]').focus();
   });
   $('#tk-ds').addEventListener('change', (e) => { if (e.target.checked) $('.tk-ds-fm').classList.remove('an'); });
 
   // Sprung aus "Ticket starten": erstes Feld fokussieren
-  $$('a[href="#ticket"]').forEach((a) => a.addEventListener('click', () => setTimeout(() => $('input[name="tk-kat"]').focus({ preventScroll: true }), 650)));
+  $$('a[href="#ticket"]').forEach((a) => a.addEventListener('click', () => setTimeout(() => $('input[name="tk-art"]').focus({ preventScroll: true }), 650)));
 
   /* ---- Start ---- */
   bereich(''); anliegen();
@@ -338,6 +377,7 @@
     $('input[name="tk-anf"][value="Neues Gerät"]').checked = true; anliegen();
     setze('#tk-person', 'Lena Schmitz'); setze('#tk-bis', 'Nächste Woche');
     setze('#tk-text', 'Laptop für die neue Kollegin in der Verwaltung, mit Zugang zur Praxissoftware.');
+    zeigeAnsicht('det');
     if (ziel === '3' || ziel === 'fertig') {
       if (!kontaktGemerkt()) { setze('#tk-firma', 'Praxis Dr. Beispiel'); setze('#tk-name', 'Anna Beispiel'); setze('#tk-tel', '02823 123456'); setze('#tk-mail', 'anna@beispiel.de'); $('#tk-merk').checked = false; }
       zeigeSchritt(3);
@@ -346,9 +386,10 @@
   } else if (ziel === '1') {
     $('input[name="tk-art"][value="stoerung"]').checked = true; anliegen();
     $('input[name="tk-kat"][value="Drucker"]').checked = true; bereich('Drucker');
-    $('.tk-chips[data-fuer="Drucker"] input').checked = true; textPflicht(); aufdecken();
+    $('.tk-chips[data-fuer="Drucker"] input').checked = true; textPflicht(); zeigeAnsicht('det');
   } else if (ziel === '2' || ziel === '3' || ziel === 'fertig') {
     $('input[name="tk-art"][value="stoerung"]').checked = true; anliegen();
+    ansicht = 'det';
     const kat = geraet && geraet.kat ? geraet.kat : 'Drucker';
     const r = $(`input[name="tk-kat"][value="${kat}"]`); r.checked = true; bereich(kat);
     $(`.tk-chips[data-fuer="${kat}"] input`).checked = true;

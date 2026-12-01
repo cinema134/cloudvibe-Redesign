@@ -17,9 +17,13 @@
  <div class="wrap">
   <div class="tk tk-voll glas" id="tk">
    <!-- Schrittleiste 01/02/03 entfernt (Leon 30.11.2026), das Formular nutzt die ganze Karte -->
+   <div class="tk-fort" aria-hidden="true"><span class="tk-fort-t">Schritt 1 von 6</span><span class="tk-fort-b"><i></i></span></div>
    <form class="tk-form" novalidate>
     <fieldset class="tk-s" data-s="1">
-     <legend>Worum geht es?</legend>
+     <legend class="tk-leg">Worum geht es?</legend>
+     <!-- Eine Frage pro Ansicht mit Kacheln (Leon 01.12.2026: Variante A, dazu kleine Fortschrittsleiste). Antippen führt direkt weiter, oben steht der bisherige Weg zum Ändern. -->
+     <div class="tk-pfad" hidden></div>
+     <div class="tk-ans" data-a="art">
      <!-- Nur Variante B: Gerät über Aufkleber-Code oder Desktop-Verknüpfung -->
      <div class="tk-code" hidden>
       <div class="tk-erkannt" hidden>
@@ -44,7 +48,6 @@
       </div>
      </div>
 
-     <!-- Leon 30.11.2026: Ticket muss auch allgemeine Anfragen zulassen (neues Gerät, neue E-Mail, Passwort vergessen …) -->
      <div class="feld tk-gruppe" data-gruppe="art">
       <div class="tk-art">
        <label class="tk-opt"><input type="radio" name="tk-art" value="stoerung"><b>Etwas funktioniert nicht</b><small>Eine Störung oder Fehlermeldung.</small></label>
@@ -53,23 +56,25 @@
       <small class="tk-fm">Bitte auswählen.</small>
      </div>
 
-     <div class="tk-stoer" hidden>
+     </div>
+     <div class="tk-ans" data-a="kat" hidden>
      <div class="feld tk-gruppe" data-gruppe="kat">
       <label>Was ist betroffen? <span class="tk-pf">*</span></label>
-      <div class="tk-chips">
-       <span class="tk-chip"><input type="radio" name="tk-kat" value="Arbeitsplatz" aria-label="Arbeitsplatz"><span>Arbeitsplatz</span></span>
-       <span class="tk-chip"><input type="radio" name="tk-kat" value="Drucker" aria-label="Drucker"><span>Drucker</span></span>
-       <span class="tk-chip"><input type="radio" name="tk-kat" value="E-Mail" aria-label="E-Mail"><span>E-Mail</span></span>
-       <span class="tk-chip"><input type="radio" name="tk-kat" value="Netzwerk oder Internet" aria-label="Netzwerk oder Internet"><span>Netzwerk oder Internet</span></span>
-       <span class="tk-chip"><input type="radio" name="tk-kat" value="Telefonie" aria-label="Telefonie"><span>Telefonie</span></span>
-       <span class="tk-chip"><input type="radio" name="tk-kat" value="TI oder Kartenterminal" aria-label="TI oder Kartenterminal"><span>TI oder Kartenterminal</span></span>
-       <span class="tk-chip"><input type="radio" name="tk-kat" value="Software" aria-label="Software, zum Beispiel DATEV oder SelectLine"><span>Software</span></span>
-       <span class="tk-chip"><input type="radio" name="tk-kat" value="Etwas anderes" aria-label="Etwas anderes"><span>Etwas anderes</span></span>
+      <div class="tk-chips tk-kacheln">
+       <span class="tk-chip"><input type="radio" name="tk-kat" value="Arbeitsplatz" aria-label="Arbeitsplatz"><span><svg class="tk-ki" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M7 20h10M9 16v4M15 16v4"/></svg>Arbeitsplatz</span></span>
+       <span class="tk-chip"><input type="radio" name="tk-kat" value="Drucker" aria-label="Drucker"><span><svg class="tk-ki" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 17h2a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h2"/><path d="M17 9V5a2 2 0 0 0-2-2H9a2 2 0 0 0-2 2v4"/><rect x="7" y="13" width="10" height="8" rx="2"/></svg>Drucker</span></span>
+       <span class="tk-chip"><input type="radio" name="tk-kat" value="E-Mail" aria-label="E-Mail"><span><svg class="tk-ki" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>E-Mail</span></span>
+       <span class="tk-chip"><input type="radio" name="tk-kat" value="Netzwerk oder Internet" aria-label="Netzwerk oder Internet"><span><svg class="tk-ki" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 18h.01M9.17 15.17a4 4 0 0 1 5.66 0M6.34 12.34a8 8 0 0 1 11.31 0M3.51 9.51a12 12 0 0 1 16.97 0"/></svg>Netzwerk oder Internet</span></span>
+       <span class="tk-chip"><input type="radio" name="tk-kat" value="Telefonie" aria-label="Telefonie"><span><svg class="tk-ki" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Telefonie</span></span>
+       <span class="tk-chip"><input type="radio" name="tk-kat" value="TI oder Kartenterminal" aria-label="TI oder Kartenterminal"><span><svg class="tk-ki" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M15 8h2M15 12h2M7 16h10"/></svg>TI oder Kartenterminal</span></span>
+       <span class="tk-chip"><input type="radio" name="tk-kat" value="Software" aria-label="Software, zum Beispiel DATEV oder SelectLine"><span><svg class="tk-ki" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/><path d="M14 7h6M17 4v6"/></svg>Software</span></span>
+       <span class="tk-chip"><input type="radio" name="tk-kat" value="Etwas anderes" aria-label="Etwas anderes"><span><svg class="tk-ki" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg>Etwas anderes</span></span>
       </div>
       <small class="tk-fm">Bitte einen Bereich wählen.</small>
      </div>
 
-     <!-- Folgefrage je Bereich (alle Gruppen stehen fest im HTML, das Skript blendet nur ein und aus) -->
+     </div>
+     <div class="tk-ans" data-a="sym" hidden>
      <div class="feld tk-gruppe tk-sym" data-gruppe="sym" hidden>
       <label>Was passiert genau? <span class="tk-pf">*</span></label>
       <div class="tk-chips" data-fuer="Arbeitsplatz">
@@ -121,31 +126,31 @@
        <span class="tk-chip"><input type="radio" name="tk-sym" value="Datenbank oder Server nicht erreichbar" aria-label="Datenbank oder Server nicht erreichbar"><span>Datenbank oder Server nicht erreichbar</span></span>
        <span class="tk-chip"><input type="radio" name="tk-sym" value="Etwas anderes" aria-label="Etwas anderes"><span>Etwas anderes</span></span>
       </div>
+      <small class="tk-fm">Bitte auswählen.</small>
+     </div>
+     </div>
+     <div class="tk-ans" data-a="anf" hidden>
+      <div class="feld tk-gruppe" data-gruppe="anf">
+       <label>Was brauchst du? <span class="tk-pf">*</span></label>
+       <div class="tk-chips tk-kacheln">
+        <span class="tk-chip"><input type="radio" name="tk-anf" value="Passwort vergessen oder gesperrt" aria-label="Passwort vergessen oder gesperrt"><span><svg class="tk-ki" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M10.85 12.15L19 4M18 5l2 2M15 8l2 2"/></svg>Passwort vergessen oder gesperrt</span></span>
+        <span class="tk-chip"><input type="radio" name="tk-anf" value="Neue Person im Team" aria-label="Neue Person im Team"><span><svg class="tk-ki" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2M16 11h6M19 8v6"/></svg>Neue Person im Team</span></span>
+        <span class="tk-chip"><input type="radio" name="tk-anf" value="Person verlässt das Team" aria-label="Person verlässt das Team"><span><svg class="tk-ki" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2M16 11h6"/></svg>Person verlässt das Team</span></span>
+        <span class="tk-chip"><input type="radio" name="tk-anf" value="Neues Gerät" aria-label="Neues Gerät"><span><svg class="tk-ki" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19h18"/><rect x="5" y="6" width="14" height="10" rx="1"/></svg>Neues Gerät</span></span>
+        <span class="tk-chip"><input type="radio" name="tk-anf" value="Neue E-Mail-Adresse oder Postfach" aria-label="Neue E-Mail-Adresse oder Postfach"><span><svg class="tk-ki" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 13h3l3 3h4l3-3h3"/></svg>Neue E-Mail-Adresse oder Postfach</span></span>
+        <span class="tk-chip"><input type="radio" name="tk-anf" value="Zugang oder Berechtigung" aria-label="Zugang oder Berechtigung"><span><svg class="tk-ki" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><circle cx="12" cy="16" r="1"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Zugang oder Berechtigung</span></span>
+        <span class="tk-chip"><input type="radio" name="tk-anf" value="Software installieren" aria-label="Software installieren"><span><svg class="tk-ki" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M7 11l5 5 5-5M12 4v12"/></svg>Software installieren</span></span>
+        <span class="tk-chip"><input type="radio" name="tk-anf" value="Frage oder Beratung" aria-label="Frage oder Beratung"><span><svg class="tk-ki" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 17v.01M12 13.5a1.5 1.5 0 0 1 1-1.5 2.6 2.6 0 1 0-3-4"/></svg>Frage oder Beratung</span></span>
+        <span class="tk-chip"><input type="radio" name="tk-anf" value="Etwas anderes" aria-label="Etwas anderes"><span><svg class="tk-ki" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg>Etwas anderes</span></span>
+       </div>
+       <small class="tk-fm">Bitte auswählen.</small>
+      </div>
+     </div>
+     <div class="tk-ans" data-a="det" hidden>
       <small class="tk-tipp tk-sym-tipp" hidden>Mach am besten ein Bildschirmfoto von der Meldung. Wie das geht und wo du es anhängst, steht im nächsten Schritt.</small>
       <div class="tk-alarm tk-alarm-sich" hidden>
        <span>Ruf uns bitte sofort direkt an und arbeite an diesem Gerät erst einmal nicht weiter. Das Ticket kannst du trotzdem abschicken.</span>
        <a class="btn zw" href="tel:{{SUPPORT_TEL}}">{{TEL}}{{SUPPORT}}</a>
-      </div>
-      <small class="tk-fm">Bitte auswählen.</small>
-     </div>
-     </div>
-
-     <!-- Anfragen: keine Störung, kein Geräte-Schritt -->
-     <div class="tk-anf" hidden>
-      <div class="feld tk-gruppe" data-gruppe="anf">
-       <label>Was brauchst du? <span class="tk-pf">*</span></label>
-       <div class="tk-chips">
-        <span class="tk-chip"><input type="radio" name="tk-anf" value="Passwort vergessen oder gesperrt" aria-label="Passwort vergessen oder gesperrt"><span>Passwort vergessen oder gesperrt</span></span>
-        <span class="tk-chip"><input type="radio" name="tk-anf" value="Neue Person im Team" aria-label="Neue Person im Team"><span>Neue Person im Team</span></span>
-        <span class="tk-chip"><input type="radio" name="tk-anf" value="Person verlässt das Team" aria-label="Person verlässt das Team"><span>Person verlässt das Team</span></span>
-        <span class="tk-chip"><input type="radio" name="tk-anf" value="Neues Gerät" aria-label="Neues Gerät"><span>Neues Gerät</span></span>
-        <span class="tk-chip"><input type="radio" name="tk-anf" value="Neue E-Mail-Adresse oder Postfach" aria-label="Neue E-Mail-Adresse oder Postfach"><span>Neue E-Mail-Adresse oder Postfach</span></span>
-        <span class="tk-chip"><input type="radio" name="tk-anf" value="Zugang oder Berechtigung" aria-label="Zugang oder Berechtigung"><span>Zugang oder Berechtigung</span></span>
-        <span class="tk-chip"><input type="radio" name="tk-anf" value="Software installieren" aria-label="Software installieren"><span>Software installieren</span></span>
-        <span class="tk-chip"><input type="radio" name="tk-anf" value="Frage oder Beratung" aria-label="Frage oder Beratung"><span>Frage oder Beratung</span></span>
-        <span class="tk-chip"><input type="radio" name="tk-anf" value="Etwas anderes" aria-label="Etwas anderes"><span>Etwas anderes</span></span>
-       </div>
-       <small class="tk-fm">Bitte auswählen.</small>
       </div>
       <div class="feld tk-gruppe tk-konto" data-gruppe="konto" hidden>
        <label>Für welches Konto? <span class="tk-pf">*</span></label>
@@ -163,9 +168,7 @@
        <div class="feld"><label for="tk-bis">Bis wann?</label>
         <select id="tk-bis"><option value="">Ohne festen Termin</option><option>Heute noch</option><option>In den nächsten Tagen</option><option>Nächste Woche</option><option>Zu einem bestimmten Datum</option></select></div>
       </div>
-     </div>
-
-     <div class="feld tk-textfeld" hidden><label for="tk-text"><span class="tk-text-l">Noch etwas, das wir wissen sollten?</span> <span class="tk-pf tk-text-pf" hidden>*</span></label><textarea id="tk-text" rows="3" placeholder="Zum Beispiel die Meldung, die angezeigt wird, oder was du schon probiert hast."></textarea><small class="tk-fm">Beschreib kurz, was los ist. Ein, zwei Sätze reichen.</small></div>
+     <div class="feld tk-textfeld"><label for="tk-text"><span class="tk-text-l">Noch etwas, das wir wissen sollten?</span> <span class="tk-pf tk-text-pf" hidden>*</span></label><textarea id="tk-text" rows="3" placeholder="Zum Beispiel die Meldung, die angezeigt wird, oder was du schon probiert hast."></textarea><small class="tk-fm">Beschreib kurz, was los ist. Ein, zwei Sätze reichen.</small></div>
      <div class="feld tk-gruppe" data-gruppe="dr" hidden>
       <label>Kannst du weiterarbeiten? <span class="tk-pf">*</span></label>
       <div class="tk-dr">
@@ -180,8 +183,9 @@
        <a class="btn zw" href="tel:{{SUPPORT_TEL}}">{{TEL}}{{SUPPORT}}</a>
       </div>
      </div>
+     </div>
 
-     <div class="tk-akt"><button type="button" class="btn" data-weiter="2">Weiter{{PFEIL}}</button></div>
+     <div class="tk-akt"><button type="button" class="btn leise-btn" data-zurueck hidden>Zurück</button><button type="button" class="btn" data-weiter="2" hidden>Weiter{{PFEIL}}</button></div>
     </fieldset>
 
     <fieldset class="tk-s" data-s="2" hidden>
