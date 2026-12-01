@@ -283,10 +283,10 @@
   }
 
   /* ---- Konzept: Ticket-Karte lebendiger (Leon 01.12.2026: „Welle oder farbige Symbole, die Karte wirkt noch recht leblos“) ----
-     Umschalter „Ticket-Karte“ bzw. ?tkdeko=ruhig|welle|farbe|beides, gemerkt als tkdeko. Standard ruhig (wie bisher). */
-  const DEKO = ['ruhig', 'welle', 'farbe', 'beides'];
+     Umschalter „Ticket-Karte“ bzw. ?tkdeko=bisher|welle|farbe|beides, gemerkt als tkdeko. Standard bisher. */
+  const DEKO = ['bisher', 'welle', 'farbe', 'beides'];
   function setDeko(v, merken) {
-    if (!DEKO.includes(v)) v = 'ruhig';
+    if (!DEKO.includes(v)) v = 'bisher';
     const welle = v === 'welle' || v === 'beides';
     B.classList.toggle('tkdW', welle);
     B.classList.toggle('tkdF', v === 'farbe' || v === 'beides');
@@ -303,13 +303,13 @@
   if (typeof CV !== 'undefined' && CV.panelZeile) {
     const z = document.createElement('div');
     z.className = 'stg-z'; z.dataset.ziel = '#ticket';
-    z.innerHTML = '<span>Ticket-Karte (Konzept)</span><div class="seg"><button type="button" data-tkd="ruhig" class="on">Ruhig</button><button type="button" data-tkd="welle">Welle</button><button type="button" data-tkd="farbe">Farbe</button><button type="button" data-tkd="beides">Beides</button></div>';
+    z.innerHTML = '<span>Ticket-Karte (Konzept)</span><div class="seg"><button type="button" data-tkd="bisher" class="on">Bisher</button><button type="button" data-tkd="welle">Welle</button><button type="button" data-tkd="farbe">Farbe</button><button type="button" data-tkd="beides">Beides</button></div>';
     CV.panelZeile(z);
     z.querySelectorAll('[data-tkd]').forEach((x) => (x.onclick = () => setDeko(x.dataset.tkd, true)));
   }
   {
     const q = DEKO.includes(Q.get('tkdeko')) ? Q.get('tkdeko') : null;
-    setDeko(typeof CV !== 'undefined' ? CV.wert('tkdeko', q, 'ruhig') : (q || 'ruhig'), false);
+    setDeko(typeof CV !== 'undefined' ? CV.wert('tkdeko', q, 'bisher') : (q || 'bisher'), false);
   }
   // Die Welle wird beim Laden neu gezeichnet, nicht mitspeichern
   if (typeof CV !== 'undefined' && CV.beimSpeichern) CV.beimSpeichern((d) => d.querySelectorAll('canvas.tk-welle').forEach((x) => x.remove()));

@@ -1766,6 +1766,11 @@ body.dark .btr-p{background:color-mix(in srgb,var(--bg) 60%,var(--bg2));box-shad
 .ob-zahlen li{display:flex;flex-direction:column;gap:2px}
 .ob-zahlen b{font:300 clamp(30px,2.6vw,38px)/1.1 Comfortaa,sans-serif;letter-spacing:-.02em;color:var(--blau-t)}
 .ob-zahlen span{font-size:14px;color:var(--muted)}
+/* Zusage statt Zahlen (Leon 01.12.2026) */
+.ob-zusage{display:inline-flex;flex-direction:column;gap:4px;padding:16px 22px 16px 20px;border-radius:18px;background:color-mix(in srgb,var(--blue) 6%,var(--bg));border:1px solid color-mix(in srgb,var(--blue) 18%,transparent)}
+.ob-zusage b{font:700 clamp(20px,1.6vw,23px)/1.2 Comfortaa,sans-serif;color:var(--blau-t)}
+.ob-zusage span{font-size:15px;color:var(--muted)}
+body.dark .ob-zusage{background:var(--bg2)}
 .ob-quelle{font-size:12.5px;color:var(--muted);margin:0}
 .ob-text p{margin:0 0 16px;line-height:1.7;color:var(--muted)}
 .ob-text p:first-child{color:var(--text);font-size:clamp(17px,1.3vw,19px)}
@@ -1909,11 +1914,11 @@ body.ortB .ob-gebiet{display:grid}
    <div class="ob-kopf">
     <div class="eb">IT-Service in Kevelaer</div>
     <h2>Wo viele Gäste kommen, <b>muss die Technik laufen</b>.</h2>
-    <ul class="ob-zahlen"><li><b>28.296</b><span>Einwohner</span></li><li><b>8.247</b><span>Beschäftigte am Ort</span></li></ul>
-    <p class="ob-quelle">Zahlen: IT.NRW, Stand 31.12.2024</p>
+    <!-- Zahlen (Einwohner, Beschäftigte) raus, Leon 01.12.2026: „interessiert ein lokales Unternehmen nicht“; nur die Zusage bleibt -->
+    <div class="ob-zusage"><b>Am selben Tag</b><span>in der Regel vor Ort in Kevelaer</span></div>
    </div>
    <div class="ob-text">
-    <p>Kevelaer empfängt als Marienwallfahrtsort jedes Jahr Hunderttausende Pilger und Gäste. Handel, Gastgewerbe und Verkehr stellen hier fast ein Drittel der Arbeitsplätze.</p>
+    <p>Kevelaer ist Marienwallfahrtsort und empfängt das ganze Jahr über Pilger und Gäste. Geschäfte, Gastronomie und Betriebe müssen dann einfach funktionieren.</p>
     <p>Kassen, Warenwirtschaft, WLAN und Arbeitsplätze in Geschäften und Betrieben, dazu Praxis-IT und Datensicherung: Wir kümmern uns darum in Kevelaer, Twisteden, Wetten, Winnekendonk, Kervenheim und Kleinkevelaer.</p>
     <ul class="ob-haken">
      <li><span><b>Handel und Gastgewerbe:</b> Kasse, Netzwerk und WLAN</span></li>

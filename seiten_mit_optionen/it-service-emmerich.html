@@ -1766,6 +1766,11 @@ body.dark .btr-p{background:color-mix(in srgb,var(--bg) 60%,var(--bg2));box-shad
 .ob-zahlen li{display:flex;flex-direction:column;gap:2px}
 .ob-zahlen b{font:300 clamp(30px,2.6vw,38px)/1.1 Comfortaa,sans-serif;letter-spacing:-.02em;color:var(--blau-t)}
 .ob-zahlen span{font-size:14px;color:var(--muted)}
+/* Zusage statt Zahlen (Leon 01.12.2026) */
+.ob-zusage{display:inline-flex;flex-direction:column;gap:4px;padding:16px 22px 16px 20px;border-radius:18px;background:color-mix(in srgb,var(--blue) 6%,var(--bg));border:1px solid color-mix(in srgb,var(--blue) 18%,transparent)}
+.ob-zusage b{font:700 clamp(20px,1.6vw,23px)/1.2 Comfortaa,sans-serif;color:var(--blau-t)}
+.ob-zusage span{font-size:15px;color:var(--muted)}
+body.dark .ob-zusage{background:var(--bg2)}
 .ob-quelle{font-size:12.5px;color:var(--muted);margin:0}
 .ob-text p{margin:0 0 16px;line-height:1.7;color:var(--muted)}
 .ob-text p:first-child{color:var(--text);font-size:clamp(17px,1.3vw,19px)}
@@ -1909,11 +1914,11 @@ body.ortB .ob-gebiet{display:grid}
    <div class="ob-kopf">
     <div class="eb">IT-Service in Emmerich am Rhein</div>
     <h2>Hafen, Grenze, Industrie. <b>IT, die mithält.</b></h2>
-    <ul class="ob-zahlen"><li><b>31.829</b><span>Einwohner</span></li><li><b>11.587</b><span>Beschäftigte am Ort</span></li></ul>
-    <p class="ob-quelle">Zahlen: IT.NRW, Stand 31.12.2024</p>
+    <!-- Zahlen (Einwohner, Beschäftigte) raus, Leon 01.12.2026: „interessiert ein lokales Unternehmen nicht“; nur die Zusage bleibt -->
+    <div class="ob-zusage"><b>Am selben Tag</b><span>in der Regel vor Ort in Emmerich</span></div>
    </div>
    <div class="ob-text">
-    <p>In Emmerich liegt mehr als jeder dritte Arbeitsplatz im produzierenden Gewerbe, dazu kommen Hafen und Logistik direkt an der Grenze. Hier zählen Abläufe, die nicht stillstehen dürfen.</p>
+    <p>Emmerich ist Industrie- und Hafenstadt direkt an der Grenze. Produktion, Logistik und Handel brauchen Abläufe, die nicht stillstehen dürfen.</p>
     <p>Wir betreuen Netzwerk, Server und Arbeitsplätze mit festen Routinen und einer Datensicherung, die regelmäßig geprüft wird. Für Unternehmen genauso wie für Praxen und Kanzleien, in der Innenstadt, in Elten, Praest oder Vrasselt.</p>
     <ul class="ob-haken">
      <li><span><b>Industrie und Logistik:</b> Netzwerk und Systeme im Dauerbetrieb</span></li>

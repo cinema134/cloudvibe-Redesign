@@ -45,6 +45,7 @@
     <li><a href="#refsform"><span>32</span>Referenzen mit Filter</a></li>
     <li><a href="#kachelreihen"><span>33</span>Kachelreihen entdoppeln</a></li>
     <li><a href="#ortblock"><span>34</span>Ortsblock für Ortsseiten</a></li>
+    <li><a href="#ticketkarte"><span>35</span>Ticket-Karte lebendiger</a></li>
    </ol>
   </nav>
  </div>
@@ -1914,7 +1915,7 @@
    <div><div class="eb">Konzept 34 · Bausteine</div><h2>Ortsblock <b>für die Ortsseiten</b>.</h2></div>
    <div class="ko-worum">
     <h3>Worum es geht</h3>
-    <p>Sechs neue Seiten für Emmerich am Rhein, Kalkar, Goch, Kleve, Kevelaer und Geldern sollen bei lokalen Suchen gefunden werden. Der Hero ist überall gleich, direkt darunter steht ein Block mit Ortsbezug: eigener Text aus belegten Fakten (IT.NRW, Städte, Wirtschaftsförderung), zwei Zahlen, Häkchen und ein Termin-Button. Damit hat jede Seite eigenen Inhalt und gilt bei Google nicht als Kopie.</p>
+    <p>Sechs neue Seiten für Emmerich am Rhein, Kalkar, Goch, Kleve, Kevelaer und Geldern sollen bei lokalen Suchen gefunden werden. Der Hero ist überall gleich, direkt darunter steht ein Block mit Ortsbezug: eigener Text aus belegten Fakten (Städte, Wirtschaftsförderung), die Zusage „Am selben Tag“, Häkchen und ein Termin-Button. Damit hat jede Seite eigenen Inhalt und gilt bei Google nicht als Kopie. Einwohner- und Beschäftigtenzahlen sind wieder raus (Leon 01.12.2026: „interessiert ein lokales Unternehmen nicht“), der Ort wird im Text beschrieben statt gezählt, wie es auch der Mitbewerber macht.</p>
    </div>
   </div>
 
@@ -1925,9 +1926,9 @@
 
   <div class="ko-var" data-teil="ortblock" data-v="A">
    <div class="ko-fenster"><div class="ko-fl" aria-hidden="true"><i></i><i></i><i></i><span>cloudvibe.de/it-service-kleve</span></div>
-    <img class="ko-bild" src="{{BILD:konzepte/ort_k34_a.jpg}}" alt="Ortsblock Kleve mit Text, zwei Zahlen und Häkchen"></div>
-   <div class="ko-erkl"><h3>A: Text und Häkchen</h3><p>Eine Karte direkt unter dem Hero: links „IT-Service in Kleve“ mit einer Überschrift, die nur zu diesem Ort passt, und zwei Zahlen (Einwohner, Beschäftigte, Quelle IT.NRW). Rechts zwei kurze Absätze zum Ort, vier Häkchen je Zielgruppe und der Button „Termin in Kleve vereinbaren“.</p>
-    <div class="ko-pk">Spricht dafür</div><ul><li>Ruhig, schnell erfasst, passt zum übrigen Design.</li><li>Jeder Ort hat eigenen Text, eigene Fragen und eigene Zahlen.</li></ul>
+    <img class="ko-bild" src="{{BILD:konzepte/ort_k34_a.jpg}}" alt="Ortsblock Kleve mit Text, Zusage am selben Tag und Häkchen"></div>
+   <div class="ko-erkl"><h3>A: Text und Häkchen</h3><p>Eine Karte direkt unter dem Hero: links „IT-Service in Kleve“ mit einer Überschrift, die nur zu diesem Ort passt, und der Zusage „Am selben Tag · in der Regel vor Ort in Kleve“. Rechts zwei kurze Absätze zum Ort, vier Häkchen je Zielgruppe und der Button „Termin in Kleve vereinbaren“.</p>
+    <div class="ko-pk">Spricht dafür</div><ul><li>Ruhig, schnell erfasst, passt zum übrigen Design.</li><li>Jeder Ort hat eigenen Text und eigene Fragen.</li></ul>
     <div class="ko-pk">Spricht dagegen</div><ul class="minus"><li>Ortsteile stehen nur im Fließtext.</li></ul></div>
   </div>
   <div class="ko-var" data-teil="ortblock" data-v="B" hidden>
@@ -1939,6 +1940,50 @@
   </div>
 
   <div class="ko-empf"><b>Empfehlung</b><p>Variante B. Die Ortsteile bringen genau die lokalen Treffer, um die es bei diesen Seiten geht, ohne Kilometer und ohne Landkarte.</p></div>
+ </div>
+</section>
+
+<!-- ================= 35 Ticket-Karte lebendiger (Leon 01.12.2026: „Welle oder farbige Symbole, die Karte wirkt noch recht leblos“).
+     Umschalter auf der Ticketseite: Panel „Ticket-Karte (Konzept)“ bzw. ?tkdeko=bisher|welle|farbe|beides, Standard bisher. ================= -->
+<section class="ab alt ko" id="ticketkarte">
+ <div class="wrap">
+  <div class="ko-kopf">
+   <div><div class="eb">Konzept 35 · Werkzeuge</div><h2>Ticket-Karte <b>lebendiger</b>.</h2></div>
+   <div class="ko-worum">
+    <h3>Worum es geht</h3>
+    <p>Das geführte Ticket ist schnell und übersichtlich, die Karte wirkt aber noch nüchtern. Drei Wege, sie freundlicher zu machen, ohne dass das Ausfüllen langsamer wird: die Welle der Website in der Karte, farbige Symbole oder beides zusammen.</p>
+   </div>
+  </div>
+
+  <div class="ko-wahl" role="group" aria-label="Variante Ticket-Karte" data-wahl="ticketkarte">
+   <button type="button" data-v="A" class="on">A Welle</button>
+   <button type="button" data-v="B">B Farbige Symbole</button>
+   <button type="button" data-v="C">C Beides</button>
+  </div>
+
+  <div class="ko-var" data-teil="ticketkarte" data-v="A">
+   <div class="ko-fenster"><div class="ko-fl" aria-hidden="true"><i></i><i></i><i></i><span>cloudvibe.de/support/ticket</span></div>
+    <img class="ko-bild" src="{{BILD:konzepte/ticket_k35_welle.jpg}}" alt="Ticket-Karte mit der Welle am unteren Rand"></div>
+   <div class="ko-erkl"><h3>A: Welle in der Karte</h3><p>Die bekannte Welle aus Grün und Blau liegt dezent am unteren Rand der Karte, hinter dem Inhalt. Kacheln und Texte bleiben wie bisher.</p>
+    <div class="ko-pk">Spricht dafür</div><ul><li>Verbindet das Ticket mit Startseite und Heros.</li><li>Lenkt nicht von den Fragen ab.</li></ul>
+    <div class="ko-pk">Spricht dagegen</div><ul class="minus"><li>Die Kacheln selbst bleiben nüchtern.</li></ul></div>
+  </div>
+  <div class="ko-var" data-teil="ticketkarte" data-v="B" hidden>
+   <div class="ko-fenster"><div class="ko-fl" aria-hidden="true"><i></i><i></i><i></i><span>cloudvibe.de/support/ticket</span></div>
+    <img class="ko-bild" src="{{BILD:konzepte/ticket_k35_farbe.jpg}}" alt="Ticket-Kacheln mit Symbolen in blau getönten Flächen"></div>
+   <div class="ko-erkl"><h3>B: Farbige Symbole</h3><p>Die Symbole stehen in getönten Flächen, bei Störungen blau, bei Anfragen grün. Die beiden Startkarten bekommen ein eigenes Symbol, die gewählte Kachel füllt ihr Symbol kräftig aus, und beim Darüberfahren heben sich die Kacheln leicht an.</p>
+    <div class="ko-pk">Spricht dafür</div><ul><li>Bereiche sind schneller erkannt.</li><li>Störung und Anfrage sind farblich klar getrennt.</li></ul>
+    <div class="ko-pk">Spricht dagegen</div><ul class="minus"><li>Mehr Farbe auf einer Werkzeugseite, die sonst ruhig ist.</li></ul></div>
+  </div>
+  <div class="ko-var" data-teil="ticketkarte" data-v="C" hidden>
+   <div class="ko-fenster"><div class="ko-fl" aria-hidden="true"><i></i><i></i><i></i><span>cloudvibe.de/support/ticket</span></div>
+    <img class="ko-bild" src="{{BILD:konzepte/ticket_k35_beides.jpg}}" alt="Ticket-Karte mit farbigen Symbolen und Welle"></div>
+   <div class="ko-erkl"><h3>C: Beides</h3><p>Welle und farbige Symbole zusammen.</p>
+    <div class="ko-pk">Spricht dafür</div><ul><li>Am lebendigsten, wirkt einladend.</li><li>Gleiche Gestaltung wie der Rest der Website.</li></ul>
+    <div class="ko-pk">Spricht dagegen</div><ul class="minus"><li>Etwas mehr Bewegung im Bild als bei A oder B allein.</li></ul></div>
+  </div>
+
+  <div class="ko-empf"><b>Empfehlung</b><p>Variante C. Die Welle holt das Ticket in den Look der Website, die Farben helfen beim schnellen Erkennen, und beides bleibt dezent genug für ein Werkzeug.</p></div>
  </div>
 </section>
 
