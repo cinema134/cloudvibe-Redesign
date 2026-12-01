@@ -139,8 +139,8 @@
   /* ---- Schritte ---- */
   const SCHRITTE = ['sZeit', 'sAngaben', 'sFertig'];
   function zeige(n) {
-    if (K36.an) { K36.zeige(['zeit', 'angaben', 'fertig'][n]); return; }
-    $('sWeg').hidden = true;
+    if (K36.an) { K36.zeige(n === 0 ? K36.erste() : ['zeit', 'angaben', 'fertig'][n]); return; }
+    ['sWeg', 'sWer', 'sKurs', 'sKursTermin'].forEach((s) => ($(s).hidden = true));
     SCHRITTE.forEach((s, i) => ($(s).hidden = i !== n));
     document.querySelectorAll('.bp-weg li').forEach((li, i) => { li.classList.toggle('on', i === n); li.classList.toggle('ok', i < n); });
     klebe();
@@ -154,6 +154,7 @@
   };
 
   function waehleArt(id, scrollen) {
+    if (st.art !== id) { K36.kurs = null; K36.ktermin = null; K36.wer = ''; $('t-ap').value = ''; }
     st.art = id; st.tag = null; st.zeit = null;
     const a = ARTEN[id];
     st.form = a.f[0];
@@ -185,9 +186,13 @@
     const a = ARTEN[st.art];
     // Drei Spalten: Kopf im Buchungsfeld entfällt, deshalb Terminart hier mit nennen
     $('bpWann').textContent = drei() ? `${a.n}: ${wannText()}, ${FORM_LANG[st.form]}` : wannText();
-    $('formArt').hidden = a.f.length < 2 || (K36.an ? K36.weg !== 'angaben' : drei());
+    const kurs = istKurs36();
+    $('formArt').hidden = a.f.length < 2 || kurs || (K36.an ? K36.weg !== 'angaben' : drei());
     $('formWahl').innerHTML = a.f.map((f) => `<label><input type="radio" name="t-form" value="${f}"${f === st.form ? ' checked' : ''}><span>${FORM[f]}</span></label>`).join('');
-    $('feldAp').hidden = st.art !== 'kunde';
+    $('feldAp').hidden = st.art !== 'kunde' || K36.an; // geführt: Ansprechperson wurde schon vor dem Tag gefragt
+    $('feldTn').hidden = !kurs;
+    if (kurs) $('t-tn').max = K36.ktermin ? K36.ktermin.frei : 1;
+    $('sAngaben').querySelector('button[type="submit"]').textContent = kurs ? 'Anmelden' : 'Termin buchen';
     formFelder();
     $('bpFehler').hidden = true;
     document.querySelectorAll('.bp-form .feld.fehlt').forEach((f) => f.classList.remove('fehlt'));
@@ -245,6 +250,11 @@
       i.closest('.feld').classList.toggle('fehlt', leer);
       if (leer) fehlt = true;
     });
+    if (istKurs36()) {
+      const n = +$('t-tn').value, max = K36.ktermin ? K36.ktermin.frei : 1, falsch = !(n >= 1 && n <= max);
+      $('t-tn').closest('.feld').classList.toggle('fehlt', falsch);
+      if (falsch) { $('bpFehler').textContent = `Bitte gib zwischen 1 und ${max} Personen an.`; $('bpFehler').hidden = false; return; }
+    }
     const f = $('bpFehler');
     if (fehlt) { f.textContent = 'Bitte füll die markierten Felder aus.'; f.hidden = false; return; }
     if (!$('t-ok').checked) { f.textContent = 'Bitte bestätige noch die Einwilligung zum Datenschutz.'; f.hidden = false; return; }
@@ -255,6 +265,14 @@
   function fertig() {
     const a = ARTEN[st.art], esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     const vor = esc($('t-vor').value.trim());
+    if (istKurs36() && K36.kurs) {
+      const k = K36.kurs, n = +$('t-tn').value;
+      $('fertigT').innerHTML = `Danke, ${vor}. <b>Du bist angemeldet.</b>`;
+      $('fertigZus').innerHTML = [['Schulung', esc(k.titel)], ['Wann', wannText()], ['Dauer', esc(k.dauer)], ['Wo', esc(k.ort)], ['Personen', String(n)]].map(([x, v]) => `<dt>${x}</dt><dd>${v}</dd>`).join('');
+      $('fertigMail').textContent = `Die Bestätigung geht an ${$('t-mail').value.trim()}.`;
+      zeige(2); $('sFertig').focus({ preventScroll: true });
+      return;
+    }
     $('fertigT').innerHTML = `Danke, ${vor}. <b>Dein Termin steht.</b>`;
     const z = [['Termin', esc(a.n)], ['Wann', wannText()], ['Dauer', `${a.d} Min`], ['Wie', FORM_LANG[st.form]]];
     if (st.form === 'ort' && $('t-ort').value.trim()) z.push(['Wo', esc($('t-ort').value.trim())]);
@@ -296,7 +314,7 @@
      Schritt 1 Terminart (in Abschnitten aus .t36-gruppe), Schritt 2 Tag und Uhrzeit, danach Angaben und Bestätigung.
      Umschalter: Terminführung ?tmf=bisher|gefuehrt (Standard bisher), Tag ?tmftag=kalender|leiste, Gesprächsweg ?tmfweg=angaben|zeit|eigen.
      ?art=… springt direkt in Schritt 2. Erzeugt werden nur button/span/div (keine p/h/li), damit „Bearbeiten und Speichern“ stimmig bleibt. */
-  const FRAGE36 = { art: 'Worum soll es gehen?', zeit: 'Wann passt es dir?', weg: 'Wie möchtest du sprechen?', angaben: 'Wie erreichen wir dich?', fertig: '' };
+  const FRAGE36 = { art: 'Worum soll es gehen?', wer: 'Mit wem möchtest du sprechen?', kurs: 'Welche Schulung möchtest du besuchen?', ktermin: 'Welcher Termin passt dir?', zeit: 'Wann passt es dir?', weg: 'Wie möchtest du sprechen?', angaben: 'Wie erreichen wir dich?', fertig: '' };
   const SVG36 = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
   const WEG36 = {
     video: { ic: SVG36('<rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10.5l6-3.5v10l-6-3.5"/>'), t: 'Du bekommst vorab einen Link zum Gespräch.' },
@@ -305,7 +323,12 @@
   };
   const WT_K = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
   const el36 = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
-  const ablauf36 = () => ['art', 'zeit'].concat(K36.weg === 'eigen' && st.art && ARTEN[st.art].f.length > 1 ? ['weg'] : [], ['angaben']);
+  // Ablauf je Terminart (Leon 01.12.2026: „je nach Termin“): Schulung mit Angebot und festen Terminen, Kundentermin fragt zuerst „Mit wem?“
+  const ablauf36 = () => {
+    if (istKurs36()) return ['art', 'kurs', 'ktermin', 'angaben'];
+    return ['art'].concat(st.art === 'kunde' ? ['wer'] : [], ['zeit'], K36.weg === 'eigen' && st.art && ARTEN[st.art].f.length > 1 ? ['weg'] : [], ['angaben']);
+  };
+  K36.erste = () => ablauf36()[1];
 
   // Schritt 1: Kacheln je Abschnitt, Texte aus der Liste (Name, Dauer, Form, Symbol)
   function arten36() {
@@ -316,7 +339,7 @@
       const b = el36('button', 't36-k'); b.type = 'button'; b.dataset.art = id; b.setAttribute('aria-pressed', String(st.art === id));
       const i = el36('span', 't36-ic'); if (ic) i.appendChild(ic.cloneNode(true));
       const t = el36('span', 't36-k-t');
-      t.append(el36('b', '', h ? h.textContent.trim() : a.n), el36('small', '', `${a.d} Min · ${fo ? fo.textContent.trim() : a.f.map((f) => FORM[f]).join(', ')}`));
+      t.append(el36('b', '', h ? h.textContent.trim() : a.n), el36('small', '', `${(ta.querySelector('.ta-dauer') || {}).textContent || a.d + ' Min'} · ${fo ? fo.textContent.trim() : a.f.map((f) => FORM[f]).join(', ')}`));
       b.append(i, t);
       return b;
     };
@@ -402,12 +425,99 @@
     setTimeout(() => { angaben(); obenHalten36(); }, 160);
   });
 
+  /* ---- Schulung: Angebot und feste Termine (Leon 01.12.2026). Daten aus .t36-kursdaten im HTML, Termine werden aus dem Rhythmus erzeugt. ---- */
+  function istKurs36() {
+    if (!K36.an || !st.art) return false;
+    const ta = document.querySelector(`.ta[data-art="${st.art}"]`);
+    return !!ta && ta.dataset.typ === 'kurs';
+  }
+  const KURSE = [...document.querySelectorAll('.t36-kursdaten [data-kurs]')].map((s) => ({
+    id: s.dataset.kurs, titel: s.dataset.titel, text: s.dataset.text, dauer: s.dataset.dauer, ort: s.dataset.ort,
+    plaetze: +s.dataset.plaetze || 8, wt: +s.dataset.wt || 3, wochen: (s.dataset.woche || '2').split(',').map(Number), zeit: s.dataset.zeit || '09:00',
+    ic: s.querySelector('svg') ? s.querySelector('svg').outerHTML : '',
+  }));
+  function kursTermine(k) {
+    const l = [];
+    for (let i = 0; i <= MAX_MONATE + 1; i++) {
+      const j = start.getFullYear(), m = start.getMonth() + i;
+      k.wochen.forEach((w) => {
+        const erster = new Date(j, m, 1), versatz = (k.wt - erster.getDay() + 7) % 7;
+        const d = new Date(j, m, 1 + versatz + (w - 1) * 7);
+        if (d.getMonth() !== erster.getMonth() || d <= heute || feiertage(d.getFullYear()).has(schluessel(d))) return;
+        // Füllwert freie Plätze: fest je Termin, gleiches Ergebnis bei jedem Laden; manche Termine ausgebucht
+        const x = (d.getFullYear() * 400 + d.getMonth() * 32 + d.getDate() + k.id.length * 7) % 97;
+        const frei = x % 5 === 0 ? 0 : 1 + (x % k.plaetze);
+        l.push({ d, zeit: k.zeit, frei });
+      });
+    }
+    return l.sort((a, b) => a.d - b.d).slice(0, 6);
+  }
+  function kurse36() {
+    const box = $('t36Kurse');
+    box.textContent = '';
+    KURSE.forEach((k) => {
+      const b = el36('button', 't36-k t36-weg-k'); b.type = 'button'; b.dataset.kurs = k.id; b.setAttribute('aria-pressed', String(!!K36.kurs && K36.kurs.id === k.id));
+      const i = el36('span', 't36-ic'); i.innerHTML = k.ic;
+      const t = el36('span', 't36-k-t'); t.append(el36('b', '', k.titel), el36('small', '', k.text), el36('em', '', `${k.dauer} · ${k.ort}`));
+      b.append(i, t); box.appendChild(b);
+    });
+  }
+  $('t36Kurse').addEventListener('click', (e) => {
+    const b = e.target.closest('.t36-k');
+    if (!b) return;
+    const neu = KURSE.find((k) => k.id === b.dataset.kurs);
+    if (!K36.kurs || K36.kurs.id !== neu.id) { K36.ktermin = null; st.tag = null; st.zeit = null; }
+    K36.kurs = neu; kurse36();
+    setTimeout(() => { K36.zeige('ktermin'); obenHalten36(); }, 160);
+  });
+  function ktermine36() {
+    const box = $('t36KursTermine');
+    box.textContent = '';
+    if (!K36.kurs) return;
+    const l = kursTermine(K36.kurs);
+    if (!l.length) { box.appendChild(el36('span', 't36-tage-leer', 'Für diese Schulung stehen gerade keine Termine fest.')); return; }
+    l.forEach((t) => {
+      const on = !!K36.ktermin && K36.ktermin.d.getTime() === t.d.getTime();
+      const b = el36('button', 't36-kt-z' + (on ? ' wahl' : '')); b.type = 'button'; b.dataset.d = t.d.getTime();
+      b.setAttribute('aria-pressed', String(on)); b.disabled = !t.frei;
+      const dat = el36('span', 't36-kt-d'); dat.append(el36('small', '', WT_K[t.d.getDay()]), el36('b', '', String(t.d.getDate())), el36('small', '', MONATE[t.d.getMonth()].slice(0, 3)));
+      const txt = el36('span', 't36-kt-t'); txt.append(el36('b', '', `${WT[t.d.getDay()]}, ${t.d.getDate()}. ${MONATE[t.d.getMonth()]}, ${t.zeit} Uhr`), el36('small', '', `${K36.kurs.dauer} · ${K36.kurs.ort}`));
+      const pl = el36('span', 't36-kt-p' + (t.frei ? '' : ' aus'), t.frei ? (t.frei === 1 ? 'noch 1 Platz' : `noch ${t.frei} Plätze`) : 'ausgebucht');
+      b.append(dat, txt, pl); box.appendChild(b);
+    });
+  }
+  $('t36KursTermine').addEventListener('click', (e) => {
+    const b = e.target.closest('.t36-kt-z');
+    if (!b || b.disabled) return;
+    K36.ktermin = kursTermine(K36.kurs).find((t) => t.d.getTime() === +b.dataset.d);
+    st.tag = K36.ktermin.d; st.zeit = K36.ktermin.zeit; st.form = 'kurs';
+    formFelder(); ktermine36();
+    setTimeout(() => { angaben(); obenHalten36(); }, 160);
+  });
+  K36.demoKurs = function () {
+    K36.kurs = KURSE[0];
+    K36.ktermin = KURSE[0] && kursTermine(KURSE[0]).find((t) => t.frei);
+    if (K36.ktermin) { st.tag = K36.ktermin.d; st.zeit = K36.ktermin.zeit; st.form = 'kurs'; }
+  };
+
+  /* ---- Termin mit deiner Ansprechperson: „Mit wem?“ vor dem Tag (Leon 01.12.2026) ---- */
+  function wer36(name) {
+    K36.wer = name; $('t-ap').value = name;
+    K36.zeige('zeit'); obenHalten36();
+  }
+  $('t36WerOk').addEventListener('click', () => wer36($('t36-ap').value.trim()));
+  $('t36WerOffen').addEventListener('click', () => { $('t36-ap').value = ''; wer36(''); });
+  $('t36-ap').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); wer36($('t36-ap').value.trim()); } });
+
   function pfad36() {
     const p = $('t36Pfad');
     p.textContent = '';
     const l = ablauf36(), i = l.indexOf(K36.ansicht);
     if (K36.ansicht === 'fertig' || i < 1) { p.hidden = true; return; }
-    const wert = { art: st.art ? ARTEN[st.art].n : '', zeit: st.tag && st.zeit ? wannText() : '', weg: st.form ? FORM[st.form] : '' };
+    const wert = {
+      art: st.art ? ARTEN[st.art].n : '', zeit: st.tag && st.zeit ? wannText() : '', weg: st.form ? FORM[st.form] : '',
+      wer: K36.wer ? 'Mit ' + K36.wer : 'Ansprechperson offen', kurs: K36.kurs ? K36.kurs.titel : '', ktermin: K36.ktermin && st.tag && st.zeit ? wannText() : '',
+    };
     l.slice(0, i).forEach((a) => {
       if (!wert[a]) return;
       const b = el36('button', 't36-pfad-b', wert[a]); b.type = 'button'; b.title = 'Ändern';
@@ -420,7 +530,7 @@
   }
   // Eigene Note gegenüber dem Ticket (Leon 01.12.2026: „leichte Abwandlung, damit es nicht eins zu eins gleich wirkt“):
   // statt eines durchgehenden Balkens ein Abschnitt je Schritt mit Namen darunter, erledigte Schritte mit Haken
-  const NAME36 = { art: 'Terminart', zeit: 'Tag und Uhrzeit', weg: 'Gesprächsweg', angaben: 'Deine Angaben' };
+  const NAME36 = { art: 'Terminart', wer: 'Ansprechperson', kurs: 'Schulung', ktermin: 'Termin', zeit: 'Tag und Uhrzeit', weg: 'Gesprächsweg', angaben: 'Deine Angaben' };
   function fort36() {
     const l = ablauf36(), fertig = K36.ansicht === 'fertig', n = l.length, nr = l.indexOf(K36.ansicht) + 1;
     document.querySelector('.t36-fort-t').textContent = fertig ? 'Geschafft' : nr === n ? 'Letzter Schritt' : `Schritt ${nr} von ${n}`;
@@ -434,14 +544,18 @@
   }
   K36.zeige = function (a) {
     if (a !== 'art' && !st.art) a = 'art';
-    if (a === 'weg' && !ablauf36().includes('weg')) a = 'angaben';
+    if (a !== 'art' && a !== 'fertig' && !ablauf36().includes(a)) a = a === 'weg' ? 'angaben' : K36.erste();
     K36.ansicht = a;
     $('t36Arten').hidden = a !== 'art';
     $('bpVoll').hidden = a === 'art';
-    $('sZeit').hidden = a !== 'zeit'; $('sWeg').hidden = a !== 'weg'; $('sAngaben').hidden = a !== 'angaben'; $('sFertig').hidden = a !== 'fertig';
+    const EL = { zeit: 'sZeit', weg: 'sWeg', wer: 'sWer', kurs: 'sKurs', ktermin: 'sKursTermin', angaben: 'sAngaben', fertig: 'sFertig' };
+    Object.entries(EL).forEach(([k, id]) => ($(id).hidden = k !== a));
     document.querySelectorAll('.t36-k[data-art]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.art === st.art)));
     if (a === 'zeit') { autoTag(); kalender(); zeiten(); }
     if (a === 'weg') wege36();
+    if (a === 'kurs') kurse36();
+    if (a === 'ktermin') ktermine36();
+    if (a === 'wer') $('t36-ap').value = K36.wer || '';
     $('t36Frage').textContent = FRAGE36[a];
     $('t36Frage').hidden = a === 'fertig';
     pfad36(); fort36();
@@ -458,7 +572,8 @@
     K36.zeige(l[Math.max(0, i - 1)]);
   }));
   K36.neu = function () {
-    st.art = null; st.tag = null; st.zeit = null;
+    st.art = null; st.tag = null; st.zeit = null; K36.kurs = null; K36.ktermin = null; K36.wer = '';
+    $('t-ap').value = ''; $('t36-ap').value = '';
     document.querySelectorAll('.ta').forEach((el) => { el.classList.remove('on'); el.querySelector('.ta-wahl').setAttribute('aria-pressed', 'false'); });
     K36.zeige('art'); obenHalten36();
   };
@@ -473,9 +588,9 @@
     K36.an = v === 'gefuehrt';
     B.classList.toggle('tm36', K36.an);
     document.querySelectorAll('[data-tmf]').forEach((b) => b.classList.toggle('on', b.dataset.tmf === v));
-    if (K36.an) { arten36(); K36.zeige(st.art ? 'zeit' : 'art'); }
+    if (K36.an) { arten36(); K36.zeige(st.art ? K36.erste() : 'art'); }
     else if (vorher) {
-      $('sWeg').hidden = true;
+      ['sWeg', 'sWer', 'sKurs', 'sKursTermin'].forEach((s) => ($(s).hidden = true));
       if (st.art) waehleArt(st.art, false); else { $('bpVoll').hidden = true; $('bpLeer').hidden = false; }
     }
     klebe();
@@ -522,10 +637,16 @@
   }
   if (art && ARTEN[art]) {
     waehleArt(art, false);
+    // Geführt mit Schulung: ?kurs=word|excel|cyber öffnet gleich die Termine dieser Schulung
+    const kq = KURSE.find((k) => k.id === Q.get('kurs'));
+    if (istKurs36() && kq) { K36.kurs = kq; K36.zeige('ktermin'); }
     const demo = Q.get('demo');
     if (demo) {
-      const b = $('kal').querySelector('.kal-tag.frei');
-      if (b) { b.click(); const z = $('zeiten').querySelector('.zeit'); if (z) z.click(); }
+      if (istKurs36()) K36.demoKurs();
+      else {
+        const b = $('kal').querySelector('.kal-tag.frei');
+        if (b) { b.click(); const z = $('zeiten').querySelector('.zeit'); if (z) z.click(); }
+      }
       if (st.zeit) {
         angaben();
         if (demo === 'fertig') {

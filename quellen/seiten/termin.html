@@ -68,12 +68,13 @@
      <div class="ta-meta"><span class="ta-dauer">45 Min</span><span class="ta-form">Video, Telefon oder vor Ort</span></div>
      <button class="ta-wahl" type="button" aria-pressed="false" aria-label="KI-Check wählen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
     </div>
-    <!-- Schulung planen (Leon 26.11.2026: Schulungen unter Leistungen) -->
-    <div class="ta" role="listitem" data-art="schulung" data-g="fach" data-k36="neu" data-f="video,tel">
+    <!-- Schulung (Leon 26.11.2026: Schulungen unter Leistungen; 01.12.2026: nicht „planen“, sondern Angebot und feste Termine zeigen).
+         data-typ="kurs": in der geführten Terminwahl folgen „Welche Schulung?“ und „Welcher Termin?“ statt Tag und Uhrzeit (Schulungen und Termine unten in .t36-kursdaten). -->
+    <div class="ta" role="listitem" data-art="schulung" data-g="fach" data-k36="neu" data-f="video,tel" data-typ="kurs">
      <span class="ta-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5M22 9v6"/></svg></span>
-     <div class="ta-text"><h3>Schulung planen</h3><p>Kurzes Vorgespräch zu Word, Excel oder Cybersecurity: wer teilnimmt und was dein Team braucht.</p></div>
-     <div class="ta-meta"><span class="ta-dauer">30 Min</span><span class="ta-form">Video oder Telefon</span></div>
-     <button class="ta-wahl" type="button" aria-pressed="false" aria-label="Schulung planen wählen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+     <div class="ta-text"><h3>Schulung</h3><p>Grundschulung Word, Grundschulung Excel oder Cybersecurity fürs Team: Wähl eine Schulung und einen festen Termin.</p></div>
+     <div class="ta-meta"><span class="ta-dauer">Feste Termine</span><span class="ta-form">Vor Ort oder online</span></div>
+     <button class="ta-wahl" type="button" aria-pressed="false" aria-label="Schulung wählen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
     </div>
     <div class="ta" role="listitem" data-art="rueck" data-g="neu" data-k36="kunde" data-f="tel" data-n="Rückruf">
      <span class="ta-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>
@@ -153,6 +154,33 @@
       <div class="t36-akt"><button type="button" class="btn zw t36-zur">Zurück</button></div>
      </div>
 
+     <!-- Konzept 36, Termin mit deiner Ansprechperson (Leon 01.12.2026: „Mit wem?“ vor dem Tag) -->
+     <div class="bp-schritt t36-nur" id="sWer" hidden>
+      <div class="t36-wer">
+       <div class="feld"><label for="t36-ap">Name deiner Ansprechperson bei uns</label><input id="t36-ap" autocomplete="off" placeholder="Vor- und Nachname"></div>
+       <button type="button" class="btn" id="t36WerOk">Weiter</button>
+      </div>
+      <div class="t36-akt"><button type="button" class="btn zw t36-zur">Zurück</button><button type="button" class="btn zw" id="t36WerOffen">Weiß ich nicht</button></div>
+     </div>
+
+     <!-- Konzept 36, Schulung (Leon 01.12.2026: „unser Angebot an Schulungen anzeigen, welche Art und welche Termine“; feste Termine zum Anmelden) -->
+     <div class="bp-schritt t36-nur" id="sKurs" hidden>
+      <div class="t36-wege t36-kurse" id="t36Kurse" role="group" aria-label="Schulungen"></div>
+      <div class="t36-akt"><button type="button" class="btn zw t36-zur">Zurück</button></div>
+     </div>
+     <div class="bp-schritt t36-nur" id="sKursTermin" hidden>
+      <div class="t36-kt" id="t36KursTermine" role="group" aria-label="Termine"></div>
+      <div class="t36-akt"><button type="button" class="btn zw t36-zur">Zurück</button></div>
+     </div>
+     <!-- Schulungen und Termine: Texte wie auf der Seite Schulungen. Dauer, Ort, Plätze und Rhythmus der Termine sind Füllwerte
+          (Leon 01.12.2026: „mit Füllern arbeiten“), bis echte Schulungstermine gepflegt werden. Termine: data-wt = Wochentag (1 Mo bis 5 Fr),
+          data-woche = welche Woche im Monat (z. B. 2,4), data-zeit = Beginn. Neue Schulung = neue Zeile. -->
+     <div class="t36-kursdaten" hidden>
+      <span data-kurs="word" data-titel="Grundschulung Word" data-text="Briefe, Vorlagen und lange Dokumente, ohne Formatierungschaos." data-dauer="3 Stunden" data-ort="Vor Ort in Goch" data-plaetze="8" data-wt="3" data-woche="2,4" data-zeit="09:00"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z M14 2v6h6 M8 13h8 M8 17h6"/></svg></span>
+      <span data-kurs="excel" data-titel="Grundschulung Excel" data-text="Listen, Formeln und Auswertungen, die man versteht." data-dauer="3 Stunden" data-ort="Online" data-plaetze="10" data-wt="2" data-woche="1,3" data-zeit="09:00"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><path d="M3.5 9.5h17M3.5 15h17M9.5 3.5v17"/></svg></span>
+      <span data-kurs="cyber" data-titel="Cybersecurity fürs Team" data-text="Phishing erkennen, sichere Passwörter, richtig reagieren." data-dauer="2 Stunden" data-ort="Vor Ort in Goch" data-plaetze="12" data-wt="4" data-woche="2" data-zeit="14:00"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z M9 12l2 2 4-4"/></svg></span>
+     </div>
+
      <!-- Angaben -->
      <form class="bp-schritt bp-form" id="sAngaben" novalidate hidden>
       <div class="bp-wahl"><span id="bpWann"></span><button type="button" class="bp-aendern" id="zurZeit">Zeit ändern</button></div>
@@ -167,6 +195,7 @@
        <div class="feld"><label for="t-mail">E-Mail</label><input id="t-mail" type="email" autocomplete="email" required></div>
        <div class="feld"><label for="t-tel">Telefon</label><input id="t-tel" type="tel" autocomplete="tel"></div>
        <div class="feld voll" id="feldOrt" hidden><label for="t-ort">Adresse für den Termin vor Ort</label><input id="t-ort" autocomplete="street-address" placeholder="Straße, PLZ, Ort"></div>
+       <div class="feld" id="feldTn" hidden><label for="t-tn">Wie viele Personen nehmen teil?</label><input id="t-tn" type="number" min="1" value="1" inputmode="numeric"></div>
        <div class="feld voll" id="feldAp" hidden><label for="t-ap">Deine Ansprechperson bei uns (falls bekannt)</label><input id="t-ap"></div>
        <div class="feld voll"><label for="t-anm">Anmerkung</label><textarea id="t-anm" placeholder="Worum geht es? Ein, zwei Sätze reichen."></textarea></div>
       </div>

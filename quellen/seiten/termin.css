@@ -427,3 +427,37 @@ body.tm36 .bp-fertig{max-width:720px}
  body.tm36 .bp-felder{grid-template-columns:minmax(0,1fr)}
  body.tm36 .bp-form .bp-fuss .btn{flex:1 1 auto;width:auto}
 }
+/* ===== Konzept 36 je Terminart (Leon 01.12.2026: „je nach Termin“) ===== */
+/* Vor Ort: Adresse steht oben in den Angaben */
+body.tm36 #feldOrt{order:-1}
+body.tm36 .bp-felder>.feld{order:0}
+/* Kundentermin: „Mit wem?“ */
+.t36-wer{display:flex;align-items:flex-end;gap:12px;max-width:640px}
+.t36-wer .feld{flex:1;margin:0}
+.t36-wer .feld input{padding:14px 16px;border-radius:14px;font-size:16px}
+.t36-wer .btn{padding:14px 26px}
+/* Schulung: Angebot als breite Kacheln, Ort und Dauer als dritte Zeile */
+.t36-k-t em{font-style:normal;font-size:13px;font-weight:700;color:var(--blau-t);margin-top:4px}
+.t36-kurse .t36-k{align-items:flex-start}
+/* Schulungstermine als ruhige Liste mit Datumsblock */
+.t36-kt{display:flex;flex-direction:column;gap:10px;max-width:760px}
+.t36-kt-z{display:flex;align-items:center;gap:18px;width:100%;padding:12px 18px 12px 12px;border-radius:20px;border:1px solid var(--edge);background:var(--bg);color:var(--text);text-align:left;cursor:pointer;font:inherit;transition:transform .2s,box-shadow .2s,border-color .2s}
+.t36-kt-z:hover:not(:disabled){transform:translateY(-2px);border-color:color-mix(in srgb,var(--blue) 45%,transparent);box-shadow:0 10px 24px -14px color-mix(in srgb,var(--blue) 55%,transparent)}
+.t36-kt-z.wahl{border-color:var(--blue)}
+.t36-kt-z:disabled{cursor:default;opacity:.55}
+.t36-kt-z:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.t36-kt-d{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;width:58px;height:62px;border-radius:15px;background:color-mix(in srgb,var(--blue) 9%,transparent);line-height:1.1}
+.t36-kt-d small{font:700 11px 'Mozilla Text',sans-serif;color:var(--muted);letter-spacing:.04em}
+.t36-kt-d b{font:700 20px Comfortaa,sans-serif;color:var(--blau-t)}
+.t36-kt-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.t36-kt-t b{font:700 16px/1.3 'Mozilla Text',sans-serif}
+.t36-kt-t small{font-size:13.5px;color:var(--muted)}
+.t36-kt-p{flex:none;padding:5px 12px;border-radius:100px;background:var(--gbg);color:var(--gt);font:700 13px 'Mozilla Text',sans-serif;white-space:nowrap}
+.t36-kt-p.aus{background:color-mix(in srgb,var(--text) 6%,transparent);color:var(--muted)}
+@media(max-width:560px){
+ .t36-wer{flex-direction:column;align-items:stretch}
+ .t36-kt-z{display:grid;grid-template-columns:58px minmax(0,1fr);gap:6px 14px;align-items:center}
+ .t36-kt-d{grid-row:1/3}
+ .t36-kt-t b{font-size:15px}
+ .t36-kt-p{justify-self:start}
+}
