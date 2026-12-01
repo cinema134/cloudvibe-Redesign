@@ -118,11 +118,11 @@ function stimme(s, mitBranche) {
 }
 // <!--@stimmen:alle-->  Referenzseite: alle Stimmen, je Branche ein Abschnitt mit eigener Überschrift (Abschnitte abwechselnd hell/Fläche)
 const ALLE_KOPF = { gesundheit: ['{{HC}}', 'Aus Praxen, Apotheken <b>und Pflege</b>.'], kanzlei: ['Kanzleien', 'Aus Steuerberatung <b>und Anwaltskanzleien</b>.'], unternehmen: ['Unternehmen', 'Aus dem <b>Mittelstand</b>.'] };
-// Konzept 32 A (Leon 30.11.2026: drei gleiche Abschnitte untereinander wirken doppelt): ein Block mit Filter und Zitatkarten,
-// per Umschalter (body.refFilter) statt der drei Abschnitte sichtbar. Ohne Umschalter versteckt.
+// Konzept 32 A (Leon 30.11.2026: drei gleiche Abschnitte untereinander wirken doppelt; entschieden 01.12.2026):
+// ein Block mit Filter und Zitatkarten statt drei Abschnitten je Bereich.
 function stimmenFilter() {
   const da = Object.keys(ALLE_KOPF).filter((b) => STIMMEN.some((s) => s.branche === b));
-  return `<section class="ab stimmen-alle" id="stimmen-filter" data-name="Kundenstimmen mit Filter (Konzept 32 A)">
+  return `<section class="ab stimmen-alle" id="stimmen-filter" data-name="Kundenstimmen">
  <div class="wrap">
   <div class="kopfzeile">
    <div><div class="eb">Kundenstimmen</div><h2>Aus Praxen, Kanzleien <b>und Unternehmen</b>.</h2></div>
@@ -134,20 +134,7 @@ ${STIMMEN.filter((s) => da.includes(s.branche)).map((s) => stimme(s, true).repla
 </section>`;
 }
 function stimmenAlle() {
-  return stimmenFilter() + '\n' + Object.entries(ALLE_KOPF).map(([b, [eb, h2]], i) => {
-    const liste = STIMMEN.filter((s) => s.branche === b);
-    if (!liste.length) return '';
-    return `<section class="ab stimmen${i % 2 ? ' alt' : ''}" id="stimmen-${b}">
- <div class="wrap st-in">
-  <div class="st-kopf">
-   <div class="eb">${eb}</div>
-   <h2>${h2}</h2>
-  </div>
-  <div class="st-liste">
-${liste.map((s) => stimme(s, false)).join('')}  </div>
- </div>
-</section>`;
-  }).join('\n');
+  return stimmenFilter();
 }
 function stimmenHtml(was, klasse) {
   if (was === 'alle') return stimmenAlle();

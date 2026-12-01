@@ -615,7 +615,8 @@ body:not(.ldAlt) .ld-liste details[open] summary{padding-bottom:18px}
 @media(max-width:700px){body:not(.ldAlt) .ld-a{margin-right:0;padding:18px 20px}body:not(.ldAlt) .ld-a>div+div{border-top:0;padding-top:4px}}
 /* ---------- Konzept 31: Leistungen im Detail ohne Doppel-Optik zu den Häufigen Fragen (Leon 30.11.2026) ----------
    body.ldReiter (A): links Reiter unter dem Kopf, rechts die offene Leistung als Karte; unter 1001 px bleibt es die Aufklapp-Liste.
-   body.ldKarten (B): Leistungen als Karten im Raster, die geöffnete Karte geht über die volle Breite. Standard: Liste (bisher). */
+   body.ldKarten (B): Leistungen als Karten im Raster, öffnen nach unten.
+   Entschieden 01.12.2026: A überall, B nur auf Abschnitten mit data-ldform="karten" (Schulungen). Die Liste bleibt als Grundlage für mobil. */
 .ld-reiter{display:none}
 @media(min-width:1001px){
  body.ldReiter .ld-reiter{display:flex;flex-direction:column;gap:6px;margin-top:34px;max-width:400px}
@@ -649,10 +650,7 @@ body.ldKarten .ld-liste summary .ld-k{font-size:15px}
 body.ldKarten .ld-liste details[open] summary{padding-bottom:16px}
 body.ldKarten .ld-a{margin:0 22px 24px 26px}
 @media(max-width:700px){body.ldKarten .ld-liste{grid-template-columns:1fr}}
-/* ---------- Konzept 32: Referenzen als ein Block mit Filter (body.refFilter), sonst drei Abschnitte je Bereich ---------- */
-.stimmen-alle{display:none}
-body.refFilter .stimmen-alle{display:block}
-body.refFilter section[id^="stimmen-"]:not(.stimmen-alle){display:none}
+/* ---------- Konzept 32 A (entschieden 01.12.2026): Referenzen als ein Block mit Filter ---------- */
 .st-filter{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 clamp(28px,3vw,40px)}
 .st-filter button{appearance:none;font:700 15px/1 'Mozilla Text',sans-serif;color:var(--text);background:var(--bg);border:1px solid var(--edge);border-radius:100px;padding:12px 20px;cursor:pointer;transition:border-color .2s,background .2s,color .2s}
 .st-filter button:hover{border-color:var(--blue)}
@@ -664,7 +662,7 @@ body.refFilter section[id^="stimmen-"]:not(.stimmen-alle){display:none}
 .st-raster blockquote{margin:0;font-size:clamp(18px,1.35vw,20px)}
 .st-raster figcaption{flex-direction:column;align-items:flex-start;gap:4px}
 .st-raster .st-bsp{margin-top:6px}
-/* ---------- Konzept 33: Kachelreihen, die wie das Managed-Services-Band wirken (body.k33a) ----------
+/* ---------- Konzept 33 (entschieden 01.12.2026, beide fest; body.k33a setzt basis.js automatisch) ----------
    Niederrhein „Für Praxen“: Kacheln werden eine Leiste aus Link-Pillen. Unternehmen Hardware: Liste wird eine Symbolzeile. */
 body.k33a #praxen .liegt-raster{display:flex;flex-wrap:wrap;gap:12px;background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;overflow:visible}
 body.k33a #praxen .lp,body.k33a #praxen .lp:nth-child(n){display:flex;align-items:center;gap:12px;padding:13px 22px 13px 14px;border:1px solid var(--edge);border-radius:100px;background:var(--bg);box-shadow:var(--sh)}

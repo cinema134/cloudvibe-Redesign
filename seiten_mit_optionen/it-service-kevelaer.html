@@ -629,7 +629,8 @@ body:not(.ldAlt) .ld-liste details[open] summary{padding-bottom:18px}
 @media(max-width:700px){body:not(.ldAlt) .ld-a{margin-right:0;padding:18px 20px}body:not(.ldAlt) .ld-a>div+div{border-top:0;padding-top:4px}}
 /* ---------- Konzept 31: Leistungen im Detail ohne Doppel-Optik zu den Häufigen Fragen (Leon 30.11.2026) ----------
    body.ldReiter (A): links Reiter unter dem Kopf, rechts die offene Leistung als Karte; unter 1001 px bleibt es die Aufklapp-Liste.
-   body.ldKarten (B): Leistungen als Karten im Raster, die geöffnete Karte geht über die volle Breite. Standard: Liste (bisher). */
+   body.ldKarten (B): Leistungen als Karten im Raster, öffnen nach unten.
+   Entschieden 01.12.2026: A überall, B nur auf Abschnitten mit data-ldform="karten" (Schulungen). Die Liste bleibt als Grundlage für mobil. */
 .ld-reiter{display:none}
 @media(min-width:1001px){
  body.ldReiter .ld-reiter{display:flex;flex-direction:column;gap:6px;margin-top:34px;max-width:400px}
@@ -663,10 +664,7 @@ body.ldKarten .ld-liste summary .ld-k{font-size:15px}
 body.ldKarten .ld-liste details[open] summary{padding-bottom:16px}
 body.ldKarten .ld-a{margin:0 22px 24px 26px}
 @media(max-width:700px){body.ldKarten .ld-liste{grid-template-columns:1fr}}
-/* ---------- Konzept 32: Referenzen als ein Block mit Filter (body.refFilter), sonst drei Abschnitte je Bereich ---------- */
-.stimmen-alle{display:none}
-body.refFilter .stimmen-alle{display:block}
-body.refFilter section[id^="stimmen-"]:not(.stimmen-alle){display:none}
+/* ---------- Konzept 32 A (entschieden 01.12.2026): Referenzen als ein Block mit Filter ---------- */
 .st-filter{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 clamp(28px,3vw,40px)}
 .st-filter button{appearance:none;font:700 15px/1 'Mozilla Text',sans-serif;color:var(--text);background:var(--bg);border:1px solid var(--edge);border-radius:100px;padding:12px 20px;cursor:pointer;transition:border-color .2s,background .2s,color .2s}
 .st-filter button:hover{border-color:var(--blue)}
@@ -678,7 +676,7 @@ body.refFilter section[id^="stimmen-"]:not(.stimmen-alle){display:none}
 .st-raster blockquote{margin:0;font-size:clamp(18px,1.35vw,20px)}
 .st-raster figcaption{flex-direction:column;align-items:flex-start;gap:4px}
 .st-raster .st-bsp{margin-top:6px}
-/* ---------- Konzept 33: Kachelreihen, die wie das Managed-Services-Band wirken (body.k33a) ----------
+/* ---------- Konzept 33 (entschieden 01.12.2026, beide fest; body.k33a setzt basis.js automatisch) ----------
    Niederrhein „Für Praxen“: Kacheln werden eine Leiste aus Link-Pillen. Unternehmen Hardware: Liste wird eine Symbolzeile. */
 body.k33a #praxen .liegt-raster{display:flex;flex-wrap:wrap;gap:12px;background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;overflow:visible}
 body.k33a #praxen .lp,body.k33a #praxen .lp:nth-child(n){display:flex;align-items:center;gap:12px;padding:13px 22px 13px 14px;border:1px solid var(--edge);border-radius:100px;background:var(--bg);box-shadow:var(--sh)}
@@ -1756,25 +1754,18 @@ body.dark .btr-p{background:color-mix(in srgb,var(--bg) 60%,var(--bg2));box-shad
  .rg-orte{grid-template-columns:1fr}
  .rg-ort{padding:22px}
 }
-/* ================= Ortsseiten (Leon 01.12.2026): Ortsblock direkt unter dem Hero, Konzept 34 =================
-   Eigene Karte mit Ortsbezug: links Kopf und zwei belegte Zahlen, rechts Text, Häkchen und Button.
-   Variante B (body.ortB): darunter Zeile mit Ortsteilen und Gewerbegebieten. Keine Kilometer, keine Landkarte. */
+/* ================= Ortsseiten (Leon 01.12.2026): Ortsblock direkt unter dem Hero, Konzept 34 A (entschieden 01.12.2026) =================
+   Karte mit Ortsbezug, dezent: links Kopf und Zusage „Am selben Tag“, rechts ein Satz, vier Leistungen mit Link und Button.
+   Keine Ortszahlen, keine Ortsteil-Chips, keine Kilometer, keine Landkarte. */
 .ortblock{padding-top:clamp(48px,6vw,84px)}
 .ob-karte{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,80px);padding:clamp(30px,4vw,56px)}
 .ob-kopf h2{margin:0 0 clamp(22px,2.4vw,30px);font-size:clamp(30px,3.1vw,46px);overflow-wrap:break-word;hyphens:manual}
-.ob-zahlen{display:flex;flex-wrap:wrap;gap:12px 34px;margin:0 0 24px;padding:0;list-style:none}
-.ob-zahlen li{display:flex;flex-direction:column;gap:2px}
-.ob-zahlen b{font:300 clamp(30px,2.6vw,38px)/1.1 Comfortaa,sans-serif;letter-spacing:-.02em;color:var(--blau-t)}
-.ob-zahlen span{font-size:14px;color:var(--muted)}
-/* Zusage statt Zahlen (Leon 01.12.2026) */
 .ob-zusage{display:inline-flex;flex-direction:column;gap:4px;padding:16px 22px 16px 20px;border-radius:18px;background:color-mix(in srgb,var(--blue) 6%,var(--bg));border:1px solid color-mix(in srgb,var(--blue) 18%,transparent)}
 .ob-zusage b{font:700 clamp(20px,1.6vw,23px)/1.2 Comfortaa,sans-serif;color:var(--blau-t)}
 .ob-zusage span{font-size:15px;color:var(--muted)}
 body.dark .ob-zusage{background:var(--bg2)}
-.ob-quelle{font-size:12.5px;color:var(--muted);margin:0}
 .ob-text p{margin:0 0 16px;line-height:1.7;color:var(--muted)}
 .ob-text p:first-child{color:var(--text);font-size:clamp(17px,1.3vw,19px)}
-/* Fassung 3 (Leon 01.12.2026): Leistungen statt Ortsbeschreibung, je Zeile Link zur Leistungsseite */
 .ob-leist{list-style:none;margin:20px 0 30px;padding:0;border-top:1px solid var(--edge)}
 .ob-leist li{border-bottom:1px solid var(--edge)}
 .ob-leist a{display:grid;grid-template-columns:minmax(0,1fr) 24px;gap:4px 18px;align-items:center;padding:16px 4px;color:inherit;text-decoration:none}
@@ -1784,18 +1775,7 @@ body.dark .ob-zusage{background:var(--bg2)}
 .ob-leist a:hover b{color:var(--blau-t)}
 .ob-leist a:hover i{transform:translateX(3px)}
 .ob-leist a:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:8px}
-.ob-haken{list-style:none;margin:22px 0 28px;padding:0;display:grid;gap:12px}
-.ob-haken li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;align-items:start;line-height:1.5}
-.ob-haken li:before{content:"";width:22px;height:22px;margin-top:1px;border-radius:50%;background:var(--gruen-f,#E8F5E7) no-repeat center/12px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231E8A1A' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")}
-body.dark .ob-haken li:before{background-color:color-mix(in srgb,#2EB329 18%,transparent)}
-.ob-haken b{color:var(--text)}
-.ob-gebiet{display:none;grid-column:1/-1;border-top:1px solid var(--edge);padding-top:clamp(22px,2.4vw,30px);gap:14px 40px;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
-body.ortB .ob-gebiet{display:grid}
-.ob-gebiet>div{display:flex;flex-direction:column;gap:12px}
-.ob-gebiet h3{font:700 13px/1.3 'Mozilla Text',sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:0}
-.ob-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
-.ob-chips li{padding:8px 15px;border:1px solid var(--edge);border-radius:100px;font-size:14.5px;background:var(--bg)}
-@media(max-width:1000px){.ob-karte,.ob-gebiet{grid-template-columns:1fr}}
+@media(max-width:1000px){.ob-karte{grid-template-columns:1fr}}
 </style><script src="../einstellungen.js"></script>
 </head>
 <body class="lgB " data-welt="allgemein">
@@ -1937,9 +1917,6 @@ body.ortB .ob-gebiet{display:grid}
      <li><a href="gesundheitswesen-arztpraxen.html"><b>Praxis-IT und TI</b><span>Arbeitsplätze und Anbindung an die Telematikinfrastruktur.</span><i aria-hidden="true"><svg class="pf" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></li>
     </ul>
     <div class="btns"><a class="btn" href="termin.html?art=erst">Termin in Kevelaer vereinbaren</a><a class="link" href="it-service-niederrhein.html">Alle Orte am Niederrhein<svg class="pf" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-   </div>
-   <div class="ob-gebiet">
-    <div><h3>Ortschaften</h3><ul class="ob-chips"><li>Kervenheim</li><li>Kleinkevelaer</li><li>Twisteden</li><li>Wetten</li><li>Winnekendonk</li></ul></div>
    </div>
   </div>
  </div>
@@ -3531,18 +3508,8 @@ const CV = (function () {
     }
     setTk(wert('tkText', ['logo', 'wort'].includes(Q.get('tktext')) ? Q.get('tktext') : null, 'wort'), false);
   }
-  // ---------- Konzepte 31 bis 33: optische Dopplungen je Seite (Leon 30.11.2026), Umschalter, Standard „bisher“ ----------
-  // Hilfe: Segment-Zeile im Panel „Diese Seite“; opts = [[wert, beschriftung], …]
-  const konzeptZeile = (titel, ziel, attr, opts, setz) => {
-    if (!inhSp) return;
-    const z = document.createElement('div');
-    z.className = 'stg-z'; if (ziel) z.dataset.ziel = ziel;
-    z.innerHTML = '<span>' + titel + '</span><div class="seg">' + opts.map(([v, t]) => '<button type="button" data-' + attr + '="' + v + '">' + t + '</button>').join('') + '</div>';
-    panelZeile(z);
-    z.querySelectorAll('[data-' + attr + ']').forEach((b) => (b.onclick = () => setz(b.dataset[attr], true)));
-  };
-  const segOn = (attr, v) => document.querySelectorAll('[data-' + attr + ']').forEach((b) => b.classList.toggle('on', b.dataset[attr] === v));
-  // K31 Leistungen im Detail: liste (bisher) | reiter (A) | karten (B), ?ld=
+  // ---------- Konzepte 31 bis 34 entschieden (Leon 01.12.2026), Umschalter entfernt ----------
+  // K31 Leistungen im Detail: A Reiter überall, B Karten nur wo die Seite es mit data-ldform="karten" am Abschnitt wünscht (Schulungen)
   if (document.querySelector('.ld-liste')) {
     document.querySelectorAll('.ld-liste').forEach((l) => {
       const ds = [...l.querySelectorAll(':scope>details')];
@@ -3561,17 +3528,12 @@ const CV = (function () {
       kopf.appendChild(nav);
       const mark = () => nav.querySelectorAll('.ld-r').forEach((b, i) => { b.classList.toggle('on', ds[i].open); b.setAttribute('aria-selected', ds[i].open); });
       ds.forEach((d) => d.addEventListener('toggle', mark));
-      l._ldErster = () => { if (!ds.some((d) => d.open)) ds[0].open = true; mark(); };
+      const form = l.closest('section')?.dataset.ldform === 'karten' ? 'karten' : 'reiter';
+      B.classList.toggle('ldReiter', form === 'reiter'); B.classList.toggle('ldKarten', form === 'karten');
+      if (form === 'reiter') { if (!ds.some((d) => d.open)) ds[0].open = true; mark(); }
     });
-    const setLd = (v, m) => {
-      B.classList.toggle('ldReiter', v === 'reiter'); B.classList.toggle('ldKarten', v === 'karten');
-      if (v === 'reiter') document.querySelectorAll('.ld-liste').forEach((l) => l._ldErster && l._ldErster());
-      segOn('ldf', v); if (m) merke('ldForm', v);
-    };
-    konzeptZeile('Leistungen im Detail (Konzept 31)', '#' + (document.querySelector('.ld-liste').closest('section')?.id || ''), 'ldf', [['liste', 'Liste (bisher)'], ['reiter', 'A Reiter'], ['karten', 'B Karten']], setLd);
-    setLd(wert('ldForm', ['liste', 'reiter', 'karten'].includes(Q.get('ld')) ? Q.get('ld') : null, 'liste'), false);
   }
-  // K32 Referenzen: drei Abschnitte (bisher) | ein Block mit Filter (A), ?refs=
+  // K32 Referenzen: ein Block mit Filter (A), Filterknöpfe
   const stFilter = document.getElementById('stimmen-filter');
   if (stFilter) {
     stFilter.querySelectorAll('[data-stf]').forEach((b) => (b.onclick = () => {
@@ -3579,24 +3541,11 @@ const CV = (function () {
       stFilter.querySelectorAll('[data-stf]').forEach((x) => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
       stFilter.querySelectorAll('.st[data-b]').forEach((s) => (s.hidden = f !== 'alle' && s.dataset.b !== f));
     }));
-    const setRefs = (v, m) => { B.classList.toggle('refFilter', v === 'filter'); segOn('refs', v); if (m) merke('refsForm', v); };
-    konzeptZeile('Kundenstimmen (Konzept 32)', '#stimmen-gesundheit', 'refs', [['einzeln', 'Je Bereich (bisher)'], ['filter', 'A Filter']], setRefs);
-    setRefs(wert('refsForm', ['einzeln', 'filter'].includes(Q.get('refs')) ? Q.get('refs') : null, 'einzeln'), false);
   }
-  // K34 Ortsblock (Ortsseiten, Leon 01.12.2026): A ohne | B mit Zeile Ortsteile und Gewerbegebiete, ?ortv=b
-  if (document.querySelector('.ortblock')) {
-    const setOrt = (v, m) => { B.classList.toggle('ortB', v === 'b'); segOn('ortv', v); if (m) merke('ortForm', v); };
-    konzeptZeile('Ortsblock (Konzept 34)', '#ort', 'ortv', [['a', 'A Text und Häkchen'], ['b', 'B mit Ortsteilen']], setOrt);
-    setOrt(wert('ortForm', ['a', 'b'].includes(Q.get('ortv')) ? Q.get('ortv') : null, 'a'), false);
-  }
-  // K33 Kachelreihen: Niederrhein „Für Praxen“ kacheln (bisher) | leiste (A); Unternehmen Hardware liste (bisher) | zeile (A), ?k33=a
-  const nrPraxen = document.querySelector('section#praxen .liegt-raster');
-  const unHw = document.querySelector('section.un-hw');
-  if (nrPraxen || unHw) {
-    const setK33 = (v, m) => { B.classList.toggle('k33a', v === 'a'); segOn('k33', v); if (m) merke('k33Form', v); };
-    konzeptZeile(nrPraxen ? 'Für Praxen (Konzept 33)' : 'Hardware (Konzept 33)', nrPraxen ? '#praxen' : '#hardware', 'k33', nrPraxen ? [['bisher', 'Kacheln (bisher)'], ['a', 'A Link-Leiste']] : [['bisher', 'Liste (bisher)'], ['a', 'A Symbolzeile']], setK33);
-    setK33(wert('k33Form', ['bisher', 'a'].includes(Q.get('k33')) ? Q.get('k33') : null, 'bisher'), false);
-  }
+  // K33 Kachelreihen: Niederrhein „Für Praxen“ als Link-Pillen, Unternehmen Hardware als Symbolzeile (beide fest)
+  if (document.querySelector('section#praxen .liegt-raster') || document.querySelector('section.un-hw')) B.classList.add('k33a');
+  // K34 Ortsblock: A fest (ohne Ortsteil-Chips), nichts zu schalten
+
   if (document.querySelector('.hk-rechts')) {
     if (inhSp) {
       const z = document.createElement('div');
