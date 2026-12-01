@@ -2,337 +2,20 @@
 /* ================= Termin vereinbaren ================= */
 .uhero h1{max-width:820px}
 
-/* ---------- Terminarten links, Buchung rechts ---------- */
-.buchung{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5.4fr);gap:clamp(24px,3vw,44px);align-items:start}
-
-/* Liste: ein Milchglas-Feld, Zeilen durch Haarlinien getrennt */
-.ta-liste{padding:0;overflow:hidden} /* ohne Innenabstand: Hover füllt auch erste/letzte Kachel bis an den Rand (Leon 24.11.2026) */
-.ta{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto 44px;gap:10px 26px;align-items:center;padding:24px 28px 24px 32px;cursor:pointer;transition:background .25s}
-.ta+.ta{border-top:1px solid var(--edge)}
-.ta:before{content:none} /* Verlaufs-Streifen links entfernt (Leon 24.11.2026) */
-.ta:hover{background:color-mix(in srgb,var(--blue) 4%,transparent)}
-.ta.on{background:color-mix(in srgb,var(--blue) 7%,transparent)}
-.ta.on:before{opacity:1}
-.ta h3{font-size:clamp(19px,1.55vw,22px);margin-bottom:6px;transition:color .25s}
-.ta:hover h3,.ta.on h3{color:var(--blau-t)}
-.ta p{font-size:15px;line-height:1.55;color:var(--muted);max-width:440px}
-.ta-hin{display:block;font:700 13px Comfortaa,sans-serif;color:var(--muted);margin-bottom:6px}
-.ta-kunde{border-top-style:dashed!important}
-.ta-meta{display:flex;flex-direction:column;align-items:flex-end;gap:3px;font-size:14px;text-align:right;white-space:nowrap}
-.ta-dauer{font:700 15px Comfortaa,sans-serif;color:var(--text)}
-.ta-form{color:var(--muted)}
-.ta-wahl{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--edge);background:color-mix(in srgb,var(--bg) 60%,transparent);color:var(--text);cursor:pointer;transition:background .25s,color .25s,border-color .25s}
-.ta-wahl svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
-.ta:hover .ta-wahl,.ta.on .ta-wahl{background:var(--blue);border-color:var(--blue);color:#fff}
-.ta:hover .ta-wahl svg{transform:translateX(2px)}
-.ta-wahl:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+/* ================= Geführte Terminwahl (Konzept 36 B fest, Leon 01.12.2026: geführt, Tagesleiste, Gesprächsweg in den Angaben) =================
+   Eine Karte wie beim Ticket, eine Frage pro Ansicht, Fortschritt als benannte Abschnitte, Kacheln mit Symbolen.
+   Die Terminarten stehen als Daten in .ta-daten (unsichtbar), termin.js baut daraus die Kacheln. */
+.buchung{display:grid;grid-template-columns:minmax(0,1fr)}
 
 /* ---------- Buchungs-Feld ---------- */
 .bp [hidden]{display:none!important}
-.bp{position:sticky;top:120px;padding:30px 30px 22px;min-height:440px;display:flex;flex-direction:column}
-.bp-leer{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;padding:40px 10px}
-.bp-ic{width:52px;height:52px;padding:12px;border-radius:16px;margin-bottom:14px;fill:none;stroke:var(--blue);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;background:color-mix(in srgb,var(--blue) 8%,transparent)}
-.bp-leer-t{font:700 20px/1.3 Comfortaa,sans-serif}
+.bp{position:relative;display:flex;flex-direction:column;border-radius:34px;padding:clamp(28px,4.5vw,64px)}
 .bp-voll{flex:1}
-.bp-kopf{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding-bottom:18px;margin-bottom:20px;border-bottom:1px solid var(--edge)}
-.bp-art{display:block;font:700 19px/1.3 Comfortaa,sans-serif;color:var(--text)}
-.bp-meta{display:block;font-size:14px;color:var(--muted);margin-top:3px}
-.bp-weg{list-style:none;display:flex;gap:6px;flex:none;margin-top:3px}
-.bp-weg li{font:700 12px 'Mozilla Text',sans-serif;color:var(--muted);padding:5px 10px;border-radius:100px;border:1px solid var(--edge)}
-.bp-weg li.on{color:var(--blau-t);border-color:color-mix(in srgb,var(--blue) 45%,transparent);background:color-mix(in srgb,var(--blue) 7%,transparent)}
-.bp-weg li.ok{color:var(--gt);border-color:transparent;background:var(--gbg)}
-
-/* Kalender: Monatsansicht, nur Werktage */
-.kal-kopf{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
-.kal-monat{font:700 16px Comfortaa,sans-serif}
-.kal-nav{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:1px solid var(--edge);background:transparent;color:var(--text);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
-.kal-nav svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.kal-nav:hover:not(:disabled){border-color:var(--blue);color:var(--blau-t)}
-.kal-nav:disabled{opacity:.3;cursor:default}
-.kal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
-.kal-wt{font:700 12px 'Mozilla Text',sans-serif;color:var(--muted);text-align:center;padding:4px 0 6px;letter-spacing:.04em}
-.kal-tag{position:relative;height:44px;border-radius:12px;border:1px solid transparent;background:transparent;color:var(--text);font:400 15px 'Mozilla Text',sans-serif;font-variant-numeric:tabular-nums;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
-.kal-tag.frei{font-weight:700;background:color-mix(in srgb,var(--blue) 7%,transparent);color:var(--blau-t)}
-.kal-tag.frei:after{content:"";position:absolute;left:50%;bottom:6px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--accent)}
-.kal-tag.frei:hover{border-color:color-mix(in srgb,var(--blue) 50%,transparent)}
-.kal-tag.wahl{background:var(--blue);color:#fff}
-.kal-tag.wahl:after{background:#fff}
-.kal-tag:disabled{color:color-mix(in srgb,var(--text) 30%,transparent);cursor:default}
-.kal-tag.heute:disabled{border-color:var(--edge)}
-.kal-leer{height:44px}
-.kal-tag:focus-visible,.zeit:focus-visible,.kal-nav:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-
-.zeiten-kopf{font-size:14px;color:var(--muted);margin:20px 0 10px;padding-top:16px;border-top:1px solid var(--edge)}
-.zeiten-kopf b{color:var(--text)}
-.zeiten{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.zeit{padding:10px 0;border-radius:100px;border:1px solid var(--edge);background:color-mix(in srgb,var(--bg) 60%,transparent);color:var(--text);font:700 14px 'Mozilla Text',sans-serif;font-variant-numeric:tabular-nums;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
-.zeit:hover{border-color:var(--blue);color:var(--blau-t)}
-.zeit.wahl{background:var(--blue);border-color:var(--blue);color:#fff}
-.bp-fuss{display:flex;justify-content:flex-end;margin-top:22px}
+@keyframes t36Rein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.bp-schritt,.t36-arten{animation:t36Rein .3s ease}
 .bp .btn:disabled{opacity:.35;cursor:default;transform:none;box-shadow:none}
 
-/* Angaben */
-.bp-wahl{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font:700 15px 'Mozilla Text',sans-serif;padding:12px 16px;border-radius:16px;background:color-mix(in srgb,var(--blue) 6%,transparent);margin-bottom:18px}
-.bp-aendern{border:0;background:none;color:var(--blau-t);font:700 14px 'Mozilla Text',sans-serif;cursor:pointer;padding:0}
-.bp-aendern:hover{text-decoration:underline;text-underline-offset:3px}
-.form-art{border:0;margin:0 0 16px}
-.form-art legend{font:700 13px 'Mozilla Text',sans-serif;color:var(--muted);letter-spacing:.02em;margin-bottom:8px}
-.seg-w{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:100px;background:color-mix(in srgb,var(--text) 6%,transparent)}
-.seg-w label{position:relative;cursor:pointer}
-.seg-w input{position:absolute;opacity:0;pointer-events:none}
-.seg-w span{display:block;padding:8px 16px;border-radius:100px;font:700 14px 'Mozilla Text',sans-serif;color:var(--muted);transition:background .2s,color .2s}
-.seg-w input:checked+span{background:var(--bg);color:var(--text);box-shadow:0 1px 4px rgba(15,25,50,.18)}
-body.dark .seg-w input:checked+span{background:#2A3140}
-.seg-w input:focus-visible+span{outline:2px solid var(--blue);outline-offset:1px}
-.bp-felder{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
-.bp-felder .feld input,.bp-felder .feld textarea{padding:12px 14px;border-radius:14px;font-size:15px}
-.bp-felder .feld textarea{min-height:84px}
-.feld input::placeholder,.feld textarea::placeholder{color:color-mix(in srgb,var(--muted) 70%,transparent)}
-.feld.fehlt input{border-color:#D14343}
-.bp-fehler{font-size:14px;color:#C03A3A;margin-top:12px}
-body.dark .bp-fehler{color:#F08A8A}
-
-/* Bestätigung */
-.bp-fertig{display:flex;flex-direction:column;align-items:flex-start;gap:14px;outline:none}
-.bp-ok{width:48px;height:48px;fill:none;stroke:var(--gt);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.bp-fertig-t{font:300 clamp(24px,2vw,28px)/1.25 Comfortaa,sans-serif;letter-spacing:-.01em}
-.bp-fertig-t b{font-weight:700;color:var(--blau-t)}
-.bp-zus{display:grid;grid-template-columns:auto 1fr;gap:8px 20px;width:100%;padding:16px 0;border-top:1px solid var(--edge);border-bottom:1px solid var(--edge);font-size:15px}
-.bp-zus dt{color:var(--muted)}
-.bp-zus dd{font-weight:700}
-.bp-fertig .btn{margin-top:6px}
-
-/* Mockup-Kennzeichnung: dezent, unten im Feld */
-
-/* ---------- So läuft dein Termin (wie Arztpraxen) ---------- */
-.ablauf{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,56px)}
-.ablauf:before{content:"";position:absolute;left:0;right:0;top:9px;height:1px;background:var(--edge)}
-.ab-p{position:relative}
-.ab-p .nr{background:var(--bg2);padding-right:14px}
-.ab-p h3{font-size:22px;margin:26px 0 10px}
-.ab-p p{color:var(--muted);max-width:340px}
-
-/* ---------- Neue Elemente (beide Aufbauten) ---------- */
-.ta-titel,.bp-besch{display:none}
-.bp-absage{font-size:14.5px;line-height:1.55;max-width:520px}
-.bp-absage a{white-space:nowrap}
-.link-t{color:var(--blau-t);text-decoration:underline;text-underline-offset:2px}
-/* "So läuft dein Termin" als eine Zeile (Prüfdokument 24.11.2026) */
-.bp-so{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-top:20px;padding-top:14px;border-top:1px solid var(--edge);font-size:13.5px;line-height:1.4;color:var(--muted)}
-.bp-so-t{font-weight:700;color:var(--text)}
-.bp-so i{display:inline-grid;place-items:center;width:20px;height:20px;margin-right:7px;border-radius:50%;font:700 11px/1 Comfortaa,sans-serif;font-style:normal;color:var(--blau-t);background:color-mix(in srgb,var(--blue) 9%,transparent)}
-
-/* ---------- Aufbau Kompakt (Standard, body.tmK): Terminauswahl und Kalender auf einen Blick ---------- */
-body.tmK .buchung{grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(20px,2.2vw,30px)}
-body.tmK .ta-titel{display:block;font:700 15px Comfortaa,sans-serif;color:var(--muted);margin:0 0 12px 4px}
-body.tmK .ta{grid-template-columns:minmax(0,1fr);gap:3px;padding:12px 40px 12px 22px}
-body.tmK .ta p{display:none}
-body.tmK .ta h3{font-size:16.5px;line-height:1.3;margin:0}
-body.tmK .ta-hin{font-size:11.5px;margin-bottom:3px}
-body.tmK .ta-meta{grid-column:1;grid-row:auto;flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:0 6px;font-size:13.5px;text-align:left;white-space:normal}
-body.tmK .ta-dauer{font:700 13.5px 'Mozilla Text',sans-serif;color:var(--muted)}
-body.tmK .ta-meta .ta-form:before{content:"· ";color:var(--muted)}
-/* ganze Zeile ist der Auswahl-Button (Tastatur: Rahmen um die Zeile) */
-body.tmK .ta-wahl{position:absolute;inset:0;width:auto;height:auto;border:0;border-radius:0;background:transparent!important;color:transparent}
-body.tmK .ta-wahl svg{display:none}
-body.tmK .ta-wahl:focus-visible{outline:2px solid var(--blue);outline-offset:-3px}
-body.edit.tmK .ta-wahl{pointer-events:none}
-body.tmK .ta.on:after{content:"";position:absolute;right:20px;top:50%;width:8px;height:8px;margin-top:-4px;border-top:2px solid var(--blue);border-right:2px solid var(--blue);transform:rotate(45deg)}
-body.tmK .bp{position:relative;top:auto!important;min-height:0;padding:26px 30px 18px}
-body.tmK .bp-kopf{padding-bottom:16px;margin-bottom:18px}
-body.tmK .bp-besch{display:block;font-size:14.5px;line-height:1.5;color:var(--muted);margin-top:8px;max-width:560px}
-body.tmK .kal-tag,body.tmK .kal-leer{height:40px}
-body.tmK .kal-kopf{margin-bottom:8px}
-@media(min-width:1181px){
- body.tmK #sZeit{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
- body.tmK .bp-kal{padding-right:30px}
- body.tmK .bp-uhr{display:flex;flex-direction:column;padding-left:30px;border-left:1px solid var(--edge)}
- body.tmK .zeiten-kopf{margin:8px 0 16px;padding-top:0;border-top:0}
- body.tmK .zeiten{grid-template-columns:repeat(3,minmax(0,1fr))}
- body.tmK .bp-fuss{margin-top:auto;padding-top:18px}
-}
-
-/* ---------- Breiten ---------- */
-@media(max-width:1100px){
- .ta{grid-template-columns:minmax(0,1fr) 44px;padding:22px 24px 22px 28px}
- .ta-meta{grid-column:1;grid-row:2;flex-direction:row;align-items:baseline;gap:10px;text-align:left}
- .ta-meta .ta-form:before{content:"· ";color:var(--muted)}
- .ta-wahl{grid-column:2;grid-row:1/3}
-}
-@media(max-width:1000px){
- .buchung{grid-template-columns:1fr}
- .bp{position:static;min-height:0}
- .bp-leer{padding:24px 10px}
- /* Kompakt: Terminarten in zwei Spalten, damit Auswahl und Buchungsbeginn zusammen sichtbar sind */
- body.tmK .buchung{grid-template-columns:minmax(0,1fr);gap:18px}
- body.tmK .ta-liste{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
- body.tmK .ta{align-content:start}
- body.tmK .ta,body.tmK .ta-kunde{border-top:1px solid var(--edge);border-top-style:solid!important}
- body.tmK .ta:nth-child(-n+2){border-top:0}
- body.tmK .ta:nth-child(odd){border-right:1px solid var(--edge)}
- body.tmK .ta{padding:12px 18px}
- body.tmK .ta.on:after{display:none}
-}
-@media(max-width:700px){
- .ablauf{grid-template-columns:1fr;gap:34px}
- .ablauf:before{display:none}
- .ab-p h3{margin-top:16px}
-}
-@media(max-width:560px){
- .ta{padding:20px 18px 20px 22px;gap:8px 14px}
- .ta-meta{flex-wrap:wrap;white-space:normal}
- .bp{padding:22px 18px 18px;border-radius:26px}
- .bp-kopf{flex-direction:column;gap:12px}
- .kal-tag,.kal-leer{height:42px}
- .zeiten{grid-template-columns:repeat(3,minmax(0,1fr))}
- .bp-felder{grid-template-columns:1fr}
- .bp-fuss .btn{width:100%}
- .seg-w{display:flex;border-radius:20px}
- .seg-w label{flex:1 1 auto;text-align:center}
- body.tmK .ta{padding:11px 14px}
- body.tmK .ta h3{font-size:14.5px}
- body.tmK .ta-hin{font-size:11px}
- body.tmK .ta-form{display:none}
- body.tmK .ta-titel{font-size:14px;margin-bottom:10px}
- body.tmK .bp-besch{font-size:14px}
- .bp-so-t{flex-basis:100%}
-}
-
-/* ---------- Aufbau Drei Spalten (Standard, body.tm3 + tmK; Leon 25.11.2026, Idee Termin-idee/) ----------
-   Terminart | Tag | Uhrzeit nebeneinander, Terminarten in Gruppen mit Symbol.
-   Gruppenfarben (Leon: auf der Termin-Seite auch Grün): Neu = Blau, Fachthemen = unser Grün, Bestandskunden = Petrol.
-   Kontrast Symbol zu Kachel hell 3,8 bis 6,4 : 1, dunkel 3,6 bis 8,3 : 1 (Grafik mindestens 3 : 1). */
-.ta-ic,.ta-gruppe,.sp-titel,.kal-monate,.weg-w,.kal-tag small{display:none}
-.ta{--ic:var(--blue)}
-.ta[data-g="fach"]{--ic:var(--gt)}
-.ta[data-g="best"]{--ic:#1F5A66}
-body.dark .ta[data-g="best"]{--ic:#6FB3BF}
-
-/* eine Karte: Liste links und Buchungsfeld rechts schließen aneinander an */
-body.tm3 .buchung{grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:0;align-items:stretch}
-body.tm3 .ta-spalte{display:flex;flex-direction:column}
-body.tm3 .ta-titel{display:none}
-body.tm3 .ta-liste{flex:1;display:flex;flex-direction:column;gap:2px;padding:22px 14px 18px;border-radius:30px 0 0 30px;border-right:0;overflow:visible}
-body.tm3 .bp{border-radius:0 30px 30px 0;padding:22px 30px 18px}
-
-/* Spaltentitel: leise, ohne Nummern */
-body.tm3 .sp-titel{display:block;font:700 15px Comfortaa,sans-serif;color:var(--text);margin:0 0 12px}
-body.tm3 .ta-sp{order:0;margin:0 0 6px 10px}
-
-body.tm3 .ta-gruppe{display:block;font:700 12.5px 'Mozilla Text',sans-serif;letter-spacing:.04em;color:var(--muted);padding:12px 10px 4px}
-/* Reihenfolge nach Gruppe (data-g), innerhalb der Gruppe wie im HTML: neue Terminart nur mit data-g anlegen, sie landet automatisch in ihrer Gruppe */
-body.tm3 .ta-gruppe[data-g="neu"]{order:1}
-body.tm3 .ta[data-g="neu"]{order:2}
-body.tm3 .ta-gruppe[data-g="fach"]{order:3}
-body.tm3 .ta[data-g="fach"]{order:4}
-body.tm3 .ta-gruppe[data-g="best"]{order:5}
-body.tm3 .ta[data-g="best"]{order:6}
-
-/* Zeilen: Symbol-Kachel + Name + Dauer, ohne Trennlinien, Auswahl als weiche blaue Fläche mit feinem Rand */
-body.tm3 .ta{grid-template-columns:40px minmax(0,1fr);column-gap:14px;row-gap:1px;padding:9px 12px;border:0!important;border-radius:16px}
-body.tm3 .ta-ic{display:grid;place-items:center;grid-column:1;grid-row:1/3;width:40px;height:40px;border-radius:12px;background:color-mix(in srgb,var(--ic) 12%,var(--bg))}
-body.dark.tm3 .ta-ic{background:color-mix(in srgb,var(--ic) 16%,var(--bg))}
-body.tm3 .ta-ic svg{width:20px;height:20px;fill:none;stroke:var(--ic);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-body.tm3 .ta-text,body.tm3 .ta-meta{grid-column:2}
-body.tm3 .ta h3{font-size:15.5px}
-body.tm3 .ta-hin{display:none}
-body.tm3 .ta:hover{background:color-mix(in srgb,var(--blue) 5%,transparent)}
-body.tm3 .ta.on{background:color-mix(in srgb,var(--blue) 8%,transparent);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--blue) 70%,transparent)}
-body.tm3 .ta.on:after{display:none}
-body.tm3 .ta-wahl:focus-visible{outline-offset:-2px;border-radius:16px}
-
-/* Kopf im Buchungsfeld etwas ruhiger */
-body.tm3 .bp-kopf{padding-bottom:14px;margin-bottom:18px}
-
-/* Tag: Monatsleiste mit freien Tagen statt Pfeilen, Tage mit „x frei“ */
-body.tm3 .kal-kopf{display:none}
-body.tm3 .kal-monate{display:flex;gap:4px;padding:4px;margin-bottom:14px;border-radius:18px;background:color-mix(in srgb,var(--text) 5%,transparent)}
-.km{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 4px;border:0;border-radius:14px;background:transparent;color:var(--muted);cursor:pointer;transition:background .2s,color .2s}
-.km b{font:700 14px Comfortaa,sans-serif;color:var(--text)}
-.km span{font-size:12px}
-.km:hover:not(:disabled) b{color:var(--blau-t)}
-.km.on{background:var(--bg);box-shadow:0 1px 4px rgba(15,25,50,.16)}
-.km.on b{color:var(--blau-t)}
-body.dark .km.on{background:#2A3140}
-.km:disabled{opacity:.45;cursor:default}
-.km:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
-body.tm3 .kal{gap:6px}
-body.tm3 .kal-tag,body.tm3 .kal-leer{height:56px}
-body.tm3 .kal-tag{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:16px}
-body.tm3 .kal-tag small{display:block;font:400 11px 'Mozilla Text',sans-serif;color:var(--muted)}
-body.tm3 .kal-tag.frei:after{display:none}
-body.tm3 .kal-tag.frei{border-color:color-mix(in srgb,var(--blue) 22%,transparent)}
-body.tm3 .kal-tag.frei small{color:color-mix(in srgb,var(--blue) 80%,var(--text))}
-body.tm3 .kal-tag.wahl small{color:#fff}
-
-/* Uhrzeit: Tag groß, Zeiten zweispaltig, Gesprächsweg darunter */
-body.tm3 .zk-tag{display:block;font:700 19px/1.3 Comfortaa,sans-serif;color:var(--text)}
-body.tm3 .zk-info{display:block;font-size:13.5px;color:var(--muted);margin-top:3px}
-body.tm3 .zeiten{grid-template-columns:repeat(2,minmax(0,1fr))!important}
-body.tm3 .weg-w{display:block;margin-top:22px}
-body.tm3 .weg-w:has(.seg-w:empty){display:none}
-.weg-t{font:700 13px 'Mozilla Text',sans-serif;color:var(--muted);letter-spacing:.02em;margin-bottom:8px}
-body.tm3 .bp-fuss{justify-content:stretch}
-body.tm3 .bp-fuss .btn{width:100%;justify-content:center}
-body.tm3 .bp-form .bp-fuss .btn{width:auto}
-body.tm3 .bp-form .bp-fuss{justify-content:flex-end}
-@media(min-width:1181px){
- body.tm3 #sZeit{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
- body.tm3 .zeiten-kopf{margin:0 0 14px}
-}
-@media(max-width:1180px) and (min-width:1001px){
- body.tm3 .buchung{grid-template-columns:minmax(0,300px) minmax(0,1fr)}
- body.tm3 .bp-uhr .sp-titel{margin-top:22px}
-}
-@media(max-width:1000px){
- body.tm3 .buchung{grid-template-columns:minmax(0,1fr);gap:18px}
- body.tm3 .ta-liste{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px 6px;border-radius:30px;border-right:1px solid var(--edge)}
- body.tm3 .ta-liste>.ta-sp,body.tm3 .ta-gruppe{grid-column:1/-1}
- body.tm3 .bp{border-radius:30px}
- body.tm3 .bp-uhr .sp-titel{margin-top:22px}
-}
-@media(max-width:560px){
- body.tm3 .ta-liste{padding:18px 10px 14px}
- body.tm3 .ta{grid-template-columns:30px minmax(0,1fr);column-gap:9px;padding:8px}
- body.tm3 .ta-ic{width:30px;height:30px;border-radius:9px}
- body.tm3 .ta-ic svg{width:16px;height:16px}
- body.tm3 .ta h3{font-size:13.5px}
- body.tm3 .ta-gruppe{padding:10px 8px 2px}
- body.tm3 .kal-tag,body.tm3 .kal-leer{height:52px}
- body.tm3 .km span{font-size:11px}
- body.tm3 .zeiten{grid-template-columns:repeat(3,minmax(0,1fr))!important}
-}
-/* Drei Spalten, Nachbesserung: Dauer und Gesprächsweg fließen als eine Zeile; Linie über „Uhrzeit“ statt unter dem Titel */
-body.tm3 .ta-meta{display:block;font-size:13px;line-height:1.45;color:var(--muted)}
-body.tm3 .ta-meta .ta-dauer{font-size:13px}
-body.tm3 .zeiten-kopf{border-top:0;padding-top:0;margin-top:0}
-@media(max-width:1180px){
- body.tm3 .bp-uhr .sp-titel{margin-top:22px;padding-top:18px;border-top:1px solid var(--edge)}
- body.tm3 .zeiten{grid-template-columns:repeat(4,minmax(0,1fr))!important}
-}
-@media(max-width:560px){body.tm3 .zeiten{grid-template-columns:repeat(3,minmax(0,1fr))!important}}body.tm3 .ta-meta .ta-form:before{content:"\00a0· "}
-
-/* Drei Spalten entschlackt (Leon 25.11.2026: „wirkt zu voll“):
-   kein Kopf im Buchungsfeld (Terminart steht schon links, Beschreibung jetzt unter der gewählten Art),
-   keine Pillen Zeit/Angaben/Fertig, keine Zeile „So läuft dein Termin“ */
-body.tm3 .bp-kopf,body.tm3 .bp-so{display:none}
-body.tm3 .ta.on .ta-text p{display:block;grid-column:2;font-size:13px;line-height:1.45;color:var(--muted);margin-top:5px;max-width:none}
-body.tm3 .ta-text p .lx{pointer-events:none}body.tm3 .ta-ic{align-self:start}
-@media(max-width:560px){body.tm3 .ta.on .ta-text p{display:none}}/* Robust bei mehr oder weniger Einträgen: leere Gruppe ohne Überschrift, ab 9 Uhrzeiten drei Spalten */
-body.tm3 .ta-gruppe[hidden]{display:none}
-@media(min-width:1181px){body.tm3 .zeiten.viele{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
-
-/* ================= Konzept 36: Geführte Terminwahl (Leon 01.12.2026: „sehr unruhig und viel auf einmal“) =================
-   body.tm36 (zusätzlich zu tm3/tmK): eine Karte wie beim Ticket, eine Frage pro Ansicht, Fortschrittsleiste, Kacheln mit Symbolen.
-   body.tmfB = Tag als Tagesleiste (B), body.tmfWZ = Gesprächsweg unter der Uhrzeit. */
-@keyframes t36Rein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.t36-gruppe,body:not(.tm36) .t36-nur{display:none!important}
-body.tm36 .ta-spalte,body.tm36 #bpLeer,body.tm36 .bp-kopf,body.tm36 .bp-wahl,body.tm36 .bp-so,body.tm36 .bp-uhr>.bp-fuss,body.tm36 .bp-uhr .sp-titel,body.tm36 .bp-kal>.sp-titel{display:none!important}
-body.tm36 .buchung{grid-template-columns:minmax(0,1fr)}
-body.tm36 .bp{position:relative;top:auto!important;min-height:0;border-radius:34px;padding:clamp(28px,4.5vw,64px)}
-body.tm36 .bp-schritt,body.tm36 .t36-arten{animation:t36Rein .3s ease}
-/* Fortschritt, Frage, bisheriger Weg (wie .tk-fort, .tk-pfad) */
-/* Fortschritt als Abschnitte mit Namen (eigene Note gegenüber dem Ticket-Balken) */
+/* Fortschritt als Abschnitte mit Namen (eigene Note gegenüber dem Ticket-Balken), Frage, bisheriger Weg (wie .tk-pfad) */
 .t36-fort{margin-bottom:30px}
 .t36-fort-t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .t36-fort-s{display:flex;gap:8px}
@@ -349,14 +32,15 @@ body.tm36 .bp-schritt,body.tm36 .t36-arten{animation:t36Rein .3s ease}
 .t36-pfad-b:hover{text-decoration-color:currentColor}
 .t36-pfad-b+.t36-pfad-b:before{content:"›";display:inline-block;margin:0 10px;color:var(--muted);text-decoration:none}
 .t36-pfad-i{margin-left:12px;padding:3px 10px;border-radius:100px;background:color-mix(in srgb,var(--text) 6%,transparent);font-weight:700;font-size:13px}
-/* Schritt 1: Abschnitte nebeneinander, Kacheln darunter (neue Abschnitte und Arten ordnen sich selbst ein) */
-/* Abschnitte fließen in Spalten nach (Leon 01.12.2026: „komisch, wenn es eine Spalte für nur einen Termin gibt und der Rest leer bleibt“):
+
+/* Schritt 1: Abschnitte fließen in Spalten nach (Leon 01.12.2026: „komisch, wenn es eine Spalte für nur einen Termin gibt und der Rest leer bleibt“):
    kurze Abschnitte rücken untereinander, die Spalten sind etwa gleich hoch, egal wie viele Arten dazukommen */
 .t36-arten{display:block;columns:3 250px;column-gap:18px}
 .t36-grp{display:flex;flex-direction:column;gap:10px;min-width:0;break-inside:avoid;margin-bottom:26px}
 .t36-grp:last-child{margin-bottom:0}
 .t36-grp-t{font:700 12.5px 'Mozilla Text',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:0 4px}
 .t36-grp-l{display:flex;flex-direction:column;gap:10px}
+/* Abschnittsfarben: Neu = Blau, Gesundheitswesen = unser Grün, Schon Kunde = Petrol */
 .t36-grp{--ic:var(--blue)}
 .t36-grp[data-k36="gesundheit"]{--ic:var(--gt)}
 .t36-grp[data-k36="kunde"]{--ic:#1F5A66}
@@ -371,24 +55,19 @@ body.dark .t36-grp[data-k36="kunde"]{--ic:#6FB3BF}
 .t36-k-t{display:flex;flex-direction:column;gap:3px;min-width:0}
 .t36-k-t b{font:700 16px/1.3 'Mozilla Text',sans-serif}
 .t36-k-t small{font-size:13.5px;line-height:1.4;color:var(--muted)}
-/* Schritt 2: links Tag (Kalender oder Tagesleiste), rechts Uhrzeit, unten Zurück/Weiter */
-body.tm36 #sZeit{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:0}
-body.tm36 .bp-kal{padding-right:clamp(24px,3vw,40px)}
-body.tm36 .bp-uhr{padding-left:clamp(24px,3vw,40px);border-left:1px solid var(--edge)}
-body.tm36 .zeiten-kopf{margin:6px 0 14px;padding-top:0;border-top:0}
-body.tm36 .zeiten{grid-template-columns:repeat(3,minmax(0,1fr))!important}
-body.tm36 .zeit{padding:12px 0;font-size:15px}
-body.tm36 .weg-w{display:none}
-body.tm36.tmfWZ .weg-w{display:block}
-body.tm36.tmfWZ .weg-w:has(.seg-w:empty){display:none}
-.t36-akt{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:32px;grid-column:1/-1}
-.t36-akt .btn,body.tm36 .bp-form .bp-fuss .btn{padding:14px 26px}
-.t36-weiter{margin-left:auto}
-body.tm36 .bp-form .bp-fuss{justify-content:space-between;margin-top:28px}
-/* B Tagesleiste: Kalender aus, nächste freie Tage als Kacheln */
-body.tm36.tmfB .kal-monate,body.tm36.tmfB .kal,body.tm36.tmfB .kal-kopf{display:none!important}
+
+/* Schritt 2: links Tagesleiste, rechts Uhrzeit, unten Zurück/Weiter */
+#sZeit{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:0}
+.bp-kal{padding-right:clamp(24px,3vw,40px)}
+.bp-uhr{padding-left:clamp(24px,3vw,40px);border-left:1px solid var(--edge)}
+@media(min-width:1181px){.bp-uhr{display:flex;flex-direction:column}}
+/* Tagesleiste: nächste freie Werktage als Kacheln, zehn je Seite */
 .t36-tage-kopf{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
 .t36-tage-z{font:700 16px Comfortaa,sans-serif;text-align:center}
+.kal-nav{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:1px solid var(--edge);background:transparent;color:var(--text);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.kal-nav svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.kal-nav:hover:not(:disabled){border-color:var(--blue);color:var(--blau-t)}
+.kal-nav:disabled{opacity:.3;cursor:default}
 .t36-tage-l{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
 .t36-tag{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 4px;border-radius:16px;border:1px solid color-mix(in srgb,var(--blue) 22%,transparent);background:color-mix(in srgb,var(--blue) 5%,var(--bg));color:var(--text);cursor:pointer;font:inherit;transition:border-color .2s,background .2s,color .2s}
 .t36-tag small{font:700 12px 'Mozilla Text',sans-serif;color:var(--muted);letter-spacing:.04em}
@@ -399,38 +78,60 @@ body.tm36.tmfB .kal-monate,body.tm36.tmfB .kal,body.tm36.tmfB .kal-kopf{display:
 .t36-tag.wahl small,.t36-tag.wahl b,.t36-tag.wahl span{color:#fff}
 .t36-tag:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .t36-tage-leer{display:block;font-size:15px;color:var(--muted);padding:20px 0}
-/* Gesprächsweg als eigener Schritt */
+/* Uhrzeit: Tag groß, darunter die freien Zeiten */
+.zeiten-kopf{font-size:14px;color:var(--muted);margin:6px 0 14px}
+.zk-tag{display:block;font:700 19px/1.3 Comfortaa,sans-serif;color:var(--text)}
+.zk-info{display:block;font-size:13.5px;color:var(--muted);margin-top:3px}
+.zeiten{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.zeit{padding:12px 0;border-radius:100px;border:1px solid var(--edge);background:color-mix(in srgb,var(--bg) 60%,transparent);color:var(--text);font:700 15px 'Mozilla Text',sans-serif;font-variant-numeric:tabular-nums;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.zeit:hover{border-color:var(--blue);color:var(--blau-t)}
+.zeit.wahl{background:var(--blue);border-color:var(--blue);color:#fff}
+.zeit:focus-visible,.kal-nav:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.t36-akt{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:32px;grid-column:1/-1}
+.t36-akt .btn{padding:14px 26px}
+.t36-weiter{margin-left:auto}
+
+/* Kacheln mit Text darunter (Schulungen) */
 .t36-wege{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
 .t36-weg-k{padding:20px 20px}
-/* Angaben und Bestätigung in der breiten Karte */
-body.tm36 .bp-felder{gap:16px 18px}
-body.tm36 .form-art{margin-bottom:22px}
-body.tm36 .bp-fertig{max-width:720px}
-@media(max-width:1000px){
- body.tm36 #sZeit{grid-template-columns:minmax(0,1fr)}
- body.tm36 .bp-kal{padding-right:0}
- body.tm36 .bp-uhr{padding:22px 0 0;margin-top:22px;border-left:0;border-top:1px solid var(--edge)}
- body.tm36 .zeiten{grid-template-columns:repeat(4,minmax(0,1fr))!important}
-}
-@media(max-width:560px){
- body.tm36 .bp{padding:24px 18px;border-radius:26px}
- .t36-grp{margin-bottom:22px}
- .t36-k{padding:12px 14px;border-radius:18px}
- .t36-ic{width:40px;height:40px;border-radius:13px}
- .t36-tage-l{grid-template-columns:repeat(3,minmax(0,1fr))}
- body.tm36 .zeiten{grid-template-columns:repeat(3,minmax(0,1fr))!important}
- /* Handy: Namen passen nicht nebeneinander, dafür „Schritt X von Y“ über den Abschnitten */
- .t36-fort-t{position:static;width:auto;height:auto;overflow:visible;clip:auto;display:block;margin-bottom:10px;font:700 13px 'Mozilla Text',sans-serif;color:var(--muted)}
- .t36-seg span{display:none}
- .t36-fort-s{gap:5px}
- .t36-akt .btn{flex:1 1 auto}
- body.tm36 .bp-felder{grid-template-columns:minmax(0,1fr)}
- body.tm36 .bp-form .bp-fuss .btn{flex:1 1 auto;width:auto}
-}
-/* ===== Konzept 36 je Terminart (Leon 01.12.2026: „je nach Termin“) ===== */
-/* Vor Ort: Adresse steht oben in den Angaben */
-body.tm36 #feldOrt{order:-1}
-body.tm36 .bp-felder>.feld{order:0}
+
+/* ---------- Angaben ---------- */
+.form-art{border:0;margin:0 0 22px}
+.form-art legend{font:700 13px 'Mozilla Text',sans-serif;color:var(--muted);letter-spacing:.02em;margin-bottom:8px}
+.seg-w{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:100px;background:color-mix(in srgb,var(--text) 6%,transparent)}
+.seg-w label{position:relative;cursor:pointer}
+.seg-w input{position:absolute;opacity:0;pointer-events:none}
+.seg-w span{display:block;padding:8px 16px;border-radius:100px;font:700 14px 'Mozilla Text',sans-serif;color:var(--muted);transition:background .2s,color .2s}
+.seg-w input:checked+span{background:var(--bg);color:var(--text);box-shadow:0 1px 4px rgba(15,25,50,.18)}
+body.dark .seg-w input:checked+span{background:#2A3140}
+.seg-w input:focus-visible+span{outline:2px solid var(--blue);outline-offset:1px}
+.bp-felder{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px;margin-bottom:16px}
+.bp-felder .feld input,.bp-felder .feld textarea{padding:12px 14px;border-radius:14px;font-size:15px}
+.bp-felder .feld textarea{min-height:84px}
+/* Vor Ort: Adresse steht oben in den Angaben (je nach Terminart, Leon 01.12.2026) */
+#feldOrt{order:-1}
+.feld input::placeholder,.feld textarea::placeholder{color:color-mix(in srgb,var(--muted) 70%,transparent)}
+.feld.fehlt input{border-color:#D14343}
+.bp-fehler{font-size:14px;color:#C03A3A;margin-top:12px}
+body.dark .bp-fehler{color:#F08A8A}
+.bp-fuss{display:flex;justify-content:space-between;margin-top:28px}
+.bp-fuss .btn{justify-content:center;padding:14px 26px}
+@media(min-width:1181px){.bp-fuss{padding-top:18px}}
+
+/* ---------- Bestätigung ---------- */
+.bp-fertig{display:flex;flex-direction:column;align-items:flex-start;gap:14px;max-width:720px;outline:none}
+.bp-ok{width:48px;height:48px;fill:none;stroke:var(--gt);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.bp-fertig-t{font:300 clamp(24px,2vw,28px)/1.25 Comfortaa,sans-serif;letter-spacing:-.01em}
+.bp-fertig-t b{font-weight:700;color:var(--blau-t)}
+.bp-zus{display:grid;grid-template-columns:auto 1fr;gap:8px 20px;width:100%;padding:16px 0;border-top:1px solid var(--edge);border-bottom:1px solid var(--edge);font-size:15px}
+.bp-zus dt{color:var(--muted)}
+.bp-zus dd{font-weight:700}
+.bp-fertig .btn{margin-top:6px}
+.bp-absage{font-size:14.5px;line-height:1.55;max-width:520px}
+.bp-absage a{white-space:nowrap}
+.link-t{color:var(--blau-t);text-decoration:underline;text-underline-offset:2px}
+
+/* ---------- Je Terminart (Leon 01.12.2026: „je nach Termin“) ---------- */
 /* Kundentermin: „Mit wem?“ */
 .t36-wer{display:flex;align-items:flex-end;gap:12px;max-width:640px}
 .t36-wer .feld{flex:1;margin:0}
@@ -454,7 +155,43 @@ body.tm36 .bp-felder>.feld{order:0}
 .t36-kt-t small{font-size:13.5px;color:var(--muted)}
 .t36-kt-p{flex:none;padding:5px 12px;border-radius:100px;background:var(--gbg);color:var(--gt);font:700 13px 'Mozilla Text',sans-serif;white-space:nowrap}
 .t36-kt-p.aus{background:color-mix(in srgb,var(--text) 6%,transparent);color:var(--muted)}
+
+/* ---------- So läuft dein Termin (Modul, anfangs aus) ---------- */
+.ablauf{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,56px)}
+.ablauf:before{content:"";position:absolute;left:0;right:0;top:9px;height:1px;background:var(--edge)}
+.ab-p{position:relative}
+.ab-p .nr{background:var(--bg2);padding-right:14px}
+.ab-p h3{font-size:22px;margin:26px 0 10px}
+.ab-p p{color:var(--muted);max-width:340px}
+
+/* ---------- Breiten ---------- */
+@media(max-width:1000px){
+ #sZeit{grid-template-columns:minmax(0,1fr)}
+ .bp-kal{padding-right:0}
+ .bp-uhr{padding:22px 0 0;margin-top:22px;border-left:0;border-top:1px solid var(--edge)}
+ .zeiten{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:700px){
+ .ablauf{grid-template-columns:1fr;gap:34px}
+ .ablauf:before{display:none}
+ .ab-p h3{margin-top:16px}
+}
 @media(max-width:560px){
+ .bp{padding:24px 18px;border-radius:26px}
+ .t36-grp{margin-bottom:22px}
+ .t36-k{padding:12px 14px;border-radius:18px}
+ .t36-ic{width:40px;height:40px;border-radius:13px}
+ .t36-tage-l{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .zeiten{grid-template-columns:repeat(3,minmax(0,1fr))}
+ /* Handy: Namen passen nicht nebeneinander, dafür „Schritt X von Y“ über den Abschnitten */
+ .t36-fort-t{position:static;width:auto;height:auto;overflow:visible;clip:auto;display:block;margin-bottom:10px;font:700 13px 'Mozilla Text',sans-serif;color:var(--muted)}
+ .t36-seg span{display:none}
+ .t36-fort-s{gap:5px}
+ .t36-akt .btn{flex:1 1 auto}
+ .bp-felder{grid-template-columns:minmax(0,1fr)}
+ .bp-fuss .btn{flex:1 1 auto}
+ .seg-w{display:flex;border-radius:20px}
+ .seg-w label{flex:1 1 auto;text-align:center}
  .t36-wer{flex-direction:column;align-items:stretch}
  .t36-kt-z{display:grid;grid-template-columns:58px minmax(0,1fr);gap:6px 14px;align-items:center}
  .t36-kt-d{grid-row:1/3}

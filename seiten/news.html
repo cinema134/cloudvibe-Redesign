@@ -1597,7 +1597,7 @@ body.dark .btr-p{background:color-mix(in srgb,var(--bg) 60%,var(--bg2));box-shad
 <!-- ================= Zusatzmodule (anfangs aus) ================= -->
 <section class="ab mod-aus x-karriere" data-modul="x-karriere" data-extra data-name="Karriere">
  <div class="wrap ti-kurz-in">
-  <div><div class="eb">Karriere</div><h2>Lust auf IT, <b>die man nicht merkt</b>?</h2></div>
+  <div><div class="eb">Karriere</div><h2>Lust auf IT, <b>die nicht auffällt</b>?</h2></div>
   <div class="ti-kurz-text">
    <p class="lead">Wir suchen Menschen, die Technik am Laufen halten und sie verständlich erklären. Als Fachkraft, im Praktikum oder in der Ausbildung.</p>
    <a class="link" href="ueber-uns-karriere.html">Jobs und Ausbildung<svg class="pf" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -1822,7 +1822,7 @@ const CV = (function () {
   // fester Wert, gemerkte Werte und Adress-Parameter wirken nicht mehr. Begriff: Konzept 26 A, Menüleiste: 9 C, Aufbau: 13 A,
   // Einstiege: 14 A, Buttons: 15 B, Abläufe: 17 A, Fußzeile: 18 A, Cookie: 5 A, Höhe: Leon 24.11., Haupt-Button: 12 B/Leiste neu, Terminauswahl: 9 A
   // Leon 26.11.2026 nachträglich: Welle „Original ruhig“ (Konzept 25 B), Kundenstimmen Liste (Konzept 18 C)
-  const FEST = { hz: 'glas', leiste: 'block', welle: 'origRuhig', kst: 'liste', ks: 'neu', heroauf: 'kachel', einstieg: 'raster', herobtn: 'alt', ablauf: 'pfeil', fuss: 'k', ccart: 'leiste', heroh: 'einheitlich', hauptbtn: 'termin', termin: 'spalten' };
+  const FEST = { hz: 'glas', leiste: 'block', welle: 'origRuhig', kst: 'liste', ks: 'neu', heroauf: 'kachel', einstieg: 'raster', herobtn: 'alt', ablauf: 'pfeil', fuss: 'k', ccart: 'leiste', heroh: 'einheitlich', hauptbtn: 'termin' };
   const wert = (k, url, std) => (k in FEST ? FEST[k] : url != null && url !== '' ? url : MEIN[k] != null ? MEIN[k] : TEAM[k] != null ? TEAM[k] : std);
   const merke = (k, v) => { if (!bereit) return; MEIN[k] = v; try { localStorage.setItem(OKEY, JSON.stringify(MEIN)); } catch (e) {} };
 

@@ -208,33 +208,5 @@
   };
 })();
 
-/* Hero-Satz und Zeile darüber (Leon 30.11.2026: „Hero-Satz genauer anschauen, welche Alternativen es gibt, plus den Text IT-Dienstleister · Niederrhein“).
-   Hero-Satz seit 30.11.2026 fest (F). Zeile als Umschalter unter „Diese Seite“: ?herozeile=a|b|c|d (Standard a).
-   Hinweis: im Bearbeiten-Modus mit einer Variante gespeichert landet deren Text in der Datei. */
-(function () {
-  if (typeof CV === 'undefined') return;
-  // nur auf der Startseite (Regionsseiten nutzen startseite.js mit, haben aber eine eigene Zeile)
-  if (typeof CV_SEITE_ID !== 'undefined' && CV_SEITE_ID !== 'startseite') return;
-  const h1 = document.querySelector('.hero .tile h1'), eb = h1 && h1.previousElementSibling;
-  if (!h1 || !eb || !eb.classList.contains('eb')) return;
-  // Hero-Satz F entschieden (Leon 30.11.2026), steht fest in startseite.html; Umschalter „Hero-Satz“ entfernt.
-  // Zeile: regionsneutral (Leon 30.11.2026: „IT-Systemhaus find ich nicht schlecht, aber noch etwas dünn“).
-  const ZEILE = {
-    a: ['A Für wen', eb.innerHTML],
-    b: ['B Leistungen', 'IT-Systemhaus · Betreuung, Sicherheit &amp; Support'],
-    c: ['C Managed Services', 'IT-Systemhaus &amp; Managed Services'],
-    d: ['D Alltag', 'Dein IT-Systemhaus für den Arbeitsalltag'],
-  };
-  const reihe = (name, liste, el, key) => {
-    const z = document.createElement('div');
-    // Leon 30.11.2026: „Kasten zu klein“: Titel oben, Knöpfe darunter mehrzeilig über die volle Breite
-    z.className = 'stg-z'; z.dataset.ziel = '#top';
-    z.style.cssText = 'flex-direction:column;align-items:stretch;gap:8px;padding:6px 0';
-    z.innerHTML = `<span>${name}</span><div class="seg" style="display:flex;flex-wrap:wrap;gap:2px;flex:1 1 auto;border-radius:18px">${Object.entries(liste).map(([k, [t]]) => `<button type="button" data-${key}="${k}">${t}</button>`).join('')}</div>`;
-    CV.panelZeile(z);
-    const setze = (v, m) => { if (!liste[v]) v = 'a'; el.innerHTML = liste[v][1]; z.querySelectorAll(`[data-${key}]`).forEach((b) => b.classList.toggle('on', b.dataset[key] === v)); if (m) CV.merke(key, v); };
-    z.querySelectorAll(`[data-${key}]`).forEach((b) => (b.onclick = () => setze(b.dataset[key], true)));
-    setze(CV.wert(key, CV.Q.get(key), 'a'), false);
-  };
-  reihe('Zeile über dem Hero-Satz', ZEILE, eb, 'herozeile');
-})();
+/* Hero-Satz F (Leon 30.11.2026) und Zeile darüber d „Dein IT-Systemhaus für den Arbeitsalltag“ (Leon 01.12.2026)
+   stehen fest in startseite.html. Umschalter ?herozeile entfernt. */

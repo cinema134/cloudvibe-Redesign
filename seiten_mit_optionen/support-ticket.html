@@ -1552,34 +1552,29 @@ body.dark .tk-fm{color:#FF8D76}
  .tk-sym .tk-chips:not([hidden]){grid-template-columns:minmax(0,1fr)}
  .tk-fort{gap:10px}
 }
-/* ===== Konzept „Ticket-Karte lebendiger“ (Leon 01.12.2026), body.tkdW = Welle, body.tkdF = Farbe ===== */
-.tk{position:relative;overflow:hidden}
-.tk>canvas.tk-welle{display:none;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.75}
-body.tkdW .tk>canvas.tk-welle{display:block}
-.tk>.tk-fort,.tk>.tk-form{position:relative;z-index:1}
-body.tkdW .tk.tk-voll{padding-bottom:clamp(64px,7vw,110px)}
-/* Farbe: Symbole in getönten Flächen, Störung blau, Anfrage grün, Kacheln heben sich beim Zeigen */
-body.tkdF .tk-kacheln .tk-ki{width:54px;height:54px;padding:13px;border-radius:17px;background:color-mix(in srgb,var(--blue) 11%,transparent);color:var(--blau-t);stroke-width:1.7;transition:background .2s,color .2s}
-body.tkdF .tk-ans[data-a="anf"] .tk-ki{background:var(--gbg);color:var(--gt)}
+/* ===== Ticket-Karte: Konzept 35 B „Farbige Symbole“ fest, Leon 01.12.2026 (keine Welle, kein Umschalter) =====
+   Symbole in getönten Flächen, Störung blau, Anfrage grün, Kacheln heben sich beim Zeigen. Alle Regeln hängen an der Ticket-Karte .tk (Login nutzt ticket.css mit, hat aber keine .tk-Karte). */
+.tk .tk-kacheln .tk-ki{width:54px;height:54px;padding:13px;border-radius:17px;background:color-mix(in srgb,var(--blue) 11%,transparent);color:var(--blau-t);stroke-width:1.7;transition:background .2s,color .2s}
+.tk .tk-ans[data-a="anf"] .tk-ki{background:var(--gbg);color:var(--gt)}
 /* Auswahl ohne Farbwechsel (Leon 01.12.2026: Vollfarbe passt nicht): kurz eindrücken, Rahmen in Blau bzw. Grün, Symbol bleibt hell */
-body.tkdF .tk-kacheln .tk-chip input:checked+span,body.tkdF .tk-sym .tk-chip input:checked+span{background:var(--bg);color:var(--text)}
-body.tkdF .tk-ans[data-a="anf"] .tk-chip input:checked+span{border-color:var(--accent)}
-body.tkdF .tk-kacheln .tk-chip:active>span,body.tkdF .tk-sym .tk-chip:active>span,body.tkdF .tk-art .tk-opt:active{transform:scale(.97);box-shadow:none;transition-duration:.08s}
-body.tkdF .tk-art .tk-opt:has(input:checked){background:var(--bg)}
-body.tkdF .tk-art .tk-opt:last-child:has(input:checked){border-color:var(--accent)}
-body.tkdF .tk-art .tk-opt:has(input:checked) b{color:var(--text)}
-body.tkdF .tk-kacheln .tk-chip>span,body.tkdF .tk-sym .tk-chip>span,body.tkdF .tk-art .tk-opt{transition:transform .2s,box-shadow .2s,border-color .2s,background .2s}
-body.tkdF .tk-kacheln .tk-chip:hover>span,body.tkdF .tk-sym .tk-chip:hover>span,body.tkdF .tk-art .tk-opt:hover{transform:translateY(-2px);box-shadow:0 10px 24px -14px color-mix(in srgb,var(--blue) 55%,transparent)}
-body.tkdF .tk-kacheln .tk-chip>span{color:var(--text)}
-body.tkdF .tk-art .tk-opt{position:relative;padding-left:88px;min-height:92px;display:flex;flex-direction:column;justify-content:center}
-body.tkdF .tk-art .tk-opt:before,body.tkdF .tk-art .tk-opt:after{content:"";position:absolute;left:22px;top:50%;width:50px;height:50px;margin-top:-25px;border-radius:16px}
-body.tkdF .tk-art .tk-opt:before{background:color-mix(in srgb,var(--blue) 11%,transparent)}
-body.tkdF .tk-art .tk-opt:after{left:35px;width:24px;height:24px;margin-top:-12px;border-radius:0;background:var(--blau-t);-webkit-mask:var(--tk-m) center/contain no-repeat;mask:var(--tk-m) center/contain no-repeat}
-body.tkdF .tk-art .tk-opt:first-child{--tk-m:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M12 9v4M12 16h.01'/><path d='M10.3 3.9L2.4 17.5A2 2 0 0 0 4.1 20.5h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z'/></svg>")}
-body.tkdF .tk-art .tk-opt:last-child{--tk-m:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M8 9h8M8 13h6'/><path d='M18 4a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-5l-5 3v-3H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3z'/></svg>")}
-body.tkdF .tk-art .tk-opt:last-child:before{background:var(--gbg)}
-body.tkdF .tk-art .tk-opt:last-child:after{background:var(--gt)}
-@media(max-width:560px){body.tkdF .tk-kacheln .tk-ki{width:46px;height:46px;padding:11px}}
+.tk .tk-kacheln .tk-chip input:checked+span,.tk .tk-sym .tk-chip input:checked+span{background:var(--bg);color:var(--text)}
+.tk .tk-ans[data-a="anf"] .tk-chip input:checked+span{border-color:var(--accent)}
+.tk .tk-kacheln .tk-chip:active>span,.tk .tk-sym .tk-chip:active>span,.tk .tk-art .tk-opt:active{transform:scale(.97);box-shadow:none;transition-duration:.08s}
+.tk .tk-art .tk-opt:has(input:checked){background:var(--bg)}
+.tk .tk-art .tk-opt:last-child:has(input:checked){border-color:var(--accent)}
+.tk .tk-art .tk-opt:has(input:checked) b{color:var(--text)}
+.tk .tk-kacheln .tk-chip>span,.tk .tk-sym .tk-chip>span,.tk .tk-art .tk-opt{transition:transform .2s,box-shadow .2s,border-color .2s,background .2s}
+.tk .tk-kacheln .tk-chip:hover>span,.tk .tk-sym .tk-chip:hover>span,.tk .tk-art .tk-opt:hover{transform:translateY(-2px);box-shadow:0 10px 24px -14px color-mix(in srgb,var(--blue) 55%,transparent)}
+.tk .tk-kacheln .tk-chip>span{color:var(--text)}
+.tk .tk-art .tk-opt{position:relative;padding-left:88px;min-height:92px;display:flex;flex-direction:column;justify-content:center}
+.tk .tk-art .tk-opt:before,.tk .tk-art .tk-opt:after{content:"";position:absolute;left:22px;top:50%;width:50px;height:50px;margin-top:-25px;border-radius:16px}
+.tk .tk-art .tk-opt:before{background:color-mix(in srgb,var(--blue) 11%,transparent)}
+.tk .tk-art .tk-opt:after{left:35px;width:24px;height:24px;margin-top:-12px;border-radius:0;background:var(--blau-t);-webkit-mask:var(--tk-m) center/contain no-repeat;mask:var(--tk-m) center/contain no-repeat}
+.tk .tk-art .tk-opt:first-child{--tk-m:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M12 9v4M12 16h.01'/><path d='M10.3 3.9L2.4 17.5A2 2 0 0 0 4.1 20.5h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z'/></svg>")}
+.tk .tk-art .tk-opt:last-child{--tk-m:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M8 9h8M8 13h6'/><path d='M18 4a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-5l-5 3v-3H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3z'/></svg>")}
+.tk .tk-art .tk-opt:last-child:before{background:var(--gbg)}
+.tk .tk-art .tk-opt:last-child:after{background:var(--gt)}
+@media(max-width:560px){.tk .tk-kacheln .tk-ki{width:46px;height:46px;padding:11px}}
 .tk-akt>.btn:only-child{margin-left:auto} /* Schritt 1 ohne „* Pflichtfeld“ (Leon: macht bei reiner Auswahl keinen Sinn) */
 .tk-merk{margin:22px 0 12px}
 .tk-kontakt+.tk-merk{margin-top:22px}
@@ -2167,7 +2162,7 @@ const CV = (function () {
   // fester Wert, gemerkte Werte und Adress-Parameter wirken nicht mehr. Begriff: Konzept 26 A, Menüleiste: 9 C, Aufbau: 13 A,
   // Einstiege: 14 A, Buttons: 15 B, Abläufe: 17 A, Fußzeile: 18 A, Cookie: 5 A, Höhe: Leon 24.11., Haupt-Button: 12 B/Leiste neu, Terminauswahl: 9 A
   // Leon 26.11.2026 nachträglich: Welle „Original ruhig“ (Konzept 25 B), Kundenstimmen Liste (Konzept 18 C)
-  const FEST = { hz: 'glas', leiste: 'block', welle: 'origRuhig', kst: 'liste', ks: 'neu', heroauf: 'kachel', einstieg: 'raster', herobtn: 'alt', ablauf: 'pfeil', fuss: 'k', ccart: 'leiste', heroh: 'einheitlich', hauptbtn: 'termin', termin: 'spalten' };
+  const FEST = { hz: 'glas', leiste: 'block', welle: 'origRuhig', kst: 'liste', ks: 'neu', heroauf: 'kachel', einstieg: 'raster', herobtn: 'alt', ablauf: 'pfeil', fuss: 'k', ccart: 'leiste', heroh: 'einheitlich', hauptbtn: 'termin' };
   const wert = (k, url, std) => (k in FEST ? FEST[k] : url != null && url !== '' ? url : MEIN[k] != null ? MEIN[k] : TEAM[k] != null ? TEAM[k] : std);
   const merke = (k, v) => { if (!bereit) return; MEIN[k] = v; try { localStorage.setItem(OKEY, JSON.stringify(MEIN)); } catch (e) {} };
 
@@ -4013,37 +4008,7 @@ const CV = (function () {
     z.querySelectorAll('[data-tkv]').forEach((x) => (x.onclick = () => setVariante(x.dataset.tkv, true)));
   }
 
-  /* ---- Konzept: Ticket-Karte lebendiger (Leon 01.12.2026: „Welle oder farbige Symbole, die Karte wirkt noch recht leblos“) ----
-     Umschalter „Ticket-Karte“ bzw. ?tkdeko=bisher|welle|farbe|beides, gemerkt als tkdeko. Standard bisher. */
-  const DEKO = ['bisher', 'welle', 'farbe', 'beides'];
-  function setDeko(v, merken) {
-    if (!DEKO.includes(v)) v = 'bisher';
-    const welle = v === 'welle' || v === 'beides';
-    B.classList.toggle('tkdW', welle);
-    B.classList.toggle('tkdF', v === 'farbe' || v === 'beides');
-    if (welle && typeof CV !== 'undefined' && CV.stillWelle && !tk.querySelector(':scope>canvas.tk-welle')) {
-      const c = document.createElement('canvas');
-      c.className = 'welle tk-welle'; c.setAttribute('aria-hidden', 'true');
-      tk.prepend(c);
-      CV.stillWelle(c, { N: 22, hs: 0.9, lw: 1.1, bp: 0.78, opm: 0.32 }, 3.4, 0.34);
-    }
-    if (welle && typeof CV !== 'undefined' && CV.wellenNeu) setTimeout(CV.wellenNeu, 0);
-    $$('[data-tkd]').forEach((x) => x.classList.toggle('on', x.dataset.tkd === v));
-    if (merken && typeof CV !== 'undefined') CV.merke('tkdeko', v);
-  }
-  if (typeof CV !== 'undefined' && CV.panelZeile) {
-    const z = document.createElement('div');
-    z.className = 'stg-z'; z.dataset.ziel = '#ticket';
-    z.innerHTML = '<span>Ticket-Karte (Konzept)</span><div class="seg"><button type="button" data-tkd="bisher" class="on">Bisher</button><button type="button" data-tkd="welle">Welle</button><button type="button" data-tkd="farbe">Farbe</button><button type="button" data-tkd="beides">Beides</button></div>';
-    CV.panelZeile(z);
-    z.querySelectorAll('[data-tkd]').forEach((x) => (x.onclick = () => setDeko(x.dataset.tkd, true)));
-  }
-  {
-    const q = DEKO.includes(Q.get('tkdeko')) ? Q.get('tkdeko') : null;
-    setDeko(typeof CV !== 'undefined' ? CV.wert('tkdeko', q, 'bisher') : (q || 'bisher'), false);
-  }
-  // Die Welle wird beim Laden neu gezeichnet, nicht mitspeichern
-  if (typeof CV !== 'undefined' && CV.beimSpeichern) CV.beimSpeichern((d) => d.querySelectorAll('canvas.tk-welle').forEach((x) => x.remove()));
+  /* Ticket-Karte: Konzept 35 B „Farbige Symbole“ fest, Leon 01.12.2026. Reines CSS in ticket.css, kein Umschalter, keine Welle. */
 
   /* ---- Kontakt auf diesem Gerät merken ---- */
   function zeigeGemerkt(k) {

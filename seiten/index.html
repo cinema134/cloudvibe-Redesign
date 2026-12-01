@@ -1576,9 +1576,9 @@ body.kTicket .tile .ticket{display:none}
  </aside>
  <div class="hero-in wrap">
   <div class="tile">
-   <!-- Leon 30.11.2026: Zeile regionsneutral (Region steht auf den Standortseiten), Wortlaut „IT-Systemhaus, aber nicht so dünn“, Varianten per ?herozeile=a–d.
-        bisher: „IT-Dienstleister · Niederrhein“ -->
-   <div class="eb">IT-Systemhaus für Praxen, Kanzleien &amp; Unternehmen</div>
+   <!-- Zeile entschieden (Leon 01.12.2026): d. Regionsneutral (Region steht auf den Standortseiten).
+        bisher: „IT-Systemhaus für Praxen, Kanzleien & Unternehmen“, davor „IT-Dienstleister · Niederrhein“ -->
+   <div class="eb">Dein IT-Systemhaus für den Arbeitsalltag</div>
    <!-- Hero-Satz F entschieden (Leon 30.11.2026). bisher: „IT, die man <b>nicht merkt</b>, bis man sie braucht.“ -->
    <h1>Gute IT fällt nicht&nbsp;auf.<br> <b>Wir sorgen&nbsp;dafür.</b></h1>
    <!-- Unterzeile 2, entschieden (Leon, 23.11.2026) -->
@@ -1698,7 +1698,7 @@ body.kTicket .tile .ticket{display:none}
 <!-- Leon 26.11.2026: nach News, Hintergrund Fläche -->
 <section class="ab alt karriere-teaser" id="karriere" data-modul="karriere">
  <div class="wrap kt-in">
-  <div><div class="eb">Karriere</div><h2>Lust auf IT, <b>die man nicht merkt</b>?</h2></div>
+  <div><div class="eb">Karriere</div><h2>Lust auf IT, <b>die nicht auffällt</b>?</h2></div>
   <div>
    <p class="lead">Wir suchen Menschen, die Technik am Laufen halten und sie verständlich erklären. Als Fachkraft, im Praktikum oder in der Ausbildung zur Fachinformatikerin oder zum Fachinformatiker.</p>
    <div class="btns"><a class="btn zw" href="ueber-uns-karriere.html">Jobs und Ausbildung</a></div>
@@ -1970,7 +1970,7 @@ const CV = (function () {
   // fester Wert, gemerkte Werte und Adress-Parameter wirken nicht mehr. Begriff: Konzept 26 A, Menüleiste: 9 C, Aufbau: 13 A,
   // Einstiege: 14 A, Buttons: 15 B, Abläufe: 17 A, Fußzeile: 18 A, Cookie: 5 A, Höhe: Leon 24.11., Haupt-Button: 12 B/Leiste neu, Terminauswahl: 9 A
   // Leon 26.11.2026 nachträglich: Welle „Original ruhig“ (Konzept 25 B), Kundenstimmen Liste (Konzept 18 C)
-  const FEST = { hz: 'glas', leiste: 'block', welle: 'origRuhig', kst: 'liste', ks: 'neu', heroauf: 'kachel', einstieg: 'raster', herobtn: 'alt', ablauf: 'pfeil', fuss: 'k', ccart: 'leiste', heroh: 'einheitlich', hauptbtn: 'termin', termin: 'spalten' };
+  const FEST = { hz: 'glas', leiste: 'block', welle: 'origRuhig', kst: 'liste', ks: 'neu', heroauf: 'kachel', einstieg: 'raster', herobtn: 'alt', ablauf: 'pfeil', fuss: 'k', ccart: 'leiste', heroh: 'einheitlich', hauptbtn: 'termin' };
   const wert = (k, url, std) => (k in FEST ? FEST[k] : url != null && url !== '' ? url : MEIN[k] != null ? MEIN[k] : TEAM[k] != null ? TEAM[k] : std);
   const merke = (k, v) => { if (!bereit) return; MEIN[k] = v; try { localStorage.setItem(OKEY, JSON.stringify(MEIN)); } catch (e) {} };
 
@@ -3742,35 +3742,7 @@ const CV = (function () {
   };
 })();
 
-/* Hero-Satz und Zeile darüber (Leon 30.11.2026: „Hero-Satz genauer anschauen, welche Alternativen es gibt, plus den Text IT-Dienstleister · Niederrhein“).
-   Hero-Satz seit 30.11.2026 fest (F). Zeile als Umschalter unter „Diese Seite“: ?herozeile=a|b|c|d (Standard a).
-   Hinweis: im Bearbeiten-Modus mit einer Variante gespeichert landet deren Text in der Datei. */
-(function () {
-  if (typeof CV === 'undefined') return;
-  // nur auf der Startseite (Regionsseiten nutzen startseite.js mit, haben aber eine eigene Zeile)
-  if (typeof CV_SEITE_ID !== 'undefined' && CV_SEITE_ID !== 'startseite') return;
-  const h1 = document.querySelector('.hero .tile h1'), eb = h1 && h1.previousElementSibling;
-  if (!h1 || !eb || !eb.classList.contains('eb')) return;
-  // Hero-Satz F entschieden (Leon 30.11.2026), steht fest in startseite.html; Umschalter „Hero-Satz“ entfernt.
-  // Zeile: regionsneutral (Leon 30.11.2026: „IT-Systemhaus find ich nicht schlecht, aber noch etwas dünn“).
-  const ZEILE = {
-    a: ['A Für wen', eb.innerHTML],
-    b: ['B Leistungen', 'IT-Systemhaus · Betreuung, Sicherheit &amp; Support'],
-    c: ['C Managed Services', 'IT-Systemhaus &amp; Managed Services'],
-    d: ['D Alltag', 'Dein IT-Systemhaus für den Arbeitsalltag'],
-  };
-  const reihe = (name, liste, el, key) => {
-    const z = document.createElement('div');
-    // Leon 30.11.2026: „Kasten zu klein“: Titel oben, Knöpfe darunter mehrzeilig über die volle Breite
-    z.className = 'stg-z'; z.dataset.ziel = '#top';
-    z.style.cssText = 'flex-direction:column;align-items:stretch;gap:8px;padding:6px 0';
-    z.innerHTML = `<span>${name}</span><div class="seg" style="display:flex;flex-wrap:wrap;gap:2px;flex:1 1 auto;border-radius:18px">${Object.entries(liste).map(([k, [t]]) => `<button type="button" data-${key}="${k}">${t}</button>`).join('')}</div>`;
-    CV.panelZeile(z);
-    const setze = (v, m) => { if (!liste[v]) v = 'a'; el.innerHTML = liste[v][1]; z.querySelectorAll(`[data-${key}]`).forEach((b) => b.classList.toggle('on', b.dataset[key] === v)); if (m) CV.merke(key, v); };
-    z.querySelectorAll(`[data-${key}]`).forEach((b) => (b.onclick = () => setze(b.dataset[key], true)));
-    setze(CV.wert(key, CV.Q.get(key), 'a'), false);
-  };
-  reihe('Zeile über dem Hero-Satz', ZEILE, eb, 'herozeile');
-})();
+/* Hero-Satz F (Leon 30.11.2026) und Zeile darüber d „Dein IT-Systemhaus für den Arbeitsalltag“ (Leon 01.12.2026)
+   stehen fest in startseite.html. Umschalter ?herozeile entfernt. */
 </script>
 </body></html>
