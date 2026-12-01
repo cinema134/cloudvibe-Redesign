@@ -1519,7 +1519,8 @@ body.dark .btr-p{background:color-mix(in srgb,var(--bg) 60%,var(--bg2));box-shad
   <!-- bisher: „Zeit für Menschen. Die IT läuft mit.“ -->
   <h1>Pflege-IT, die <b>überall&nbsp;mitläuft</b>.</h1>
   <!-- Leon 26.11.2026: Pflegeeinrichtungen und SAPV auf einer Seite (MVZ nicht) -->
-  <p class="lead">Für Pflegeeinrichtungen und <span class="lx" data-lx="sapv">SAPV</span>-Teams: Wir betreuen die IT im Haus und unterwegs, vom WLAN im Wohnbereich über das Tablet im Einsatz bis zur Anbindung an die <span class="lx" data-lx="ti">Telematikinfrastruktur</span>.</p>
+  <!-- bisher: „Für Pflegeeinrichtungen und SAPV-Teams: Wir betreuen …“ (Leon 01.12.2026, wie Arztpraxen: Zielgruppen konkret nennen) -->
+  <p class="lead">Ob Pflegeeinrichtung mit einem oder mehreren Häusern oder <span class="lx" data-lx="sapv">SAPV</span>-Team: Wir betreuen die IT im Haus und unterwegs, vom WLAN im Wohnbereich über das Tablet im Einsatz bis zur Anbindung an die <span class="lx" data-lx="ti">Telematikinfrastruktur</span>.</p>
   <!-- Hero-Buttons (Leon 26.11.2026): Termin vereinbaren + E-Mail schreiben -->
   <div class="btns nur-alt">
    <a class="btn termin" href="termin.html?art=erst">Termin vereinbaren</a>
@@ -1624,31 +1625,30 @@ body.dark .btr-p{background:color-mix(in srgb,var(--bg) 60%,var(--bg2));box-shad
 </section>
 
 <!-- Managed Services kurz (Leon 26.11.2026); Hintergründe danach getauscht, damit hell/Fläche weiter wechseln -->
-<!-- ================= Managed Services kurz (Leon 26.11.2026: „muss auf Praxen, Pflege, Apotheken, Kanzleien und Unternehmen zu sehen sein“). Platzhalter @managed bzw. @managed:alt in einem HTML-Kommentar ================= -->
+<!-- Leon 01.12.2026, wie Arztpraxen: eigene Pflege-Fassung statt des gleichen Bausteins (bisher @managed:alt); ohne Managed Backup (Datensicherung steht in „Leistungen im Detail“ direkt darüber); Schichtbetrieb aus „So läuft die Betreuung“ hier aufgenommen; keine Zusage zur IT-Sicherheitsrichtlinie (gilt für Praxen), daher nur der Sicherheits-Check -->
 <section class="ab alt msk" id="managed-services" data-name="Managed Services">
  <div class="wrap">
   <div class="kopfzeile">
    <div>
     <div class="eb">Managed Services</div>
-    <h2>Deine IT, <b>laufend betreut</b>.</h2>
+    <h2>Deine Pflege-IT, <b>laufend im Blick</b>.</h2>
    </div>
    <div class="rechts">
-    <p class="leise">Statt erst im Notfall zu helfen, betreiben wir deine IT dauerhaft: überwacht, aktuell gehalten und dokumentiert.</p><!-- SLA-Satz entfernt (Leon 27.11.2026: Dopplung zu So arbeiten wir) -->
+    <p class="leise">Wir halten Technik und Sicherheit deiner Einrichtung dauerhaft in Schuss, damit Störungen gar nicht erst bei Übergabe und Dokumentation ankommen. Wartung und Updates planen wir passend zum Schichtbetrieb. Wo deine Einrichtung bei der IT-Sicherheit steht, zeigt dir unser <a class="link-t" href="sicherheits-check.html?branche=pflege">Sicherheits-Check</a>.</p>
     <a class="link" href="managed-services.html">Alle Managed Services<svg class="pf" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
    </div>
   </div>
-  <div class="msk-band glas">
-   <a class="msk-p" href="managed-services.html#backup"><h3>Managed Backup</h3><p>Datensicherung für Server, NAS, virtuelle Maschinen und Microsoft&nbsp;365, regelmäßig geprüft.</p></a>
-   <a class="msk-p" href="managed-services.html#infrastruktur"><h3>Managed Infrastructure</h3><p>Server, Arbeitsplätze, Netzwerk und Firewall im laufenden Betrieb, mit festen Wartungsfenstern.</p></a>
-   <a class="msk-p" href="managed-services.html#hardware"><h3>Hardware &amp; Netzwerke</h3><p>Neue Technik beraten, beschafft und eingerichtet, passend zu dem, was schon da ist.</p></a>
-   <a class="msk-p" href="managed-services.html#security"><h3>Security &amp; Schulungen</h3><p>Klare Zugriffsrechte, geschützte Postfächer und ein geschultes Team.</p><!-- Leon 01.12.2026: neutraler, bisher „Sicherheitsrichtlinien, Zugriffsrechte und …“ --></a>
+  <div class="msk-band msk-3 glas">
+   <a class="msk-p" href="managed-services.html#infrastruktur"><h3>Laufender Betrieb</h3><p>Server, Arbeitsplätze, WLAN im ganzen Haus und <span class="lx" data-lx="firewall">Firewall</span>, überwacht und aktuell gehalten.</p></a>
+   <a class="msk-p" href="managed-services.html#hardware"><h3>Neue Technik</h3><p>Rechner, Tablets, Smartphones oder Netzwerktechnik: beraten, beschafft und für Haus und Einsatz eingerichtet.</p></a>
+   <a class="msk-p" href="managed-services.html#security"><h3>Sicherheit im Team</h3><p>Klare Zugriffsrechte, geschützte Postfächer und ein Pflegeteam, das <span class="lx" data-lx="phishing">Phishing</span> erkennt.</p></a>
   </div>
  </div>
 </section>
 
-
 <!-- ================= So läuft die Betreuung ================= -->
-<section class="ab betreuung" id="betreuung">
+<!-- Leon 01.12.2026, wie Arztpraxen: Modul aus, wiederholt „So arbeiten wir“ der Startseite (Ansprechpartner, Fernwartung, vor Ort, SLA) -->
+<section class="ab betreuung mod-aus" id="betreuung">
  <div class="wrap">
   <div class="kopfzeile">
    <div>
