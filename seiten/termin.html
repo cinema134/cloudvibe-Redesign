@@ -1360,7 +1360,6 @@ body.dark .bp-fehler{color:#F08A8A}
 .bp-fertig .btn{margin-top:6px}
 
 /* Mockup-Kennzeichnung: dezent, unten im Feld */
-.bp-mockup{margin-top:20px;padding-top:14px;border-top:1px dashed var(--edge);font-size:12.5px;line-height:1.5;color:var(--muted);opacity:.85}
 
 /* ---------- So läuft dein Termin (wie Arztpraxen) ---------- */
 .ablauf{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,56px)}
@@ -1379,7 +1378,6 @@ body.dark .bp-fehler{color:#F08A8A}
 .bp-so{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-top:20px;padding-top:14px;border-top:1px solid var(--edge);font-size:13.5px;line-height:1.4;color:var(--muted)}
 .bp-so-t{font-weight:700;color:var(--text)}
 .bp-so i{display:inline-grid;place-items:center;width:20px;height:20px;margin-right:7px;border-radius:50%;font:700 11px/1 Comfortaa,sans-serif;font-style:normal;color:var(--blau-t);background:color-mix(in srgb,var(--blue) 9%,transparent)}
-.bp-so+.bp-mockup{margin-top:10px;padding-top:0;border-top:0}
 
 /* ---------- Aufbau Kompakt (Standard, body.tmK): Terminauswahl und Kalender auf einen Blick ---------- */
 body.tmK .buchung{grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(20px,2.2vw,30px)}
@@ -1575,12 +1573,118 @@ body.tm3 .zeiten-kopf{border-top:0;padding-top:0;margin-top:0}
    kein Kopf im Buchungsfeld (Terminart steht schon links, Beschreibung jetzt unter der gewählten Art),
    keine Pillen Zeit/Angaben/Fertig, keine Zeile „So läuft dein Termin“ */
 body.tm3 .bp-kopf,body.tm3 .bp-so{display:none}
-body.tm3 .bp-so+.bp-mockup{margin-top:20px;padding-top:14px;border-top:1px dashed var(--edge)}
 body.tm3 .ta.on .ta-text p{display:block;grid-column:2;font-size:13px;line-height:1.45;color:var(--muted);margin-top:5px;max-width:none}
 body.tm3 .ta-text p .lx{pointer-events:none}body.tm3 .ta-ic{align-self:start}
 @media(max-width:560px){body.tm3 .ta.on .ta-text p{display:none}}/* Robust bei mehr oder weniger Einträgen: leere Gruppe ohne Überschrift, ab 9 Uhrzeiten drei Spalten */
 body.tm3 .ta-gruppe[hidden]{display:none}
-@media(min-width:1181px){body.tm3 .zeiten.viele{grid-template-columns:repeat(3,minmax(0,1fr))!important}}</style><script src="../einstellungen.js"></script>
+@media(min-width:1181px){body.tm3 .zeiten.viele{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+
+/* ================= Konzept 36: Geführte Terminwahl (Leon 01.12.2026: „sehr unruhig und viel auf einmal“) =================
+   body.tm36 (zusätzlich zu tm3/tmK): eine Karte wie beim Ticket, eine Frage pro Ansicht, Fortschrittsleiste, Kacheln mit Symbolen.
+   body.tmfB = Tag als Tagesleiste (B), body.tmfWZ = Gesprächsweg unter der Uhrzeit. */
+@keyframes t36Rein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.t36-gruppe,body:not(.tm36) .t36-nur{display:none!important}
+body.tm36 .ta-spalte,body.tm36 #bpLeer,body.tm36 .bp-kopf,body.tm36 .bp-wahl,body.tm36 .bp-so,body.tm36 .bp-uhr>.bp-fuss,body.tm36 .bp-uhr .sp-titel,body.tm36 .bp-kal>.sp-titel{display:none!important}
+body.tm36 .buchung{grid-template-columns:minmax(0,1fr)}
+body.tm36 .bp{position:relative;top:auto!important;min-height:0;border-radius:34px;padding:clamp(28px,4.5vw,64px)}
+body.tm36 .bp-schritt,body.tm36 .t36-arten{animation:t36Rein .3s ease}
+/* Fortschritt, Frage, bisheriger Weg (wie .tk-fort, .tk-pfad) */
+/* Fortschritt als Abschnitte mit Namen (eigene Note gegenüber dem Ticket-Balken) */
+.t36-fort{margin-bottom:30px}
+.t36-fort-t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.t36-fort-s{display:flex;gap:8px}
+.t36-seg{flex:1;min-width:0;display:flex;flex-direction:column;gap:9px}
+.t36-seg i{display:block;height:5px;border-radius:5px;background:var(--edge);transition:background .3s}
+.t36-seg span{display:flex;align-items:center;gap:6px;font:700 13px 'Mozilla Text',sans-serif;color:var(--muted);letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.t36-seg.on i{background:var(--blue)}
+.t36-seg.on span{color:var(--blau-t)}
+.t36-seg.ok i{background:color-mix(in srgb,var(--blue) 45%,var(--edge))}
+.t36-seg.ok span:before{content:"";flex:none;width:9px;height:5px;margin:-3px 1px 0;border-left:2px solid var(--gt);border-bottom:2px solid var(--gt);transform:rotate(-45deg)}
+.t36-frage{font:700 clamp(24px,2.3vw,32px)/1.25 Comfortaa,sans-serif;color:var(--text);margin-bottom:28px}
+.t36-pfad{display:flex;flex-wrap:wrap;align-items:center;gap:4px 0;margin:-14px 0 24px;font-size:14px;color:var(--muted)}
+.t36-pfad-b{border:0;background:none;padding:2px 0;font:700 14px 'Mozilla Text',sans-serif;color:var(--blau-t);cursor:pointer;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--blue) 35%,transparent);text-underline-offset:3px}
+.t36-pfad-b:hover{text-decoration-color:currentColor}
+.t36-pfad-b+.t36-pfad-b:before{content:"›";display:inline-block;margin:0 10px;color:var(--muted);text-decoration:none}
+.t36-pfad-i{margin-left:12px;padding:3px 10px;border-radius:100px;background:color-mix(in srgb,var(--text) 6%,transparent);font-weight:700;font-size:13px}
+/* Schritt 1: Abschnitte nebeneinander, Kacheln darunter (neue Abschnitte und Arten ordnen sich selbst ein) */
+/* Abschnitte fließen in Spalten nach (Leon 01.12.2026: „komisch, wenn es eine Spalte für nur einen Termin gibt und der Rest leer bleibt“):
+   kurze Abschnitte rücken untereinander, die Spalten sind etwa gleich hoch, egal wie viele Arten dazukommen */
+.t36-arten{display:block;columns:3 250px;column-gap:18px}
+.t36-grp{display:flex;flex-direction:column;gap:10px;min-width:0;break-inside:avoid;margin-bottom:26px}
+.t36-grp:last-child{margin-bottom:0}
+.t36-grp-t{font:700 12.5px 'Mozilla Text',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:0 4px}
+.t36-grp-l{display:flex;flex-direction:column;gap:10px}
+.t36-grp{--ic:var(--blue)}
+.t36-grp[data-k36="gesundheit"]{--ic:var(--gt)}
+.t36-grp[data-k36="kunde"]{--ic:#1F5A66}
+body.dark .t36-grp[data-k36="kunde"]{--ic:#6FB3BF}
+.t36-k{display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;border-radius:20px;border:1px solid var(--edge);background:var(--bg);color:var(--text);text-align:left;cursor:pointer;font:inherit;transition:transform .2s,box-shadow .2s,border-color .2s}
+.t36-k:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--blue) 45%,transparent);box-shadow:0 10px 24px -14px color-mix(in srgb,var(--blue) 55%,transparent)}
+.t36-k:active{transform:scale(.97);box-shadow:none;transition-duration:.08s}
+.t36-k[aria-pressed="true"]{border-color:var(--blue)}
+.t36-k:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.t36-ic{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:15px;background:color-mix(in srgb,var(--ic,var(--blue)) 11%,transparent)}
+.t36-ic svg{width:22px;height:22px;fill:none;stroke:var(--ic,var(--blau-t));stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.t36-k-t{display:flex;flex-direction:column;gap:3px;min-width:0}
+.t36-k-t b{font:700 16px/1.3 'Mozilla Text',sans-serif}
+.t36-k-t small{font-size:13.5px;line-height:1.4;color:var(--muted)}
+/* Schritt 2: links Tag (Kalender oder Tagesleiste), rechts Uhrzeit, unten Zurück/Weiter */
+body.tm36 #sZeit{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:0}
+body.tm36 .bp-kal{padding-right:clamp(24px,3vw,40px)}
+body.tm36 .bp-uhr{padding-left:clamp(24px,3vw,40px);border-left:1px solid var(--edge)}
+body.tm36 .zeiten-kopf{margin:6px 0 14px;padding-top:0;border-top:0}
+body.tm36 .zeiten{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+body.tm36 .zeit{padding:12px 0;font-size:15px}
+body.tm36 .weg-w{display:none}
+body.tm36.tmfWZ .weg-w{display:block}
+body.tm36.tmfWZ .weg-w:has(.seg-w:empty){display:none}
+.t36-akt{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:32px;grid-column:1/-1}
+.t36-akt .btn,body.tm36 .bp-form .bp-fuss .btn{padding:14px 26px}
+.t36-weiter{margin-left:auto}
+body.tm36 .bp-form .bp-fuss{justify-content:space-between;margin-top:28px}
+/* B Tagesleiste: Kalender aus, nächste freie Tage als Kacheln */
+body.tm36.tmfB .kal-monate,body.tm36.tmfB .kal,body.tm36.tmfB .kal-kopf{display:none!important}
+.t36-tage-kopf{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.t36-tage-z{font:700 16px Comfortaa,sans-serif;text-align:center}
+.t36-tage-l{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.t36-tag{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 4px;border-radius:16px;border:1px solid color-mix(in srgb,var(--blue) 22%,transparent);background:color-mix(in srgb,var(--blue) 5%,var(--bg));color:var(--text);cursor:pointer;font:inherit;transition:border-color .2s,background .2s,color .2s}
+.t36-tag small{font:700 12px 'Mozilla Text',sans-serif;color:var(--muted);letter-spacing:.04em}
+.t36-tag b{font:700 16px Comfortaa,sans-serif;color:var(--blau-t);font-variant-numeric:tabular-nums}
+.t36-tag span{font-size:11.5px;color:color-mix(in srgb,var(--blue) 80%,var(--text))}
+.t36-tag:hover{border-color:var(--blue)}
+.t36-tag.wahl{background:var(--blue);border-color:var(--blue)}
+.t36-tag.wahl small,.t36-tag.wahl b,.t36-tag.wahl span{color:#fff}
+.t36-tag:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.t36-tage-leer{display:block;font-size:15px;color:var(--muted);padding:20px 0}
+/* Gesprächsweg als eigener Schritt */
+.t36-wege{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.t36-weg-k{padding:20px 20px}
+/* Angaben und Bestätigung in der breiten Karte */
+body.tm36 .bp-felder{gap:16px 18px}
+body.tm36 .form-art{margin-bottom:22px}
+body.tm36 .bp-fertig{max-width:720px}
+@media(max-width:1000px){
+ body.tm36 #sZeit{grid-template-columns:minmax(0,1fr)}
+ body.tm36 .bp-kal{padding-right:0}
+ body.tm36 .bp-uhr{padding:22px 0 0;margin-top:22px;border-left:0;border-top:1px solid var(--edge)}
+ body.tm36 .zeiten{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+}
+@media(max-width:560px){
+ body.tm36 .bp{padding:24px 18px;border-radius:26px}
+ .t36-grp{margin-bottom:22px}
+ .t36-k{padding:12px 14px;border-radius:18px}
+ .t36-ic{width:40px;height:40px;border-radius:13px}
+ .t36-tage-l{grid-template-columns:repeat(3,minmax(0,1fr))}
+ body.tm36 .zeiten{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ /* Handy: Namen passen nicht nebeneinander, dafür „Schritt X von Y“ über den Abschnitten */
+ .t36-fort-t{position:static;width:auto;height:auto;overflow:visible;clip:auto;display:block;margin-bottom:10px;font:700 13px 'Mozilla Text',sans-serif;color:var(--muted)}
+ .t36-seg span{display:none}
+ .t36-fort-s{gap:5px}
+ .t36-akt .btn{flex:1 1 auto}
+ body.tm36 .bp-felder{grid-template-columns:minmax(0,1fr)}
+ body.tm36 .bp-form .bp-fuss .btn{flex:1 1 auto;width:auto}
+}
+</style><script src="../einstellungen.js"></script>
 </head>
 <body class="lgB ohneTermin heroW" data-welt="allgemein">
 <header class="kopf" id="kopf">
@@ -1688,56 +1792,56 @@ body.tm3 .ta-gruppe[hidden]{display:none}
    <div class="ta-spalte">
    <p class="ta-titel">Worum soll es gehen?</p>
    <div class="ta-liste glas" role="list" aria-label="Terminarten">
-    <div class="ta" role="listitem" data-art="erst" data-g="neu">
+    <div class="ta" role="listitem" data-art="erst" data-g="neu" data-k36="neu" data-f="video,tel">
      <span class="ta-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z"/></svg></span>
      <div class="ta-text"><h3>Erstberatung</h3><p>Wir lernen dich und deinen Betrieb kennen und klären, wobei wir dir helfen können.</p></div>
      <div class="ta-meta"><span class="ta-dauer">30 Min</span><span class="ta-form">Video oder Telefon</span></div>
      <button class="ta-wahl" type="button" aria-pressed="false" aria-label="Erstberatung wählen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
     </div>
-    <div class="ta" role="listitem" data-art="ti" data-g="fach">
+    <div class="ta" role="listitem" data-art="ti" data-g="fach" data-k36="gesundheit" data-f="video,tel,ort">
      <span class="ta-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg></span>
      <div class="ta-text"><h3>TI-Beratung</h3><p>Für Praxen, Apotheken und Pflege: Wir besprechen deine Anbindung an die <span class="lx" data-lx="ti">Telematikinfrastruktur</span>.</p></div>
      <div class="ta-meta"><span class="ta-dauer">45 Min</span><span class="ta-form">Video, Telefon oder vor Ort</span></div>
      <button class="ta-wahl" type="button" aria-pressed="false" aria-label="TI-Beratung wählen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
     </div>
-    <div class="ta" role="listitem" data-art="check" data-g="fach">
+    <div class="ta" role="listitem" data-art="check" data-g="fach" data-k36="neu" data-f="ort">
      <span class="ta-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z M9 12l2 2 4-4"/></svg></span>
      <div class="ta-text"><h3>Sicherheits-Check</h3><p>Wir schauen uns die IT deines Betriebs an und zeigen dir, wo du gut aufgestellt bist und wo nicht.</p></div>
      <div class="ta-meta"><span class="ta-dauer">60 Min</span><span class="ta-form">Vor Ort am Niederrhein</span></div>
      <button class="ta-wahl" type="button" aria-pressed="false" aria-label="Sicherheits-Check wählen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
     </div>
-    <div class="ta" role="listitem" data-art="datev" data-g="fach">
+    <div class="ta" role="listitem" data-art="datev" data-g="fach" data-k36="software" data-f="video,tel">
      <span class="ta-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z M14 2v6h6 M8 13h8 M8 17h6"/></svg></span>
      <div class="ta-text"><h3>DATEV-Termin</h3><p>Für Fragen rund um DATEV in deiner Kanzlei oder deinem Unternehmen, auf Wunsch direkt per <span class="lx" data-lx="fernwartung">Fernwartung</span>.</p></div>
      <div class="ta-meta"><span class="ta-dauer">30 Min</span><span class="ta-form">Video oder Telefon</span></div>
      <button class="ta-wahl" type="button" aria-pressed="false" aria-label="DATEV-Termin wählen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
     </div>
-    <div class="ta" role="listitem" data-art="sl" data-g="fach">
+    <div class="ta" role="listitem" data-art="sl" data-g="fach" data-k36="software" data-f="video,tel">
      <span class="ta-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3z M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6 M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span>
      <div class="ta-text"><h3>SelectLine-Termin</h3><p>Für Fragen zu SelectLine, von der Einrichtung bis zum Alltag mit der Software.</p></div>
      <div class="ta-meta"><span class="ta-dauer">30 Min</span><span class="ta-form">Video oder Telefon</span></div>
      <button class="ta-wahl" type="button" aria-pressed="false" aria-label="SelectLine-Termin wählen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
     </div>
-    <div class="ta" role="listitem" data-art="ki" data-g="fach">
+    <div class="ta" role="listitem" data-art="ki" data-g="fach" data-k36="neu" data-f="video,tel,ort">
      <span class="ta-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z M19 17l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></span>
      <div class="ta-text"><h3>KI-Check</h3><p>Wir schauen, wie dein Team KI heute nutzt, und zeigen dir, wie es sicher und mit klaren Regeln geht.</p></div>
      <div class="ta-meta"><span class="ta-dauer">45 Min</span><span class="ta-form">Video, Telefon oder vor Ort</span></div>
      <button class="ta-wahl" type="button" aria-pressed="false" aria-label="KI-Check wählen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
     </div>
     <!-- Schulung planen (Leon 26.11.2026: Schulungen unter Leistungen) -->
-    <div class="ta" role="listitem" data-art="schulung" data-g="fach">
+    <div class="ta" role="listitem" data-art="schulung" data-g="fach" data-k36="neu" data-f="video,tel">
      <span class="ta-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5M22 9v6"/></svg></span>
      <div class="ta-text"><h3>Schulung planen</h3><p>Kurzes Vorgespräch zu Word, Excel oder Cybersecurity: wer teilnimmt und was dein Team braucht.</p></div>
      <div class="ta-meta"><span class="ta-dauer">30 Min</span><span class="ta-form">Video oder Telefon</span></div>
      <button class="ta-wahl" type="button" aria-pressed="false" aria-label="Schulung planen wählen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
     </div>
-    <div class="ta" role="listitem" data-art="rueck" data-g="neu">
+    <div class="ta" role="listitem" data-art="rueck" data-g="neu" data-k36="kunde" data-f="tel" data-n="Rückruf">
      <span class="ta-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>
      <div class="ta-text"><h3>Rückruf vereinbaren</h3><p>Du wählst die Zeit, wir rufen dich an. Gut, wenn du erst einmal kurz sprechen willst.</p></div>
      <div class="ta-meta"><span class="ta-dauer">15 Min</span><span class="ta-form">Telefon</span></div>
      <button class="ta-wahl" type="button" aria-pressed="false" aria-label="Rückruf vereinbaren wählen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
     </div>
-    <div class="ta ta-kunde" role="listitem" data-art="kunde" data-g="best">
+    <div class="ta ta-kunde" role="listitem" data-art="kunde" data-g="best" data-k36="kunde" data-f="video,tel,ort">
      <span class="ta-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 21a8 8 0 0 0-16 0 M12 13a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/></svg></span>
      <div class="ta-text"><span class="ta-hin">Für Bestandskunden</span><h3>Termin mit deiner Ansprechperson</h3><p>Du bist schon Kunde? Dann plan hier einen Termin mit der Person, die dich bei uns betreut.</p></div>
      <div class="ta-meta"><span class="ta-dauer">30 Min</span><span class="ta-form">Video, Telefon oder vor Ort</span></div>
@@ -1748,11 +1852,25 @@ body.tm3 .ta-gruppe[hidden]{display:none}
     <p class="ta-gruppe" data-g="neu" role="none">Neu bei cloudvibe</p>
     <p class="ta-gruppe" data-g="fach" role="none">Fachthemen</p>
     <p class="ta-gruppe" data-g="best" role="none">Für Bestandskunden</p>
+    <!-- Konzept 36 „Geführte Terminwahl“: Abschnitte für Schritt 1, Reihenfolge wie hier. Neue Terminart = neuer .ta-Block mit data-art, data-k36 (Abschnitt) und data-f (video,tel,ort);
+         neuer Abschnitt = neue Zeile hier. Leere Abschnitte erscheinen nicht. Nur sichtbar als Kachel-Überschrift in der geführten Ansicht. -->
+    <p class="t36-gruppe" data-k36="neu" role="none">Neu bei uns</p>
+    <p class="t36-gruppe" data-k36="gesundheit" role="none"><span class="hc">Gesundheitswesen</span></p>
+    <p class="t36-gruppe" data-k36="software" role="none">Software</p>
+    <p class="t36-gruppe" data-k36="kunde" role="none">Schon Kunde</p>
    </div>
    </div>
 
    <!-- Buchungs-Mockup: alles im Script simuliert, nichts wird gesendet -->
    <div class="bp glas" id="bp" aria-live="polite">
+    <!-- Konzept 36 (Leon 01.12.2026: „sehr unruhig und viel auf einmal“): eine Frage pro Ansicht wie beim Ticket, Fortschrittsleiste, Kacheln mit Symbolen.
+         Umschalter „Terminführung“ ?tmf=bisher|gefuehrt, dazu ?tmftag=kalender|leiste und ?tmfweg=angaben|zeit|eigen. Kacheln und Tage erzeugt termin.js. -->
+    <div class="t36-kopf t36-nur">
+     <div class="t36-fort"><span class="t36-fort-t" aria-live="polite">Schritt 1 von 3</span><span class="t36-fort-s" aria-hidden="true"></span></div>
+     <div class="t36-frage" id="t36Frage" role="heading" aria-level="2">Worum soll es gehen?</div>
+     <div class="t36-pfad" id="t36Pfad" hidden></div>
+    </div>
+    <div class="t36-arten t36-nur" id="t36Arten" role="group" aria-label="Terminarten"></div>
     <div class="bp-leer" id="bpLeer">
      <svg class="bp-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
      <p class="bp-leer-t">Wähl eine Terminart.</p>
@@ -1776,6 +1894,8 @@ body.tm3 .ta-gruppe[hidden]{display:none}
         <button class="kal-nav" type="button" id="kalVor" aria-label="Nächster Monat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
        </div>
        <div class="kal" id="kal" role="grid" aria-label="Freie Tage"></div>
+       <!-- Konzept 36 B Tagesleiste: nächste freie Werktage als Kacheln -->
+       <div class="t36-tage t36-nur" id="t36Tage" role="group" aria-label="Freie Tage"></div>
       </div>
       <div class="bp-uhr">
        <p class="sp-titel">Uhrzeit</p>
@@ -1784,6 +1904,13 @@ body.tm3 .ta-gruppe[hidden]{display:none}
        <div class="weg-w" id="wegW"><p class="weg-t">Gesprächsweg</p><div class="seg-w" id="wegSeg" role="radiogroup" aria-label="Gesprächsweg"></div></div>
        <div class="bp-fuss"><button class="btn" type="button" id="zuAngaben" disabled>Weiter</button></div>
       </div>
+      <div class="t36-akt t36-nur"><button type="button" class="btn zw t36-zur">Zurück</button><button type="button" class="btn t36-weiter" id="t36Weiter" disabled>Weiter</button></div>
+     </div>
+
+     <!-- Konzept 36, Variante „Gesprächsweg als eigener Schritt“: Video, Telefon oder vor Ort als Kacheln (entfällt, wenn nur ein Weg möglich ist) -->
+     <div class="bp-schritt t36-nur" id="sWeg" hidden>
+      <div class="t36-wege" id="t36Wege" role="group" aria-label="Gesprächsweg"></div>
+      <div class="t36-akt"><button type="button" class="btn zw t36-zur">Zurück</button></div>
      </div>
 
      <!-- Angaben -->
@@ -1805,7 +1932,7 @@ body.tm3 .ta-gruppe[hidden]{display:none}
       </div>
       <label class="check"><input type="checkbox" id="t-ok"> <span>Ich bin einverstanden, dass ihr meine Angaben zur Planung des Termins verwendet. Mehr dazu in unserer <a class="link-t" href="#">Datenschutzerklärung</a>.</span></label>
       <p class="bp-fehler" id="bpFehler" hidden></p>
-      <div class="bp-fuss"><button class="btn" type="submit">Termin buchen</button></div>
+      <div class="bp-fuss"><button type="button" class="btn zw t36-zur t36-nur">Zurück</button><button class="btn" type="submit">Termin buchen</button></div>
      </form>
 
      <!-- Bestätigung -->
@@ -1822,7 +1949,7 @@ body.tm3 .ta-gruppe[hidden]{display:none}
 
     <!-- (Prüfdokument 24.11.2026: "So läuft dein Termin" als schlanke Zeile statt eigenem Abschnitt) -->
     <p class="bp-so"><span class="bp-so-t">So läuft dein Termin:</span> <span><i>1</i>Termin wählen</span> <span><i>2</i>Wir bereiten uns vor</span> <span><i>3</i>Wir sprechen, per Video, Telefon oder vor Ort</span></p>
-    <p class="bp-mockup">Vorschau: Die Buchung wird später an das Buchungssystem angebunden. Hier wird nichts gesendet.</p>
+    <!-- Mockup: Die Buchung wird später an das Buchungssystem angebunden, hier wird nichts gesendet. (Hinweis nicht sichtbar, Bauregel 3) -->
    </div>
   </div>
  </div>
@@ -3617,18 +3744,17 @@ const CV = (function () {
   const kompakt = () => B.classList.contains('tmK');
   const drei = () => B.classList.contains('tm3'); // Drei Spalten (Leon 25.11.2026): Terminart | Tag | Uhrzeit
 
-  // Dauer und Form sind Beispiele (Richtwerte), Formen: video, tel, ort
-  const ARTEN = {
-    erst: { n: 'Erstberatung', d: 30, f: ['video', 'tel'] },
-    ti: { n: 'TI-Beratung', d: 45, f: ['video', 'tel', 'ort'] },
-    check: { n: 'Sicherheits-Check', d: 60, f: ['ort'] },
-    datev: { n: 'DATEV-Termin', d: 30, f: ['video', 'tel'] },
-    sl: { n: 'SelectLine-Termin', d: 30, f: ['video', 'tel'] },
-    ki: { n: 'KI-Check', d: 45, f: ['video', 'tel', 'ort'] }, // eigene Terminart (Abstimmung 24.11.2026)
-    schulung: { n: 'Schulung planen', d: 30, f: ['video', 'tel'] }, // Vorgespräch zur Schulung (Leon 26.11.2026)
-    rueck: { n: 'Rückruf', d: 15, f: ['tel'] },
-    kunde: { n: 'Termin mit deiner Ansprechperson', d: 30, f: ['video', 'tel', 'ort'] },
-  };
+  // Terminarten kommen aus dem HTML (Leon 01.12.2026: „so bauen, dass wir neue Termine dazupacken oder wieder entfernen können“):
+  // je .ta data-art (Kürzel für ?art=), data-f (Formen video,tel,ort), optional data-n (Kurzname, sonst Überschrift), Dauer aus .ta-dauer. Dauer und Form sind Richtwerte.
+  const ARTEN = {};
+  document.querySelectorAll('.ta[data-art]').forEach((el) => {
+    const h = el.querySelector('h3');
+    ARTEN[el.dataset.art] = {
+      n: el.dataset.n || (h ? h.textContent.trim() : el.dataset.art),
+      d: parseInt((el.querySelector('.ta-dauer') || {}).textContent, 10) || 30,
+      f: (el.dataset.f || 'video,tel').split(',').map((x) => x.trim()).filter(Boolean),
+    };
+  });
   const FORM = { video: 'Video', tel: 'Telefon', ort: 'Vor Ort' };
   const FORM_LANG = { video: 'per Video', tel: 'per Telefon', ort: 'vor Ort am Niederrhein' };
   const MONATE = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
@@ -3636,6 +3762,8 @@ const CV = (function () {
   const ZEITEN = ['08:30', '09:00', '09:30', '10:00', '10:30', '11:00', '11:30', '13:00', '13:30', '14:00', '14:30', '15:00', '15:30', '16:00'];
 
   const st = { art: null, jahr: 0, monat: 0, tag: null, zeit: null, form: null };
+  // Konzept 36 „Geführte Terminwahl“ (Leon 01.12.2026), Funktionen weiter unten; Standard aus
+  const K36 = { an: false, tag: 'kalender', weg: 'angaben', ansicht: 'art', seite: 0, seiteArt: null };
   const heute = new Date(); heute.setHours(0, 0, 0, 0);
   const start = new Date(heute.getFullYear(), heute.getMonth(), 1);
   const MAX_MONATE = 2; // aktueller Monat plus zwei weitere
@@ -3733,6 +3861,9 @@ const CV = (function () {
     z.classList.toggle('viele', s.length > 8); // Drei Spalten: ab 9 Zeiten dreispaltig, damit die Spalte nicht zu lang wird
     z.innerHTML = s.map((t) => `<button type="button" class="zeit${t === st.zeit ? ' wahl' : ''}" data-z="${t}"${t === st.zeit ? ' aria-pressed="true"' : ''}>${t}</button>`).join('');
     $('zuAngaben').disabled = !st.zeit;
+    $('t36Weiter').disabled = !st.zeit;
+    $('t36Weiter').hidden = K36.weg !== 'zeit' && !st.zeit; // sonst führt das Antippen der Uhrzeit weiter
+    if (K36.an) K36.tage();
   }
   // Drei Spalten: Gesprächsweg gleich neben der Uhrzeit wählen (im Formular dann nicht noch einmal)
   function weg() {
@@ -3743,6 +3874,8 @@ const CV = (function () {
   /* ---- Schritte ---- */
   const SCHRITTE = ['sZeit', 'sAngaben', 'sFertig'];
   function zeige(n) {
+    if (K36.an) { K36.zeige(['zeit', 'angaben', 'fertig'][n]); return; }
+    $('sWeg').hidden = true;
     SCHRITTE.forEach((s, i) => ($(s).hidden = i !== n));
     document.querySelectorAll('.bp-weg li').forEach((li, i) => { li.classList.toggle('on', i === n); li.classList.toggle('ok', i < n); });
     klebe();
@@ -3787,7 +3920,7 @@ const CV = (function () {
     const a = ARTEN[st.art];
     // Drei Spalten: Kopf im Buchungsfeld entfällt, deshalb Terminart hier mit nennen
     $('bpWann').textContent = drei() ? `${a.n}: ${wannText()}, ${FORM_LANG[st.form]}` : wannText();
-    $('formArt').hidden = a.f.length < 2 || drei();
+    $('formArt').hidden = a.f.length < 2 || (K36.an ? K36.weg !== 'angaben' : drei());
     $('formWahl').innerHTML = a.f.map((f) => `<label><input type="radio" name="t-form" value="${f}"${f === st.form ? ' checked' : ''}><span>${FORM[f]}</span></label>`).join('');
     $('feldAp').hidden = st.art !== 'kunde';
     formFelder();
@@ -3832,6 +3965,7 @@ const CV = (function () {
     const b = e.target.closest('.zeit');
     if (!b) return;
     st.zeit = b.dataset.z; zeiten();
+    if (K36.an) K36.nachZeit();
   });
   $('zuAngaben').onclick = () => { if (st.zeit) angaben(); };
   $('zurZeit').onclick = () => { zeige(0); };
@@ -3866,6 +4000,7 @@ const CV = (function () {
   }
   $('neu').onclick = () => {
     $('sAngaben').reset();
+    if (K36.an) { K36.neu(); return; }
     if (kompakt() && (st.art || VORWAHL)) { waehleArt(st.art || 'erst', false); return; } // Kompakt: Kalender bleibt sichtbar
     st.art = null;
     document.querySelectorAll('.ta').forEach((el) => { el.classList.remove('on'); el.querySelector('.ta-wahl').setAttribute('aria-pressed', 'false'); });
@@ -3891,10 +4026,235 @@ const CV = (function () {
   }
   // Umschalter „Terminauswahl“ entfernt (Konzept 9 A entschieden: Drei Spalten, Leon 26.11.2026)
 
+  /* ================= Konzept 36: Geführte Terminwahl (Leon 01.12.2026: „sehr unruhig und viel auf einmal“) =================
+     Wie das geführte Ticket: eine Frage pro Ansicht, Kacheln mit Symbolen, Fortschrittsleiste „Schritt X von Y“, oben der bisherige Weg zum Ändern.
+     Schritt 1 Terminart (in Abschnitten aus .t36-gruppe), Schritt 2 Tag und Uhrzeit, danach Angaben und Bestätigung.
+     Umschalter: Terminführung ?tmf=bisher|gefuehrt (Standard bisher), Tag ?tmftag=kalender|leiste, Gesprächsweg ?tmfweg=angaben|zeit|eigen.
+     ?art=… springt direkt in Schritt 2. Erzeugt werden nur button/span/div (keine p/h/li), damit „Bearbeiten und Speichern“ stimmig bleibt. */
+  const FRAGE36 = { art: 'Worum soll es gehen?', zeit: 'Wann passt es dir?', weg: 'Wie möchtest du sprechen?', angaben: 'Wie erreichen wir dich?', fertig: '' };
+  const SVG36 = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+  const WEG36 = {
+    video: { ic: SVG36('<rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10.5l6-3.5v10l-6-3.5"/>'), t: 'Du bekommst vorab einen Link zum Gespräch.' },
+    tel: { ic: SVG36('<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>'), t: 'Wir rufen dich zur vereinbarten Zeit an.' },
+    ort: { ic: SVG36('<path d="M12 21s7-6.1 7-11.5A7 7 0 0 0 5 9.5C5 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>'), t: 'Bei dir vor Ort am Niederrhein.' },
+  };
+  const WT_K = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
+  const el36 = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+  const ablauf36 = () => ['art', 'zeit'].concat(K36.weg === 'eigen' && st.art && ARTEN[st.art].f.length > 1 ? ['weg'] : [], ['angaben']);
+
+  // Schritt 1: Kacheln je Abschnitt, Texte aus der Liste (Name, Dauer, Form, Symbol)
+  function arten36() {
+    const box = $('t36Arten');
+    box.textContent = '';
+    const kachel = (ta) => {
+      const id = ta.dataset.art, a = ARTEN[id], h = ta.querySelector('h3'), fo = ta.querySelector('.ta-form'), ic = ta.querySelector('.ta-ic svg');
+      const b = el36('button', 't36-k'); b.type = 'button'; b.dataset.art = id; b.setAttribute('aria-pressed', String(st.art === id));
+      const i = el36('span', 't36-ic'); if (ic) i.appendChild(ic.cloneNode(true));
+      const t = el36('span', 't36-k-t');
+      t.append(el36('b', '', h ? h.textContent.trim() : a.n), el36('small', '', `${a.d} Min · ${fo ? fo.textContent.trim() : a.f.map((f) => FORM[f]).join(', ')}`));
+      b.append(i, t);
+      return b;
+    };
+    const gruppe = (k, titel, liste) => {
+      if (!liste.length) return; // leere Abschnitte nicht zeigen
+      const g = el36('div', 't36-grp'); g.dataset.k36 = k;
+      if (titel) g.appendChild(el36('span', 't36-grp-t', titel));
+      const l = el36('div', 't36-grp-l'); liste.forEach((ta) => l.appendChild(kachel(ta)));
+      g.appendChild(l); box.appendChild(g);
+    };
+    const bekannt = new Set();
+    document.querySelectorAll('.t36-gruppe').forEach((p) => { bekannt.add(p.dataset.k36); gruppe(p.dataset.k36, p.textContent.trim(), [...document.querySelectorAll(`.ta[data-k36="${p.dataset.k36}"]`)]); });
+    gruppe('rest', '', [...document.querySelectorAll('.ta[data-art]')].filter((ta) => !bekannt.has(ta.dataset.k36))); // ohne Abschnitt: am Ende, ohne Überschrift
+  }
+  $('t36Arten').addEventListener('click', (e) => {
+    const b = e.target.closest('.t36-k');
+    if (!b) return;
+    if (b.dataset.art === st.art && st.tag) { K36.zeige('zeit'); obenHalten36(); return; } // gleiche Art: Auswahl bleibt
+    waehleArt(b.dataset.art, false);
+    obenHalten36();
+  });
+
+  // Schritt 2 B: nächste freie Werktage als Kacheln, zehn je Seite
+  function freieTage36() {
+    const l = [];
+    for (let i = 0; i <= MAX_MONATE; i++) {
+      const j = start.getFullYear(), m = start.getMonth() + i, ende = new Date(j, m + 1, 0).getDate();
+      for (let t = 1; t <= ende; t++) { const d = new Date(j, m, t); if (d.getDay() % 6 && slots(d).length) l.push(d); }
+    }
+    return l;
+  }
+  let PRO36 = 10; // je Seite: zwei Reihen à fünf, am Handy drei à drei
+  K36.tage = function () {
+    PRO36 = matchMedia('(max-width:560px)').matches ? 9 : 10;
+    const box = $('t36Tage');
+    box.textContent = '';
+    if (K36.tag !== 'leiste' || !st.art) return;
+    if (K36.seiteArt !== st.art) { K36.seite = 0; K36.seiteArt = st.art; }
+    const l = freieTage36(), max = Math.max(0, Math.ceil(l.length / PRO36) - 1);
+    K36.seite = Math.min(Math.max(0, K36.seite), max);
+    const teil = l.slice(K36.seite * PRO36, K36.seite * PRO36 + PRO36);
+    if (!teil.length) { box.appendChild(el36('span', 't36-tage-leer', 'In den nächsten Wochen ist nichts mehr frei.')); return; }
+    const kopf = el36('div', 't36-tage-kopf');
+    const nav = (dir, lab, pfad) => { const b = el36('button', 'kal-nav'); b.type = 'button'; b.dataset.s = dir; b.setAttribute('aria-label', lab); b.innerHTML = SVG36(`<path d="${pfad}"/>`); b.disabled = dir < 0 ? K36.seite <= 0 : K36.seite >= max; return b; };
+    const a = teil[0], z = teil[teil.length - 1];
+    kopf.append(nav(-1, 'Frühere Tage', 'M15 6l-6 6 6 6'), el36('span', 't36-tage-z', a.getMonth() === z.getMonth() ? `${a.getDate()}. bis ${z.getDate()}. ${MONATE[z.getMonth()]}` : `${a.getDate()}. ${MONATE[a.getMonth()]} bis ${z.getDate()}. ${MONATE[z.getMonth()]}`), nav(1, 'Spätere Tage', 'M9 6l6 6-6 6'));
+    const raster = el36('div', 't36-tage-l');
+    teil.forEach((d) => {
+      const n = slots(d).length, on = !!st.tag && st.tag.getTime() === d.getTime();
+      const b = el36('button', 't36-tag' + (on ? ' wahl' : '')); b.type = 'button'; b.dataset.d = d.getTime();
+      b.setAttribute('aria-pressed', String(on)); b.setAttribute('aria-label', `${WT[d.getDay()]}, ${d.getDate()}. ${MONATE[d.getMonth()]}, ${n} freie Zeiten`);
+      b.append(el36('small', '', WT_K[d.getDay()]), el36('b', '', `${d.getDate()}. ${MONATE[d.getMonth()].slice(0, 3)}`), el36('span', '', n + ' frei'));
+      raster.appendChild(b);
+    });
+    box.append(kopf, raster);
+  };
+  $('t36Tage').addEventListener('click', (e) => {
+    const n = e.target.closest('.kal-nav');
+    if (n && !n.disabled) { K36.seite += +n.dataset.s; K36.tage(); return; }
+    const b = e.target.closest('.t36-tag');
+    if (!b) return;
+    const d = new Date(+b.dataset.d);
+    st.tag = d; st.jahr = d.getFullYear(); st.monat = d.getMonth(); st.zeit = null;
+    kalender(); zeiten();
+  });
+
+  // Gesprächsweg als eigener Schritt (Variante „eigen“)
+  function wege36() {
+    const box = $('t36Wege');
+    box.textContent = '';
+    if (!st.art) return;
+    ARTEN[st.art].f.forEach((f) => {
+      const b = el36('button', 't36-k t36-weg-k'); b.type = 'button'; b.dataset.f = f; b.setAttribute('aria-pressed', String(st.form === f));
+      const i = el36('span', 't36-ic'); i.innerHTML = WEG36[f].ic;
+      const t = el36('span', 't36-k-t'); t.append(el36('b', '', FORM[f]), el36('small', '', WEG36[f].t));
+      b.append(i, t); box.appendChild(b);
+    });
+  }
+  $('t36Wege').addEventListener('click', (e) => {
+    const b = e.target.closest('.t36-k');
+    if (!b) return;
+    st.form = b.dataset.f; formFelder(); wege36();
+    setTimeout(() => { angaben(); obenHalten36(); }, 160);
+  });
+
+  function pfad36() {
+    const p = $('t36Pfad');
+    p.textContent = '';
+    const l = ablauf36(), i = l.indexOf(K36.ansicht);
+    if (K36.ansicht === 'fertig' || i < 1) { p.hidden = true; return; }
+    const wert = { art: st.art ? ARTEN[st.art].n : '', zeit: st.tag && st.zeit ? wannText() : '', weg: st.form ? FORM[st.form] : '' };
+    l.slice(0, i).forEach((a) => {
+      if (!wert[a]) return;
+      const b = el36('button', 't36-pfad-b', wert[a]); b.type = 'button'; b.title = 'Ändern';
+      b.addEventListener('click', () => K36.zeige(a));
+      p.appendChild(b);
+    });
+    // In Schritt 2 steht die Dauer der gewählten Art dabei
+    if (K36.ansicht === 'zeit' && st.art) p.appendChild(el36('span', 't36-pfad-i', `${ARTEN[st.art].d} Min`));
+    p.hidden = !p.children.length;
+  }
+  // Eigene Note gegenüber dem Ticket (Leon 01.12.2026: „leichte Abwandlung, damit es nicht eins zu eins gleich wirkt“):
+  // statt eines durchgehenden Balkens ein Abschnitt je Schritt mit Namen darunter, erledigte Schritte mit Haken
+  const NAME36 = { art: 'Terminart', zeit: 'Tag und Uhrzeit', weg: 'Gesprächsweg', angaben: 'Deine Angaben' };
+  function fort36() {
+    const l = ablauf36(), fertig = K36.ansicht === 'fertig', n = l.length, nr = l.indexOf(K36.ansicht) + 1;
+    document.querySelector('.t36-fort-t').textContent = fertig ? 'Geschafft' : nr === n ? 'Letzter Schritt' : `Schritt ${nr} von ${n}`;
+    const box = document.querySelector('.t36-fort-s');
+    box.textContent = '';
+    l.forEach((a, i) => {
+      const s = el36('span', 't36-seg' + (fertig || i < nr - 1 ? ' ok' : i === nr - 1 ? ' on' : ''));
+      s.append(el36('i'), el36('span', '', NAME36[a]));
+      box.appendChild(s);
+    });
+  }
+  K36.zeige = function (a) {
+    if (a !== 'art' && !st.art) a = 'art';
+    if (a === 'weg' && !ablauf36().includes('weg')) a = 'angaben';
+    K36.ansicht = a;
+    $('t36Arten').hidden = a !== 'art';
+    $('bpVoll').hidden = a === 'art';
+    $('sZeit').hidden = a !== 'zeit'; $('sWeg').hidden = a !== 'weg'; $('sAngaben').hidden = a !== 'angaben'; $('sFertig').hidden = a !== 'fertig';
+    document.querySelectorAll('.t36-k[data-art]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.art === st.art)));
+    if (a === 'zeit') { autoTag(); kalender(); zeiten(); }
+    if (a === 'weg') wege36();
+    $('t36Frage').textContent = FRAGE36[a];
+    $('t36Frage').hidden = a === 'fertig';
+    pfad36(); fort36();
+  };
+  // Nach der Uhrzeit direkt weiter (wie beim Ticket), außer der Gesprächsweg steht mit in diesem Schritt
+  function weiter36() { if (ablauf36().includes('weg')) K36.zeige('weg'); else angaben(); obenHalten36(); }
+  K36.nachZeit = function () {
+    if (K36.weg === 'zeit') return;
+    setTimeout(() => { if (K36.an && K36.ansicht === 'zeit' && st.zeit) weiter36(); }, 220);
+  };
+  $('t36Weiter').addEventListener('click', () => { if (st.zeit) weiter36(); });
+  document.querySelectorAll('.t36-zur').forEach((b) => b.addEventListener('click', () => {
+    const l = ablauf36(), i = l.indexOf(K36.ansicht);
+    K36.zeige(l[Math.max(0, i - 1)]);
+  }));
+  K36.neu = function () {
+    st.art = null; st.tag = null; st.zeit = null;
+    document.querySelectorAll('.ta').forEach((el) => { el.classList.remove('on'); el.querySelector('.ta-wahl').setAttribute('aria-pressed', 'false'); });
+    K36.zeige('art'); obenHalten36();
+  };
+  function obenHalten36() {
+    const r = bp.getBoundingClientRect();
+    if (r.top < 90) scrollTo({ top: scrollY + r.top - 110, behavior: 'smooth' });
+  }
+
+  function setFuehrung(v, merken) {
+    if (!['bisher', 'gefuehrt'].includes(v)) v = 'bisher';
+    const vorher = K36.an;
+    K36.an = v === 'gefuehrt';
+    B.classList.toggle('tm36', K36.an);
+    document.querySelectorAll('[data-tmf]').forEach((b) => b.classList.toggle('on', b.dataset.tmf === v));
+    if (K36.an) { arten36(); K36.zeige(st.art ? 'zeit' : 'art'); }
+    else if (vorher) {
+      $('sWeg').hidden = true;
+      if (st.art) waehleArt(st.art, false); else { $('bpVoll').hidden = true; $('bpLeer').hidden = false; }
+    }
+    klebe();
+    if (merken && typeof CV !== 'undefined') CV.merke('tmf', v);
+  }
+  function setTag36(v, merken) {
+    if (!['kalender', 'leiste'].includes(v)) v = 'kalender';
+    K36.tag = v;
+    B.classList.toggle('tmfB', v === 'leiste');
+    document.querySelectorAll('[data-tmftag]').forEach((b) => b.classList.toggle('on', b.dataset.tmftag === v));
+    if (K36.an && K36.ansicht === 'zeit') K36.tage();
+    if (merken && typeof CV !== 'undefined') CV.merke('tmftag', v);
+  }
+  function setWeg36(v, merken) {
+    if (!['angaben', 'zeit', 'eigen'].includes(v)) v = 'angaben';
+    K36.weg = v;
+    B.classList.toggle('tmfWZ', v === 'zeit');
+    document.querySelectorAll('[data-tmfweg]').forEach((b) => b.classList.toggle('on', b.dataset.tmfweg === v));
+    if (K36.an && st.art) { if (K36.ansicht === 'angaben') angaben(); else K36.zeige(K36.ansicht); }
+    if (merken && typeof CV !== 'undefined') CV.merke('tmfweg', v);
+  }
+  if (typeof CV !== 'undefined' && CV.panelZeile) {
+    const zeile = (titel, attr, werte, fn) => {
+      const z = document.createElement('div');
+      z.className = 'stg-z'; z.dataset.ziel = '#terminarten';
+      z.innerHTML = `<span>${titel}</span><div class="seg">${werte.map(([w, t]) => `<button type="button" data-${attr}="${w}">${t}</button>`).join('')}</div>`;
+      CV.panelZeile(z);
+      z.querySelectorAll(`[data-${attr}]`).forEach((x) => (x.onclick = () => fn(x.dataset[attr], true)));
+    };
+    zeile('Terminführung (Konzept)', 'tmf', [['bisher', 'Bisher'], ['gefuehrt', 'Geführt']], setFuehrung);
+    zeile('Termin: Tag wählen', 'tmftag', [['kalender', 'A Kalender'], ['leiste', 'B Tagesleiste']], setTag36);
+    zeile('Termin: Gesprächsweg', 'tmfweg', [['angaben', 'Bei Angaben'], ['zeit', 'Bei Uhrzeit'], ['eigen', 'Eigener Schritt']], setWeg36);
+  }
+
   /* ---- Prüfhilfe über Adress-Parameter ---- */
   const Q = new URLSearchParams(location.search), art = Q.get('art');
   const aufbau = (typeof CV !== 'undefined') ? CV.wert('termin', Q.get('termin'), 'spalten') : (Q.get('termin') || 'spalten');
   setAufbau(aufbau, false); // ?art=… wählt danach die gewünschte Art
+  {
+    const w = (k, std) => (typeof CV !== 'undefined' ? CV.wert(k, Q.get(k), std) : (Q.get(k) || std));
+    setTag36(w('tmftag', 'kalender'), false);
+    setWeg36(w('tmfweg', 'angaben'), false);
+    setFuehrung(w('tmf', 'bisher'), false);
+  }
   if (art && ARTEN[art]) {
     waehleArt(art, false);
     const demo = Q.get('demo');

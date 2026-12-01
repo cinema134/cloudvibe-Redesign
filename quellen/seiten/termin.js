@@ -9,18 +9,17 @@
   const kompakt = () => B.classList.contains('tmK');
   const drei = () => B.classList.contains('tm3'); // Drei Spalten (Leon 25.11.2026): Terminart | Tag | Uhrzeit
 
-  // Dauer und Form sind Beispiele (Richtwerte), Formen: video, tel, ort
-  const ARTEN = {
-    erst: { n: 'Erstberatung', d: 30, f: ['video', 'tel'] },
-    ti: { n: 'TI-Beratung', d: 45, f: ['video', 'tel', 'ort'] },
-    check: { n: 'Sicherheits-Check', d: 60, f: ['ort'] },
-    datev: { n: 'DATEV-Termin', d: 30, f: ['video', 'tel'] },
-    sl: { n: 'SelectLine-Termin', d: 30, f: ['video', 'tel'] },
-    ki: { n: 'KI-Check', d: 45, f: ['video', 'tel', 'ort'] }, // eigene Terminart (Abstimmung 24.11.2026)
-    schulung: { n: 'Schulung planen', d: 30, f: ['video', 'tel'] }, // Vorgespräch zur Schulung (Leon 26.11.2026)
-    rueck: { n: 'Rückruf', d: 15, f: ['tel'] },
-    kunde: { n: 'Termin mit deiner Ansprechperson', d: 30, f: ['video', 'tel', 'ort'] },
-  };
+  // Terminarten kommen aus dem HTML (Leon 01.12.2026: „so bauen, dass wir neue Termine dazupacken oder wieder entfernen können“):
+  // je .ta data-art (Kürzel für ?art=), data-f (Formen video,tel,ort), optional data-n (Kurzname, sonst Überschrift), Dauer aus .ta-dauer. Dauer und Form sind Richtwerte.
+  const ARTEN = {};
+  document.querySelectorAll('.ta[data-art]').forEach((el) => {
+    const h = el.querySelector('h3');
+    ARTEN[el.dataset.art] = {
+      n: el.dataset.n || (h ? h.textContent.trim() : el.dataset.art),
+      d: parseInt((el.querySelector('.ta-dauer') || {}).textContent, 10) || 30,
+      f: (el.dataset.f || 'video,tel').split(',').map((x) => x.trim()).filter(Boolean),
+    };
+  });
   const FORM = { video: 'Video', tel: 'Telefon', ort: 'Vor Ort' };
   const FORM_LANG = { video: 'per Video', tel: 'per Telefon', ort: 'vor Ort am Niederrhein' };
   const MONATE = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
@@ -28,6 +27,8 @@
   const ZEITEN = ['08:30', '09:00', '09:30', '10:00', '10:30', '11:00', '11:30', '13:00', '13:30', '14:00', '14:30', '15:00', '15:30', '16:00'];
 
   const st = { art: null, jahr: 0, monat: 0, tag: null, zeit: null, form: null };
+  // Konzept 36 „Geführte Terminwahl“ (Leon 01.12.2026), Funktionen weiter unten; Standard aus
+  const K36 = { an: false, tag: 'kalender', weg: 'angaben', ansicht: 'art', seite: 0, seiteArt: null };
   const heute = new Date(); heute.setHours(0, 0, 0, 0);
   const start = new Date(heute.getFullYear(), heute.getMonth(), 1);
   const MAX_MONATE = 2; // aktueller Monat plus zwei weitere
@@ -125,6 +126,9 @@
     z.classList.toggle('viele', s.length > 8); // Drei Spalten: ab 9 Zeiten dreispaltig, damit die Spalte nicht zu lang wird
     z.innerHTML = s.map((t) => `<button type="button" class="zeit${t === st.zeit ? ' wahl' : ''}" data-z="${t}"${t === st.zeit ? ' aria-pressed="true"' : ''}>${t}</button>`).join('');
     $('zuAngaben').disabled = !st.zeit;
+    $('t36Weiter').disabled = !st.zeit;
+    $('t36Weiter').hidden = K36.weg !== 'zeit' && !st.zeit; // sonst führt das Antippen der Uhrzeit weiter
+    if (K36.an) K36.tage();
   }
   // Drei Spalten: Gesprächsweg gleich neben der Uhrzeit wählen (im Formular dann nicht noch einmal)
   function weg() {
@@ -135,6 +139,8 @@
   /* ---- Schritte ---- */
   const SCHRITTE = ['sZeit', 'sAngaben', 'sFertig'];
   function zeige(n) {
+    if (K36.an) { K36.zeige(['zeit', 'angaben', 'fertig'][n]); return; }
+    $('sWeg').hidden = true;
     SCHRITTE.forEach((s, i) => ($(s).hidden = i !== n));
     document.querySelectorAll('.bp-weg li').forEach((li, i) => { li.classList.toggle('on', i === n); li.classList.toggle('ok', i < n); });
     klebe();
@@ -179,7 +185,7 @@
     const a = ARTEN[st.art];
     // Drei Spalten: Kopf im Buchungsfeld entfällt, deshalb Terminart hier mit nennen
     $('bpWann').textContent = drei() ? `${a.n}: ${wannText()}, ${FORM_LANG[st.form]}` : wannText();
-    $('formArt').hidden = a.f.length < 2 || drei();
+    $('formArt').hidden = a.f.length < 2 || (K36.an ? K36.weg !== 'angaben' : drei());
     $('formWahl').innerHTML = a.f.map((f) => `<label><input type="radio" name="t-form" value="${f}"${f === st.form ? ' checked' : ''}><span>${FORM[f]}</span></label>`).join('');
     $('feldAp').hidden = st.art !== 'kunde';
     formFelder();
@@ -224,6 +230,7 @@
     const b = e.target.closest('.zeit');
     if (!b) return;
     st.zeit = b.dataset.z; zeiten();
+    if (K36.an) K36.nachZeit();
   });
   $('zuAngaben').onclick = () => { if (st.zeit) angaben(); };
   $('zurZeit').onclick = () => { zeige(0); };
@@ -258,6 +265,7 @@
   }
   $('neu').onclick = () => {
     $('sAngaben').reset();
+    if (K36.an) { K36.neu(); return; }
     if (kompakt() && (st.art || VORWAHL)) { waehleArt(st.art || 'erst', false); return; } // Kompakt: Kalender bleibt sichtbar
     st.art = null;
     document.querySelectorAll('.ta').forEach((el) => { el.classList.remove('on'); el.querySelector('.ta-wahl').setAttribute('aria-pressed', 'false'); });
@@ -283,10 +291,235 @@
   }
   // Umschalter „Terminauswahl“ entfernt (Konzept 9 A entschieden: Drei Spalten, Leon 26.11.2026)
 
+  /* ================= Konzept 36: Geführte Terminwahl (Leon 01.12.2026: „sehr unruhig und viel auf einmal“) =================
+     Wie das geführte Ticket: eine Frage pro Ansicht, Kacheln mit Symbolen, Fortschrittsleiste „Schritt X von Y“, oben der bisherige Weg zum Ändern.
+     Schritt 1 Terminart (in Abschnitten aus .t36-gruppe), Schritt 2 Tag und Uhrzeit, danach Angaben und Bestätigung.
+     Umschalter: Terminführung ?tmf=bisher|gefuehrt (Standard bisher), Tag ?tmftag=kalender|leiste, Gesprächsweg ?tmfweg=angaben|zeit|eigen.
+     ?art=… springt direkt in Schritt 2. Erzeugt werden nur button/span/div (keine p/h/li), damit „Bearbeiten und Speichern“ stimmig bleibt. */
+  const FRAGE36 = { art: 'Worum soll es gehen?', zeit: 'Wann passt es dir?', weg: 'Wie möchtest du sprechen?', angaben: 'Wie erreichen wir dich?', fertig: '' };
+  const SVG36 = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+  const WEG36 = {
+    video: { ic: SVG36('<rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10.5l6-3.5v10l-6-3.5"/>'), t: 'Du bekommst vorab einen Link zum Gespräch.' },
+    tel: { ic: SVG36('<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>'), t: 'Wir rufen dich zur vereinbarten Zeit an.' },
+    ort: { ic: SVG36('<path d="M12 21s7-6.1 7-11.5A7 7 0 0 0 5 9.5C5 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>'), t: 'Bei dir vor Ort am Niederrhein.' },
+  };
+  const WT_K = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
+  const el36 = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+  const ablauf36 = () => ['art', 'zeit'].concat(K36.weg === 'eigen' && st.art && ARTEN[st.art].f.length > 1 ? ['weg'] : [], ['angaben']);
+
+  // Schritt 1: Kacheln je Abschnitt, Texte aus der Liste (Name, Dauer, Form, Symbol)
+  function arten36() {
+    const box = $('t36Arten');
+    box.textContent = '';
+    const kachel = (ta) => {
+      const id = ta.dataset.art, a = ARTEN[id], h = ta.querySelector('h3'), fo = ta.querySelector('.ta-form'), ic = ta.querySelector('.ta-ic svg');
+      const b = el36('button', 't36-k'); b.type = 'button'; b.dataset.art = id; b.setAttribute('aria-pressed', String(st.art === id));
+      const i = el36('span', 't36-ic'); if (ic) i.appendChild(ic.cloneNode(true));
+      const t = el36('span', 't36-k-t');
+      t.append(el36('b', '', h ? h.textContent.trim() : a.n), el36('small', '', `${a.d} Min · ${fo ? fo.textContent.trim() : a.f.map((f) => FORM[f]).join(', ')}`));
+      b.append(i, t);
+      return b;
+    };
+    const gruppe = (k, titel, liste) => {
+      if (!liste.length) return; // leere Abschnitte nicht zeigen
+      const g = el36('div', 't36-grp'); g.dataset.k36 = k;
+      if (titel) g.appendChild(el36('span', 't36-grp-t', titel));
+      const l = el36('div', 't36-grp-l'); liste.forEach((ta) => l.appendChild(kachel(ta)));
+      g.appendChild(l); box.appendChild(g);
+    };
+    const bekannt = new Set();
+    document.querySelectorAll('.t36-gruppe').forEach((p) => { bekannt.add(p.dataset.k36); gruppe(p.dataset.k36, p.textContent.trim(), [...document.querySelectorAll(`.ta[data-k36="${p.dataset.k36}"]`)]); });
+    gruppe('rest', '', [...document.querySelectorAll('.ta[data-art]')].filter((ta) => !bekannt.has(ta.dataset.k36))); // ohne Abschnitt: am Ende, ohne Überschrift
+  }
+  $('t36Arten').addEventListener('click', (e) => {
+    const b = e.target.closest('.t36-k');
+    if (!b) return;
+    if (b.dataset.art === st.art && st.tag) { K36.zeige('zeit'); obenHalten36(); return; } // gleiche Art: Auswahl bleibt
+    waehleArt(b.dataset.art, false);
+    obenHalten36();
+  });
+
+  // Schritt 2 B: nächste freie Werktage als Kacheln, zehn je Seite
+  function freieTage36() {
+    const l = [];
+    for (let i = 0; i <= MAX_MONATE; i++) {
+      const j = start.getFullYear(), m = start.getMonth() + i, ende = new Date(j, m + 1, 0).getDate();
+      for (let t = 1; t <= ende; t++) { const d = new Date(j, m, t); if (d.getDay() % 6 && slots(d).length) l.push(d); }
+    }
+    return l;
+  }
+  let PRO36 = 10; // je Seite: zwei Reihen à fünf, am Handy drei à drei
+  K36.tage = function () {
+    PRO36 = matchMedia('(max-width:560px)').matches ? 9 : 10;
+    const box = $('t36Tage');
+    box.textContent = '';
+    if (K36.tag !== 'leiste' || !st.art) return;
+    if (K36.seiteArt !== st.art) { K36.seite = 0; K36.seiteArt = st.art; }
+    const l = freieTage36(), max = Math.max(0, Math.ceil(l.length / PRO36) - 1);
+    K36.seite = Math.min(Math.max(0, K36.seite), max);
+    const teil = l.slice(K36.seite * PRO36, K36.seite * PRO36 + PRO36);
+    if (!teil.length) { box.appendChild(el36('span', 't36-tage-leer', 'In den nächsten Wochen ist nichts mehr frei.')); return; }
+    const kopf = el36('div', 't36-tage-kopf');
+    const nav = (dir, lab, pfad) => { const b = el36('button', 'kal-nav'); b.type = 'button'; b.dataset.s = dir; b.setAttribute('aria-label', lab); b.innerHTML = SVG36(`<path d="${pfad}"/>`); b.disabled = dir < 0 ? K36.seite <= 0 : K36.seite >= max; return b; };
+    const a = teil[0], z = teil[teil.length - 1];
+    kopf.append(nav(-1, 'Frühere Tage', 'M15 6l-6 6 6 6'), el36('span', 't36-tage-z', a.getMonth() === z.getMonth() ? `${a.getDate()}. bis ${z.getDate()}. ${MONATE[z.getMonth()]}` : `${a.getDate()}. ${MONATE[a.getMonth()]} bis ${z.getDate()}. ${MONATE[z.getMonth()]}`), nav(1, 'Spätere Tage', 'M9 6l6 6-6 6'));
+    const raster = el36('div', 't36-tage-l');
+    teil.forEach((d) => {
+      const n = slots(d).length, on = !!st.tag && st.tag.getTime() === d.getTime();
+      const b = el36('button', 't36-tag' + (on ? ' wahl' : '')); b.type = 'button'; b.dataset.d = d.getTime();
+      b.setAttribute('aria-pressed', String(on)); b.setAttribute('aria-label', `${WT[d.getDay()]}, ${d.getDate()}. ${MONATE[d.getMonth()]}, ${n} freie Zeiten`);
+      b.append(el36('small', '', WT_K[d.getDay()]), el36('b', '', `${d.getDate()}. ${MONATE[d.getMonth()].slice(0, 3)}`), el36('span', '', n + ' frei'));
+      raster.appendChild(b);
+    });
+    box.append(kopf, raster);
+  };
+  $('t36Tage').addEventListener('click', (e) => {
+    const n = e.target.closest('.kal-nav');
+    if (n && !n.disabled) { K36.seite += +n.dataset.s; K36.tage(); return; }
+    const b = e.target.closest('.t36-tag');
+    if (!b) return;
+    const d = new Date(+b.dataset.d);
+    st.tag = d; st.jahr = d.getFullYear(); st.monat = d.getMonth(); st.zeit = null;
+    kalender(); zeiten();
+  });
+
+  // Gesprächsweg als eigener Schritt (Variante „eigen“)
+  function wege36() {
+    const box = $('t36Wege');
+    box.textContent = '';
+    if (!st.art) return;
+    ARTEN[st.art].f.forEach((f) => {
+      const b = el36('button', 't36-k t36-weg-k'); b.type = 'button'; b.dataset.f = f; b.setAttribute('aria-pressed', String(st.form === f));
+      const i = el36('span', 't36-ic'); i.innerHTML = WEG36[f].ic;
+      const t = el36('span', 't36-k-t'); t.append(el36('b', '', FORM[f]), el36('small', '', WEG36[f].t));
+      b.append(i, t); box.appendChild(b);
+    });
+  }
+  $('t36Wege').addEventListener('click', (e) => {
+    const b = e.target.closest('.t36-k');
+    if (!b) return;
+    st.form = b.dataset.f; formFelder(); wege36();
+    setTimeout(() => { angaben(); obenHalten36(); }, 160);
+  });
+
+  function pfad36() {
+    const p = $('t36Pfad');
+    p.textContent = '';
+    const l = ablauf36(), i = l.indexOf(K36.ansicht);
+    if (K36.ansicht === 'fertig' || i < 1) { p.hidden = true; return; }
+    const wert = { art: st.art ? ARTEN[st.art].n : '', zeit: st.tag && st.zeit ? wannText() : '', weg: st.form ? FORM[st.form] : '' };
+    l.slice(0, i).forEach((a) => {
+      if (!wert[a]) return;
+      const b = el36('button', 't36-pfad-b', wert[a]); b.type = 'button'; b.title = 'Ändern';
+      b.addEventListener('click', () => K36.zeige(a));
+      p.appendChild(b);
+    });
+    // In Schritt 2 steht die Dauer der gewählten Art dabei
+    if (K36.ansicht === 'zeit' && st.art) p.appendChild(el36('span', 't36-pfad-i', `${ARTEN[st.art].d} Min`));
+    p.hidden = !p.children.length;
+  }
+  // Eigene Note gegenüber dem Ticket (Leon 01.12.2026: „leichte Abwandlung, damit es nicht eins zu eins gleich wirkt“):
+  // statt eines durchgehenden Balkens ein Abschnitt je Schritt mit Namen darunter, erledigte Schritte mit Haken
+  const NAME36 = { art: 'Terminart', zeit: 'Tag und Uhrzeit', weg: 'Gesprächsweg', angaben: 'Deine Angaben' };
+  function fort36() {
+    const l = ablauf36(), fertig = K36.ansicht === 'fertig', n = l.length, nr = l.indexOf(K36.ansicht) + 1;
+    document.querySelector('.t36-fort-t').textContent = fertig ? 'Geschafft' : nr === n ? 'Letzter Schritt' : `Schritt ${nr} von ${n}`;
+    const box = document.querySelector('.t36-fort-s');
+    box.textContent = '';
+    l.forEach((a, i) => {
+      const s = el36('span', 't36-seg' + (fertig || i < nr - 1 ? ' ok' : i === nr - 1 ? ' on' : ''));
+      s.append(el36('i'), el36('span', '', NAME36[a]));
+      box.appendChild(s);
+    });
+  }
+  K36.zeige = function (a) {
+    if (a !== 'art' && !st.art) a = 'art';
+    if (a === 'weg' && !ablauf36().includes('weg')) a = 'angaben';
+    K36.ansicht = a;
+    $('t36Arten').hidden = a !== 'art';
+    $('bpVoll').hidden = a === 'art';
+    $('sZeit').hidden = a !== 'zeit'; $('sWeg').hidden = a !== 'weg'; $('sAngaben').hidden = a !== 'angaben'; $('sFertig').hidden = a !== 'fertig';
+    document.querySelectorAll('.t36-k[data-art]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.art === st.art)));
+    if (a === 'zeit') { autoTag(); kalender(); zeiten(); }
+    if (a === 'weg') wege36();
+    $('t36Frage').textContent = FRAGE36[a];
+    $('t36Frage').hidden = a === 'fertig';
+    pfad36(); fort36();
+  };
+  // Nach der Uhrzeit direkt weiter (wie beim Ticket), außer der Gesprächsweg steht mit in diesem Schritt
+  function weiter36() { if (ablauf36().includes('weg')) K36.zeige('weg'); else angaben(); obenHalten36(); }
+  K36.nachZeit = function () {
+    if (K36.weg === 'zeit') return;
+    setTimeout(() => { if (K36.an && K36.ansicht === 'zeit' && st.zeit) weiter36(); }, 220);
+  };
+  $('t36Weiter').addEventListener('click', () => { if (st.zeit) weiter36(); });
+  document.querySelectorAll('.t36-zur').forEach((b) => b.addEventListener('click', () => {
+    const l = ablauf36(), i = l.indexOf(K36.ansicht);
+    K36.zeige(l[Math.max(0, i - 1)]);
+  }));
+  K36.neu = function () {
+    st.art = null; st.tag = null; st.zeit = null;
+    document.querySelectorAll('.ta').forEach((el) => { el.classList.remove('on'); el.querySelector('.ta-wahl').setAttribute('aria-pressed', 'false'); });
+    K36.zeige('art'); obenHalten36();
+  };
+  function obenHalten36() {
+    const r = bp.getBoundingClientRect();
+    if (r.top < 90) scrollTo({ top: scrollY + r.top - 110, behavior: 'smooth' });
+  }
+
+  function setFuehrung(v, merken) {
+    if (!['bisher', 'gefuehrt'].includes(v)) v = 'bisher';
+    const vorher = K36.an;
+    K36.an = v === 'gefuehrt';
+    B.classList.toggle('tm36', K36.an);
+    document.querySelectorAll('[data-tmf]').forEach((b) => b.classList.toggle('on', b.dataset.tmf === v));
+    if (K36.an) { arten36(); K36.zeige(st.art ? 'zeit' : 'art'); }
+    else if (vorher) {
+      $('sWeg').hidden = true;
+      if (st.art) waehleArt(st.art, false); else { $('bpVoll').hidden = true; $('bpLeer').hidden = false; }
+    }
+    klebe();
+    if (merken && typeof CV !== 'undefined') CV.merke('tmf', v);
+  }
+  function setTag36(v, merken) {
+    if (!['kalender', 'leiste'].includes(v)) v = 'kalender';
+    K36.tag = v;
+    B.classList.toggle('tmfB', v === 'leiste');
+    document.querySelectorAll('[data-tmftag]').forEach((b) => b.classList.toggle('on', b.dataset.tmftag === v));
+    if (K36.an && K36.ansicht === 'zeit') K36.tage();
+    if (merken && typeof CV !== 'undefined') CV.merke('tmftag', v);
+  }
+  function setWeg36(v, merken) {
+    if (!['angaben', 'zeit', 'eigen'].includes(v)) v = 'angaben';
+    K36.weg = v;
+    B.classList.toggle('tmfWZ', v === 'zeit');
+    document.querySelectorAll('[data-tmfweg]').forEach((b) => b.classList.toggle('on', b.dataset.tmfweg === v));
+    if (K36.an && st.art) { if (K36.ansicht === 'angaben') angaben(); else K36.zeige(K36.ansicht); }
+    if (merken && typeof CV !== 'undefined') CV.merke('tmfweg', v);
+  }
+  if (typeof CV !== 'undefined' && CV.panelZeile) {
+    const zeile = (titel, attr, werte, fn) => {
+      const z = document.createElement('div');
+      z.className = 'stg-z'; z.dataset.ziel = '#terminarten';
+      z.innerHTML = `<span>${titel}</span><div class="seg">${werte.map(([w, t]) => `<button type="button" data-${attr}="${w}">${t}</button>`).join('')}</div>`;
+      CV.panelZeile(z);
+      z.querySelectorAll(`[data-${attr}]`).forEach((x) => (x.onclick = () => fn(x.dataset[attr], true)));
+    };
+    zeile('Terminführung (Konzept)', 'tmf', [['bisher', 'Bisher'], ['gefuehrt', 'Geführt']], setFuehrung);
+    zeile('Termin: Tag wählen', 'tmftag', [['kalender', 'A Kalender'], ['leiste', 'B Tagesleiste']], setTag36);
+    zeile('Termin: Gesprächsweg', 'tmfweg', [['angaben', 'Bei Angaben'], ['zeit', 'Bei Uhrzeit'], ['eigen', 'Eigener Schritt']], setWeg36);
+  }
+
   /* ---- Prüfhilfe über Adress-Parameter ---- */
   const Q = new URLSearchParams(location.search), art = Q.get('art');
   const aufbau = (typeof CV !== 'undefined') ? CV.wert('termin', Q.get('termin'), 'spalten') : (Q.get('termin') || 'spalten');
   setAufbau(aufbau, false); // ?art=… wählt danach die gewünschte Art
+  {
+    const w = (k, std) => (typeof CV !== 'undefined' ? CV.wert(k, Q.get(k), std) : (Q.get(k) || std));
+    setTag36(w('tmftag', 'kalender'), false);
+    setWeg36(w('tmfweg', 'angaben'), false);
+    setFuehrung(w('tmf', 'bisher'), false);
+  }
   if (art && ARTEN[art]) {
     waehleArt(art, false);
     const demo = Q.get('demo');

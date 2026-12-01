@@ -46,6 +46,7 @@
     <li><a href="#kachelreihen"><span>33</span>Kachelreihen entdoppeln</a></li>
     <li><a href="#ortblock"><span>34</span>Ortsblock für Ortsseiten</a></li>
     <li><a href="#ticketkarte"><span>35</span>Ticket-Karte lebendiger</a></li>
+    <li><a href="#terminfuehrung"><span>36</span>Termin Schritt für Schritt</a></li>
    </ol>
   </nav>
  </div>
@@ -1984,6 +1985,66 @@
   </div>
 
   <div class="ko-empf"><b>Empfehlung</b><p>Variante C. Die Welle holt das Ticket in den Look der Website, die Farben helfen beim schnellen Erkennen, und beides bleibt dezent genug für ein Werkzeug.</p></div>
+ </div>
+</section>
+
+<!-- ================= 36 Termin Schritt für Schritt (Leon 01.12.2026: Terminseite „sehr unruhig und viel auf einmal“, im Stil des geführten Tickets).
+     Umschalter auf der Terminseite: Panel „Terminführung (Konzept)“ ?tmf=bisher|gefuehrt (Standard bisher), „Termin: Tag wählen“ ?tmftag=kalender|leiste,
+     „Termin: Gesprächsweg“ ?tmfweg=angaben|zeit|eigen. Abschnitte in Schritt 1 stehen als .t36-gruppe in termin.html (Leon: neue Terminarten dazupacken oder entfernen können). ================= -->
+<section class="ab ko" id="terminfuehrung">
+ <div class="wrap">
+  <div class="ko-kopf">
+   <div><div class="eb">Konzept 36 · Werkzeuge</div><h2>Termin <b>Schritt für Schritt</b>.</h2></div>
+   <div class="ko-worum">
+    <h3>Worum es geht</h3>
+    <p>Die Terminseite zeigt heute Terminarten, Kalender und Uhrzeiten auf einmal. Das wirkt unruhig. Neu wie beim Ticket: eine Frage pro Ansicht, Kacheln mit Symbolen und eine Fortschrittsleiste. Erst die Terminart, schon nach Abschnitten sortiert, dann nur Tag und Uhrzeit, danach Angaben und Bestätigung. Links mit Terminart, zum Beispiel von der DATEV-Seite, springen direkt zu Tag und Uhrzeit. A und B zeigen den Tag unterschiedlich, C und D zeigen, wo du Video, Telefon oder vor Ort wählst. C oder D passen zu A und zu B.</p>
+   </div>
+  </div>
+
+  <div class="ko-var ko-fest">
+   <div class="ko-fenster"><div class="ko-fl" aria-hidden="true"><i></i><i></i><i></i><span>cloudvibe.de/termin</span></div>
+    <img class="ko-bild" src="{{BILD:konzepte/termin_k36_schritt1.jpg}}" alt="Schritt 1 der Terminwahl: Terminarten als Kacheln in vier Abschnitten"></div>
+   <div class="ko-erkl"><h3>Schritt 1: Worum soll es gehen?</h3><p>Für alle Varianten gleich. Die Terminarten stehen in vier Abschnitten: Neu bei uns, {{HC}}, Software und Schon Kunde. Ein Tipp auf die Kachel führt direkt weiter. Damit es nicht wie eine Kopie des Tickets wirkt, sind die Kacheln breit mit Symbol links, und der Fortschritt steht als Abschnitte mit Namen oben in der Karte.</p>
+    <div class="ko-pk">Gut zu wissen</div><ul><li>Neue Terminarten und Abschnitte lassen sich ergänzen oder entfernen, die Kacheln ordnen sich selbst ein.</li><li>Kurze Abschnitte rücken untereinander, so bleibt keine Spalte halb leer. Leere Abschnitte erscheinen nicht.</li></ul></div>
+  </div>
+
+  <div class="ko-wahl" role="group" aria-label="Variante Terminführung" data-wahl="terminfuehrung">
+   <button type="button" data-v="A" class="on">A Kalender</button>
+   <button type="button" data-v="B">B Tagesleiste</button>
+   <button type="button" data-v="C">C Gesprächsweg eigener Schritt</button>
+   <button type="button" data-v="D">D Gesprächsweg bei der Uhrzeit</button>
+  </div>
+
+  <div class="ko-var" data-teil="terminfuehrung" data-v="A">
+   <div class="ko-fenster"><div class="ko-fl" aria-hidden="true"><i></i><i></i><i></i><span>cloudvibe.de/termin</span></div>
+    <img class="ko-bild" src="{{BILD:konzepte/termin_k36_a.jpg}}" alt="Schritt 2 mit Monatsleiste, Kalender und Uhrzeiten"></div>
+   <div class="ko-erkl"><h3>A: Kalender</h3><p>Monatsleiste mit der Zahl freier Tage, darunter der Kalender, rechts die Uhrzeiten des gewählten Tags. Ein Tipp auf die Uhrzeit führt zu deinen Angaben, dort wählst du auch Video, Telefon oder vor Ort.</p>
+    <div class="ko-pk">Spricht dafür</div><ul><li>Der ganze Monat auf einen Blick.</li><li>Vertraut, so sieht der Kalender heute schon aus.</li></ul>
+    <div class="ko-pk">Spricht dagegen</div><ul class="minus"><li>Der Kalender nimmt viel Platz ein, ausgebuchte Tage stehen mit drin.</li></ul></div>
+  </div>
+  <div class="ko-var" data-teil="terminfuehrung" data-v="B" hidden>
+   <div class="ko-fenster"><div class="ko-fl" aria-hidden="true"><i></i><i></i><i></i><span>cloudvibe.de/termin</span></div>
+    <img class="ko-bild" src="{{BILD:konzepte/termin_k36_b.jpg}}" alt="Schritt 2 mit den nächsten freien Tagen als Kacheln und Uhrzeiten"></div>
+   <div class="ko-erkl"><h3>B: Tagesleiste</h3><p>Nur die nächsten freien Werktage als Kacheln, mit Pfeilen zu weiteren Tagen. Rechts die Uhrzeiten. Video, Telefon oder vor Ort wählst du wie bei A in deinen Angaben.</p>
+    <div class="ko-pk">Spricht dafür</div><ul><li>Am ruhigsten, keine ausgebuchten Tage im Bild.</li><li>Am Handy kompakt.</li></ul>
+    <div class="ko-pk">Spricht dagegen</div><ul class="minus"><li>Wer einen Termin in einigen Wochen sucht, muss blättern.</li></ul></div>
+  </div>
+  <div class="ko-var" data-teil="terminfuehrung" data-v="C" hidden>
+   <div class="ko-fenster"><div class="ko-fl" aria-hidden="true"><i></i><i></i><i></i><span>cloudvibe.de/termin</span></div>
+    <img class="ko-bild" src="{{BILD:konzepte/termin_k36_c.jpg}}" alt="Eigener Schritt mit Kacheln für Video, Telefon und vor Ort"></div>
+   <div class="ko-erkl"><h3>C: Gesprächsweg als eigener Schritt</h3><p>Nach der Uhrzeit kommt die Frage „Wie möchtest du sprechen?“ mit Kacheln für Video, Telefon und vor Ort, jeweils mit einem kurzen Satz dazu. Gibt es nur einen Weg, zum Beispiel beim Rückruf oder beim Sicherheits-Check, entfällt der Schritt.</p>
+    <div class="ko-pk">Spricht dafür</div><ul><li>Jede Ansicht hat genau eine Frage.</li><li>Erklärt kurz, wie das Gespräch abläuft.</li></ul>
+    <div class="ko-pk">Spricht dagegen</div><ul class="minus"><li>Ein Schritt mehr, vier statt drei.</li></ul></div>
+  </div>
+  <div class="ko-var" data-teil="terminfuehrung" data-v="D" hidden>
+   <div class="ko-fenster"><div class="ko-fl" aria-hidden="true"><i></i><i></i><i></i><span>cloudvibe.de/termin</span></div>
+    <img class="ko-bild" src="{{BILD:konzepte/termin_k36_d.jpg}}" alt="Schritt 2 mit Gesprächsweg unter den Uhrzeiten und Weiter-Button"></div>
+   <div class="ko-erkl"><h3>D: Gesprächsweg bei der Uhrzeit</h3><p>Video, Telefon oder vor Ort wählst du direkt unter den Uhrzeiten, danach geht es mit „Weiter“ zu deinen Angaben. So ist es auf der heutigen Seite.</p>
+    <div class="ko-pk">Spricht dafür</div><ul><li>Kein eigener Schritt, die Angaben bleiben kurz.</li></ul>
+    <div class="ko-pk">Spricht dagegen</div><ul class="minus"><li>Schritt 2 hat zwei Fragen, das Antippen der Uhrzeit führt nicht direkt weiter.</li></ul></div>
+  </div>
+
+  <div class="ko-empf"><b>Empfehlung</b><p>Variante B mit dem Gesprächsweg in den Angaben. Das ist die ruhigste Fassung: zwei kurze Fragen, dann ein Formular. C lohnt sich, wenn dir die kurze Erklärung zu Video, Telefon und vor Ort wichtig ist.</p></div>
  </div>
 </section>
 

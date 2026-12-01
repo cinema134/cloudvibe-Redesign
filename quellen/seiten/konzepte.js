@@ -266,6 +266,8 @@
     kachelreihen: { A: ['niederrhein', '?k33=a#praxen'], B: ['unternehmen', '?k33=a#hardware'] },
     ortblock: { A: ['kleve', '?ortv=a#ort'], B: ['kleve', '?ortv=b#ort'] },
     ticketkarte: { A: ['ticket', '?tkdeko=welle'], B: ['ticket', '?tkdeko=farbe'], C: ['ticket', '?tkdeko=beides'] },
+    // Konzept 36 Termin Schritt für Schritt (Leon 01.12.2026)
+    terminfuehrung: { A: ['termin', '?tmf=gefuehrt&tmftag=kalender&tmfweg=angaben'], B: ['termin', '?tmf=gefuehrt&tmftag=leiste&tmfweg=angaben'], C: ['termin', '?tmf=gefuehrt&tmfweg=eigen'], D: ['termin', '?tmf=gefuehrt&tmfweg=zeit'] },
   };
   // Konzepte ohne Varianten-Umschalter: Varianten von Hand, sonst nur „So umsetzen“
   const OPT = { kontaktformular: ['A', 'B'], cookies: ['A', 'B', 'C'], kopfleiste: ['A', 'B', 'C'] };

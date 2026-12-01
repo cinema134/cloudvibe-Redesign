@@ -103,7 +103,6 @@ body.dark .bp-fehler{color:#F08A8A}
 .bp-fertig .btn{margin-top:6px}
 
 /* Mockup-Kennzeichnung: dezent, unten im Feld */
-.bp-mockup{margin-top:20px;padding-top:14px;border-top:1px dashed var(--edge);font-size:12.5px;line-height:1.5;color:var(--muted);opacity:.85}
 
 /* ---------- So läuft dein Termin (wie Arztpraxen) ---------- */
 .ablauf{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,56px)}
@@ -122,7 +121,6 @@ body.dark .bp-fehler{color:#F08A8A}
 .bp-so{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-top:20px;padding-top:14px;border-top:1px solid var(--edge);font-size:13.5px;line-height:1.4;color:var(--muted)}
 .bp-so-t{font-weight:700;color:var(--text)}
 .bp-so i{display:inline-grid;place-items:center;width:20px;height:20px;margin-right:7px;border-radius:50%;font:700 11px/1 Comfortaa,sans-serif;font-style:normal;color:var(--blau-t);background:color-mix(in srgb,var(--blue) 9%,transparent)}
-.bp-so+.bp-mockup{margin-top:10px;padding-top:0;border-top:0}
 
 /* ---------- Aufbau Kompakt (Standard, body.tmK): Terminauswahl und Kalender auf einen Blick ---------- */
 body.tmK .buchung{grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(20px,2.2vw,30px)}
@@ -318,9 +316,114 @@ body.tm3 .zeiten-kopf{border-top:0;padding-top:0;margin-top:0}
    kein Kopf im Buchungsfeld (Terminart steht schon links, Beschreibung jetzt unter der gewählten Art),
    keine Pillen Zeit/Angaben/Fertig, keine Zeile „So läuft dein Termin“ */
 body.tm3 .bp-kopf,body.tm3 .bp-so{display:none}
-body.tm3 .bp-so+.bp-mockup{margin-top:20px;padding-top:14px;border-top:1px dashed var(--edge)}
 body.tm3 .ta.on .ta-text p{display:block;grid-column:2;font-size:13px;line-height:1.45;color:var(--muted);margin-top:5px;max-width:none}
 body.tm3 .ta-text p .lx{pointer-events:none}body.tm3 .ta-ic{align-self:start}
 @media(max-width:560px){body.tm3 .ta.on .ta-text p{display:none}}/* Robust bei mehr oder weniger Einträgen: leere Gruppe ohne Überschrift, ab 9 Uhrzeiten drei Spalten */
 body.tm3 .ta-gruppe[hidden]{display:none}
 @media(min-width:1181px){body.tm3 .zeiten.viele{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+
+/* ================= Konzept 36: Geführte Terminwahl (Leon 01.12.2026: „sehr unruhig und viel auf einmal“) =================
+   body.tm36 (zusätzlich zu tm3/tmK): eine Karte wie beim Ticket, eine Frage pro Ansicht, Fortschrittsleiste, Kacheln mit Symbolen.
+   body.tmfB = Tag als Tagesleiste (B), body.tmfWZ = Gesprächsweg unter der Uhrzeit. */
+@keyframes t36Rein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.t36-gruppe,body:not(.tm36) .t36-nur{display:none!important}
+body.tm36 .ta-spalte,body.tm36 #bpLeer,body.tm36 .bp-kopf,body.tm36 .bp-wahl,body.tm36 .bp-so,body.tm36 .bp-uhr>.bp-fuss,body.tm36 .bp-uhr .sp-titel,body.tm36 .bp-kal>.sp-titel{display:none!important}
+body.tm36 .buchung{grid-template-columns:minmax(0,1fr)}
+body.tm36 .bp{position:relative;top:auto!important;min-height:0;border-radius:34px;padding:clamp(28px,4.5vw,64px)}
+body.tm36 .bp-schritt,body.tm36 .t36-arten{animation:t36Rein .3s ease}
+/* Fortschritt, Frage, bisheriger Weg (wie .tk-fort, .tk-pfad) */
+/* Fortschritt als Abschnitte mit Namen (eigene Note gegenüber dem Ticket-Balken) */
+.t36-fort{margin-bottom:30px}
+.t36-fort-t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.t36-fort-s{display:flex;gap:8px}
+.t36-seg{flex:1;min-width:0;display:flex;flex-direction:column;gap:9px}
+.t36-seg i{display:block;height:5px;border-radius:5px;background:var(--edge);transition:background .3s}
+.t36-seg span{display:flex;align-items:center;gap:6px;font:700 13px 'Mozilla Text',sans-serif;color:var(--muted);letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.t36-seg.on i{background:var(--blue)}
+.t36-seg.on span{color:var(--blau-t)}
+.t36-seg.ok i{background:color-mix(in srgb,var(--blue) 45%,var(--edge))}
+.t36-seg.ok span:before{content:"";flex:none;width:9px;height:5px;margin:-3px 1px 0;border-left:2px solid var(--gt);border-bottom:2px solid var(--gt);transform:rotate(-45deg)}
+.t36-frage{font:700 clamp(24px,2.3vw,32px)/1.25 Comfortaa,sans-serif;color:var(--text);margin-bottom:28px}
+.t36-pfad{display:flex;flex-wrap:wrap;align-items:center;gap:4px 0;margin:-14px 0 24px;font-size:14px;color:var(--muted)}
+.t36-pfad-b{border:0;background:none;padding:2px 0;font:700 14px 'Mozilla Text',sans-serif;color:var(--blau-t);cursor:pointer;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--blue) 35%,transparent);text-underline-offset:3px}
+.t36-pfad-b:hover{text-decoration-color:currentColor}
+.t36-pfad-b+.t36-pfad-b:before{content:"›";display:inline-block;margin:0 10px;color:var(--muted);text-decoration:none}
+.t36-pfad-i{margin-left:12px;padding:3px 10px;border-radius:100px;background:color-mix(in srgb,var(--text) 6%,transparent);font-weight:700;font-size:13px}
+/* Schritt 1: Abschnitte nebeneinander, Kacheln darunter (neue Abschnitte und Arten ordnen sich selbst ein) */
+/* Abschnitte fließen in Spalten nach (Leon 01.12.2026: „komisch, wenn es eine Spalte für nur einen Termin gibt und der Rest leer bleibt“):
+   kurze Abschnitte rücken untereinander, die Spalten sind etwa gleich hoch, egal wie viele Arten dazukommen */
+.t36-arten{display:block;columns:3 250px;column-gap:18px}
+.t36-grp{display:flex;flex-direction:column;gap:10px;min-width:0;break-inside:avoid;margin-bottom:26px}
+.t36-grp:last-child{margin-bottom:0}
+.t36-grp-t{font:700 12.5px 'Mozilla Text',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:0 4px}
+.t36-grp-l{display:flex;flex-direction:column;gap:10px}
+.t36-grp{--ic:var(--blue)}
+.t36-grp[data-k36="gesundheit"]{--ic:var(--gt)}
+.t36-grp[data-k36="kunde"]{--ic:#1F5A66}
+body.dark .t36-grp[data-k36="kunde"]{--ic:#6FB3BF}
+.t36-k{display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;border-radius:20px;border:1px solid var(--edge);background:var(--bg);color:var(--text);text-align:left;cursor:pointer;font:inherit;transition:transform .2s,box-shadow .2s,border-color .2s}
+.t36-k:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--blue) 45%,transparent);box-shadow:0 10px 24px -14px color-mix(in srgb,var(--blue) 55%,transparent)}
+.t36-k:active{transform:scale(.97);box-shadow:none;transition-duration:.08s}
+.t36-k[aria-pressed="true"]{border-color:var(--blue)}
+.t36-k:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.t36-ic{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:15px;background:color-mix(in srgb,var(--ic,var(--blue)) 11%,transparent)}
+.t36-ic svg{width:22px;height:22px;fill:none;stroke:var(--ic,var(--blau-t));stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.t36-k-t{display:flex;flex-direction:column;gap:3px;min-width:0}
+.t36-k-t b{font:700 16px/1.3 'Mozilla Text',sans-serif}
+.t36-k-t small{font-size:13.5px;line-height:1.4;color:var(--muted)}
+/* Schritt 2: links Tag (Kalender oder Tagesleiste), rechts Uhrzeit, unten Zurück/Weiter */
+body.tm36 #sZeit{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:0}
+body.tm36 .bp-kal{padding-right:clamp(24px,3vw,40px)}
+body.tm36 .bp-uhr{padding-left:clamp(24px,3vw,40px);border-left:1px solid var(--edge)}
+body.tm36 .zeiten-kopf{margin:6px 0 14px;padding-top:0;border-top:0}
+body.tm36 .zeiten{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+body.tm36 .zeit{padding:12px 0;font-size:15px}
+body.tm36 .weg-w{display:none}
+body.tm36.tmfWZ .weg-w{display:block}
+body.tm36.tmfWZ .weg-w:has(.seg-w:empty){display:none}
+.t36-akt{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:32px;grid-column:1/-1}
+.t36-akt .btn,body.tm36 .bp-form .bp-fuss .btn{padding:14px 26px}
+.t36-weiter{margin-left:auto}
+body.tm36 .bp-form .bp-fuss{justify-content:space-between;margin-top:28px}
+/* B Tagesleiste: Kalender aus, nächste freie Tage als Kacheln */
+body.tm36.tmfB .kal-monate,body.tm36.tmfB .kal,body.tm36.tmfB .kal-kopf{display:none!important}
+.t36-tage-kopf{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.t36-tage-z{font:700 16px Comfortaa,sans-serif;text-align:center}
+.t36-tage-l{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.t36-tag{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 4px;border-radius:16px;border:1px solid color-mix(in srgb,var(--blue) 22%,transparent);background:color-mix(in srgb,var(--blue) 5%,var(--bg));color:var(--text);cursor:pointer;font:inherit;transition:border-color .2s,background .2s,color .2s}
+.t36-tag small{font:700 12px 'Mozilla Text',sans-serif;color:var(--muted);letter-spacing:.04em}
+.t36-tag b{font:700 16px Comfortaa,sans-serif;color:var(--blau-t);font-variant-numeric:tabular-nums}
+.t36-tag span{font-size:11.5px;color:color-mix(in srgb,var(--blue) 80%,var(--text))}
+.t36-tag:hover{border-color:var(--blue)}
+.t36-tag.wahl{background:var(--blue);border-color:var(--blue)}
+.t36-tag.wahl small,.t36-tag.wahl b,.t36-tag.wahl span{color:#fff}
+.t36-tag:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.t36-tage-leer{display:block;font-size:15px;color:var(--muted);padding:20px 0}
+/* Gesprächsweg als eigener Schritt */
+.t36-wege{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.t36-weg-k{padding:20px 20px}
+/* Angaben und Bestätigung in der breiten Karte */
+body.tm36 .bp-felder{gap:16px 18px}
+body.tm36 .form-art{margin-bottom:22px}
+body.tm36 .bp-fertig{max-width:720px}
+@media(max-width:1000px){
+ body.tm36 #sZeit{grid-template-columns:minmax(0,1fr)}
+ body.tm36 .bp-kal{padding-right:0}
+ body.tm36 .bp-uhr{padding:22px 0 0;margin-top:22px;border-left:0;border-top:1px solid var(--edge)}
+ body.tm36 .zeiten{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+}
+@media(max-width:560px){
+ body.tm36 .bp{padding:24px 18px;border-radius:26px}
+ .t36-grp{margin-bottom:22px}
+ .t36-k{padding:12px 14px;border-radius:18px}
+ .t36-ic{width:40px;height:40px;border-radius:13px}
+ .t36-tage-l{grid-template-columns:repeat(3,minmax(0,1fr))}
+ body.tm36 .zeiten{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ /* Handy: Namen passen nicht nebeneinander, dafür „Schritt X von Y“ über den Abschnitten */
+ .t36-fort-t{position:static;width:auto;height:auto;overflow:visible;clip:auto;display:block;margin-bottom:10px;font:700 13px 'Mozilla Text',sans-serif;color:var(--muted)}
+ .t36-seg span{display:none}
+ .t36-fort-s{gap:5px}
+ .t36-akt .btn{flex:1 1 auto}
+ body.tm36 .bp-felder{grid-template-columns:minmax(0,1fr)}
+ body.tm36 .bp-form .bp-fuss .btn{flex:1 1 auto;width:auto}
+}
