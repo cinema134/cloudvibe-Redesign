@@ -2,7 +2,7 @@
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>IT für Praxen, Kanzleien &amp; Mittelstand aus Goch | cloudvibe</title>
 <meta name="description" content="IT-Betreuung aus Goch für Gesundheitswesen, Kanzleien und Unternehmen: Betrieb, Backup und Sicherheit. Vor Ort am Niederrhein, Kunden bundesweit.">
-<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="robots" content="noindex">
 <link rel="canonical" href="https://cloudvibe.de/">
 <meta property="og:type" content="website"><meta property="og:locale" content="de_DE"><meta property="og:site_name" content="cloudvibe">
 <meta property="og:title" content="IT für Praxen, Kanzleien &amp; Mittelstand aus Goch | cloudvibe"><meta property="og:description" content="IT-Betreuung aus Goch für Gesundheitswesen, Kanzleien und Unternehmen: Betrieb, Backup und Sicherheit. Vor Ort am Niederrhein, Kunden bundesweit."><meta property="og:url" content="https://cloudvibe.de/">
@@ -47,10 +47,12 @@ button,input,select,textarea{font:inherit;color:inherit}
 .wrap{max-width:1240px;width:calc(100% - var(--gut)*2);margin:0 auto}
 
 /* ---------- Typografie ---------- */
-h1,h2,h3,h4{font-family:Comfortaa,'Mozilla Text',sans-serif;font-weight:300;letter-spacing:-.02em}
+/* .h2-gleich: Überschrift der Standardblöcke am Seitenende (Kontakt, Abschluss, Newsletter, Managed-Band, Kundenstimmen, Zusatzmodule)
+   sieht aus wie h2, ist aber kein h2 (Auswertung 02.12.2026: Standardblöcke nicht als H2). Jede h2-Regel dieser Blöcke gilt für beide. */
+h1,h2,h3,h4,.h2-gleich{font-family:Comfortaa,'Mozilla Text',sans-serif;font-weight:300;letter-spacing:-.02em}
 h1{font-size:clamp(38px,4.5vw,66px);line-height:1.07}
-h2{font-size:clamp(30px,3.3vw,48px);line-height:1.12}
-h1 b,h2 b{font-weight:700;color:var(--blau-t)}
+h2,.h2-gleich{font-size:clamp(30px,3.3vw,48px);line-height:1.12}
+h1 b,h2 b,.h2-gleich b{font-weight:700;color:var(--blau-t)}
 h3{font-weight:700;letter-spacing:-.01em;line-height:1.2}
 .eb{font:700 13px 'Mozilla Text',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:flex;gap:14px;align-items:center;margin-bottom:24px}
 .eb:before{content:"";width:40px;height:1.5px;background:var(--text);flex:none}
@@ -340,7 +342,7 @@ canvas.welle{position:absolute;inset:0;width:100%;height:100%;pointer-events:non
 .fuss .mail small{display:block;font-size:12.5px;color:var(--muted);margin-top:-2px}
 /* ---------- Kundenstimmen (gemeinsamer Baustein, Quelle basis/stimmen.json; Leon 23.11.2026) ---------- */
 .st-in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(40px,6vw,96px);align-items:start}
-.st-kopf h2{margin-bottom:26px}
+.st-kopf h2,.st-kopf .h2-gleich{margin-bottom:26px}
 .st-liste{border-top:1px solid var(--edge)}
 .st{position:relative;margin:0}
 .st-liste .st{padding:34px 0 32px 64px;border-bottom:1px solid var(--edge)}
@@ -581,7 +583,7 @@ body.dark .cc-btn:hover{color:#fff}
 @media(max-width:560px){.cc{left:10px;right:10px;bottom:10px;width:auto}.cc-box{padding:20px}}
 /* ---------- Baustein Newsletter-Anmeldung (Karte .nlb, Zeile .nlz) ---------- */
 .nlb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center;padding:clamp(28px,4.4vw,60px)}
-.nlb h2{margin-bottom:14px}
+.nlb h2,.nlb .h2-gleich{margin-bottom:14px}
 .nlb .leise{margin-bottom:14px}
 .nlb-themen{border:0;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
 .nlb-themen legend{font:700 14.5px 'Mozilla Text',sans-serif;margin-bottom:10px;width:100%}
@@ -616,7 +618,7 @@ body.dark .cc-btn:hover{color:#fff}
 
 /* ---------- Baustein kurzer Abschluss (statt Kontaktformular) ---------- */
 .abs{display:flex;align-items:center;justify-content:space-between;gap:28px;padding:clamp(30px,4.2vw,56px)}
-.abs h2{margin-bottom:12px}
+.abs h2,.abs .h2-gleich{margin-bottom:12px}
 .abs .btns{flex:none}
 .abs-btns{margin-top:22px}
 @media(max-width:800px){.abs{flex-direction:column;align-items:flex-start}}
@@ -726,7 +728,7 @@ body:not(.fussAlt) .f-unten{margin-top:22px;padding-top:0;border-top:0}
 /* ---------- Kundenstimmen als Bühne (Variante, Standard; ?kst=liste zeigt die bisherige Liste) ---------- */
 body:not(.kstListe) .stimmen .st-in{grid-template-columns:1fr;justify-items:center;text-align:center;gap:clamp(26px,3vw,40px)}
 body:not(.kstListe) .stimmen .st-kopf{display:flex;flex-direction:column;align-items:center;position:static}
-body:not(.kstListe) .stimmen .st-kopf h2{margin-bottom:14px}
+body:not(.kstListe) .stimmen .st-kopf h2,body:not(.kstListe) .stimmen .st-kopf .h2-gleich{margin-bottom:14px}
 body:not(.kstListe) .stimmen .st-liste{border-top:0;max-width:880px;width:100%;display:grid}
 body:not(.kstListe) .stimmen .st-liste .st{grid-area:1/1;padding:0;border:0;display:flex;flex-direction:column;align-items:center;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .45s,transform .45s,visibility .45s}
 body:not(.kstListe) .stimmen .st-liste .st.an{opacity:1;visibility:visible;transform:none}
@@ -892,7 +894,7 @@ body.kTicket.kopf-enger .kopf-r .cta-ticket .tv{display:none}
 body.kstKompakt .stimmen{padding-top:clamp(52px,5.5vw,76px)!important;padding-bottom:clamp(52px,5.5vw,76px)!important}
 body.kstKompakt .stimmen .st-in{grid-template-columns:minmax(0,4fr) minmax(0,8fr);justify-items:stretch;text-align:left;align-items:center;gap:12px clamp(32px,5vw,80px)}
 body.kstKompakt .stimmen .st-kopf{align-items:flex-start;margin-bottom:0;grid-row:1/3}
-body.kstKompakt .stimmen .st-kopf h2{font-size:clamp(24px,2.3vw,32px);margin-bottom:12px}
+body.kstKompakt .stimmen .st-kopf h2,body.kstKompakt .stimmen .st-kopf .h2-gleich{font-size:clamp(24px,2.3vw,32px);margin-bottom:12px}
 body.kstKompakt .stimmen .st-liste{max-width:none}
 body.kstKompakt .stimmen .st-liste .st{align-items:flex-start}
 body.kstKompakt .stimmen .st-q{width:30px;height:22px;margin-bottom:14px}
@@ -1060,7 +1062,7 @@ body.hkAn .nur-frei{display:none!important}body.hkAn .hk-karte .hsp{display:grid
 /* Konzept 23 entschieden (Leon 25.11.2026): kleine blaue Schrift im Dunkelmodus heller (#5B8EF0, 6,1 : 1 statt 4,0 : 1).
    --blau-t = Blau als Textfarbe; Buttons, Flächen, Rahmen und die Hervorhebung in großen Überschriften bleiben #2D6CDF. */
 body.dark{--blau-t:#5B8EF0}
-body.dark :is(h1,h2,.mh-h,.ko-mt,.bp-fertig-t,.kx-h) b{color:var(--blue)}
+body.dark :is(h1,h2,.h2-gleich,.mh-h,.ko-mt,.bp-fertig-t,.kx-h) b{color:var(--blue)}
 /* Hero je Seite abschaltbar (Leon 25.11.2026, body.heroAus): nur Abstand unter der Kopfleiste bleibt.
    Die H1 bleibt unsichtbar für Suchmaschinen und Screenreader erhalten, alles andere im Hero ist aus. */
 body.heroAus main>:is(.uhero,.hero){min-height:0!important;height:auto!important;padding:clamp(150px,12vw,176px) 0 0!important;margin:0!important;background:none!important;overflow:hidden}
@@ -1199,6 +1201,45 @@ body.ccL .cc-einst .cc-btns{justify-content:flex-end}
  .kopf .logo img{height:var(--lgk)}
  .kopf .w{height:max(75px,calc(var(--lgk) + 18px))}
 }
+/* ---- Konzept 39 Seitenabschluss je Seitentyp (Auswertung 02.12.2026): Bisher | A je Typ | B kurz, ?abschluss39=; basis.js blendet nicht gewählte Blöcke aus ---- */
+.k39-aus{display:none!important}
+.k39:not(.kontakt,.abs-ab,.k39-ueber){background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 50%,var(--bg3) 100%)}
+.k39-kopf{max-width:780px;margin-bottom:clamp(26px,3vw,42px)}
+.k39-karten{display:grid;gap:20px}
+.k39-zwei{grid-template-columns:repeat(2,minmax(0,1fr))}
+.k39-drei{grid-template-columns:repeat(3,minmax(0,1fr))}
+.k39-karte{display:flex;align-items:center;gap:20px;padding:26px 24px 26px 26px;border-radius:24px;color:var(--text);transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.k39-karte:hover{transform:translateY(-3px)}
+.k39-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+.k39-t b,.k39-leiste-t b,.k39-mehr b{font:700 clamp(19px,1.6vw,22px)/1.25 Comfortaa,sans-serif;transition:color .25s}
+.k39-t small,.k39-mehr small{font-size:15px;line-height:1.5;color:var(--muted)}
+.k39-karte:hover b,.k39-mehr a:hover b{color:var(--blau-t)}
+.k39-ic{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--gbg);color:var(--gt)}
+.k39-ic svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.k39-fuss{margin-top:24px}
+.k39-fuss a{white-space:nowrap}
+.k39-leiste{margin-top:24px;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px 28px 24px 32px;border-radius:26px}
+.k39-leiste-t{display:flex;flex-direction:column;gap:6px;max-width:620px}
+.k39-leiste .btns{flex:none}
+.k39-ort{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:center;padding:clamp(30px,4.4vw,60px);border-radius:38px}
+.k39-ort .lead{margin:20px 0 28px}
+.k39-adr{font-style:normal;display:flex;flex-direction:column;gap:4px;padding:28px;border-radius:24px;border:1px solid var(--edge);background:color-mix(in srgb,var(--bg) 55%,transparent)}
+.k39-adr .k39-ic{margin-bottom:14px}
+.k39-adr b{font-size:18px}
+.k39-adr span{color:var(--muted)}
+.k39-adr a{margin-top:10px;overflow-wrap:anywhere}
+.k39-ueber{padding:0 0 clamp(56px,6vw,96px)} /* steht direkt unter dem eigenen Abschluss der Seite, dessen Abstand reicht */
+.k39-mehr{display:flex;flex-wrap:wrap;gap:16px}
+.k39-mehr-k{flex-basis:100%;font:700 15px Comfortaa,sans-serif;color:var(--blau-t);margin-bottom:4px}
+.k39-mehr a{flex:1 1 240px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 20px 20px 26px;border-radius:22px;border:1px solid var(--edge);background:var(--glass);color:var(--text)}
+.k39-mehr a>span:first-child{display:flex;flex-direction:column;gap:4px}
+.k39-mehr b{font-size:18px}
+.k39-kurz .eb{margin-bottom:14px}
+.k39-passt{margin-top:14px;font-size:15px;color:var(--muted)}
+.k39-passt a{font-weight:700}
+@media(max-width:1000px){.k39-drei{grid-template-columns:1fr}.k39-ort{grid-template-columns:1fr}}
+@media(max-width:800px){.k39-leiste{flex-direction:column;align-items:flex-start;padding:24px}}
+@media(max-width:700px){.k39-zwei{grid-template-columns:1fr}.k39-karte{padding:22px 20px;gap:16px;align-items:flex-start}.k39-karte .go{display:none}.k39-ic{width:44px;height:44px;border-radius:14px}.k39-ort{border-radius:28px}}
 /* ---- Saison (Leon 26.11.2026): Logo mit Mütze bzw. Ohren deckungsgleich und unten bündig über dem Original (basis.js setSaison);
    ragt die Deko über den oberen Rand, schiebt basis.js das Logo per --sz-dy nach unten. Schnee nur im Startseiten-Hero. ---- */
 body:is(.saison-weihnachten,.saison-ostern,.saison-karneval) :is(.lgOut,.kopf .logo){line-height:0;translate:0 var(--sz-dy,0px)}
@@ -1511,7 +1552,7 @@ body.kTicket .tile .ticket{display:none}
    <div class="dd">
     <a href="managed-services.html" aria-haspopup="true">Leistungen<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></a>
     <div class="dd-m">
-     <a href="managed-services.html"><b>Managed Services</b><small>Backup, Infrastruktur, Hardware, Security</small></a>
+     <a href="managed-services.html"><b>Managed Services</b><small>Backup, Firewall, WLAN, Telefonie und mehr</small></a><!-- Chat 19: die fünf Leistungsseiten hängen unter Managed, kein eigener Menüpunkt -->
      <a href="ki-sicher-nutzen.html"><b>KI sicher nutzen</b><small>Regeln, Einrichtung und Schulung</small></a>
      <a href="leistungen-schulungen.html"><b>Schulungen</b><small>Word, Excel und Cybersecurity</small></a>
      <a href="leistungen-websites.html"><b>Websites</b><small>Neu, modernisiert, mit Terminbuchung</small></a>
@@ -1658,10 +1699,10 @@ body.kTicket .tile .ticket{display:none}
    </div>
   </div>
   <div class="ms-band glas">
-   <a class="ms-p" href="managed-services.html#backup"><h3>Managed Backup</h3><p>Datensicherung für NAS, Server, virtuelle Maschinen und Microsoft&nbsp;365.</p></a>
+   <a class="ms-p" href="leistungen-managed-backup.html"><h3>Managed Backup</h3><p>Datensicherung für NAS, Server, virtuelle Maschinen und Microsoft&nbsp;365.</p></a>
    <a class="ms-p" href="managed-services.html#infrastruktur"><h3>Managed Infrastructure</h3><p>Firewall, Server, Arbeitsplätze, WLAN, Telefonie und E-Mail-Security im laufenden Betrieb.</p></a>
    <a class="ms-p" href="managed-services.html#hardware"><h3>Hardware &amp; Netzwerke</h3><p>Server, Workstations, Switche und Firewalls, beschafft und eingerichtet.</p></a>
-   <a class="ms-p" href="managed-services.html#security"><h3>Security &amp; Schulungen</h3><p>Klare Zugriffsrechte, geschützte Postfächer und Schulungen für dein Team.</p></a>
+   <a class="ms-p" href="leistungen-firewall-security.html"><h3>Security &amp; Schulungen</h3><p>Klare Zugriffsrechte, geschützte Postfächer und Schulungen für dein Team.</p></a>
   </div>
  </div>
 </section>
@@ -1675,7 +1716,7 @@ body.kTicket .tile .ticket{display:none}
   <div class="kopfzeile">
    <div>
     <div class="eb">News</div>
-    <h2>Das Wichtigste aus der IT, <b>kurz erklärt</b>.</h2>
+    <p class="h2-gleich">Das Wichtigste aus der IT, <b>kurz erklärt</b>.</p><!-- Standardblock, kein h2 (Leon 02.12.2026, auch für Niederrhein/Ortsseiten per @von) -->
    </div>
    <div class="rechts">
     <p class="leise">Kurze Beiträge zu Sicherheit, Datensicherung, Telematikinfrastruktur und DATEV, verständlich geschrieben.</p>
@@ -1694,7 +1735,7 @@ body.kTicket .tile .ticket{display:none}
 <!-- Leon 26.11.2026: nach News, Hintergrund Fläche -->
 <section class="ab alt karriere-teaser" id="karriere" data-modul="karriere">
  <div class="wrap kt-in">
-  <div><div class="eb">Karriere</div><h2>Lust auf IT, <b>die nicht auffällt</b>?</h2></div>
+  <div><div class="eb">Karriere</div><p class="h2-gleich">Lust auf IT, <b>die nicht auffällt</b>?</p></div><!-- Standardblock, kein h2 (Leon 02.12.2026) -->
   <div>
    <p class="lead">Wir suchen Menschen, die Technik am Laufen halten und sie verständlich erklären. Als Fachkraft, im Praktikum oder in der Ausbildung zur Fachinformatikerin oder zum Fachinformatiker.</p>
    <div class="btns"><a class="btn zw" href="ueber-uns-karriere.html">Jobs und Ausbildung</a></div>
@@ -1712,7 +1753,7 @@ body.kTicket .tile .ticket{display:none}
 <form class="nlb glas" data-nlb novalidate>
  <div class="nlb-text">
   <div class="eb">Newsletter</div>
-  <h2>Kurz informiert, <b>einmal im Monat</b>.</h2>
+  <p class="h2-gleich">Kurz informiert, <b>einmal im Monat</b>.</p><!-- Standardblock: kein h2 (Auswertung 02.12.2026), auf der Newsletter-Seite macht bauen.mjs daraus wieder h2 -->
   <p class="leise">Sicherheitshinweise und Neues aus deiner Branche, verständlich erklärt. Abmelden geht jederzeit mit einem Klick.</p>
   <a class="link" href="news-newsletter.html">Was drinsteht<svg class="pf" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
  </div>
@@ -1745,7 +1786,7 @@ body.kTicket .tile .ticket{display:none}
 <section class="ab stimmen-start mod-aus" id="stimmen" data-name="Kundenstimmen (entfernt)">
  <div class="wrap">
   <div class="kopfzeile">
-   <div><div class="eb">Kundenstimmen</div><h2>Was Praxen, Kanzleien und Unternehmen <b>sagen</b>.</h2></div>
+   <div><div class="eb">Kundenstimmen</div><p class="h2-gleich">Was Praxen, Kanzleien und Unternehmen <b>sagen</b>.</p></div>
    <div class="rechts"><a class="link" href="ueber-uns-referenzen.html">Alle Referenzen<svg class="pf" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
   </div>
   <div class="st-streifen">
@@ -1764,7 +1805,7 @@ body.kTicket .tile .ticket{display:none}
   <div class="kontakt-in glas">
    <div class="kontakt-text">
     <div class="eb">Jetzt beraten lassen</div>
-    <h2>Sag uns kurz, <b>worum es geht</b>.</h2>
+    <p class="h2-gleich">Sag uns kurz, <b>worum es geht</b>.</p><!-- Standardblock: sieht aus wie h2, ist kein h2 (Auswertung 02.12.2026) -->
     <p class="lead">Wir melden uns bei dir. Lieber direkt sprechen? Dann ruf uns an.</p>
     <div class="btns"><a class="btn zw call" href="tel:+492823890143460"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="cw"><span class="c1">Anrufen</span><span class="c2">02823 8901434-60</span></span></a></div>
    </div>
@@ -1930,7 +1971,7 @@ body.kTicket .tile .ticket{display:none}
  </div>
 </div>
 
-<script>const BEGRIFF_START="Gesundheitswesen";const CV_SEITE_ID="startseite";const CV_SEITEN=[{"id":"gesundheitswesen","t":"Gesundheitswesen","e":"","f":"gesundheitswesen.html"},{"id":"arztpraxen","t":"Arztpraxen und MVZ","e":"gesundheitswesen","f":"gesundheitswesen-arztpraxen.html"},{"id":"apotheken","t":"Apotheken","e":"gesundheitswesen","f":"gesundheitswesen-apotheken.html"},{"id":"pflege","t":"Pflege und SAPV","e":"gesundheitswesen","f":"gesundheitswesen-pflegeeinrichtungen.html"},{"id":"ti","t":"Telematikinfrastruktur","e":"gesundheitswesen","f":"gesundheitswesen-telematikinfrastruktur.html"},{"id":"sicherheitscheck","t":"Sicherheits-Check","e":"","f":"sicherheits-check.html"},{"id":"kanzleien","t":"Kanzleien","e":"","f":"kanzleien.html"},{"id":"unternehmen","t":"Unternehmen","e":"","f":"unternehmen.html"},{"id":"datev","t":"DATEV","e":"managed","f":"leistungen-datev.html"},{"id":"selectline","t":"SelectLine","e":"managed","f":"leistungen-selectline.html"},{"id":"managed","t":"Managed Services","e":"","f":"managed-services.html"},{"id":"ki","t":"KI sicher nutzen","e":"","f":"ki-sicher-nutzen.html"},{"id":"schulungen","t":"Schulungen","e":"managed","f":"leistungen-schulungen.html"},{"id":"websites","t":"Websites","e":"managed","f":"leistungen-websites.html"},{"id":"ueber","t":"Über uns","e":"","f":"ueber-uns.html"},{"id":"team","t":"Team","e":"ueber","f":"ueber-uns-team.html"},{"id":"referenzen","t":"Referenzen","e":"ueber","f":"ueber-uns-referenzen.html"},{"id":"karriere","t":"Karriere","e":"ueber","f":"ueber-uns-karriere.html"},{"id":"niederrhein","t":"Niederrhein","e":"","f":"it-service-niederrhein.html"},{"id":"kleve","t":"Kleve","e":"niederrhein","f":"it-service-kleve.html"},{"id":"emmerich","t":"Emmerich am Rhein","e":"niederrhein","f":"it-service-emmerich.html"},{"id":"kalkar","t":"Kalkar","e":"niederrhein","f":"it-service-kalkar.html"},{"id":"goch","t":"Goch","e":"niederrhein","f":"it-service-goch.html"},{"id":"kevelaer","t":"Kevelaer","e":"niederrhein","f":"it-service-kevelaer.html"},{"id":"geldern","t":"Geldern","e":"niederrhein","f":"it-service-geldern.html"},{"id":"news","t":"News","e":"","f":"news.html"},{"id":"newsletter","t":"Newsletter","e":"news","f":"news-newsletter.html"},{"id":"newsbeitrag","t":"Datensicherung in der Praxis","e":"news","f":"news-datensicherung-in-der-praxis.html"},{"id":"recht","t":"Impressum, Datenschutz, AGB","e":"","f":"impressum.html"},{"id":"lexikon","t":"Lexikon","e":"","f":"lexikon.html"},{"id":"termin","t":"Termin vereinbaren","e":"","f":"termin.html"},{"id":"support","t":"Support","e":"","f":"support.html"},{"id":"ticket","t":"Ticket eröffnen","e":"support","f":"support-ticket.html"},{"id":"login","t":"Kundenportal","e":"support","f":"login.html"}];</script>
+<script>const BEGRIFF_START="Gesundheitswesen";const CV_SEITE_ID="startseite";const CV_SEITEN=[{"id":"gesundheitswesen","t":"Gesundheitswesen","e":"","f":"gesundheitswesen.html"},{"id":"arztpraxen","t":"Arztpraxen und MVZ","e":"gesundheitswesen","f":"gesundheitswesen-arztpraxen.html"},{"id":"apotheken","t":"Apotheken","e":"gesundheitswesen","f":"gesundheitswesen-apotheken.html"},{"id":"pflege","t":"Pflege und SAPV","e":"gesundheitswesen","f":"gesundheitswesen-pflegeeinrichtungen.html"},{"id":"ti","t":"Telematikinfrastruktur","e":"gesundheitswesen","f":"gesundheitswesen-telematikinfrastruktur.html"},{"id":"sicherheitscheck","t":"Sicherheits-Check","e":"","f":"sicherheits-check.html"},{"id":"kanzleien","t":"Kanzleien","e":"","f":"kanzleien.html"},{"id":"unternehmen","t":"Unternehmen","e":"","f":"unternehmen.html"},{"id":"datev","t":"DATEV","e":"managed","f":"leistungen-datev.html"},{"id":"selectline","t":"SelectLine","e":"managed","f":"leistungen-selectline.html"},{"id":"managed","t":"Managed Services","e":"","f":"managed-services.html"},{"id":"ki","t":"KI sicher nutzen","e":"","f":"ki-sicher-nutzen.html"},{"id":"schulungen","t":"Schulungen","e":"managed","f":"leistungen-schulungen.html"},{"id":"websites","t":"Websites","e":"managed","f":"leistungen-websites.html"},{"id":"backup","t":"Managed Backup","e":"managed","f":"leistungen-managed-backup.html"},{"id":"microsoft_backup","t":"Microsoft-365-Backup","e":"managed","f":"leistungen-microsoft-365-backup.html"},{"id":"firewall","t":"Firewall und Security","e":"managed","f":"leistungen-firewall-security.html"},{"id":"wlan","t":"WLAN","e":"managed","f":"leistungen-wlan.html"},{"id":"telefonie","t":"Cloud-Telefonie","e":"managed","f":"leistungen-cloud-telefonie.html"},{"id":"ueber","t":"Über uns","e":"","f":"ueber-uns.html"},{"id":"team","t":"Team","e":"ueber","f":"ueber-uns-team.html"},{"id":"referenzen","t":"Referenzen","e":"ueber","f":"ueber-uns-referenzen.html"},{"id":"karriere","t":"Karriere","e":"ueber","f":"ueber-uns-karriere.html"},{"id":"niederrhein","t":"Niederrhein","e":"","f":"it-service-niederrhein.html"},{"id":"kleve","t":"Kleve","e":"niederrhein","f":"it-service-kleve.html"},{"id":"emmerich","t":"Emmerich am Rhein","e":"niederrhein","f":"it-service-emmerich.html"},{"id":"kalkar","t":"Kalkar","e":"niederrhein","f":"it-service-kalkar.html"},{"id":"goch","t":"Goch","e":"niederrhein","f":"it-service-goch.html"},{"id":"kevelaer","t":"Kevelaer","e":"niederrhein","f":"it-service-kevelaer.html"},{"id":"geldern","t":"Geldern","e":"niederrhein","f":"it-service-geldern.html"},{"id":"news","t":"News","e":"","f":"news.html"},{"id":"newsletter","t":"Newsletter","e":"news","f":"news-newsletter.html"},{"id":"newsbeitrag","t":"Datensicherung in der Praxis","e":"news","f":"news-datensicherung-in-der-praxis.html"},{"id":"recht","t":"Impressum, Datenschutz, AGB","e":"","f":"impressum.html"},{"id":"lexikon","t":"Lexikon","e":"","f":"lexikon.html"},{"id":"termin","t":"Termin vereinbaren","e":"","f":"termin.html"},{"id":"support","t":"Support","e":"","f":"support.html"},{"id":"ticket","t":"Ticket eröffnen","e":"support","f":"support-ticket.html"},{"id":"login","t":"Kundenportal","e":"support","f":"login.html"}];</script>
 <script>/* ================= Lexikon: Begriffe für die Erklärungen im Text =================
    Im Text: <span class="lx" data-lx="ti">Telematikinfrastruktur</span>
    Später speist dieselbe Liste die Lexikon-Seite. Keine Fristen oder Zahlen ohne Quelle. */
@@ -2709,17 +2750,60 @@ const CV = (function () {
     setKst(wert('kst', Q.get('kst'), 'kompakt'));
   })();
 
+  /* ---- Konzept 39 „Seitenabschluss je Seitentyp“ (Auswertung 02.12.2026, Maßnahme 3): Design → „Seitenabschluss“, ?abschluss39=bisher|a|b (neu = a) ----
+     bauen.mjs markiert data-k39="bisher" (Standardblöcke, die in A/B entfallen: Kontaktformular, kurzer Abschluss, Newsletter) und "a" | "b" | "a b" (neue Abschlüsse).
+     Nicht gewählte Blöcke bekommen k39-aus: unsichtbar und nicht im Modul-Panel, bleiben aber im DOM, damit „Speichern“ die Texte richtig zuordnet.
+     Ihre ids (auch innen) bekommen -k39aus, damit Anker (#kontakt), Formularfelder und die Kontakt-Welle (#cvK) den sichtbaren Block treffen.
+     Umschalten lädt die Seite neu (das Modul-Panel wird beim Laden aufgebaut) und springt zum Seitenabschluss. */
+  (function () {
+    const els = [...document.querySelectorAll('[data-k39]')];
+    if (!els.length) return;
+    const K = ['bisher', 'a', 'b'];
+    const q = Q.get('abschluss39');
+    let v = wert('abschluss39', q === 'neu' ? 'a' : K.includes(q) ? q : null, 'bisher');
+    if (!K.includes(v)) v = 'bisher';
+    els.forEach((e) => {
+      const aus = !e.dataset.k39.split(/\s+/).includes(v);
+      e.classList.toggle('k39-aus', aus);
+      if (aus) [e, ...e.querySelectorAll('[id]')].forEach((x) => { if (x.id) x.id += '-k39aus'; });
+    });
+    els.forEach((e) => { if (!e.classList.contains('k39-aus') && e.dataset.anker && !$(e.dataset.anker)) e.id = e.dataset.anker; });
+    const g = document.querySelector('#stgPanel .stg-inhalt');
+    if (g) {
+      const gr = document.createElement('section');
+      gr.className = 'stg-gr'; gr.dataset.tab = 'design';
+      gr.innerHTML = '<h5>Seitenabschluss (Konzept 39)</h5><div class="stg-tipp">A je Seitentyp: eigener Abschluss für Bereich, Branche, Leistung, Region und Über uns. B einheitlich kurz: überall der kurze Abschluss mit passendem Text. In A und B entfallen Kontaktformular und Newsletter außerhalb von Startseite und News.</div>' +
+        '<div class="stg-z"><span>Abschluss</span><div class="seg"><button type="button" data-k39w="bisher">Bisher</button><button type="button" data-k39w="a">A je Typ</button><button type="button" data-k39w="b">B kurz</button></div></div>';
+      g.appendChild(gr);
+      gr.querySelectorAll('[data-k39w]').forEach((b) => {
+        b.classList.toggle('on', b.dataset.k39w === v);
+        b.onclick = () => {
+          if (b.dataset.k39w === v) return;
+          MEIN.abschluss39 = b.dataset.k39w;
+          try { localStorage.setItem(OKEY, JSON.stringify(MEIN)); sessionStorage.setItem('cloudvibe-k39-zeigen', '1'); } catch (e) {}
+          const u = new URL(location.href); u.searchParams.delete('abschluss39'); location.href = u.href;
+        };
+      });
+    }
+    let zeigen = false;
+    try { zeigen = !!sessionStorage.getItem('cloudvibe-k39-zeigen'); sessionStorage.removeItem('cloudvibe-k39-zeigen'); } catch (e) {}
+    if (zeigen) addEventListener('load', () => setTimeout(() => {
+      const z = els.find((e) => !e.classList.contains('k39-aus') && !e.classList.contains('mod-aus') && e.offsetHeight);
+      if (z) z.scrollIntoView({ block: 'center' });
+    }, 300));
+  })();
+
   /* ---- Module je Seite (Leon 24.11.2026): Abschnitte ein-/ausblenden und anordnen, Zusatzmodule je Bereich ----
      Stand: ?mod=id1,id2 (sichtbar in dieser Reihenfolge) > im Browser gemerkt > in der Datei gespeichert (#module-stand) > Standard.
      Nur optisch umordnen (CSS order), damit "Speichern" die Texte weiter richtig zuordnet. */
   (function () {
     const main = document.querySelector('main');
     if (!main || B.classList.contains('ohneModule')) return;
-    const secs = [...main.children].filter((e) => e.tagName === 'SECTION' && !e.matches('.uhero,.hero,#top'));
+    const secs = [...main.children].filter((e) => e.tagName === 'SECTION' && !e.matches('.uhero,.hero,#top,.k39-aus')); // k39-aus: Konzept 39, nicht gewählter Abschluss
     if (secs.length < 2) return;
     const seite = (location.pathname.split('/').pop() || '').replace(/_v\d+\.html$/, '');
     const KEY = 'cloudvibe-module-' + seite;
-    const name = (el) => (el.dataset.name || (el.querySelector('.eb') || el.querySelector('h2') || {}).textContent || el.id || 'Abschnitt').replace(/\s+/g, ' ').trim().slice(0, 48);
+    const name = (el) => (el.dataset.name || (el.querySelector('.eb') || el.querySelector('h2,.h2-gleich') || {}).textContent || el.id || 'Abschnitt').replace(/\s+/g, ' ').trim().slice(0, 48);
     const M = secs.map((el, i) => ({ el, id: el.dataset.modul || el.id || 'm' + i, n: name(el), z: el.hasAttribute('data-extra'), std: !el.classList.contains('mod-aus'), alt: el.classList.contains('alt') }));
     const STD = { o: M.map((m) => m.id), an: M.filter((m) => m.std).map((m) => m.id) };
     let st = null;
@@ -2729,11 +2813,13 @@ const CV = (function () {
     if (!st && EINST.module && EINST.module[seite]) st = JSON.parse(JSON.stringify(EINST.module[seite])); // für alle festgelegt (einstellungen.js)
     if (!st) { const d = $('module-stand'); if (d) try { st = JSON.parse(d.textContent); } catch (e) {} }
     if (!st) st = JSON.parse(JSON.stringify(STD));
+    // Konzept 39: neue Abschlussblöcke, die im gemerkten Stand noch nicht vorkommen, mit ihrem Standard (sichtbar) übernehmen
+    if (!q) M.forEach((m) => { if (m.el.hasAttribute('data-k39') && m.std && !st.o.includes(m.id) && !st.an.includes(m.id)) st.an.push(m.id); });
     st.o = st.o.filter((x) => STD.o.includes(x)).concat(STD.o.filter((x) => !st.o.includes(x)));
     const istStd = () => JSON.stringify(st.o) === JSON.stringify(STD.o) && JSON.stringify([...st.an].sort()) === JSON.stringify([...STD.an].sort());
     const BG = { '': ['Auto', 'Hintergrund automatisch (wechselt hell/Fläche)'], h: ['Hell', 'Hintergrund hell'], f: ['Fläche', 'Hintergrund Fläche'] };
     // Abschnitte mit eigenem Hintergrund behalten ihn; die übrigen wechseln hell/Fläche, sobald vom Standard abgewichen wird
-    const EIGEN = '.kontakt,.einstiege,.tk,.abs-ab,.stimmen-start';
+    const EIGEN = '.kontakt,.einstiege,.tk,.abs-ab,.stimmen-start,.k39';
     function anwenden() {
       B.classList.add('modsys');
       const vor = st.o.map((id) => M.find((m) => m.id === id));
@@ -3752,5 +3838,37 @@ const CV = (function () {
 
 /* Hero-Satz F (Leon 30.11.2026) und Zeile darüber d „Dein IT-Systemhaus für den Arbeitsalltag“ (Leon 01.12.2026)
    stehen fest in startseite.html. Umschalter ?herozeile entfernt. */
+
+/* Konzept 42 Hero-Satz (02.12.2026): F wird fast wortgleich von your-admins.de genutzt, sinngemäß bei weiteren Systemhäusern.
+   Alternativen a bis d am 02.12.2026 bei Google in Anführungszeichen ohne wortgleichen Treffer. Umschalter „Diese Seite“,
+   ?herosatz=f|a|b|c|d, Option herosatz, Standard f. Beim Speichern im Bearbeiten-Modus bleibt immer F in der Datei. */
+(function () {
+  if (typeof CV === 'undefined' || !CV.panelZeile) return;
+  if (typeof CV_SEITE_ID !== 'undefined' && CV_SEITE_ID !== 'startseite') return; // Regionsseiten nutzen startseite.js mit, haben eigene Sätze
+  const h1 = document.querySelector('.hero .tile h1');
+  if (!h1) return;
+  const SATZ = {
+    f: ['F bisher', h1.innerHTML],
+    a: ['A Läuft bei dir', 'Läuft bei&nbsp;dir.<br> <b>Dafür sorgen&nbsp;wir.</b>'],
+    b: ['B Hintergrund', 'IT&nbsp;im Hintergrund.<br> <b>Du&nbsp;im Vordergrund.</b>'],
+    c: ['C Arbeit zuerst', 'Deine Arbeit&nbsp;zuerst.<br> <b>Die IT machen&nbsp;wir.</b>'],
+    d: ['D Ernstfall', 'Still&nbsp;im Hintergrund.<br> <b>Stark&nbsp;im Ernstfall.</b>'],
+  };
+  const z = document.createElement('div');
+  z.className = 'stg-z'; z.dataset.ziel = '#top';
+  z.style.cssText = 'flex-direction:column;align-items:stretch;gap:8px;padding:6px 0';
+  z.innerHTML = '<span>Hero-Satz (Konzept 42)</span><div class="seg" style="display:flex;flex-wrap:wrap;gap:2px;flex:1 1 auto;border-radius:18px">' +
+    Object.entries(SATZ).map(([k, [t]]) => `<button type="button" data-herosatz="${k}">${t}</button>`).join('') + '</div>';
+  CV.panelZeile(z);
+  const setze = (v, merken) => {
+    if (!SATZ[v]) v = 'f';
+    h1.innerHTML = SATZ[v][1];
+    z.querySelectorAll('[data-herosatz]').forEach((b) => b.classList.toggle('on', b.dataset.herosatz === v));
+    if (merken) CV.merke('herosatz', v);
+  };
+  z.querySelectorAll('[data-herosatz]').forEach((b) => (b.onclick = () => setze(b.dataset.herosatz, true)));
+  if (CV.beimSpeichern) CV.beimSpeichern((d) => { const x = d.querySelector('.hero .tile h1'); if (x) x.innerHTML = SATZ.f[1]; });
+  setze(CV.wert('herosatz', CV.Q.get('herosatz'), 'f'), false);
+})();
 </script>
 </body></html>

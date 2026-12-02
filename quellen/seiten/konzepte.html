@@ -49,6 +49,9 @@
     <li><a href="#terminfuehrung"><span>36</span>Termin Schritt für Schritt</a></li>
     <li><a href="#webvorschau"><span>37</span>Websites für Kunden</a></li>
     <li><a href="#osterdeko"><span>38</span>Osterdeko</a></li>
+    <li><a href="#seitenabschluss"><span>39</span>Seitenabschluss je Seitentyp</a></li>
+    <li><a href="#branchenseiten"><span>40</span>Branchenseiten mit eigenem Gesicht</a></li>
+    <li><a href="#herosatz"><span>42</span>Hero-Satz</a></li>
    </ol>
   </nav>
  </div>
@@ -2147,6 +2150,160 @@
   <div class="ko-empf"><b>Empfehlung</b><p>Variante A. Sie folgt dem Aufbau, der sich zu Weihnachten bewährt hat, bleibt flach und zurückhaltend und ist trotzdem klar als Ostern erkennbar.</p></div>
  </div>
 </section>
+
+<!-- ================= Konzept 39 Seitenabschluss je Seitentyp (Auswertung 02.12.2026, Maßnahme 3: „Seitenabschluss je Seitentyp variieren, Newsletter nur auf Startseite und News“).
+     Umschalter auf allen Bereichs-, Branchen-, Leistungs-, Über-uns- und Regionsseiten: Design → „Seitenabschluss (Konzept 39)“ bzw. ?abschluss39=bisher|a|b, Standard bisher.
+     Bausteine: basis/abschluss39.html, Logik bauen.mjs (SEITENTYP, k39Bloecke), basis.js (Konzept 39), Stil basis.css (.k39). ================= -->
+<section class="ab alt ko" id="seitenabschluss">
+ <div class="wrap">
+  <div class="ko-kopf">
+   <div><div class="eb">Konzept 39 · Alle Seiten</div><h2>Seitenabschluss <b>je Seitentyp</b>.</h2></div>
+   <div class="ko-worum">
+    <h3>Worum es geht</h3>
+    <p>Heute endet fast jede Unterseite gleich: mit dem Kontaktformular „Sag uns kurz, worum es geht“, dazu im Hintergrund Newsletter, kurzer Abschluss und Kontakt als ausgeblendete Module. Die Auswertung nennt das monoton. Neu bekommt jeder Seitentyp einen eigenen, kurzen Abschluss, höchstens zwei Abschlussblöcke je Seite, und den Newsletter gibt es nur noch auf Startseite und News, auch nicht mehr als ausgeblendetes Modul. Werkzeug-, Rechts- und News-Seiten und die Startseite bleiben, wie sie sind.</p>
+   </div>
+  </div>
+
+  <div class="ko-wahl" role="group" aria-label="Variante Seitenabschluss" data-wahl="abschluss39">
+   <button type="button" data-v="A" class="on">A je Seitentyp</button>
+   <button type="button" data-v="B">B einheitlich kurz</button>
+   <button type="button" data-v="C">C bisher</button>
+  </div>
+
+  <div class="ko-var" data-teil="abschluss39" data-v="A">
+   <div class="ko-fenster"><div class="ko-fl" aria-hidden="true"><i></i><i></i><i></i><span>cloudvibe.de</span></div>
+    <img class="ko-bild" src="{{BILD:konzepte/abschluss_k39_a.jpg}}" alt="Vier Seitenabschlüsse: Kontaktformular für Kanzleien, nächster Schritt für Arztpraxen, passende Leistungen mit Terminleiste, IT-Service vor Ort in Kleve mit Büroadresse"></div>
+   <div class="ko-erkl"><h3>A: Eigener Abschluss je Seitentyp</h3><p>Bereichsseiten (Gesundheitswesen, Kanzleien, Unternehmen) behalten das Formular, mit eigenem Kopf und der E-Mail-Adresse des Bereichs. Branchenseiten (Praxen, Apotheken, Pflege, TI) zeigen den nächsten Schritt: Selbsttest und Check bzw. TI-Termin. Leistungsseiten zeigen drei passende Leistungen und eine Terminleiste. Regionsseiten zeigen „Wir kommen zu dir“ mit Büroadresse. Referenzen und Karriere bekommen Wege zu Team und Über uns statt eines weiteren Verkaufsblocks.</p>
+    <div class="ko-pk">Spricht dafür</div><ul><li>Jeder Seitentyp endet erkennbar anders, das Formular steht nur noch dort, wo jemand konkret Kontakt sucht.</li><li>Leistungsseiten verlinken sich gegenseitig, das hilft Besuchern und Suchmaschinen.</li></ul>
+    <div class="ko-pk">Spricht dagegen</div><ul class="minus"><li>Fünf Bausteine statt einem, mehr zu pflegen.</li><li>Auf Branchen-, Leistungs- und Regionsseiten gibt es kein Formular mehr, nur Termin, Anruf und E-Mail.</li></ul></div>
+  </div>
+  <div class="ko-var" data-teil="abschluss39" data-v="B" hidden>
+   <div class="ko-fenster"><div class="ko-fl" aria-hidden="true"><i></i><i></i><i></i><span>cloudvibe.de</span></div>
+    <img class="ko-bild" src="{{BILD:konzepte/abschluss_k39_b.jpg}}" alt="Vier kurze Abschlusskarten im gleichen Aufbau mit eigener Überschrift und eigenen Buttons je Seitentyp"></div>
+   <div class="ko-erkl"><h3>B: Einheitlich kurz, Text je Seitentyp</h3><p>Überall derselbe kurze Abschluss als Karte, aber mit Überschrift und Buttons passend zum Seitentyp: „Was braucht deine Kanzlei?“ mit Termin und E-Mail, „Wo steht deine Praxis?“ mit Selbsttest und Check, „Fragen zur Firewall?“ mit Termin und einer Zeile „Passt dazu“, „Wir kommen zu dir“ mit Termin und Anruf.</p>
+    <div class="ko-pk">Spricht dafür</div><ul><li>Ruhig und schnell erfasst, ein Baustein für alle Seiten.</li><li>Kein Formular mehr am Seitenende, die Seiten werden kürzer.</li></ul>
+    <div class="ko-pk">Spricht dagegen</div><ul class="minus"><li>Optisch bleibt es überall derselbe Block, die Abwechslung kommt nur über den Text.</li><li>Auch Bereichsseiten verlieren das Formular.</li></ul></div>
+  </div>
+  <div class="ko-var" data-teil="abschluss39" data-v="C" hidden>
+   <div class="ko-fenster"><div class="ko-fl" aria-hidden="true"><i></i><i></i><i></i><span>cloudvibe.de</span></div>
+    <img class="ko-bild" src="{{BILD:konzepte/abschluss_k39_bisher.jpg}}" alt="Viermal derselbe Kontaktblock mit Formular am Ende von Kanzleien, Arztpraxen, Managed Services und Kleve"></div>
+   <div class="ko-erkl"><h3>C: Bisher</h3><p>Jede Bereichs-, Branchen-, Leistungs- und Regionsseite endet mit demselben Kontaktformular. Newsletter, kurzer Abschluss und Kontakt hängen zusätzlich als ausgeblendete Module an.</p>
+    <div class="ko-pk">Spricht dafür</div><ul><li>Das Formular ist überall sofort da.</li></ul>
+    <div class="ko-pk">Spricht dagegen</div><ul class="minus"><li>Wirkt auf jeder Seite gleich, genau das kritisiert die Auswertung.</li><li>Newsletter steht weiter als Modul auf Seiten, wo er nicht passt.</li></ul></div>
+  </div>
+
+  <div class="ko-empf"><b>Empfehlung</b><p>Variante A. Sie bringt die meiste Abwechslung, lässt das Formular dort, wo Interessenten es erwarten (Bereichsseiten), und führt auf den übrigen Seiten zum passenden nächsten Schritt. Sobald es mehr Mitarbeitende je Kundenrichtung gibt, kann auf den Bereichsseiten zusätzlich eine Ansprechperson mit Foto erscheinen.</p></div>
+ </div>
+</section>
+
+
+<!-- Konzept 40 „Branchenseiten mit eigenem Gesicht“ (Chat 19, 02.12.2026, aus der Auswertung 02.12.2026). Vom Hauptchat in konzepte.html einfügen.
+     O-Eintrag (konzepte.js): branchenseiten: { A: ['apotheken', '?branche40=a#tag'], B: ['apotheken', '?branche40=b'], C: ['apotheken', '?branche40=bisher'] }, -->
+<section class="ab ko" id="branchenseiten">
+ <div class="wrap">
+  <div class="ko-kopf">
+   <div><div class="eb">Konzept 40 · {{HC}}</div><h2>Branchenseiten mit <b>eigenem Gesicht</b>.</h2></div>
+   <div class="ko-worum">
+    <h3>Worum es geht</h3>
+    <p>Arztpraxen, Apotheken und Pflege sind heute fast gleich aufgebaut: gleicher Hero, darunter „Was bei uns liegt“, TI, Leistungen, Managed Services. Jede Seite bekommt deshalb einen eigenen Aufhänger und einen eigenen Ablauf. Arztpraxis: ein Rundgang durch die Praxis als Grundriss. Apotheke: ein Tag am HV&#8209;Tisch, vom Aufschließen bis zum Notdienst. Pflege: ein Weg im Haus und unterwegs bis zum SAPV-Einsatz. Die Texte stammen aus den bisherigen Seiten, es gibt keine neuen Fakten. Auf den drei Seiten im Panel umschaltbar, Standard bleibt „bisher“.</p>
+   </div>
+  </div>
+
+  <div class="ko-wahl" role="group" aria-label="Variante Branchenseiten" data-wahl="branchenseiten">
+   <button type="button" data-v="A" class="on">A Aufhänger als Abschnitt</button>
+   <button type="button" data-v="B">B Aufhänger auch im Hero</button>
+   <button type="button" data-v="C">C Bisher</button>
+  </div>
+
+  <div class="ko-var" data-teil="branchenseiten" data-v="A">
+   <div class="ko-fenster"><div class="ko-fl" aria-hidden="true"><i></i><i></i><i></i><span>cloudvibe.de/gesundheitswesen</span></div>
+    <img class="ko-bild" src="{{BILD:konzepte/branche_k40_a.jpg}}" alt="Drei Branchenseiten nebeneinander: Praxis-Grundriss mit wählbaren Räumen, Tagesbogen der Apotheke mit vier Tageszeiten, Weg der Pflege vom Wohnbereich bis zum SAPV-Einsatz"></div>
+   <div class="ko-erkl"><h3>A: Eigener Aufhänger direkt unter dem Hero</h3><p>Der Hero bleibt wie er ist. Direkt darunter steht je Seite ein eigener Baustein: ein Grundriss der Praxis (Raum anklicken, rechts steht, was dort bei uns liegt), ein Tagesbogen der Apotheke (Sonne wandert von morgens bis zum Notdienst, darunter die passenden Leistungen) und ein Weg der Pflege (drei Stationen im Haus, eine unterwegs). Danach jede Seite in eigener Reihenfolge, Doppeltes fällt weg: Apotheken ohne „Leistungen im Detail“, Arztpraxen mit dem MVZ-Block als eigenem Abschnitt.</p>
+    <div class="ko-pk">Spricht dafür</div><ul><li>Die drei Seiten sind schon beim ersten Scrollen klar verschieden.</li><li>Weniger Standardblöcke, die Inhalte stehen dort, wo sie im Alltag passieren.</li><li>Hero bleibt einheitlich und ruhig.</li></ul>
+    <div class="ko-pk">Spricht dagegen</div><ul class="minus"><li>Der erste Bildschirm sieht weiter auf allen drei Seiten gleich aus.</li><li>Grundriss und Tagesbogen zeigen nur einen Raum bzw. eine Zeit auf einmal.</li></ul></div>
+  </div>
+  <div class="ko-var" data-teil="branchenseiten" data-v="B" hidden>
+   <div class="ko-fenster"><div class="ko-fl" aria-hidden="true"><i></i><i></i><i></i><span>cloudvibe.de/gesundheitswesen</span></div>
+    <img class="ko-bild" src="{{BILD:konzepte/branche_k40_b.jpg}}" alt="Drei Heros nebeneinander: rechts neben der Text-Kachel der Praxis-Grundriss, der Tagesbogen der Apotheke und die Einstiege Im Haus und Unterwegs der Pflege"></div>
+   <div class="ko-erkl"><h3>B: Aufhänger zusätzlich im Hero</h3><p>Wie A, nur steht der Aufhänger schon im Hero rechts neben der Text-Kachel, statt des Wasserzeichens: der Grundriss, der Tagesbogen bzw. „Im Haus“ und „Unterwegs“. Ein Klick springt zur passenden Stelle. Darunter zeigen Arztpraxen und Apotheken alle Räume bzw. Tageszeiten auf einen Blick als vier Karten, Pflege den Weg wie in A.</p>
+    <div class="ko-pk">Spricht dafür</div><ul><li>Löst auch den Punkt „gleicher Hero überall“ aus der Auswertung.</li><li>Alle Räume bzw. Tageszeiten sind ohne Klicken lesbar.</li></ul>
+    <div class="ko-pk">Spricht dagegen</div><ul class="minus"><li>Am Handy steht der Aufhänger unter der Text-Kachel, der Hero wird länger.</li><li>Der Hero weicht von den übrigen Unterseiten ab.</li></ul></div>
+  </div>
+  <div class="ko-var" data-teil="branchenseiten" data-v="C" hidden>
+   <div class="ko-fenster"><div class="ko-fl" aria-hidden="true"><i></i><i></i><i></i><span>cloudvibe.de/gesundheitswesen</span></div>
+    <img class="ko-bild" src="{{BILD:konzepte/branche_k40_bisher.jpg}}" alt="Bisheriger Abschnitt Was bei uns liegt auf Arztpraxen, Apotheken und Pflege, jeweils mit Ein-Ansprechpartner-Überschrift"></div>
+   <div class="ko-erkl"><h3>C: Bisher</h3><p>Alle drei Seiten beginnen nach dem gleichen Hero mit „Was bei uns liegt“ und „ein Ansprechpartner“: Arztpraxen mit Symbolzeile und MVZ-Block, Apotheken nach Orten (HV&#8209;Tisch, Backoffice, Filialen), Pflege nach Orten im Haus. Danach folgen TI, Leistungen und Managed Services in ähnlicher Reihenfolge.</p>
+    <div class="ko-pk">Spricht dafür</div><ul><li>Bekannt und gerade erst abgestimmt.</li></ul>
+    <div class="ko-pk">Spricht dagegen</div><ul class="minus"><li>Die Auswertung bewertet genau das mit 5 von 10 bei der Abwechslung.</li></ul></div>
+  </div>
+
+  <div class="ko-empf"><b>Empfehlung</b><p>Variante B. Sie gibt jeder Seite schon im ersten Bildschirm ein eigenes Gesicht und beantwortet damit beide Punkte der Auswertung, gleichen Hero und gleichen Aufbau. Ist dir der Hero damit zu voll, ist A die ruhigere Wahl. Die Inhalte darunter sind in A und B dieselben, in B nur alle auf einen Blick.</p></div>
+ </div>
+</section>
+
+<!-- ================= 42 Hero-Satz (02.12.2026): „Gute IT fällt nicht auf. Wir sorgen dafür.“ wird fast wortgleich von your-admins.de genutzt,
+     sinngemäß bei netplans.de, mc-netzwerke.com, itago.de. Alternativen a bis d am 02.12.2026 bei Google in Anführungszeichen geprüft: kein wortgleicher Treffer
+     (b ähnlich nur bei einer Hausverwaltung auf Instagram: „IT im Hintergrund. Qualität im Vordergrund.“). Umschalter auf der Startseite: Panel „Diese Seite“
+     bzw. ?herosatz=f|a|b|c|d, Standard f. Bei Wechsel mitziehen: Karriere-Modul „Lust auf IT, die nicht auffällt?“, Hero-Sätze Niederrhein und Ortsseiten. ================= -->
+<section class="ab alt ko" id="herosatz">
+ <div class="wrap">
+  <div class="ko-kopf">
+   <div><div class="eb">Konzept 42 · Startseite</div><h2>Ein Hero-Satz, <b>der nur uns gehört</b>.</h2></div>
+   <div class="ko-worum">
+    <h3>Worum es geht</h3>
+    <p>„Gute IT fällt nicht auf. Wir sorgen dafür.“ nutzt ein anderes Systemhaus fast wortgleich, ähnliche Sätze finden sich bei weiteren. Vier Alternativen, die wir so bei niemandem gefunden haben. Alle behalten den Aufbau: kurzer erster Teil, blauer zweiter Teil, Umbruch dazwischen. Die Zeile darüber und der Text darunter bleiben gleich.</p>
+   </div>
+  </div>
+
+  <div class="ko-wahl" role="group" aria-label="Variante Hero-Satz" data-wahl="herosatz">
+   <button type="button" data-v="A" class="on">A Läuft bei dir</button>
+   <button type="button" data-v="B">B Hintergrund</button>
+   <button type="button" data-v="C">C Arbeit zuerst</button>
+   <button type="button" data-v="D">D Ernstfall</button>
+   <button type="button" data-v="F">Bisher</button>
+  </div>
+
+  <div class="ko-var" data-teil="herosatz" data-v="A">
+   <div class="ko-fenster"><div class="ko-fl" aria-hidden="true"><i></i><i></i><i></i><span>cloudvibe.de</span></div>
+    <img class="ko-bild" src="{{BILD:konzepte/hero_k42_a.jpg}}" alt="Hero-Kachel mit dem Satz: Läuft bei dir. Dafür sorgen wir."></div>
+   <div class="ko-erkl"><h3>A: Läuft bei dir. Dafür sorgen wir.</h3><p>Umgangssprachlich und kurz, spricht direkt im Du.</p>
+    <div class="ko-pk">Spricht dafür</div><ul><li>Am kürzesten, passt am Handy in zwei Zeilen.</li><li>Locker, wie die übrige Ansprache der Website.</li></ul>
+    <div class="ko-pk">Spricht dagegen</div><ul class="minus"><li>Sehr salopp, für Kanzleien und Praxen vielleicht zu flapsig.</li><li>Sagt nicht, worum es geht: dass es um IT geht, steht erst in der Zeile darüber.</li></ul></div>
+  </div>
+  <div class="ko-var" data-teil="herosatz" data-v="B" hidden>
+   <div class="ko-fenster"><div class="ko-fl" aria-hidden="true"><i></i><i></i><i></i><span>cloudvibe.de</span></div>
+    <img class="ko-bild" src="{{BILD:konzepte/hero_k42_b.jpg}}" alt="Hero-Kachel mit dem Satz: IT im Hintergrund. Du im Vordergrund."></div>
+   <div class="ko-erkl"><h3>B: IT im Hintergrund. Du im Vordergrund.</h3><p>Spiegelt den Gedanken des bisherigen Satzes: Die IT tritt zurück, der Kunde steht im Mittelpunkt.</p>
+    <div class="ko-pk">Spricht dafür</div><ul><li>Am nächsten an der bisherigen Aussage, das Karriere-Modul passt fast weiter.</li><li>Klares Gegensatzpaar, gut zu merken.</li></ul>
+    <div class="ko-pk">Spricht dagegen</div><ul class="minus"><li>Ähnliche Formel bei einer Hausverwaltung („Qualität im Vordergrund“).</li></ul></div>
+  </div>
+  <div class="ko-var" data-teil="herosatz" data-v="C" hidden>
+   <div class="ko-fenster"><div class="ko-fl" aria-hidden="true"><i></i><i></i><i></i><span>cloudvibe.de</span></div>
+    <img class="ko-bild" src="{{BILD:konzepte/hero_k42_c.jpg}}" alt="Hero-Kachel mit dem Satz: Deine Arbeit zuerst. Die IT machen wir."></div>
+   <div class="ko-erkl"><h3>C: Deine Arbeit zuerst. Die IT machen wir.</h3><p>Stellt den Alltag des Kunden nach vorn und sagt klar, was wir übernehmen.</p>
+    <div class="ko-pk">Spricht dafür</div><ul><li>Passt zur Zeile „Dein IT-Systemhaus für den Arbeitsalltag“.</li><li>Eindeutige Zusage, verständlich für alle Branchen.</li></ul>
+    <div class="ko-pk">Spricht dagegen</div><ul class="minus"><li>Doppelt sich mit dem Satz darunter („damit du dich auf deine Arbeit konzentrieren kannst“).</li><li>Am längsten, am Handy vier Zeilen.</li></ul></div>
+  </div>
+  <div class="ko-var" data-teil="herosatz" data-v="D" hidden>
+   <div class="ko-fenster"><div class="ko-fl" aria-hidden="true"><i></i><i></i><i></i><span>cloudvibe.de</span></div>
+    <img class="ko-bild" src="{{BILD:konzepte/hero_k42_d.jpg}}" alt="Hero-Kachel mit dem Satz: Still im Hintergrund. Stark im Ernstfall."></div>
+   <div class="ko-erkl"><h3>D: Still im Hintergrund. Stark im Ernstfall.</h3><p>Verbindet beide Seiten der Betreuung: Im Alltag merkt man uns nicht, im Notfall sind wir da.</p>
+    <div class="ko-pk">Spricht dafür</div><ul><li>Behält den Kern „fällt nicht auf“ und ergänzt das, was Kunden im Ernstfall brauchen.</li><li>Doppelt sich nicht mit dem Text darunter.</li><li>Am Handy drei ruhige Zeilen.</li></ul>
+    <div class="ko-pk">Spricht dagegen</div><ul class="minus"><li>Ohne Du, etwas förmlicher als A und C.</li></ul></div>
+  </div>
+  <div class="ko-var" data-teil="herosatz" data-v="F" hidden>
+   <div class="ko-fenster"><div class="ko-fl" aria-hidden="true"><i></i><i></i><i></i><span>cloudvibe.de</span></div>
+    <img class="ko-bild" src="{{BILD:konzepte/hero_k42_f.jpg}}" alt="Hero-Kachel mit dem bisherigen Satz: Gute IT fällt nicht auf. Wir sorgen dafür."></div>
+   <div class="ko-erkl"><h3>Bisher: Gute IT fällt nicht auf. Wir sorgen dafür.</h3><p>Der bisherige Satz zum Vergleich.</p>
+    <div class="ko-pk">Spricht dafür</div><ul><li>Eingeführt, Karriere-Modul und Regionsseiten bauen darauf auf.</li></ul>
+    <div class="ko-pk">Spricht dagegen</div><ul class="minus"><li>Fast wortgleich bei einem anderen Systemhaus, ähnlich bei weiteren.</li></ul></div>
+  </div>
+
+  <div class="ko-empf"><b>Empfehlung</b><p>Variante D. Sie behält, was am bisherigen Satz gut war, wirkt eigenständig und ergänzt das Versprechen für den Notfall, ohne den Text darunter zu wiederholen. Als lockerere Alternative B.</p></div>
+ </div>
+</section>
+
+
 
 
 <script type="application/json" id="ko-entscheidungen">{"ticket":"B","kontaktformular":"A","cookies":"A","kopfleiste":"C","dunkelblau":"B","terminauswahl":"A","vorwahl":"B","herobuttons":"B","footer":"A","welle":"B","newsletter":"A","karriere":"ja","supportmail":"A","hauptbutton":"B","heroaufbau":"A","einstiege":"A","kurzkoepfe":"A","ablaeufe":"A","menschen":"A","telefonie":"A","datevfaq":"B","begriff":"A","stimmen":"C","fusskonzept":"A","ticketfuehrung":"A","ldform":"A","refsform":"A","kachelreihen":"A","ortblock":"A","ticketkarte":"B","terminfuehrung":"B","osterdeko":"B"}</script>

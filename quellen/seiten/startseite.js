@@ -210,3 +210,35 @@
 
 /* Hero-Satz F (Leon 30.11.2026) und Zeile darüber d „Dein IT-Systemhaus für den Arbeitsalltag“ (Leon 01.12.2026)
    stehen fest in startseite.html. Umschalter ?herozeile entfernt. */
+
+/* Konzept 42 Hero-Satz (02.12.2026): F wird fast wortgleich von your-admins.de genutzt, sinngemäß bei weiteren Systemhäusern.
+   Alternativen a bis d am 02.12.2026 bei Google in Anführungszeichen ohne wortgleichen Treffer. Umschalter „Diese Seite“,
+   ?herosatz=f|a|b|c|d, Option herosatz, Standard f. Beim Speichern im Bearbeiten-Modus bleibt immer F in der Datei. */
+(function () {
+  if (typeof CV === 'undefined' || !CV.panelZeile) return;
+  if (typeof CV_SEITE_ID !== 'undefined' && CV_SEITE_ID !== 'startseite') return; // Regionsseiten nutzen startseite.js mit, haben eigene Sätze
+  const h1 = document.querySelector('.hero .tile h1');
+  if (!h1) return;
+  const SATZ = {
+    f: ['F bisher', h1.innerHTML],
+    a: ['A Läuft bei dir', 'Läuft bei&nbsp;dir.<br> <b>Dafür sorgen&nbsp;wir.</b>'],
+    b: ['B Hintergrund', 'IT&nbsp;im Hintergrund.<br> <b>Du&nbsp;im Vordergrund.</b>'],
+    c: ['C Arbeit zuerst', 'Deine Arbeit&nbsp;zuerst.<br> <b>Die IT machen&nbsp;wir.</b>'],
+    d: ['D Ernstfall', 'Still&nbsp;im Hintergrund.<br> <b>Stark&nbsp;im Ernstfall.</b>'],
+  };
+  const z = document.createElement('div');
+  z.className = 'stg-z'; z.dataset.ziel = '#top';
+  z.style.cssText = 'flex-direction:column;align-items:stretch;gap:8px;padding:6px 0';
+  z.innerHTML = '<span>Hero-Satz (Konzept 42)</span><div class="seg" style="display:flex;flex-wrap:wrap;gap:2px;flex:1 1 auto;border-radius:18px">' +
+    Object.entries(SATZ).map(([k, [t]]) => `<button type="button" data-herosatz="${k}">${t}</button>`).join('') + '</div>';
+  CV.panelZeile(z);
+  const setze = (v, merken) => {
+    if (!SATZ[v]) v = 'f';
+    h1.innerHTML = SATZ[v][1];
+    z.querySelectorAll('[data-herosatz]').forEach((b) => b.classList.toggle('on', b.dataset.herosatz === v));
+    if (merken) CV.merke('herosatz', v);
+  };
+  z.querySelectorAll('[data-herosatz]').forEach((b) => (b.onclick = () => setze(b.dataset.herosatz, true)));
+  if (CV.beimSpeichern) CV.beimSpeichern((d) => { const x = d.querySelector('.hero .tile h1'); if (x) x.innerHTML = SATZ.f[1]; });
+  setze(CV.wert('herosatz', CV.Q.get('herosatz'), 'f'), false);
+})();

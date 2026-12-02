@@ -48,6 +48,26 @@
       "t": "Managed Services",
       "kids": [
         {
+          "id": "backup",
+          "t": "Managed Backup"
+        },
+        {
+          "id": "microsoft_backup",
+          "t": "Microsoft-365-Backup"
+        },
+        {
+          "id": "firewall",
+          "t": "Firewall und Security"
+        },
+        {
+          "id": "wlan",
+          "t": "WLAN"
+        },
+        {
+          "id": "telefonie",
+          "t": "Cloud-Telefonie"
+        },
+        {
           "id": "ki",
           "t": "KI sicher nutzen"
         },

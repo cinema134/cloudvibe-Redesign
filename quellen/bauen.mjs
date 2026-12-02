@@ -52,6 +52,9 @@ const fussMail = (seite) => {
 function ersetze(s, seite, id) {
   return s
     .replaceAll('{{FUSSMAIL}}', fussMail(seite))
+    // Anfrage-Adresse je Bereich wie Footer und Hero (Auswertung 02.12.2026: E-Mail-Adressen je Zweck einheitlich), z. B. im kurzen Abschluss
+    // (Karriere: Kundenanfrage geht an kontakt@, nicht an hire@)
+    .replaceAll('{{ANFRAGEMAIL}}', FUSSMAIL[seite.bereich && seite.bereich !== 'karriere' ? seite.bereich : 'allgemein'][0])
     // Fernwartung: direkter Download der RustDesk-.exe (Leon 24.11.2026, keine eigene Seite); Link in seiten.json "fernwartung"
     // E-Mail-Button im Hero (Leon 26.11.2026: „im Hero Termin vereinbaren und E-Mail schreiben“), Adresse je Bereich wie im Footer
     .replaceAll('{{MAILBTN}}', () => { const m = FUSSMAIL[seite.bereich || 'allgemein'][0]; return `<a class="btn zw mail" href="mailto:${m}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span class="cw"><span class="c1">E-Mail schreiben</span><span class="c2">${m}</span></span></a>`; })
@@ -136,6 +139,10 @@ ${STIMMEN.filter((s) => da.includes(s.branche)).map((s) => stimme(s, true).repla
 function stimmenAlle() {
   return stimmenFilter();
 }
+// Standardblöcke (Kundenstimmen-Streifen und -Abschnitt, Kontakt, Abschluss, Newsletter, Managed-Band, Zusatzmodule) tragen ihre
+// Überschrift als <p class="h2-gleich"> (sieht aus wie h2, ist keins; Auswertung 02.12.2026). Die Referenzseite (alle Stimmen) behält h2.
+// Wo der Block der eigentliche Seiteninhalt ist (Kontakt-Seite, Newsletter-Seite), macht echtH2 wieder ein h2 daraus.
+const echtH2 = (s) => s.replace(/<p class="h2-gleich">([\s\S]*?)<\/p>/g, '<h2>$1</h2>');
 function stimmenHtml(was, klasse) {
   if (was === 'alle') return stimmenAlle();
   const cls = klasse ? ' ' + klasse : '';
@@ -146,7 +153,7 @@ function stimmenHtml(was, klasse) {
 <section class="ab stimmen-start${cls}" id="stimmen">
  <div class="wrap">
   <div class="kopfzeile">
-   <div><div class="eb">Kundenstimmen</div><h2>Was Praxen, Kanzleien und Unternehmen <b>sagen</b>.</h2></div>
+   <div><div class="eb">Kundenstimmen</div><p class="h2-gleich">Was Praxen, Kanzleien und Unternehmen <b>sagen</b>.</p></div>
    <div class="rechts"><a class="link" href="{{LINK:referenzen}}">Alle Referenzen{{PFEIL}}</a></div>
   </div>
   <div class="st-streifen">
@@ -161,7 +168,7 @@ ${je.map((s) => stimme(s, true)).join('')}  </div>
  <div class="wrap st-in">
   <div class="st-kopf">
    <div class="eb">Kundenstimmen</div>
-   <h2>Was unsere Kunden <b>sagen</b>.</h2>
+   <p class="h2-gleich">Was unsere Kunden <b>sagen</b>.</p>
    <a class="link" href="{{LINK:referenzen}}">Alle Referenzen{{PFEIL}}</a>
   </div>
   <div class="st-liste">
@@ -265,22 +272,167 @@ function mitZusatz(id, seite, html) {
   const hat = (s) => html.includes(s);
   const BL = Object.fromEntries(lies('basis', 'zusatzmodule.html').split(/<!--#modul:(\w+)-->\n?/).slice(1).reduce((a, x, i, arr) => (i % 2 ? a : a.concat([[x, arr[i + 1]]])), []));
   const nimm = [];
-  if (!['news', 'newsbeitrag'].includes(id)) nimm.push('news');
-  if (!['newsletter', 'news', 'newsbeitrag'].includes(id)) nimm.push('newsletter');
-  if (id !== 'karriere') nimm.push('karriere');
+  // Keine doppelten Blöcke (Auswertung 02.12.2026): hat die Seite den Block schon selbst (z. B. Regionsseiten mit News, Karriere
+  // und Newsletter aus der Startseite per @von), kommt dasselbe Zusatzmodul nicht ein zweites Mal dazu.
+  const hatAbschnitt = (sid) => new RegExp('<section[^>]*\\bid="' + sid + '"').test(html);
+  if (!['news', 'newsbeitrag'].includes(id) && !hatAbschnitt('news')) nimm.push('news');
+  // Newsletter nur auf Startseite und News (Leon 02.12.2026): auf Team, Karriere und Referenzen auch nicht mehr als Zusatzmodul
+  if (!['newsletter', 'news', 'newsbeitrag', 'team', 'karriere', 'referenzen'].includes(id) && !hatAbschnitt('newsletter')) nimm.push('newsletter');
+  if (id !== 'karriere' && !hatAbschnitt('karriere')) nimm.push('karriere');
   if (gesund) nimm.push('praxischeck'); // Zusatzmodul „Praxis-Check“ führt zum Sicherheits-Check (Branche vorgewählt)
   if (gesund && id !== 'ti' && id !== 'gesundheitswesen') nimm.push('ti');
   if (welt === 'unternehmen' && id !== 'selectline' && !hat('@softwarekarten')) nimm.push('software');
   if (welt === 'kanzlei' && id !== 'datev' && !hat('@softwarekarten')) nimm.push('datev');
   if (!hat('@stimmen') && welt !== 'allgemein') nimm.push('stimmen');
   if (!hat('@kontakt')) nimm.push('kontakt');
-  if (!hat('@abschluss')) nimm.push('abschluss');
+  if (!hat('@abschluss') && !hat('Lust auf ein <b>Gespräch</b>')) nimm.push('abschluss');
   let z = nimm.map((n) => BL[n] || '').join('');
   z = z.replace('<!--@kontakt-->', lies('basis', 'kontakt.html').replace('<section class="ab kontakt" id="kontakt">', '<section class="ab kontakt mod-aus" id="kontakt" data-modul="x-kontakt" data-extra data-name="Kontaktformular">'))
     .replace('<!--@stimmen:WELT:mod-aus-->', () => stimmenHtml(welt === 'allgemein' ? 'start' : welt, 'mod-aus').replace(/<section class="([^"]*)" id="stimmen">/, '<section class="$1" id="stimmen" data-modul="x-stimmen" data-extra data-name="Kundenstimmen">'));
+  // Konzept 39: Standardblöcke, die in A/B entfallen, als „bisher“ markieren; neue Abschlüsse an die Stelle des Kontaktblocks setzen
+  const typ = seitenTyp(id, seite);
+  const k39Modul = (m) => { z = z.replace(new RegExp('<section(?=[^>]*data-modul="' + m + '")'), '<section data-k39="bisher"'); };
+  if (!NL_SEITEN.includes(id)) { k39Modul('x-newsletter'); html = html.replace(/<section(?=[^>]*\bid="newsletter")(?![^>]*data-k39)/, '<section data-k39="bisher"'); } // auch der übernommene Newsletter der Regionsseiten
+  if (typ) { k39Modul('x-kontakt'); k39Modul('x-abschluss'); }
+  if (typ === 'branche') k39Modul('x-praxischeck'); // steckt im neuen Abschluss
+  const k39 = k39Bloecke(id, seite);
+  let k39Ende = '';
+  if (k39) {
+    if (html.includes('<!--@kontakt-->')) html = html.replace('<!--@kontakt-->', () => '<!--@kontakt:k39-->\n' + k39);
+    else if (html.includes('<!--@abschluss-->')) html = html.replace('<!--@abschluss-->', () => '<!--@abschluss:k39-->\n' + k39);
+    else k39Ende = '<!-- ================= Konzept 39: Seitenabschluss ================= -->\n' + k39 + '\n';
+  }
   const ende = html.lastIndexOf('</main>');
-  return ende < 0 ? html : html.slice(0, ende) + '<!-- ================= Zusatzmodule (anfangs aus) ================= -->\n' + z + html.slice(ende);
+  return ende < 0 ? html : html.slice(0, ende) + k39Ende + '<!-- ================= Zusatzmodule (anfangs aus) ================= -->\n' + z + html.slice(ende);
 }
+
+// ---------- Konzept 39 „Seitenabschluss je Seitentyp“ (Auswertung 02.12.2026, Maßnahme 3; Leon: neue Bausteine nur als Konzept) ----------
+// Umschalter Design → „Seitenabschluss“, ?abschluss39=bisher|a|b (Standard bisher). Alle Fassungen stehen im HTML, basis.js blendet die
+// nicht gewählten aus (k39-aus). data-k39="bisher" = Standardblock, der in A und B entfällt (Kontaktformular, kurzer Abschluss, Newsletter),
+// data-k39="a" | "b" | "a b" = neuer Abschluss. Höchstens zwei Abschlussblöcke je Seite; Newsletter nur auf Startseite und News.
+// A „je Seitentyp“: Bereich = Kontaktformular mit eigenem Kopf und Bereichs-Mail, Branche = nächster Schritt (Selbsttest, Check bzw. TI-Termin),
+//   Leistung = verwandte Leistungen + Terminleiste, Region = vor Ort mit Büroadresse, Über-uns-Gruppe = Wege zu Team/Karriere statt Verkaufsblock.
+// B „einheitlich kurz“: überall der kurze Abschluss, Text und Buttons je Seitentyp. Werkzeug-, Rechts-, News-Seiten und Startseite bleiben unverändert.
+const SEITENTYP = {
+  gesundheitswesen: 'bereich', kanzleien: 'bereich', unternehmen: 'bereich',
+  arztpraxen: 'branche', apotheken: 'branche', pflege: 'branche', ti: 'branche',
+  managed: 'leistung', ki: 'leistung', schulungen: 'leistung', datev: 'leistung', selectline: 'leistung', websites: 'leistung',
+  backup: 'leistung', microsoft_backup: 'leistung', microsoftbackup: 'leistung', 'm365-backup': 'leistung', m365backup: 'leistung', firewall: 'leistung', wlan: 'leistung', telefonie: 'leistung',
+  ueber: 'ueber', team: 'ueber', referenzen: 'ueber', karriere: 'ueber',
+  niederrhein: 'region', kleve: 'region', emmerich: 'region', kalkar: 'region', goch: 'region', kevelaer: 'region', geldern: 'region',
+};
+// neue Leistungsseiten (Unterseiten von Managed Services) bekommen den Leistungs-Abschluss auch ohne Eintrag oben
+const seitenTyp = (id, seite) => SEITENTYP[id] || (seite.eltern === 'managed' ? 'leistung' : null);
+const NL_SEITEN = ['startseite', 'news', 'newsbeitrag', 'newsletter']; // Newsletter nur hier (Leon 02.12.2026)
+const K39_IC = {
+  test: '<svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-4.5"/></svg>',
+  termin: '<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
+};
+// Bereichsseiten: Kopf des Kontaktformulars je Bereich (keine Namen: Menschen nur unter Über uns/Team, Leon 24.11.2026)
+const K39_BEREICH = {
+  gesundheitswesen: ['Kontakt {{HC}}', 'Was braucht <b>dein Betrieb</b>?', 'Ob Praxis, Apotheke oder Pflege: Schreib uns kurz, worum es geht, wir melden uns bei dir. Lieber direkt? Ruf an oder schreib uns eine E-Mail.'],
+  kanzleien: ['Kontakt Kanzleien', 'Was braucht <b>deine Kanzlei</b>?', 'Schreib uns kurz, worum es geht. Wir behandeln deine Anfrage vertraulich und melden uns bei dir. Lieber direkt? Ruf an oder schreib uns eine E-Mail.'],
+  unternehmen: ['Kontakt Unternehmen', 'Was braucht <b>dein Unternehmen</b>?', 'Schreib uns kurz, wo es hakt, wir melden uns bei dir. Lieber direkt? Ruf an oder schreib uns eine E-Mail.'],
+};
+// Branchen-Unterseiten: Titel, Selbsttest-Branche, Wort für den Betrieb; TI führt zuerst zum TI-Termin
+const K39_BRANCHE = {
+  arztpraxen: ['Wo steht <b>deine Praxis</b>?', 'praxis', 'deine Praxis'],
+  apotheken: ['Wo steht <b>deine Apotheke</b>?', 'apotheke', 'deine Apotheke'],
+  pflege: ['Wo steht <b>deine Einrichtung</b>?', 'pflege', 'deine Einrichtung'],
+  ti: ['Deine TI, <b>sauber angebunden</b>.', 'gesundheit', 'dein Betrieb'],
+};
+// Leistungsseiten: verwandte Leistungen (die ersten drei, die es als Seite gibt), Frage in der Terminleiste, Terminart
+const K39_LEISTUNG = {
+  managed: [['backup', 'microsoft_backup', 'firewall', 'wlan', 'telefonie', 'sicherheitscheck', 'schulungen', 'ki'], 'Fragen zu Managed Services?', 'erst'],
+  ki: [['schulungen', 'managed', 'sicherheitscheck'], 'Fragen zu KI im Betrieb?', 'ki'],
+  schulungen: [['ki', 'sicherheitscheck', 'managed'], 'Eine Schulung für dein Team?', 'schulung'],
+  datev: [['kanzleien', 'managed', 'backup', 'schulungen'], 'Fragen zu DATEV?', 'datev'],
+  selectline: [['unternehmen', 'datev', 'managed'], 'Fragen zu SelectLine?', 'sl'],
+  websites: [['managed', 'ki', 'unternehmen'], 'Eine neue Website geplant?', 'erst'],
+  backup: [['microsoft_backup', 'firewall', 'managed', 'sicherheitscheck'], 'Fragen zur Datensicherung?', 'erst'],
+  microsoft_backup: [['backup', 'firewall', 'managed', 'sicherheitscheck'], 'Fragen zur Sicherung von Microsoft 365?', 'erst'],
+  firewall: [['wlan', 'backup', 'sicherheitscheck', 'managed'], 'Fragen zur Firewall?', 'erst'],
+  wlan: [['firewall', 'telefonie', 'managed'], 'Fragen zum WLAN?', 'erst'],
+  telefonie: [['wlan', 'firewall', 'managed'], 'Fragen zur Cloud-Telefonie?', 'erst'],
+};
+const K39_STD_VERWANDT = ['managed', 'sicherheitscheck', 'schulungen', 'ki'];
+// Kurztexte der Karten „Passt dazu“ (aus den Seiten übernommen, nichts Neues behauptet)
+const K39_TEASER = {
+  managed: 'Deine IT laufend betreut: überwacht, aktuell gehalten und dokumentiert.',
+  ki: 'KI-Richtlinie, Schulung fürs Team und Copilot mit geprüften Berechtigungen.',
+  schulungen: 'Word, Excel und Cybersecurity für dein Team, vor Ort oder online.',
+  datev: 'Updates in abgestimmten Wartungsfenstern, Datensicherung und Hilfe bei Fragen.',
+  selectline: 'Warenwirtschaft und Rechnungswesen: Auswahl, Einführung, Schulung und Support.',
+  websites: 'Neu entwickeln oder modernisieren, auf Wunsch mit Online-Terminbuchung.',
+  sicherheitscheck: 'Selbsttest in zwei Minuten oder Prüfung durch uns.',
+  kanzleien: 'IT für Steuerberatung und Anwaltskanzleien, vertraulich und verfügbar.',
+  unternehmen: 'Betrieb, Backup, Security und Hardware für den Mittelstand.',
+  backup: 'Server, NAS, virtuelle Maschinen und Microsoft 365, jede Sicherung kontrolliert.',
+  microsoft_backup: 'E-Mails, Kalender und Dateien aus Microsoft 365 im Managed Backup.',
+  firewall: 'Firewall, E-Mail-Security und Zugriffsrechte, laufend aktuell gehalten.',
+  wlan: 'WLAN für dein Team und für Gäste, sauber getrennt und betreut.',
+  telefonie: 'Cloud-Telefonie im Büro, unterwegs und an allen Standorten.',
+};
+const K39_KARRIERE_WEGE = { team: ['Team', 'Mit wem du arbeitest.'], ueber: ['Über uns', 'Wie wir arbeiten.'] };
+const K39_REFERENZ_WEGE = { team: ['Team', 'Die Menschen hinter cloudvibe.'], ueber: ['Über uns', 'Wer wir sind und wie wir arbeiten.'], karriere: ['Karriere', 'Jobs und Ausbildung in Goch.'] };
+const K39_TPL = () => Object.fromEntries(lies('basis', 'abschluss39.html').split(/<!--#k39:(\w+)-->\n?/).slice(1).reduce((a, x, i, arr) => (i % 2 ? a : a.concat([[x, arr[i + 1]]])), []));
+const fuell = (t, m) => t.replace(/%%([A-Z]+)%%/g, (_, k) => (k in m ? m[k] : _));
+const k39Karte = (href, ic, titel, text) => `   <a class="k39-karte glas" href="${href}">${ic ? `<span class="k39-ic" aria-hidden="true">${ic}</span>` : ''}<span class="k39-t"><b>${titel}</b><small>${text}</small></span><span class="go">{{PFEIL}}</span></a>`;
+const ANRUF_BTN = '<a class="btn zw call" href="tel:{{SALES_TEL}}">{{TEL}}<span class="cw"><span class="c1">Anrufen</span><span class="c2">{{SALES}}</span></span></a>';
+// Gibt die neuen Abschlussblöcke (A und B) einer Seite zurück, leer für Seiten ohne Seitentyp bzw. ohne neuen Block (Team, Über uns)
+function k39Bloecke(id, seite) {
+  const typ = seitenTyp(id, seite);
+  if (!typ) return '';
+  const T = K39_TPL();
+  const ort = id === 'niederrhein' ? 'am Niederrhein' : 'in ' + seite.titel;
+  if (typ === 'ueber') {
+    const wege = id === 'referenzen' ? K39_REFERENZ_WEGE : id === 'karriere' ? K39_KARRIERE_WEGE : null;
+    if (!wege) return ''; // Über uns (eigene Wege-Kachel) und Team (Karriere-Hinweis) haben ihren Abschluss schon
+    const links = Object.entries(wege).map(([z, [t, s]]) => `   <a href="{{LINK:${z}}}"><span><b>${t}</b><small>${s}</small></span><span class="go">{{PFEIL}}</span></a>`).join('\n');
+    return fuell(T.ueber, { KOPF: id === 'karriere' ? 'Lerne uns kennen' : 'Mehr über uns', LINKS: links });
+  }
+  let a = '', b = {};
+  if (typ === 'bereich') {
+    const [eb, titel, text] = K39_BEREICH[id];
+    a = lies('basis', 'kontakt.html')
+      .replace('<section class="ab kontakt" id="kontakt">', `<section class="ab kontakt k39 k39-bereich" id="abschluss39-a" data-k39="a" data-modul="k39-a" data-name="Abschluss: ${eb.replace('{{HC}}', '{{BEGRIFF}}')}" data-anker="kontakt">`)
+      .replace(/<div class="eb">[^<]*<\/div>/, `<div class="eb">${eb}</div>`)
+      .replace(/<p class="h2-gleich">[\s\S]*?<\/p>/, `<p class="h2-gleich">${titel}</p>`)
+      .replace(/<p class="lead">[\s\S]*?<\/p>/, `<p class="lead">${text}</p>`)
+      .replace(/(<div class="btns">[\s\S]*?)<\/div>/, '$1{{MAILBTN}}</div>');
+    b = { EB: eb, TITEL: titel, TEXT: 'Unverbindlich, per Video, Telefon oder vor Ort am Niederrhein. Wir lernen dich und deinen Betrieb gern kennen.', ZUSATZ: '',
+      BTNS: '<a class="btn" href="{{LINK:termin}}?art=erst">Termin vereinbaren</a>{{MAILBTN}}' };
+  } else if (typ === 'branche') {
+    const [titel, br, wer] = K39_BRANCHE[id];
+    const test = k39Karte(`{{LINK:sicherheitscheck}}?branche=${br}#selbsttest`, K39_IC.test, 'Selbsttest in zwei Minuten', `Ein paar Fragen zu Sicherung, Updates und Zugängen. Danach weißt du, wo ${wer} steht.`);
+    const check = id === 'ti'
+      ? k39Karte('{{LINK:termin}}?art=ti', K39_IC.termin, 'TI-Termin vereinbaren', 'Wir klären, was du für Konnektor oder TI-Gateway, Kartenterminals und KIM brauchst.')
+      : k39Karte('{{LINK:termin}}?art=check', K39_IC.termin, id === 'arztpraxen' ? 'Praxis-Check anfragen' : 'Sicherheits-Check anfragen', 'Wir schauen uns Datensicherung, Updates, Zugänge, Firewall und E-Mail-Schutz an und zeigen dir die nächsten Schritte.');
+    a = fuell(T.schritt, { TITEL: titel, KARTEN: id === 'ti' ? check + '\n' + test : test + '\n' + check });
+    b = { EB: 'Dein nächster Schritt', TITEL: titel, ZUSATZ: '',
+      TEXT: id === 'ti' ? 'Wir klären mit dir, was deine Anbindung braucht, und kümmern uns um die Einrichtung gemeinsam mit Telekonnekt.' : `Der Selbsttest zeigt dir in zwei Minuten, wo ${wer} steht. Genauer wird es, wenn wir es uns gemeinsam ansehen.`,
+      BTNS: id === 'ti' ? `<a class="btn" href="{{LINK:termin}}?art=ti">TI-Termin vereinbaren</a><a class="btn zw" href="{{LINK:sicherheitscheck}}?branche=${br}#selbsttest">Selbsttest starten</a>`
+        : `<a class="btn" href="{{LINK:sicherheitscheck}}?branche=${br}#selbsttest">Selbsttest starten</a><a class="btn zw" href="{{LINK:termin}}?art=check">${id === 'arztpraxen' ? 'Praxis-Check' : 'Sicherheits-Check'} anfragen</a>` };
+  } else if (typ === 'leistung') {
+    const [kand, frage, art] = K39_LEISTUNG[id] || [K39_STD_VERWANDT, `Fragen zu ${seite.titel}?`, 'erst'];
+    const verw = kand.filter((x) => x !== id && cfg.seiten[x] && K39_TEASER[x]).slice(0, 3);
+    a = fuell(T.leistung, { FRAGE: frage, ART: art, KARTEN: verw.map((x) => k39Karte(`{{LINK:${x}}}`, '', cfg.seiten[x].titel, K39_TEASER[x])).join('\n') });
+    b = { EB: 'Nächster Schritt', TITEL: /^Fragen zu[mr]? /.test(frage) ? frage.replace(/^(Fragen zu[mr]? )(.+)\?$/, '$1<b>$2</b>?') : frage.replace(/ ([^ ]+)\?$/, ' <b>$1</b>?'), TEXT: 'In einem kurzen Gespräch klären wir, was dein Betrieb braucht. Unverbindlich, per Video, Telefon oder vor Ort.',
+      ZUSATZ: verw.length ? `    <p class="k39-passt">Passt dazu: ${verw.map((x) => `<a class="link-t" href="{{LINK:${x}}}">${cfg.seiten[x].titel}</a>`).join(' · ')}</p>` : '',
+      BTNS: `<a class="btn" href="{{LINK:termin}}?art=${art}">Termin vereinbaren</a><a class="btn zw" href="mailto:{{ANFRAGEMAIL}}">E-Mail schreiben</a>` };
+  } else if (typ === 'region') {
+    const titel = id === 'goch' ? 'Wir sind <b>hier zu Hause</b>.' : 'Wir kommen <b>zu dir</b>.';
+    const text = id === 'goch'
+      ? 'Unser Büro ist hier in Goch. Von hier aus sind wir am ganzen Niederrhein bei dir vor Ort, vieles erledigen wir auch per <span class="lx" data-lx="fernwartung">Fernwartung</span>.'
+      : 'Unser Büro ist in Goch. Von dort sind wir am ganzen Niederrhein bei dir vor Ort, vieles erledigen wir auch per <span class="lx" data-lx="fernwartung">Fernwartung</span>.';
+    a = fuell(T.region, { EB: 'IT-Service ' + ort, TITEL: titel, TEXT: text });
+    b = { EB: 'IT-Service ' + ort, TITEL: titel, ZUSATZ: '', TEXT: (id === 'goch' ? 'Unser Büro ist hier in Goch' : 'Unser Büro ist in Goch') + ', Von-Monschaw-Str. 12a. Am ganzen Niederrhein sind wir bei dir vor Ort.',
+      BTNS: '<a class="btn" href="{{LINK:termin}}?art=erst">Termin vereinbaren</a>' + ANRUF_BTN };
+  }
+  return a + '\n' + fuell(T.kurz, b);
+}
+// Markiert einen Abschnitt (erstes <section … > im Text) als „bisher“: entfällt in A und B
+const k39Bisher = (s) => s.replace(/<section(?![^>]*data-k39)/, '<section data-k39="bisher"');
 
 let nlbNr = 0;
 // Abschnitt einer anderen Quellseite übernehmen (30.11.2026, Regionsseiten = Module der Startseite):
@@ -312,16 +464,19 @@ function baue(id, seite) {
   const body =
     lies('basis', 'kopf.html') +
     mitZusatz(id, seite, vonSeite(teil(q + '.html')))
-      .replace('<!--@kontakt-->', lies('basis', 'kontakt.html'))
+      .replace('<!--@kontakt-->', () => (id === 'kontakt' ? echtH2(lies('basis', 'kontakt.html')) : lies('basis', 'kontakt.html'))) // Kontakt-Seite: Formular ist der Inhalt, also h2
       .replace('<!--@kontakt:aus-->', lies('basis', 'kontakt.html').replace('<section class="ab kontakt"', '<section class="ab kontakt mod-aus"')) // Kontakt als Modul, anfangs aus (Startseite minimal, Leon 24.11.2026)
       .replace('<!--@abschluss-->', lies('basis', 'abschluss.html')) // kurzer Abschluss statt Formular
       .replace(/<!--@managed(:alt)?-->/g, (_, alt) => lies('basis', 'managed_kurz.html').replace('<section class="ab msk"', '<section class="ab' + (alt ? ' alt' : '') + ' msk"')) // Managed Services kurz (Leon 26.11.2026)
-      .replace('<!--@abschluss:aus-->', () => lies('basis', 'abschluss.html').replace('<section class="ab abs-ab"', '<section class="ab abs-ab mod-aus"')) // als Modul aus (Leon 26.11.2026, Team)
+      .replace('<!--@abschluss:aus-->', () => { const s = lies('basis', 'abschluss.html').replace('<section class="ab abs-ab"', '<section class="ab abs-ab mod-aus"'); return seitenTyp(id, seite) ? k39Bisher(s) : s; }) // als Modul aus (Leon 26.11.2026, Team)
+      // Konzept 39: bisheriger Kontakt- bzw. Abschlussblock, entfällt in A/B (die neuen Blöcke setzt mitZusatz direkt dahinter)
+      .replace('<!--@kontakt:k39-->', () => k39Bisher(lies('basis', 'kontakt.html')))
+      .replace('<!--@abschluss:k39-->', () => k39Bisher(lies('basis', 'abschluss.html')))
       .replace('<!--@lexikon-->', () => lexikonHtml())
       // Regionskarte als Inline-SVG (erzeugt von assets/karten/karten.mjs), z. B. <!--@karte:niederrhein--> (30.11.2026)
       .replace(/<!--@karte:([\w-]+)-->/g, (_, n) => lies('assets', 'karten', n + '.svg'))
       // Newsletter-Anmeldung: <!--@newsletter--> (Karte mit Themenwahl) oder <!--@newsletter:zeile--> (schmale Zeile); {{NLB}} macht IDs eindeutig
-      .replace(/<!--@newsletter(?::(zeile))?-->/g, (_, z) => lies('basis', z ? 'newsletter_zeile.html' : 'newsletter.html').replaceAll('{{NLB}}', String(++nlbNr)))
+      .replace(/<!--@newsletter(?::(zeile))?-->/g, (_, z) => { const n = lies('basis', z ? 'newsletter_zeile.html' : 'newsletter.html').replaceAll('{{NLB}}', String(++nlbNr)); return id === 'newsletter' ? echtH2(n) : n; }) // Newsletter-Seite: Anmeldung ist Inhalt, also h2
       // :aus = als Modul aus („Kundenstimmen (entfernt)“), :alt-aus = dazu auf Fläche (Prüfdokument 24.11.2026)
       .replace(/<!--@stimmen:(\w+)(?::([\w-]+))?-->/g, (_, was, kl) => {
         if (!kl || !/(^|-)aus$/.test(kl)) return stimmenHtml(was, kl);
@@ -358,7 +513,10 @@ ${body}
     // Zwei Fassungen (Leon 24.11.2026: Optionen mit übergeben, final wird später entschieden):
     // seiten/ ohne Mockup-Steuerung (Standardwerte), seiten_mit_optionen/ mit Einstellungs-Panel und allen Umschaltern
     // Für alle festgelegte Einstellungen (Panel „Für alle festlegen“) liegen in ../einstellungen.js und gelten in beiden Fassungen
-    const mit = html.replace(/<meta name="cv-mockup"[^>]*>\n?/, '').replace('</head>', '<script src="../einstellungen.js"></script>\n</head>');
+    const mit = html.replace(/<meta name="cv-mockup"[^>]*>\n?/, '').replace('</head>', '<script src="../einstellungen.js"></script>\n</head>')
+      // Staging, beim Go-live entfernen: GitHub-Vorschau nicht in Suchmaschinen (Auswertung 02.12.2026). livegang/ bleibt unberührt.
+      // Nur noindex, ohne nofollow und ohne robots.txt-Sperre, damit Claude und Prüfwerkzeuge die Seiten weiter abrufen (Leon 02.12.2026)
+      .replace(/<meta name="robots" content="[^"]*">/, '<meta name="robots" content="noindex">');
     const ohne = mit.replace(/<!-- =+ Mockup-Steuerung[\s\S]*?(?=<script>const BEGRIFF_START)/, '');
     if (ohne === mit) throw new Error(uebName(id) + ': Mockup-Steuerung nicht gefunden');
     for (const [ord, h] of [['seiten', ohne], ['seiten_mit_optionen', mit]]) {
@@ -405,7 +563,7 @@ if (UEB) {
   if (!fs.existsSync(EJ)) fs.writeFileSync(EJ, '/* cloudvibe: Einstellungen für alle Besucher. Wird über das Panel mit „Für alle festlegen“ erzeugt und hier ersetzt. Leer = Standard. */\nwindow.CV_EINST = { optionen: {}, module: {}, texte: {} };\n');
   fs.writeFileSync(path.join(UZ, '.nojekyll'), '');
   fs.writeFileSync(path.join(UZ, 'index.html'), `<!DOCTYPE html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><!-- Staging, beim Go-live entfernen; nur noindex ohne nofollow (Leon 02.12.2026) -->
 <title>cloudvibe Redesign</title>
 <style>body{margin:0;font:16px/1.55 system-ui,sans-serif;color:#14171C;background:linear-gradient(180deg,#fff,#E6EDF8) fixed;min-height:100vh}main{max-width:760px;margin:0 auto;padding:64px 24px}h1{font-weight:300;font-size:40px;margin:0 0 8px}h1 b{color:#2D6CDF}p{color:#4F5663}a.k{display:block;padding:20px 24px;margin:12px 0;border:1px solid #E3E8F0;border-radius:20px;background:#fff;text-decoration:none;color:#14171C}a.k:hover{border-color:#2D6CDF}a.k b{display:block;font-size:18px}a.k span{color:#4F5663;font-size:15px}</style></head>
 <body><main>

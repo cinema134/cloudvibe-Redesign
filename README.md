@@ -119,3 +119,5 @@ RustDesk-Download-Link · PDF-Kurzanleitung · Kundenportal-Link · Ticketnummer
 **Neu erzeugen:** im Projekt `Mockup/_quellen/` den Befehl `node bauen.mjs --uebergabe` ausführen; das überschreibt diesen Ordner mit dem aktuellen Stand (README, OPTIONEN.md und einstellungen.js bleiben).
 
 **Hosting:** Repository https://github.com/cinema134/cloudvibe-Redesign, GitHub Pages aus dem Zweig `main`, Hauptordner.
+
+**Staging, nicht indexieren:** Diese Vorschau ist eine Staging-Fassung: Alle Seiten tragen `<meta name="robots" content="noindex">` (ohne nofollow, ohne robots.txt-Sperre), damit Suchmaschinen sie nicht aufnehmen; beim Go-live entfällt das Tag, maßgeblich sind dann die Dateien in `livegang/`.

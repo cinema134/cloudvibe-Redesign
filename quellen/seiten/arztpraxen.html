@@ -27,6 +27,79 @@
  </div>
 </section>
 
+<!-- ================= Konzept 40 „Branchenseiten mit eigenem Gesicht“ (Auswertung 02.12.2026: Arztpraxen, Apotheken und Pflege fast gleich aufgebaut) =================
+     Aufhänger Arztpraxis: Rundgang durch die Praxis als Grundriss. Nur sichtbar mit ?branche40=a|b (Standard bisher, bis Leon wählt).
+     A: Grundriss hier im Abschnitt, Raum wählen. B: Grundriss im Hero (seiten/arztpraxen.js klont ihn), hier alle Räume als Karten.
+     Inhalte aus „Was bei uns liegt“ und der TI-Karte übernommen, keine neuen Fakten. In A/B steht danach: TI, MVZ, Datensicherung, Managed, Kontakt. -->
+<section class="ab b40-nur rg40" id="rundgang" data-name="Rundgang durch die Praxis (Konzept 40)">
+ <div class="wrap">
+  <div class="kopfzeile">
+   <div>
+    <div class="eb">Rundgang durch deine Praxis</div>
+    <h2>Vom Empfang <b>bis zum Technikraum</b>.</h2>
+   </div>
+   <div class="rechts">
+    <p class="leise">Du musst nicht wissen, wer für was zuständig ist. Die Technik deiner Praxis betreuen wir aus einer Hand, Raum für Raum. Unseren <span class="lx" data-lx="avv">Auftragsverarbeitungsvertrag (AVV)</span> nach Art.&nbsp;28 <span class="lx" data-lx="dsgvo">DSGVO</span> bekommst du direkt zum Start.</p>
+   </div>
+  </div>
+  <div class="rg-in">
+   <div class="rg-plan glas">
+    <div class="rg-grund" role="group" aria-label="Grundriss: Räume deiner Praxis">
+     <button type="button" class="rg-r rg-empfang on" data-raum="empfang" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h18v10H3zM5 10V6h14v4M8 14h3M8 17h5"/><path d="M15 14h3v3h-3z"/></svg><span>Empfang</span></button>
+     <div class="rg-r rg-warte" aria-hidden="true"><span>Wartebereich</span></div>
+     <button type="button" class="rg-r rg-sprech" data-raum="sprech" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span>Sprechzimmer</span></button>
+     <button type="button" class="rg-r rg-buero" data-raum="buero" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span>Praxisbüro</span></button>
+     <button type="button" class="rg-r rg-technik" data-raum="technik" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="7" rx="2"/><rect x="4" y="14" width="16" height="7" rx="2"/><path d="M8 6.5h.01M8 17.5h.01"/></svg><span>Technikraum</span></button>
+     <span class="rg-tuer" aria-hidden="true">Eingang</span>
+    </div>
+    <p class="rg-tipp">Wähl einen Raum, um zu sehen, was dort bei uns liegt.</p>
+   </div>
+   <div class="rg-raeume">
+    <div class="rg-raum on" id="raum-empfang" data-raum="empfang">
+     <span class="rg-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h18v10H3zM5 10V6h14v4M8 14h3M8 17h5"/><path d="M15 14h3v3h-3z"/></svg></span>
+     <h3>Am Empfang</h3>
+     <p>Hier kommt jede Patientin und jeder Patient zuerst an. Rechner, Drucker und Telefon müssen laufen, auch wenn es voll wird.</p>
+     <ul>
+      <li>Arbeitsplätze und Drucker</li>
+      <li><span class="lx" data-lx="kartenterminal">Kartenterminal</span> am Empfang</li>
+      <li><span class="lx" data-lx="telefonie">Cloud-Telefonie</span> für die ganze Praxis</li>
+     </ul>
+    </div>
+    <div class="rg-raum" id="raum-sprech" data-raum="sprech">
+     <span class="rg-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span>
+     <h3>Im Sprechzimmer</h3>
+     <p>Hier soll die Technik nicht auffallen. Die Praxissoftware ist da, das Kartenterminal liest, das Rezept geht raus.</p>
+     <ul>
+      <li>Arbeitsplatz mit deiner Praxissoftware</li>
+      <li>Kartenterminal im Behandlungsraum</li>
+      <li><span class="lx" data-lx="erezept">E-Rezept</span> direkt aus deiner Praxissoftware</li>
+     </ul>
+    </div>
+    <div class="rg-raum" id="raum-buero" data-raum="buero">
+     <span class="rg-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+     <h3>Im Praxisbüro</h3>
+     <p>Post, Kalender und der Austausch mit Praxen und Kliniken laufen hier zusammen. Gut geschützt, denn die meisten Angriffe beginnen mit einer E-Mail.</p>
+     <ul>
+      <li>E-Mail-Sicherheit gegen <span class="lx" data-lx="phishing">Phishing</span></li>
+      <li>Microsoft&nbsp;365 für E-Mails, Kalender und Dateien</li>
+      <li><span class="lx" data-lx="kim">KIM</span>: sichere Post mit Praxen und Kliniken</li>
+     </ul>
+    </div>
+    <div class="rg-raum" id="raum-technik" data-raum="technik">
+     <span class="rg-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="7" rx="2"/><rect x="4" y="14" width="16" height="7" rx="2"/><path d="M8 6.5h.01M8 17.5h.01"/></svg></span>
+     <h3>Im Technikraum</h3>
+     <p>Den Raum sieht kaum jemand, aber an ihm hängt die ganze Praxis. Wir halten die Technik dort überwacht und aktuell.</p>
+     <ul>
+      <li>Praxisserver und <a class="link-t" href="#datensicherung">Datensicherung</a></li>
+      <li>Netzwerk, WLAN und <span class="lx" data-lx="firewall">Firewall</span></li>
+      <li><span class="lx" data-lx="konnektor">Konnektor</span> oder <span class="lx" data-lx="tigateway">TI-Gateway</span></li>
+     </ul>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
 <!-- ================= Was bei uns liegt ================= -->
 <section class="ab liegt" id="leistungen">
  <div class="wrap">

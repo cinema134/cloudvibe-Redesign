@@ -42,7 +42,7 @@ function lies(id) {
   const teile = abschnitte(main).map((s, i) => {
     const tag = s.match(/^<section\b[^>]*>/)[0], kl = attr(tag, 'class') || '';
     const extra = / data-extra/.test(tag), aus = /\bmod-aus\b/.test(kl);
-    const eb = erstes(s, /<div class="eb[^"]*">([\s\S]*?)<\/div>/), h2 = erstes(s, /<h2[^>]*>([\s\S]*?)<\/h2>/);
+    const eb = erstes(s, /<div class="eb[^"]*">([\s\S]*?)<\/div>/), h2 = erstes(s, /<h2[^>]*>([\s\S]*?)<\/h2>/) || erstes(s, /<p class="h2-gleich[^"]*">([\s\S]*?)<\/p>/); // Standardblöcke: sieht aus wie h2, ist keins (Chat 19)
     const hero = i === 0 && /\b(uhero|hero)\b/.test(kl);
     const name = hero ? 'Hero' : attr(tag, 'data-name') || eb || h2 || attr(tag, 'id') || 'Abschnitt';
     let was = hero ? erstes(s, /<p class="lead[^"]*">([\s\S]*?)<\/p>/) : h2 && h2 !== name ? h2 : erstes(s, /<p class="(?:lead|leise)[^"]*">([\s\S]*?)<\/p>/);
@@ -100,7 +100,7 @@ const MENUE = k.hauptmenue.map((g) => [g.id === 'managed' ? 'Leistungen' : begr(
 const html = (version) => `<!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>cloudvibe Website: Sitemap und Seiteninhalte (${vv(version)})</title>
-<meta name="robots" content="noindex,nofollow">
+<meta name="robots" content="noindex">
 <style>${css}</style></head>
 <body><div class="wrap">
 <div class="pill" id="pill"><div class="logo"><img src="${logo}" alt="cloudvibe, Your IT. Our business."></div><div class="nav" id="nav"></div><button class="cta" id="ctaSup">Support</button></div>

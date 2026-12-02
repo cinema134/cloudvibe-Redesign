@@ -1,0 +1,75 @@
+<!-- Konzept 39 „Seitenabschluss je Seitentyp“ (Auswertung 02.12.2026, Maßnahme 3). bauen.mjs (k39Bloecke) setzt die Blöcke je Seitentyp ein,
+     füllt die %%Marken%% und markiert sie mit data-k39 (a, b oder „a b“). Standard bleibt „bisher“, bis Leon wählt (Design → Seitenabschluss, ?abschluss39=bisher|a|b).
+     Überschriften als p.h2-gleich (Standardblöcke nicht als h2). Bereichsseiten (Variante A) nehmen das Kontaktformular aus kontakt.html mit eigenem Kopf. Blöcke beginnen mit <!--#k39:name--> -->
+<!--#k39:schritt-->
+<section class="ab k39 k39-schritt" id="abschluss39-a" data-k39="a" data-modul="k39-a" data-name="Abschluss: nächster Schritt" data-anker="kontakt">
+ <div class="wrap">
+  <div class="k39-kopf">
+   <div class="eb">Dein nächster Schritt</div>
+   <p class="h2-gleich">%%TITEL%%</p>
+  </div>
+  <div class="k39-karten k39-zwei">
+%%KARTEN%%
+  </div>
+  <p class="k39-fuss leise">Lieber direkt sprechen? Ruf uns an: <a class="link-t" href="tel:{{SALES_TEL}}">{{SALES}}</a></p>
+ </div>
+</section>
+<!--#k39:leistung-->
+<section class="ab k39 k39-leistung" id="abschluss39-a" data-k39="a" data-modul="k39-a" data-name="Abschluss: passt dazu und Termin" data-anker="kontakt">
+ <div class="wrap">
+  <div class="k39-kopf">
+   <div class="eb">Passt dazu</div>
+   <p class="h2-gleich">Das könnte dich <b>auch interessieren</b>.</p>
+  </div>
+  <div class="k39-karten k39-drei">
+%%KARTEN%%
+  </div>
+  <div class="k39-leiste glas">
+   <div class="k39-leiste-t"><b>%%FRAGE%%</b><span class="leise">In einem kurzen Gespräch klären wir, was dein Betrieb braucht. Unverbindlich, per Video, Telefon oder vor Ort.</span></div>
+   <div class="btns"><a class="btn" href="{{LINK:termin}}?art=%%ART%%">Termin vereinbaren</a><a class="btn zw call" href="tel:{{SALES_TEL}}">{{TEL}}<span class="cw"><span class="c1">Anrufen</span><span class="c2">{{SALES}}</span></span></a></div>
+  </div>
+ </div>
+</section>
+<!--#k39:region-->
+<section class="ab k39 k39-region" id="abschluss39-a" data-k39="a" data-modul="k39-a" data-name="Abschluss: vor Ort" data-anker="kontakt">
+ <div class="wrap">
+  <div class="k39-ort glas">
+   <div class="k39-ort-text">
+    <div class="eb">%%EB%%</div>
+    <p class="h2-gleich">%%TITEL%%</p>
+    <p class="lead">%%TEXT%%</p>
+    <div class="btns"><a class="btn" href="{{LINK:termin}}?art=erst">Termin vereinbaren</a><a class="btn zw call" href="tel:{{SALES_TEL}}">{{TEL}}<span class="cw"><span class="c1">Anrufen</span><span class="c2">{{SALES}}</span></span></a></div>
+   </div>
+   <address class="k39-adr">
+    <span class="k39-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+    <b>cloudvibe GmbH</b>
+    <span>Von-Monschaw-Str. 12a</span>
+    <span>47574 Goch</span>
+    <a class="link-t" href="mailto:{{ANFRAGEMAIL}}">{{ANFRAGEMAIL}}</a>
+   </address>
+  </div>
+ </div>
+</section>
+<!--#k39:ueber-->
+<section class="ab k39 k39-ueber" id="abschluss39-a" data-k39="a b" data-modul="k39-ab" data-name="Abschluss: mehr über uns">
+ <div class="wrap">
+  <nav class="k39-mehr" aria-label="Mehr über uns">
+   <span class="k39-mehr-k">%%KOPF%%</span>
+%%LINKS%%
+  </nav>
+ </div>
+</section>
+<!--#k39:kurz-->
+<section class="ab abs-ab k39 k39-kurz" id="abschluss39-b" data-k39="b" data-modul="k39-b" data-name="Abschluss: kurz je Seitentyp" data-anker="kontakt">
+ <div class="wrap">
+  <div class="abs glas">
+   <div>
+    <div class="eb">%%EB%%</div>
+    <p class="h2-gleich">%%TITEL%%</p>
+    <p class="leise">%%TEXT%%</p>
+%%ZUSATZ%%
+   </div>
+   <div class="btns">%%BTNS%%</div>
+  </div>
+ </div>
+</section>

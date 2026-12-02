@@ -728,17 +728,60 @@ const CV = (function () {
     setKst(wert('kst', Q.get('kst'), 'kompakt'));
   })();
 
+  /* ---- Konzept 39 „Seitenabschluss je Seitentyp“ (Auswertung 02.12.2026, Maßnahme 3): Design → „Seitenabschluss“, ?abschluss39=bisher|a|b (neu = a) ----
+     bauen.mjs markiert data-k39="bisher" (Standardblöcke, die in A/B entfallen: Kontaktformular, kurzer Abschluss, Newsletter) und "a" | "b" | "a b" (neue Abschlüsse).
+     Nicht gewählte Blöcke bekommen k39-aus: unsichtbar und nicht im Modul-Panel, bleiben aber im DOM, damit „Speichern“ die Texte richtig zuordnet.
+     Ihre ids (auch innen) bekommen -k39aus, damit Anker (#kontakt), Formularfelder und die Kontakt-Welle (#cvK) den sichtbaren Block treffen.
+     Umschalten lädt die Seite neu (das Modul-Panel wird beim Laden aufgebaut) und springt zum Seitenabschluss. */
+  (function () {
+    const els = [...document.querySelectorAll('[data-k39]')];
+    if (!els.length) return;
+    const K = ['bisher', 'a', 'b'];
+    const q = Q.get('abschluss39');
+    let v = wert('abschluss39', q === 'neu' ? 'a' : K.includes(q) ? q : null, 'bisher');
+    if (!K.includes(v)) v = 'bisher';
+    els.forEach((e) => {
+      const aus = !e.dataset.k39.split(/\s+/).includes(v);
+      e.classList.toggle('k39-aus', aus);
+      if (aus) [e, ...e.querySelectorAll('[id]')].forEach((x) => { if (x.id) x.id += '-k39aus'; });
+    });
+    els.forEach((e) => { if (!e.classList.contains('k39-aus') && e.dataset.anker && !$(e.dataset.anker)) e.id = e.dataset.anker; });
+    const g = document.querySelector('#stgPanel .stg-inhalt');
+    if (g) {
+      const gr = document.createElement('section');
+      gr.className = 'stg-gr'; gr.dataset.tab = 'design';
+      gr.innerHTML = '<h5>Seitenabschluss (Konzept 39)</h5><div class="stg-tipp">A je Seitentyp: eigener Abschluss für Bereich, Branche, Leistung, Region und Über uns. B einheitlich kurz: überall der kurze Abschluss mit passendem Text. In A und B entfallen Kontaktformular und Newsletter außerhalb von Startseite und News.</div>' +
+        '<div class="stg-z"><span>Abschluss</span><div class="seg"><button type="button" data-k39w="bisher">Bisher</button><button type="button" data-k39w="a">A je Typ</button><button type="button" data-k39w="b">B kurz</button></div></div>';
+      g.appendChild(gr);
+      gr.querySelectorAll('[data-k39w]').forEach((b) => {
+        b.classList.toggle('on', b.dataset.k39w === v);
+        b.onclick = () => {
+          if (b.dataset.k39w === v) return;
+          MEIN.abschluss39 = b.dataset.k39w;
+          try { localStorage.setItem(OKEY, JSON.stringify(MEIN)); sessionStorage.setItem('cloudvibe-k39-zeigen', '1'); } catch (e) {}
+          const u = new URL(location.href); u.searchParams.delete('abschluss39'); location.href = u.href;
+        };
+      });
+    }
+    let zeigen = false;
+    try { zeigen = !!sessionStorage.getItem('cloudvibe-k39-zeigen'); sessionStorage.removeItem('cloudvibe-k39-zeigen'); } catch (e) {}
+    if (zeigen) addEventListener('load', () => setTimeout(() => {
+      const z = els.find((e) => !e.classList.contains('k39-aus') && !e.classList.contains('mod-aus') && e.offsetHeight);
+      if (z) z.scrollIntoView({ block: 'center' });
+    }, 300));
+  })();
+
   /* ---- Module je Seite (Leon 24.11.2026): Abschnitte ein-/ausblenden und anordnen, Zusatzmodule je Bereich ----
      Stand: ?mod=id1,id2 (sichtbar in dieser Reihenfolge) > im Browser gemerkt > in der Datei gespeichert (#module-stand) > Standard.
      Nur optisch umordnen (CSS order), damit "Speichern" die Texte weiter richtig zuordnet. */
   (function () {
     const main = document.querySelector('main');
     if (!main || B.classList.contains('ohneModule')) return;
-    const secs = [...main.children].filter((e) => e.tagName === 'SECTION' && !e.matches('.uhero,.hero,#top'));
+    const secs = [...main.children].filter((e) => e.tagName === 'SECTION' && !e.matches('.uhero,.hero,#top,.k39-aus')); // k39-aus: Konzept 39, nicht gewählter Abschluss
     if (secs.length < 2) return;
     const seite = (location.pathname.split('/').pop() || '').replace(/_v\d+\.html$/, '');
     const KEY = 'cloudvibe-module-' + seite;
-    const name = (el) => (el.dataset.name || (el.querySelector('.eb') || el.querySelector('h2') || {}).textContent || el.id || 'Abschnitt').replace(/\s+/g, ' ').trim().slice(0, 48);
+    const name = (el) => (el.dataset.name || (el.querySelector('.eb') || el.querySelector('h2,.h2-gleich') || {}).textContent || el.id || 'Abschnitt').replace(/\s+/g, ' ').trim().slice(0, 48);
     const M = secs.map((el, i) => ({ el, id: el.dataset.modul || el.id || 'm' + i, n: name(el), z: el.hasAttribute('data-extra'), std: !el.classList.contains('mod-aus'), alt: el.classList.contains('alt') }));
     const STD = { o: M.map((m) => m.id), an: M.filter((m) => m.std).map((m) => m.id) };
     let st = null;
@@ -748,11 +791,13 @@ const CV = (function () {
     if (!st && EINST.module && EINST.module[seite]) st = JSON.parse(JSON.stringify(EINST.module[seite])); // für alle festgelegt (einstellungen.js)
     if (!st) { const d = $('module-stand'); if (d) try { st = JSON.parse(d.textContent); } catch (e) {} }
     if (!st) st = JSON.parse(JSON.stringify(STD));
+    // Konzept 39: neue Abschlussblöcke, die im gemerkten Stand noch nicht vorkommen, mit ihrem Standard (sichtbar) übernehmen
+    if (!q) M.forEach((m) => { if (m.el.hasAttribute('data-k39') && m.std && !st.o.includes(m.id) && !st.an.includes(m.id)) st.an.push(m.id); });
     st.o = st.o.filter((x) => STD.o.includes(x)).concat(STD.o.filter((x) => !st.o.includes(x)));
     const istStd = () => JSON.stringify(st.o) === JSON.stringify(STD.o) && JSON.stringify([...st.an].sort()) === JSON.stringify([...STD.an].sort());
     const BG = { '': ['Auto', 'Hintergrund automatisch (wechselt hell/Fläche)'], h: ['Hell', 'Hintergrund hell'], f: ['Fläche', 'Hintergrund Fläche'] };
     // Abschnitte mit eigenem Hintergrund behalten ihn; die übrigen wechseln hell/Fläche, sobald vom Standard abgewichen wird
-    const EIGEN = '.kontakt,.einstiege,.tk,.abs-ab,.stimmen-start';
+    const EIGEN = '.kontakt,.einstiege,.tk,.abs-ab,.stimmen-start,.k39';
     function anwenden() {
       B.classList.add('modsys');
       const vor = st.o.map((id) => M.find((m) => m.id === id));
