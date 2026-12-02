@@ -1209,11 +1209,9 @@ body.dark.tkLogo .tk-l .logo-maske{background:#fff}
 .sz-deko{position:absolute;pointer-events:none;z-index:2;line-height:0}
 .sz-deko svg{display:block;overflow:visible}
 .sz-oben{top:0;right:var(--sz-r,24px)}
-.sz-unten{bottom:5px;right:var(--sz-nr,84px)}
 .sz-liegt{bottom:calc(100% - 4px);right:var(--sz-lr,64px)}
 .sz-liegt svg{width:auto;height:58px}
 .hk-karte .sz-liegt{right:auto;left:var(--sz-ll,46px)}
-.hk-z .sz-unten{bottom:auto;top:12px;right:46px} /* Hero-Kacheln: Text sitzt unten, Nest oben zwischen Symbol und Pfeil */
 .sz-folge{position:absolute;pointer-events:none;line-height:0}
 .sozial-hero .sz-folge svg{display:block;overflow:visible}
 .sozial-hero .sz-kugel svg{width:24px;height:42px}.sozial-hero .sz-hase svg{width:40px;height:56px}
@@ -1222,26 +1220,16 @@ body.dark.tkLogo .tk-l .logo-maske{background:#fff}
 .sz-fuss{position:absolute;pointer-events:none;line-height:0}
 .sz-fuss svg{display:block;overflow:visible}
 .fuss .sozial-r .sz-fk svg{width:20px;height:auto}
-.fuss .sozial-r .sz-fn svg{width:60px;height:37px}
-/* Osternest (Leon 27.11.2026, Umschalter C/D): unten Platz für Schatten, daher tiefer gesetzt und etwas höher */
-.saison-ostern.oDeko-nest .sz-liegt{bottom:calc(100% - 11px)}
-.saison-ostern.oDeko-nest .sz-liegt svg{height:64px}
-/* Osterdeko A (Konzept 38): Weidenkätzchen-Zweig liegt wie der Tannenzweig auf der Kante (gleiche Größe 58 px), Eier stehen auf der Kante */
-.saison-ostern.oDeko-a .sz-liegt{bottom:calc(100% - 13px)}
-body.dark .sz-ast{stroke:#A3846A} /* Zweig im Dunkeln sonst kaum sichtbar */
-.stg-z.sz-stg{flex-wrap:wrap;row-gap:6px} /* Panel-Zeilen Saison/Osterdeko: Knöpfe rutschen bei Platzmangel unter die Beschriftung (vorher lief „Weihnachten“ aus dem Panel) */
-/* Osterdeko B: hängende Eier im Kontaktblock etwas weg von der Rundung */
-.saison-ostern.oDeko-b .kontakt-in>.sz-oben{right:var(--sz-r,72px)}
-.saison-ostern.oDeko-b .hk-karte>.sz-oben{right:var(--sz-r,44px)}
+.stg-z.sz-stg{flex-wrap:wrap;row-gap:6px} /* Panel-Zeile Saison: Knöpfe rutschen bei Platzmangel unter die Beschriftung (vorher lief „Weihnachten“ aus dem Panel) */
+/* Osterdeko (Konzept 38 B fest, Leon 02.12.2026): hängende Eier im Kontaktblock und auf der Hero-Kachel etwas weg von der Rundung.
+   Nest- und Zweig-Regeln (.oDeko-nest, .oDeko-a, .sz-ast, .sz-fn, .sz-fnest, .sz-unten) entfernt. */
+.saison-ostern .kontakt-in>.sz-oben{right:var(--sz-r,72px)}
+.saison-ostern .hk-karte>.sz-oben{right:var(--sz-r,44px)}
 .saison-karneval .sz-liegt{bottom:calc(100% - 6px)}
 .saison-karneval .sz-liegt svg{height:50px}
 .sz-ns{opacity:.16}
 body.dark .sz-ns{opacity:.5}
 .sz-fk{top:100%;left:50%;margin-left:-10px}
-.sz-fn{left:calc(100% + 6px);bottom:-6px}
-.sz-fn.sz-fn-l{left:auto;right:calc(100% + 6px)}
-.sz-fnest{position:absolute;pointer-events:none;line-height:0;z-index:1}
-.sz-fnest svg{display:block;overflow:visible}
 .sz-hase{left:-23px;z-index:-1}
 .sz-pendel{transform-origin:50% 0;transform-box:fill-box;animation:szPendel 4s ease-in-out infinite}
 @keyframes szPendel{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}

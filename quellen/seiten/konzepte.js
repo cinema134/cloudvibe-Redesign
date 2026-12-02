@@ -270,7 +270,7 @@
     terminfuehrung: { A: ['termin', '?tmf=gefuehrt&tmftag=kalender&tmfweg=angaben'], B: ['termin', ''], C: ['termin', '?tmf=gefuehrt&tmfweg=eigen'], D: ['termin', '?tmf=gefuehrt&tmfweg=zeit'] },
     // Konzept 37 Websites für Kunden, neuer Baustein „Website-Vorschau“ (Leon 01.12.2026)
     webvorschau: { A: ['websites', '?webform=a#vorschau'], B: ['websites', '?webform=b#vorschau'], C: ['websites', '?webform=c#vorschau'] },
-    osterdeko: { A: ['ueber', '?saison=ostern&osterdeko=a'], B: ['ueber', '?saison=ostern&osterdeko=b'], C: ['ueber', '?saison=ostern&osterdeko=nest'] },
+    osterdeko: { B: ['ueber', '?saison=ostern'] }, // Konzept 38 B fest (Leon 02.12.2026)
   };
   // Konzepte ohne Varianten-Umschalter: Varianten von Hand, sonst nur „So umsetzen“
   const OPT = { kontaktformular: ['A', 'B'], cookies: ['A', 'B', 'C'], kopfleiste: ['A', 'B', 'C'] };
