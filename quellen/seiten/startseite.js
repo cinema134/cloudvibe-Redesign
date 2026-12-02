@@ -243,38 +243,31 @@
   setze(CV.wert('herosatz', CV.Q.get('herosatz'), 'f'), false);
 })();
 
-/* Konzept 44 Hero-Buttons (Leon 02.12.2026: „Selbsttest starten“ versteht ein Erstbesucher nicht und springt aus dem Hero).
-   bisher: Termin + Selbsttest starten | A: Termin + „So arbeiten wir“ (springt weich zu #arbeit) | B: nur Termin + erklärter Textlink
-   zum Sicherheits-Check | C: Termin (blau) + Anrufen. In A und C steht der Selbsttest als Leiste unter Managed Services (#selbsttest-kurz).
-   Alle Elemente stehen fest in startseite.html (Klasse k44-weg = aus), hier wird nur umgeschaltet. Umschalter „Diese Seite“,
-   ?herobtn44=bisher|a|b|c, Option herobtn44, Standard bisher. Beim Speichern bleibt die bisherige Fassung in der Datei. */
+/* Konzept 44 Hero-Buttons (Leon 02.12.2026: „Kombi aus B und C, alternativ nur C“; bisher, A und B verworfen).
+   Beide: Termin (blau) + Anrufen fest in startseite.html. D: darunter erklärte Zeile zum Selbsttest (.k44-tz) |
+   C: Selbsttest als Leiste unter Managed Services (#selbsttest-kurz). Elemente mit data-k44 stehen fest im HTML
+   (Klasse k44-weg = aus), hier wird nur umgeschaltet. Umschalter „Diese Seite“, ?herobtn44=d|c, Option herobtn44,
+   Standard d. Beim Speichern steht D in der Datei. */
 (function () {
   if (typeof CV === 'undefined' || !CV.panelZeile) return;
   if (typeof CV_SEITE_ID !== 'undefined' && CV_SEITE_ID !== 'startseite') return; // Regionsseiten nutzen startseite.js mit, ihr Hero ist eine Kopie
-  const B = document.body;
-  const selbsttest = document.querySelector('.hero .tile .selbsttest-btn');
-  if (!selbsttest) return;
-  const VAR = { bisher: 'Bisher', a: 'A So arbeiten wir', b: 'B Textlink', c: 'C Anrufen' };
+  if (!document.querySelector('[data-k44]')) return;
+  const VAR = { d: 'D Anrufen + Zeile', c: 'C Anrufen + Leiste' };
   const z = document.createElement('div');
   z.className = 'stg-z'; z.dataset.ziel = '#top';
   z.style.cssText = 'flex-direction:column;align-items:stretch;gap:8px;padding:6px 0';
   z.innerHTML = '<span>Hero-Buttons (Konzept 44)</span><div class="seg" style="display:flex;flex-wrap:wrap;gap:2px;flex:1 1 auto;border-radius:18px">' +
     Object.entries(VAR).map(([k, t]) => `<button type="button" data-herobtn44="${k}">${t}</button>`).join('') + '</div>';
   CV.panelZeile(z);
+  const zeige = (doc, v) => doc.querySelectorAll('[data-k44]').forEach((e) => e.classList.toggle('k44-weg', e.dataset.k44 !== v));
   const setze = (v, merken) => {
-    if (!VAR[v]) v = 'bisher';
-    Object.keys(VAR).forEach((k) => B.classList.toggle('hb44-' + k, k === v));
-    selbsttest.classList.toggle('k44-weg', v !== 'bisher');
-    document.querySelectorAll('[data-k44]').forEach((e) => e.classList.toggle('k44-weg', !e.dataset.k44.split(' ').includes(v)));
+    if (!VAR[v]) v = 'd';
+    zeige(document, v);
     z.querySelectorAll('[data-herobtn44]').forEach((b) => b.classList.toggle('on', b.dataset.herobtn44 === v));
     if (merken) CV.merke('herobtn44', v);
   };
   z.querySelectorAll('[data-herobtn44]').forEach((b) => (b.onclick = () => setze(b.dataset.herobtn44, true)));
-  // Speichern: bisherige Fassung in die Datei (Selbsttest-Button sichtbar, Varianten-Elemente aus)
-  if (CV.beimSpeichern) CV.beimSpeichern((d) => {
-    d.body.classList.remove(...Object.keys(VAR).map((k) => 'hb44-' + k));
-    const s = d.querySelector('.hero .tile .selbsttest-btn'); if (s) s.classList.remove('k44-weg');
-    d.querySelectorAll('[data-k44]').forEach((e) => e.classList.add('k44-weg'));
-  });
-  setze(CV.wert('herobtn44', CV.Q.get('herobtn44'), 'bisher'), false);
+  // Speichern: D in die Datei (Zeile im Hero an, Leiste unter Managed Services aus)
+  if (CV.beimSpeichern) CV.beimSpeichern((doc) => zeige(doc, 'd'));
+  setze(CV.wert('herobtn44', CV.Q.get('herobtn44'), 'd'), false);
 })();

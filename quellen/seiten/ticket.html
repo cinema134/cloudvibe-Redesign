@@ -74,9 +74,9 @@
      </div>
 
      </div>
-     <!-- Konzept 43 „Ticket-Aufnahme bei Arbeitsplatz“ (Leon 02.12.2026). Nur mit Panel „Ticket-Aufnahme“ bzw. ?tkaufnahme=a|b, Standard bisher.
-          Nach „Arbeitsplatz“ kurze Prüfung, ob wir das Gerät kennen (im Mockup simuliert: ?geraet=bekannt|unbekannt oder Geräte-Code aus ?tkv=b&g=…).
-          Bekannt: A Aufnahme direkt starten, B Wahl Zeigen oder Beschreiben. Unbekannt: weiter wie bisher. Erkennung und Aufnahme kommen später aus der Anbindung. -->
+     <!-- Konzept 43 „Ticket-Aufnahme bei Arbeitsplatz“: Variante B fest, Leon 02.12.2026.
+          Nach „Arbeitsplatz“ kurze Prüfung, ob wir das Gerät kennen (im Mockup simuliert: Panel „Gerät bei Arbeitsplatz“ bzw. ?geraet=bekannt|unbekannt oder Geräte-Code ?tkv=b&g=…).
+          Bekannt: Wahl Zeigen (Aufnahme als Bildfolge) oder Beschreiben (Folgefragen). Unbekannt: geführtes Ticket wie bisher. Erkennung und Aufnahme kommen später aus der Anbindung. -->
      <div class="tk-ans" data-a="erk" hidden>
       <div class="tk-pruef" role="status"><span class="tk-pruef-r" aria-hidden="true"></span><span>Wir prüfen, ob wir dein Gerät kennen.</span></div>
       <div class="tk-ger-in" hidden>
@@ -84,12 +84,7 @@
         <span class="tk-erk-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
         <span class="tk-erk-t"><b class="tk-ger-n">PC Behandlung 2</b><span class="tk-ger-i">Praxis Dr. Beispiel · Behandlung 2</span></span>
        </div>
-       <div class="tk-zeig-a">
-        <span class="tk-zeig-t">Zeig uns am besten direkt, was nicht klappt. Wir sehen es dann Bild für Bild.</span>
-        <div class="tk-zeig-z"><button type="button" class="btn" data-aufnahme>Zeig uns das Problem</button><button type="button" class="tk-link" data-beschreiben>Lieber beschreiben</button></div>
-        <small class="tk-tipp tk-zeig-ds">Aufgenommen wird nur, solange die Aufnahme läuft. Vor dem Senden siehst du jedes Bild.</small>
-       </div>
-       <div class="feld tk-gruppe tk-zeig-b" data-gruppe="weg">
+       <div class="feld tk-gruppe" data-gruppe="weg">
         <label>Zeigen oder beschreiben? <span class="tk-pf">*</span></label>
         <div class="tk-art tk-weg">
          <label class="tk-opt"><input type="radio" name="tk-weg" value="zeigen"><b>Zeigen</b><small>Du machst vor, was nicht klappt. Wir sehen es Bild für Bild.</small></label>

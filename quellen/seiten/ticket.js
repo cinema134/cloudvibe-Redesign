@@ -2,7 +2,9 @@
    Umbau 30.11.2026 (Leon: „A bauen, B als Alternative einbauen zum Zeigen“).
    A Feinschliff (Standard) · B Geräte-Code (Panel „Ticket“ bzw. ?tkv=b): Code vom Aufkleber oder ?g=CODE belegt das Gerät vor, Schritt 2 entfällt.
    Hinweis: Es entstehen keine neuen p/li/h-Elemente in main, damit "Bearbeiten und Speichern" stimmig bleibt (Folgefragen und Hilfen stehen fest im HTML).
-   Zum Prüfen: ?schritt=2|3|fertig (füllt Beispielangaben), &dringend=betrieb, &gemerkt=1 (Kontakt gemerkt), &tkv=b&g=CV-4K7P (Gerät erkannt). */
+   Konzept 43 B fest, Leon 02.12.2026: bei „Arbeitsplatz“ Gerätecheck, bekanntes Gerät mit Wahl Zeigen (Aufnahme) oder Beschreiben, unbekanntes Gerät geführt wie bisher.
+   Zum Prüfen: ?schritt=2|3|fertig (füllt Beispielangaben), &dringend=betrieb, &gemerkt=1 (Kontakt gemerkt), &tkv=b&g=CV-4K7P (Gerät erkannt),
+   ?geraet=bekannt|unbekannt (Gerät bei Arbeitsplatz), ?schritt=aufnahme|bilder (Wahl Zeigen oder Beschreiben bzw. fertige Aufnahme). */
 (function () {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -101,9 +103,10 @@
   let ansicht = 'art';
   const FRAGE = { art: 'Worum geht es?', kat: 'Was ist betroffen?', sym: 'Was passiert genau?', anf: 'Was brauchst du?', det: 'Noch kurz ein paar Angaben' };
 
-  /* ---- Konzept 43 „Ticket-Aufnahme bei Arbeitsplatz“ (Leon 02.12.2026): bisher (Standard) | a Aufnahme direkt | b Zeigen oder Beschreiben.
-     Ob das Gerät bekannt ist, ist hier simuliert (?geraet=bekannt|unbekannt bzw. Panel, oder Geräte-Code aus Variante B). ---- */
-  let aufnahme = 'bisher';
+  /* ---- Konzept 43 „Ticket-Aufnahme bei Arbeitsplatz“ (Konzept 43 B fest, Leon 02.12.2026): nach „Arbeitsplatz“ Gerätecheck,
+     bekannt: Wahl Zeigen oder Beschreiben, unbekannt: Folgefragen wie bisher.
+     Ob das Gerät bekannt ist, ist hier simuliert (Panel „Gerät bei Arbeitsplatz“ bzw. ?geraet=bekannt|unbekannt, oder Geräte-Code ?tkv=b&g=…),
+     die echte Erkennung kommt aus der Anbindung. ---- */
   let demoBekannt = true;
   let geprueft = false; // Prüfung für die aktuelle Wahl „Arbeitsplatz“ ist gelaufen
   let erkStand = 'pruef'; // pruef | da
@@ -113,7 +116,7 @@
   let pruefUhr = 0;
   let vorbelegt = false; // Gerät und Standort aus der Erkennung eingetragen
   const aufGeraet = () => (geraet ? (geraet.kat === 'Arbeitsplatz' ? geraet : null) : demoBekannt ? Object.assign({ code: 'CV-8M2D' }, INVENTAR['CV-8M2D']) : null);
-  const aufnahmeMoeglich = () => aufnahme !== 'bisher' && gewaehlt('tk-art') === 'stoerung' && gewaehlt('tk-kat') === 'Arbeitsplatz';
+  const aufnahmeMoeglich = () => gewaehlt('tk-art') === 'stoerung' && gewaehlt('tk-kat') === 'Arbeitsplatz';
   const aufnahmeAktiv = () => aufnahmeMoeglich() && !!aufGeraet();
 
   function ablauf1() {
@@ -137,8 +140,8 @@
       b.addEventListener('click', () => zeigeAnsicht(a));
       p.appendChild(b);
     });
-    // Variante B: erkanntes Gerät bleibt sichtbar
-    if (variante === 'b' && geraet && ansicht !== 'art') {
+    // Variante B: erkanntes Gerät bleibt sichtbar (nicht in der Wahl Zeigen oder Beschreiben, dort steht es schon als Karte)
+    if (variante === 'b' && geraet && !['art', 'erk'].includes(ansicht)) {
       const g = document.createElement('span');
       g.className = 'tk-pfad-g'; g.textContent = 'Gerät: ' + geraet.name;
       p.appendChild(g);
@@ -183,10 +186,8 @@
     const da = erkStand === 'da';
     $('.tk-pruef').hidden = da;
     $('.tk-ger-in').hidden = !da;
-    $('.tk-zeig-a').hidden = aufnahme !== 'a';
-    $('.tk-zeig-b').hidden = aufnahme !== 'b';
-    $('.tk-zeig-b').classList.remove('fehlt');
-    $('.tk-leg').textContent = !da ? 'Einen Moment' : aufnahme === 'b' ? 'Zeigen oder beschreiben?' : 'Dein Gerät kennen wir';
+    $('[data-gruppe="weg"]').classList.remove('fehlt');
+    $('.tk-leg').textContent = da ? 'Zeigen oder beschreiben?' : 'Einen Moment';
     $('[data-zurueck]').hidden = false;
   }
   function belegeGeraet() {
@@ -206,7 +207,7 @@
     pruefUhr = setTimeout(() => {
       if (ansicht !== 'erk') return;
       geprueft = true;
-      if (aufnahmeAktiv()) { erkStand = 'da'; belegeGeraet(); zeigeAnsicht('erk'); const f = aufnahme === 'a' ? $('[data-aufnahme]') : $('input[name="tk-weg"]'); if (f) f.focus({ preventScroll: true }); }
+      if (aufnahmeAktiv()) { erkStand = 'da'; belegeGeraet(); zeigeAnsicht('erk'); $('input[name="tk-weg"]').focus({ preventScroll: true }); }
       else zeigeAnsicht('sym', true);
     }, 1400);
   }
@@ -269,10 +270,8 @@
     rec = null;
     if (ansicht === 'bilder') { bildAnsicht(); pfad(); fortschritt(); }
   }
-  $('[data-aufnahme]').addEventListener('click', () => { aufnahmeStart(); obenHalten(); });
   $('[data-neu-auf]').addEventListener('click', aufnahmeStart);
   $('[data-stopp]').addEventListener('click', () => { stoppe(); const f = $('.tk-bk-x') || $('[data-neu-auf]'); f.focus({ preventScroll: true }); });
-  $('[data-beschreiben]').addEventListener('click', () => { weg = 'beschreiben'; zeigeAnsicht('sym', true); obenHalten(); });
   $$('input[name="tk-weg"]').forEach((r) => r.addEventListener('click', () => {
     weg = r.value;
     setTimeout(() => { if (weg === 'zeigen') aufnahmeStart(); else zeigeAnsicht('sym', true); obenHalten(); }, 160);
@@ -424,31 +423,20 @@
     z.querySelectorAll('[data-tkv]').forEach((x) => (x.onclick = () => setVariante(x.dataset.tkv, true)));
   }
 
-  /* ---- Konzept 43: Umschalter „Ticket-Aufnahme“ (?tkaufnahme=bisher|a|b) und Testgerät (?geraet=bekannt|unbekannt) ---- */
-  function aufZurueck() { if (['erk', 'bilder'].includes(ansicht) || (ansicht === 'sym' && gewaehlt('tk-kat') === 'Arbeitsplatz')) zeigeAnsicht('kat'); else { pfad(); fortschritt(); } }
-  function setAufnahme(v, merken) {
-    aufnahme = ['a', 'b'].includes(v) ? v : 'bisher';
-    $$('[data-tkauf]').forEach((x) => x.classList.toggle('on', x.dataset.tkauf === aufnahme));
-    $$('.tk-auf-geraet').forEach((x) => (x.hidden = aufnahme === 'bisher'));
-    if (merken && typeof CV !== 'undefined') CV.merke('tkauf', aufnahme);
-    aufReset(); aufZurueck();
-    if (schritt === 2 && ohneGeraeteSchritt()) zeigeSchritt(1);
-  }
+  /* ---- Konzept 43 B fest, Leon 02.12.2026: Demo-Hilfe „Gerät bei Arbeitsplatz“ (?geraet=bekannt|unbekannt) bis die Erkennung aus der Anbindung kommt ---- */
   function setBekannt(b, merken) {
     demoBekannt = !!b;
     $$('[data-tkger]').forEach((x) => x.classList.toggle('on', x.dataset.tkger === (demoBekannt ? 'bekannt' : 'unbekannt')));
     if (merken && typeof CV !== 'undefined') CV.merke('tkgeraet', demoBekannt ? 'bekannt' : 'unbekannt');
-    aufReset(); aufZurueck();
+    // Nur ein laufender Arbeitsplatz-Weg ändert sich; ein Gerät per Code geht vor, ein abgeschicktes Ticket bleibt stehen
+    if (geraet || !$('.tk-danke', form).hidden || !aufnahmeMoeglich()) return;
+    aufReset();
+    if (schritt !== 1 || !['art', 'kat'].includes(ansicht)) { ansicht = 'kat'; zeigeSchritt(1); } else { pfad(); fortschritt(); }
   }
   if (typeof CV !== 'undefined' && CV.panelZeile) {
-    const z = document.createElement('div');
-    z.className = 'stg-z'; z.dataset.ziel = '#ticket';
-    z.innerHTML = '<span>Ticket-Aufnahme (Konzept 43)</span><div class="seg"><button type="button" data-tkauf="bisher" class="on">Bisher</button><button type="button" data-tkauf="a">A Direkt</button><button type="button" data-tkauf="b">B Zeigen oder beschreiben</button></div>';
-    CV.panelZeile(z);
-    z.querySelectorAll('[data-tkauf]').forEach((x) => (x.onclick = () => setAufnahme(x.dataset.tkauf, true)));
     const g = document.createElement('div');
-    g.className = 'stg-z tk-auf-geraet'; g.dataset.ziel = '#ticket'; g.hidden = true;
-    g.innerHTML = '<span>Gerät bei Arbeitsplatz</span><div class="seg"><button type="button" data-tkger="bekannt" class="on">Bekannt</button><button type="button" data-tkger="unbekannt">Unbekannt</button></div>';
+    g.className = 'stg-z'; g.dataset.ziel = '#ticket';
+    g.innerHTML = '<span>Gerät bei Arbeitsplatz (Konzept 43)</span><div class="seg"><button type="button" data-tkger="bekannt" class="on">Bekannt</button><button type="button" data-tkger="unbekannt">Unbekannt</button></div>';
     CV.panelZeile(g);
     g.querySelectorAll('[data-tkger]').forEach((x) => (x.onclick = () => setBekannt(x.dataset.tkger === 'bekannt', true)));
   }
@@ -540,10 +528,8 @@
   zeigeGemerkt(Q.get('gemerkt') === '1' ? { firma: 'Praxis Dr. Beispiel', name: 'Anna Beispiel', tel: '02823 123456', mail: 'anna@beispiel.de' } : ladeKontakt());
   const tkv = ['a', 'b'].includes(Q.get('tkv')) ? Q.get('tkv') : null;
   setVariante(typeof CV !== 'undefined' ? CV.wert('tkv', tkv, 'a') : (tkv || 'a'), false);
-  const tka = ['bisher', 'a', 'b'].includes(Q.get('tkaufnahme')) ? Q.get('tkaufnahme') : null;
   const tkg = ['bekannt', 'unbekannt'].includes(Q.get('geraet')) ? Q.get('geraet') : null;
   setBekannt((typeof CV !== 'undefined' ? CV.wert('tkgeraet', tkg, 'bekannt') : (tkg || 'bekannt')) === 'bekannt', false);
-  setAufnahme(typeof CV !== 'undefined' ? CV.wert('tkauf', tka, 'bisher') : (tka || 'bisher'), false);
   if (Q.get('g')) { if (variante !== 'b') setVariante('b', false); setzeGeraet(Q.get('g')); }
   zeigeSchritt(1);
 
@@ -561,13 +547,13 @@
       zeigeSchritt(3);
       if (ziel === 'fertig') { $('#tk-ds').checked = true; form.requestSubmit(); }
     }
-  } else if ((ziel === 'aufnahme' || ziel === 'bilder') && aufnahme !== 'bisher') {
-    // Konzept 43: ?tkaufnahme=a|b&schritt=aufnahme (Gerät erkannt) bzw. &schritt=bilder (Aufnahme fertig)
+  } else if (ziel === 'aufnahme' || ziel === 'bilder') {
+    // Konzept 43 B fest: ?schritt=aufnahme (Gerät erkannt, Wahl Zeigen oder Beschreiben) bzw. &schritt=bilder (Aufnahme fertig)
     $('input[name="tk-art"][value="stoerung"]').checked = true; anliegen();
     const r = $('input[name="tk-kat"][value="Arbeitsplatz"]'); if (!r.checked) { r.checked = true; aufReset(); bereich('Arbeitsplatz'); }
     if (aufnahmeAktiv()) {
       geprueft = true; erkStand = 'da'; belegeGeraet();
-      if (ziel === 'bilder') { weg = 'zeigen'; const z = $('input[name="tk-weg"][value="zeigen"]'); if (aufnahme === 'b') z.checked = true; bilder = FOLGE.slice(0, 4); zeichneBilder(); zeigeAnsicht('bilder'); }
+      if (ziel === 'bilder') { weg = 'zeigen'; $('input[name="tk-weg"][value="zeigen"]').checked = true; bilder = FOLGE.slice(0, 4); zeichneBilder(); zeigeAnsicht('bilder'); }
       else zeigeAnsicht('erk');
     } else zeigeAnsicht('kat');
   } else if (ziel === '1') {
@@ -580,6 +566,7 @@
     const kat = geraet && geraet.kat ? geraet.kat : 'Drucker';
     const r = $(`input[name="tk-kat"][value="${kat}"]`); r.checked = true; bereich(kat);
     $(`.tk-chips[data-fuer="${kat}"] input`).checked = true;
+    if (aufnahmeAktiv()) { weg = 'beschreiben'; $('input[name="tk-weg"][value="beschreiben"]').checked = true; } // Konzept 43 B fest: Arbeitsplatz per Code (?g=CV-8M2D) läuft über „Beschreiben“
     const dr = Q.get('dringend') === 'betrieb' ? 'Ganzer Betrieb steht' : 'Ja, eingeschränkt';
     $('input[name="tk-dr"][value="' + dr + '"]').checked = true; alarm();
     if (ziel !== '2') {

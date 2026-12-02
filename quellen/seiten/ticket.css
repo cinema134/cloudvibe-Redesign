@@ -319,7 +319,7 @@ body.dark .tk-fm{color:#FF8D76}
 .tk .tk-art .tk-opt:last-child:after{background:var(--gt)}
 @media(max-width:560px){.tk .tk-kacheln .tk-ki{width:46px;height:46px;padding:11px}}
 .tk-akt>.btn:only-child{margin-left:auto} /* Schritt 1 ohne „* Pflichtfeld“ (Leon: macht bei reiner Auswahl keinen Sinn) */
-/* ===== Konzept 43 „Ticket-Aufnahme bei Arbeitsplatz“ (Leon 02.12.2026): Prüfen, Gerät erkannt, Aufnahme als Bildfolge ===== */
+/* ===== Konzept 43 „Ticket-Aufnahme bei Arbeitsplatz“ (Konzept 43 B fest, Leon 02.12.2026): Prüfen, Gerät erkannt, Wahl Zeigen oder Beschreiben, Aufnahme als Bildfolge ===== */
 .tk-pruef{display:flex;align-items:center;gap:16px;padding:22px 24px;border-radius:20px;border:1px solid var(--edge);background:var(--bg);font-size:16px;font-weight:700;color:var(--muted)}
 .tk-pruef-r{width:26px;height:26px;flex:none;border-radius:50%;border:3px solid color-mix(in srgb,var(--blue) 18%,transparent);border-top-color:var(--blue);animation:tkDreh .8s linear infinite}
 @keyframes tkDreh{to{transform:rotate(360deg)}}
@@ -327,9 +327,6 @@ body.dark .tk-fm{color:#FF8D76}
 @media(prefers-reduced-motion:reduce){.tk-pruef-r{animation-duration:2.4s}.tk-rec-p{animation:none}}
 .tk-ger{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:18px;background:var(--gbg);margin-bottom:26px}
 .tk-ger .tk-erk-t b{font-size:16px}
-.tk-zeig-t{display:block;font-size:16px;line-height:1.55;color:var(--muted);max-width:680px}
-.tk-zeig-z{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:20px}
-.tk-zeig-ds{display:block;margin-top:16px}
 .tk-stopp-ic{display:inline-block;width:11px;height:11px;margin-right:10px;border-radius:2px;background:currentColor}
 .tk .tk-art.tk-weg .tk-opt:first-child{--tk-m:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='4' width='18' height='13' rx='2'/><path d='M8 21h8M12 17v4'/><circle cx='12' cy='10.5' r='2.5' fill='black'/></svg>")}
 .tk .tk-art.tk-weg .tk-opt:last-child{--tk-m:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z'/><path d='M13.5 6.5l4 4'/></svg>")}
@@ -364,7 +361,6 @@ body.dark .tk-fm{color:#FF8D76}
 .tk-s[data-s="1"] [data-ans-weiter]{margin-left:auto}
 @media(max-width:560px){
  .tk-bilder{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
- .tk-zeig-z .btn{flex:1 1 100%}
  .tk-rec{padding:12px 16px;gap:10px;font-size:14.5px}
 }
 .tk-merk{margin:22px 0 12px}

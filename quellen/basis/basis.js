@@ -21,7 +21,7 @@ const CV = (function () {
   // fester Wert, gemerkte Werte und Adress-Parameter wirken nicht mehr. Begriff: Konzept 26 A, Menüleiste: 9 C, Aufbau: 13 A,
   // Einstiege: 14 A, Buttons: 15 B, Abläufe: 17 A, Fußzeile: 18 A, Cookie: 5 A, Höhe: Leon 24.11., Haupt-Button: 12 B/Leiste neu, Terminauswahl: 9 A
   // Leon 26.11.2026 nachträglich: Welle „Original ruhig“ (Konzept 25 B), Kundenstimmen Liste (Konzept 18 C)
-  const FEST = { hz: 'glas', leiste: 'block', welle: 'origRuhig', kst: 'liste', ks: 'neu', heroauf: 'kachel', einstieg: 'raster', herobtn: 'alt', ablauf: 'pfeil', fuss: 'k', ccart: 'leiste', heroh: 'einheitlich', hauptbtn: 'termin' };
+  const FEST = { hz: 'glas', leiste: 'block', welle: 'origRuhig', kst: 'liste', ks: 'neu', heroauf: 'kachel', einstieg: 'raster', herobtn: 'alt', ablauf: 'pfeil', fuss: 'k', ccart: 'leiste', heroh: 'einheitlich', hauptbtn: 'termin', abschluss39: 'a' }; // abschluss39: Konzept 39 A fest, Leon 02.12.2026 (bauen.mjs gibt nur noch Fassung A aus)
   const wert = (k, url, std) => (k in FEST ? FEST[k] : url != null && url !== '' ? url : MEIN[k] != null ? MEIN[k] : TEAM[k] != null ? TEAM[k] : std);
   const merke = (k, v) => { if (!bereit) return; MEIN[k] = v; try { localStorage.setItem(OKEY, JSON.stringify(MEIN)); } catch (e) {} };
 
@@ -728,48 +728,7 @@ const CV = (function () {
     setKst(wert('kst', Q.get('kst'), 'kompakt'));
   })();
 
-  /* ---- Konzept 39 „Seitenabschluss je Seitentyp“ (Auswertung 02.12.2026, Maßnahme 3): Design → „Seitenabschluss“, ?abschluss39=bisher|a|b (neu = a) ----
-     bauen.mjs markiert data-k39="bisher" (Standardblöcke, die in A/B entfallen: Kontaktformular, kurzer Abschluss, Newsletter) und "a" | "b" | "a b" (neue Abschlüsse).
-     Nicht gewählte Blöcke bekommen k39-aus: unsichtbar und nicht im Modul-Panel, bleiben aber im DOM, damit „Speichern“ die Texte richtig zuordnet.
-     Ihre ids (auch innen) bekommen -k39aus, damit Anker (#kontakt), Formularfelder und die Kontakt-Welle (#cvK) den sichtbaren Block treffen.
-     Umschalten lädt die Seite neu (das Modul-Panel wird beim Laden aufgebaut) und springt zum Seitenabschluss. */
-  (function () {
-    const els = [...document.querySelectorAll('[data-k39]')];
-    if (!els.length) return;
-    const K = ['bisher', 'a', 'b'];
-    const q = Q.get('abschluss39');
-    let v = wert('abschluss39', q === 'neu' ? 'a' : K.includes(q) ? q : null, 'bisher');
-    if (!K.includes(v)) v = 'bisher';
-    els.forEach((e) => {
-      const aus = !e.dataset.k39.split(/\s+/).includes(v);
-      e.classList.toggle('k39-aus', aus);
-      if (aus) [e, ...e.querySelectorAll('[id]')].forEach((x) => { if (x.id) x.id += '-k39aus'; });
-    });
-    els.forEach((e) => { if (!e.classList.contains('k39-aus') && e.dataset.anker && !$(e.dataset.anker)) e.id = e.dataset.anker; });
-    const g = document.querySelector('#stgPanel .stg-inhalt');
-    if (g) {
-      const gr = document.createElement('section');
-      gr.className = 'stg-gr'; gr.dataset.tab = 'design';
-      gr.innerHTML = '<h5>Seitenabschluss (Konzept 39)</h5><div class="stg-tipp">A je Seitentyp: eigener Abschluss für Bereich, Branche, Leistung, Region und Über uns. B einheitlich kurz: überall der kurze Abschluss mit passendem Text. In A und B entfallen Kontaktformular und Newsletter außerhalb von Startseite und News.</div>' +
-        '<div class="stg-z"><span>Abschluss</span><div class="seg"><button type="button" data-k39w="bisher">Bisher</button><button type="button" data-k39w="a">A je Typ</button><button type="button" data-k39w="b">B kurz</button></div></div>';
-      g.appendChild(gr);
-      gr.querySelectorAll('[data-k39w]').forEach((b) => {
-        b.classList.toggle('on', b.dataset.k39w === v);
-        b.onclick = () => {
-          if (b.dataset.k39w === v) return;
-          MEIN.abschluss39 = b.dataset.k39w;
-          try { localStorage.setItem(OKEY, JSON.stringify(MEIN)); sessionStorage.setItem('cloudvibe-k39-zeigen', '1'); } catch (e) {}
-          const u = new URL(location.href); u.searchParams.delete('abschluss39'); location.href = u.href;
-        };
-      });
-    }
-    let zeigen = false;
-    try { zeigen = !!sessionStorage.getItem('cloudvibe-k39-zeigen'); sessionStorage.removeItem('cloudvibe-k39-zeigen'); } catch (e) {}
-    if (zeigen) addEventListener('load', () => setTimeout(() => {
-      const z = els.find((e) => !e.classList.contains('k39-aus') && !e.classList.contains('mod-aus') && e.offsetHeight);
-      if (z) z.scrollIntoView({ block: 'center' });
-    }, 300));
-  })();
+  /* ---- Konzept 39 „Seitenabschluss je Seitentyp“: Konzept 39 A fest, Leon 02.12.2026. Kein Umschalter mehr (FEST.abschluss39), bauen.mjs gibt nur Fassung A aus. ---- */
 
   /* ---- Module je Seite (Leon 24.11.2026): Abschnitte ein-/ausblenden und anordnen, Zusatzmodule je Bereich ----
      Stand: ?mod=id1,id2 (sichtbar in dieser Reihenfolge) > im Browser gemerkt > in der Datei gespeichert (#module-stand) > Standard.
@@ -777,7 +736,7 @@ const CV = (function () {
   (function () {
     const main = document.querySelector('main');
     if (!main || B.classList.contains('ohneModule')) return;
-    const secs = [...main.children].filter((e) => e.tagName === 'SECTION' && !e.matches('.uhero,.hero,#top,.k39-aus')); // k39-aus: Konzept 39, nicht gewählter Abschluss
+    const secs = [...main.children].filter((e) => e.tagName === 'SECTION' && !e.matches('.uhero,.hero,#top'));
     if (secs.length < 2) return;
     const seite = (location.pathname.split('/').pop() || '').replace(/_v\d+\.html$/, '');
     const KEY = 'cloudvibe-module-' + seite;
@@ -791,8 +750,14 @@ const CV = (function () {
     if (!st && EINST.module && EINST.module[seite]) st = JSON.parse(JSON.stringify(EINST.module[seite])); // für alle festgelegt (einstellungen.js)
     if (!st) { const d = $('module-stand'); if (d) try { st = JSON.parse(d.textContent); } catch (e) {} }
     if (!st) st = JSON.parse(JSON.stringify(STD));
-    // Konzept 39: neue Abschlussblöcke, die im gemerkten Stand noch nicht vorkommen, mit ihrem Standard (sichtbar) übernehmen
-    if (!q) M.forEach((m) => { if (m.el.hasAttribute('data-k39') && m.std && !st.o.includes(m.id) && !st.an.includes(m.id)) st.an.push(m.id); });
+    // Konzept 39 A fest, Leon 02.12.2026: Abschlussblöcke (Klasse k39), die im gemerkten Stand noch nicht vorkommen, sichtbar und an ihrer Standardstelle übernehmen
+    if (!q) STD.o.forEach((id, i) => {
+      const m = M.find((x) => x.id === id);
+      if (!m.el.classList.contains('k39') || st.o.includes(id)) return;
+      if (m.std && !st.an.includes(id)) st.an.push(id);
+      const vor = STD.o.slice(0, i).reverse().find((x) => st.o.includes(x));
+      st.o.splice(vor ? st.o.indexOf(vor) + 1 : 0, 0, id);
+    });
     st.o = st.o.filter((x) => STD.o.includes(x)).concat(STD.o.filter((x) => !st.o.includes(x)));
     const istStd = () => JSON.stringify(st.o) === JSON.stringify(STD.o) && JSON.stringify([...st.an].sort()) === JSON.stringify([...STD.an].sort());
     const BG = { '': ['Auto', 'Hintergrund automatisch (wechselt hell/Fläche)'], h: ['Hell', 'Hintergrund hell'], f: ['Fläche', 'Hintergrund Fläche'] };

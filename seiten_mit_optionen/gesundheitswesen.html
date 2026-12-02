@@ -1201,9 +1201,8 @@ body.ccL .cc-einst .cc-btns{justify-content:flex-end}
  .kopf .logo img{height:var(--lgk)}
  .kopf .w{height:max(75px,calc(var(--lgk) + 18px))}
 }
-/* ---- Konzept 39 Seitenabschluss je Seitentyp (Auswertung 02.12.2026): Bisher | A je Typ | B kurz, ?abschluss39=; basis.js blendet nicht gewählte Blöcke aus ---- */
-.k39-aus{display:none!important}
-.k39:not(.kontakt,.abs-ab,.k39-ueber){background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 50%,var(--bg3) 100%)}
+/* ---- Konzept 39 Seitenabschluss je Seitentyp (Auswertung 02.12.2026). Konzept 39 A fest, Leon 02.12.2026: nur Fassung A, Variante B und Umschalter entfernt ---- */
+.k39:not(.kontakt,.k39-ueber){background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 50%,var(--bg3) 100%)}
 .k39-kopf{max-width:780px;margin-bottom:clamp(26px,3vw,42px)}
 .k39-karten{display:grid;gap:20px}
 .k39-zwei{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -1216,8 +1215,7 @@ body.ccL .cc-einst .cc-btns{justify-content:flex-end}
 .k39-karte:hover b,.k39-mehr a:hover b{color:var(--blau-t)}
 .k39-ic{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--gbg);color:var(--gt)}
 .k39-ic svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.k39-fuss{margin-top:24px}
-.k39-fuss a{white-space:nowrap}
+/* k39-leiste: nicht mehr im Seitenabschluss, aber von der Startseite (Konzept 44, Selbsttest-Leiste) genutzt */
 .k39-leiste{margin-top:24px;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px 28px 24px 32px;border-radius:26px}
 .k39-leiste-t{display:flex;flex-direction:column;gap:6px;max-width:620px}
 .k39-leiste .btns{flex:none}
@@ -1227,16 +1225,12 @@ body.ccL .cc-einst .cc-btns{justify-content:flex-end}
 .k39-adr .k39-ic{margin-bottom:14px}
 .k39-adr b{font-size:18px}
 .k39-adr span{color:var(--muted)}
-.k39-adr a{margin-top:10px;overflow-wrap:anywhere}
 .k39-ueber{padding:0 0 clamp(56px,6vw,96px)} /* steht direkt unter dem eigenen Abschluss der Seite, dessen Abstand reicht */
 .k39-mehr{display:flex;flex-wrap:wrap;gap:16px}
 .k39-mehr-k{flex-basis:100%;font:700 15px Comfortaa,sans-serif;color:var(--blau-t);margin-bottom:4px}
 .k39-mehr a{flex:1 1 240px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 20px 20px 26px;border-radius:22px;border:1px solid var(--edge);background:var(--glass);color:var(--text)}
 .k39-mehr a>span:first-child{display:flex;flex-direction:column;gap:4px}
 .k39-mehr b{font-size:18px}
-.k39-kurz .eb{margin-bottom:14px}
-.k39-passt{margin-top:14px;font-size:15px;color:var(--muted)}
-.k39-passt a{font-weight:700}
 @media(max-width:1000px){.k39-drei{grid-template-columns:1fr}.k39-ort{grid-template-columns:1fr}}
 @media(max-width:800px){.k39-leiste{flex-direction:column;align-items:flex-start;padding:24px}}
 @media(max-width:700px){.k39-zwei{grid-template-columns:1fr}.k39-karte{padding:22px 20px;gap:16px;align-items:flex-start}.k39-karte .go{display:none}.k39-ic{width:44px;height:44px;border-radius:14px}.k39-ort{border-radius:28px}}
@@ -1751,46 +1745,14 @@ body.hvA .uhero:has(#cvH):has(+ .einstiege:not(.mod-aus)){padding-bottom:clamp(2
 </section>
 
 <!-- ================= Kontakt ================= -->
-<section data-k39="bisher" class="ab kontakt" id="kontakt">
- <canvas class="welle" id="cvK" aria-hidden="true"></canvas>
- <div class="wrap">
-  <div class="kontakt-in glas">
-   <div class="kontakt-text">
-    <div class="eb">Jetzt beraten lassen</div>
-    <p class="h2-gleich">Sag uns kurz, <b>worum es geht</b>.</p><!-- Standardblock: sieht aus wie h2, ist kein h2 (Auswertung 02.12.2026) -->
-    <p class="lead">Wir melden uns bei dir. Lieber direkt sprechen? Dann ruf uns an.</p>
-    <div class="btns"><a class="btn zw call" href="tel:+492823890143460"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="cw"><span class="c1">Anrufen</span><span class="c2">02823 8901434-60</span></span></a></div>
-   </div>
-   <form class="kontakt-form" novalidate>
-    <!-- Felder (Leon 23.11.2026, Abstimmung 24.11.2026): Vor- und Nachname getrennt, Firma Pflicht (verrät die Art des Betriebs),
-         keine Branche mehr: die Seite, auf der das Formular ausgefüllt wurde, steht im verdeckten Feld "quelle". Telefon optional;
-         "Am besten erreichbar" erscheint erst, wenn eine Telefonnummer eingetragen ist. -->
-    <div class="feld"><label for="f-vorname">Vorname <i class="pf">*</i></label><input id="f-vorname" autocomplete="given-name" required></div>
-    <div class="feld"><label for="f-nachname">Nachname <i class="pf">*</i></label><input id="f-nachname" autocomplete="family-name" required></div>
-    <div class="feld voll"><label for="f-firma">Unternehmen <i class="pf">*</i></label><input id="f-firma" autocomplete="organization" required></div>
-    <div class="feld"><label for="f-mail">E-Mail <i class="pf">*</i></label><input id="f-mail" type="email" autocomplete="email" required></div>
-    <div class="feld"><label for="f-tel">Telefon <small>(optional)</small></label><input id="f-tel" type="tel" autocomplete="tel"></div>
-    <div class="feld voll f-zeit" hidden><label for="f-zeit">Wann erreichen wir dich am besten?</label>
-     <select id="f-zeit"><option value="">Egal wann</option><option>Vormittags (8 bis 12 Uhr)</option><option>Mittags (12 bis 14 Uhr)</option><option>Nachmittags (14 bis 17 Uhr)</option></select></div>
-    <div class="feld voll"><label for="f-text">Worum geht es? <i class="pf">*</i></label><textarea id="f-text" required></textarea></div>
-    <p class="voll pf-hinweis"><i class="pf">*</i> Pflichtfeld</p>
-    <input type="hidden" name="quelle" value="Gesundheitswesen">
-    <label class="check voll"><input type="checkbox"> <span>Ich bin einverstanden, dass ihr meine Angaben zur Bearbeitung meiner Anfrage verwendet. Mehr dazu in unserer <a class="link-t" href="impressum.html#datenschutz">Datenschutzerklärung</a>.</span></label>
-    <div class="voll form-fuss"><button class="btn" type="submit">Anfrage senden</button><span class="hinweis leise" hidden>Mockup: Die Anfrage wird nicht verschickt.</span></div>
-   </form>
-  </div>
- </div>
-</section>
-
-<!-- ================= Kontakt ================= -->
-<section class="ab kontakt k39 k39-bereich" id="abschluss39-a" data-k39="a" data-modul="k39-a" data-name="Abschluss: Kontakt Gesundheitswesen" data-anker="kontakt">
+<section class="ab kontakt k39" id="kontakt" data-modul="kontakt" data-name="Kontaktformular">
  <canvas class="welle" id="cvK" aria-hidden="true"></canvas>
  <div class="wrap">
   <div class="kontakt-in glas">
    <div class="kontakt-text">
     <div class="eb">Kontakt <span class="hc">Gesundheitswesen</span></div>
     <p class="h2-gleich">Was braucht <b>dein Betrieb</b>?</p><!-- Standardblock: sieht aus wie h2, ist kein h2 (Auswertung 02.12.2026) -->
-    <p class="lead">Ob Praxis, Apotheke oder Pflege: Schreib uns kurz, worum es geht, wir melden uns bei dir. Lieber direkt? Ruf an oder schreib uns eine E-Mail.</p>
+    <p class="lead">Ob Praxis, Apotheke oder Pflege: Schreib uns kurz, worum es geht, wir melden uns bei dir. Lieber direkt? Ruf an oder schreib uns eine E-&#8288;Mail.</p>
     <div class="btns"><a class="btn zw call" href="tel:+492823890143460"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="cw"><span class="c1">Anrufen</span><span class="c2">02823 8901434-60</span></span></a><a class="btn zw mail" href="mailto:wecare@cloudvibe.de"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span class="cw"><span class="c1">E-Mail schreiben</span><span class="c2">wecare@cloudvibe.de</span></span></a></div>
    </div>
    <form class="kontakt-form" novalidate>
@@ -1814,20 +1776,6 @@ body.hvA .uhero:has(#cvH):has(+ .einstiege:not(.mod-aus)){padding-bottom:clamp(2
  </div>
 </section>
 
-<section class="ab abs-ab k39 k39-kurz" id="abschluss39-b" data-k39="b" data-modul="k39-b" data-name="Abschluss: kurz je Seitentyp" data-anker="kontakt">
- <div class="wrap">
-  <div class="abs glas">
-   <div>
-    <div class="eb">Kontakt <span class="hc">Gesundheitswesen</span></div>
-    <p class="h2-gleich">Was braucht <b>dein Betrieb</b>?</p>
-    <p class="leise">Unverbindlich, per Video, Telefon oder vor Ort am Niederrhein. Wir lernen dich und deinen Betrieb gern kennen.</p>
-
-   </div>
-   <div class="btns"><a class="btn" href="termin.html?art=erst">Termin vereinbaren</a><a class="btn zw mail" href="mailto:wecare@cloudvibe.de"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span class="cw"><span class="c1">E-Mail schreiben</span><span class="c2">wecare@cloudvibe.de</span></span></a></div>
-  </div>
- </div>
-</section>
-
 
 <!-- ================= Zusatzmodule (anfangs aus) ================= -->
 <section class="ab mod-aus x-news" data-modul="x-news" data-extra data-name="News">
@@ -1841,42 +1789,6 @@ body.hvA .uhero:has(#cvH):has(+ .einstiege:not(.mod-aus)){padding-bottom:clamp(2
    <a class="nk" href="news-datensicherung-in-der-praxis.html"><div class="nk-bild"></div><div class="nk-txt"><div class="nk-meta"><span>IT-Sicherheit</span><span>22. Oktober 2026</span><em class="st-bsp">Beispiel</em></div><h3>Phishing erkennen: woran gefälschte E-Mails sich verraten</h3><p>Absender, Links, Zeitdruck: die typischen Zeichen, die dein Team kennen sollte.</p></div></a>
    <a class="nk" href="news-datensicherung-in-der-praxis.html"><div class="nk-bild"></div><div class="nk-txt"><div class="nk-meta"><span>Microsoft 365</span><span>8. Oktober 2026</span><em class="st-bsp">Beispiel</em></div><h3>Copilot im Betrieb: erst aufräumen, dann einschalten</h3><p>Warum Freigaben und Berechtigungen vor dem Start wichtiger sind als jede Einstellung.</p></div></a>
   </div>
- </div>
-</section>
-<section data-k39="bisher" class="ab mod-aus" data-modul="x-newsletter" data-extra data-name="Newsletter">
- <div class="wrap">
-  <!-- ================= Baustein Newsletter-Anmeldung (Karte mit Themenwahl) =================
-     Logik: Jede Ausgabe hat einen allgemeinen Teil (Sicherheit, Microsoft 365, Neues von cloudvibe) und je gewähltem Bereich einen eigenen Block.
-     Ohne Auswahl kommt nur der allgemeine Teil. Anmeldung erst nach Klick auf den Link in der Bestätigungs-E-Mail (Double-Opt-in).
-     Später: Odoo E-Mail-Marketing, je Bereich eine Mailingliste plus "Allgemein". -->
-<form class="nlb glas" data-nlb novalidate>
- <div class="nlb-text">
-  <div class="eb">Newsletter</div>
-  <p class="h2-gleich">Kurz informiert, <b>einmal im Monat</b>.</p><!-- Standardblock: kein h2 (Auswertung 02.12.2026), auf der Newsletter-Seite macht bauen.mjs daraus wieder h2 -->
-  <p class="leise">Sicherheitshinweise und Neues aus deiner Branche, verständlich erklärt. Abmelden geht jederzeit mit einem Klick.</p>
-  <a class="link" href="news-newsletter.html">Was drinsteht<svg class="pf" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
- </div>
- <div class="nlb-form">
-  <fieldset class="nlb-themen">
-   <legend>Welche Bereiche betreffen dich?</legend>
-   <span class="nlb-chip"><input type="checkbox" value="gesundheit" aria-label="Gesundheitswesen"><span class="hc"><span class="hc">Gesundheitswesen</span></span></span>
-   <span class="nlb-chip"><input type="checkbox" value="kanzlei" aria-label="Kanzleien"><span>Kanzleien</span></span>
-   <span class="nlb-chip"><input type="checkbox" value="unternehmen" aria-label="Unternehmen"><span>Unternehmen</span></span>
-  </fieldset>
-  <div class="nlb-feld"><label class="sr" for="nlb-mail-2">E-Mail-Adresse</label><input id="nlb-mail-2" type="email" placeholder="deine@e-mail.de" autocomplete="email"><button class="btn" type="submit">Anmelden</button></div>
-  <small class="nlb-fm">Bitte eine gültige E-Mail-Adresse eingeben.</small>
-  <small class="nlb-hw">Ohne Auswahl bekommst du den allgemeinen Teil. Du bekommst zuerst eine E-Mail mit Bestätigungslink. Mehr in der <a class="link-t" href="impressum.html#datenschutz">Datenschutzerklärung</a>.</small>
- </div>
- <div class="nlb-ok" hidden>
-  <span class="nlb-brief" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></span>
-  <div>
-   <b>Fast geschafft.</b>
-   <span class="nlb-ok-t"></span>
-   <a class="link" href="news-newsletter.html?nl=bestaetigt">Bestätigungslink öffnen (Vorschau)<svg class="pf" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-  </div>
- </div>
-</form>
-
  </div>
 </section>
 <section class="ab mod-aus x-karriere" data-modul="x-karriere" data-extra data-name="Karriere">
@@ -1893,17 +1805,6 @@ body.hvA .uhero:has(#cvH):has(+ .einstiege:not(.mod-aus)){padding-bottom:clamp(2
   <div class="st-pc">
    <div><b>Erst einmal prüfen lassen?</b><span>Der Praxis-Check ist ein unverbindlicher erster Schritt: Wir schauen uns Datensicherung, Updates, Zugänge, Firewall und E-Mail-Schutz an und zeigen dir die wichtigsten nächsten Schritte.</span></div>
    <div class="st-pc-k"><a class="btn zw" href="termin.html?art=check">Praxis-Check anfragen</a><a class="link" href="sicherheits-check.html?branche=gesundheit#selbsttest">Selbsttest in zwei Minuten<svg class="pf" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-  </div>
- </div>
-</section>
-<section data-k39="bisher" class="ab mod-aus abs-ab" data-modul="x-abschluss" data-extra data-name="Kurzer Abschluss (Termin, Kontakt)">
- <div class="wrap">
-  <div class="abs glas">
-   <div>
-    <p class="h2-gleich">Lust auf ein <b>Gespräch</b>?</p>
-    <p class="leise">Wir lernen dich und deinen Betrieb gern kennen. Unverbindlich, per Video, Telefon oder vor Ort am Niederrhein.</p>
-   </div>
-   <div class="btns"><a class="btn" href="termin.html?art=erst">Termin vereinbaren</a><a class="btn zw" href="mailto:wecare@cloudvibe.de">E-Mail schreiben</a></div>
   </div>
  </div>
 </section>
@@ -2120,7 +2021,7 @@ const CV = (function () {
   // fester Wert, gemerkte Werte und Adress-Parameter wirken nicht mehr. Begriff: Konzept 26 A, Menüleiste: 9 C, Aufbau: 13 A,
   // Einstiege: 14 A, Buttons: 15 B, Abläufe: 17 A, Fußzeile: 18 A, Cookie: 5 A, Höhe: Leon 24.11., Haupt-Button: 12 B/Leiste neu, Terminauswahl: 9 A
   // Leon 26.11.2026 nachträglich: Welle „Original ruhig“ (Konzept 25 B), Kundenstimmen Liste (Konzept 18 C)
-  const FEST = { hz: 'glas', leiste: 'block', welle: 'origRuhig', kst: 'liste', ks: 'neu', heroauf: 'kachel', einstieg: 'raster', herobtn: 'alt', ablauf: 'pfeil', fuss: 'k', ccart: 'leiste', heroh: 'einheitlich', hauptbtn: 'termin' };
+  const FEST = { hz: 'glas', leiste: 'block', welle: 'origRuhig', kst: 'liste', ks: 'neu', heroauf: 'kachel', einstieg: 'raster', herobtn: 'alt', ablauf: 'pfeil', fuss: 'k', ccart: 'leiste', heroh: 'einheitlich', hauptbtn: 'termin', abschluss39: 'a' }; // abschluss39: Konzept 39 A fest, Leon 02.12.2026 (bauen.mjs gibt nur noch Fassung A aus)
   const wert = (k, url, std) => (k in FEST ? FEST[k] : url != null && url !== '' ? url : MEIN[k] != null ? MEIN[k] : TEAM[k] != null ? TEAM[k] : std);
   const merke = (k, v) => { if (!bereit) return; MEIN[k] = v; try { localStorage.setItem(OKEY, JSON.stringify(MEIN)); } catch (e) {} };
 
@@ -2827,48 +2728,7 @@ const CV = (function () {
     setKst(wert('kst', Q.get('kst'), 'kompakt'));
   })();
 
-  /* ---- Konzept 39 „Seitenabschluss je Seitentyp“ (Auswertung 02.12.2026, Maßnahme 3): Design → „Seitenabschluss“, ?abschluss39=bisher|a|b (neu = a) ----
-     bauen.mjs markiert data-k39="bisher" (Standardblöcke, die in A/B entfallen: Kontaktformular, kurzer Abschluss, Newsletter) und "a" | "b" | "a b" (neue Abschlüsse).
-     Nicht gewählte Blöcke bekommen k39-aus: unsichtbar und nicht im Modul-Panel, bleiben aber im DOM, damit „Speichern“ die Texte richtig zuordnet.
-     Ihre ids (auch innen) bekommen -k39aus, damit Anker (#kontakt), Formularfelder und die Kontakt-Welle (#cvK) den sichtbaren Block treffen.
-     Umschalten lädt die Seite neu (das Modul-Panel wird beim Laden aufgebaut) und springt zum Seitenabschluss. */
-  (function () {
-    const els = [...document.querySelectorAll('[data-k39]')];
-    if (!els.length) return;
-    const K = ['bisher', 'a', 'b'];
-    const q = Q.get('abschluss39');
-    let v = wert('abschluss39', q === 'neu' ? 'a' : K.includes(q) ? q : null, 'bisher');
-    if (!K.includes(v)) v = 'bisher';
-    els.forEach((e) => {
-      const aus = !e.dataset.k39.split(/\s+/).includes(v);
-      e.classList.toggle('k39-aus', aus);
-      if (aus) [e, ...e.querySelectorAll('[id]')].forEach((x) => { if (x.id) x.id += '-k39aus'; });
-    });
-    els.forEach((e) => { if (!e.classList.contains('k39-aus') && e.dataset.anker && !$(e.dataset.anker)) e.id = e.dataset.anker; });
-    const g = document.querySelector('#stgPanel .stg-inhalt');
-    if (g) {
-      const gr = document.createElement('section');
-      gr.className = 'stg-gr'; gr.dataset.tab = 'design';
-      gr.innerHTML = '<h5>Seitenabschluss (Konzept 39)</h5><div class="stg-tipp">A je Seitentyp: eigener Abschluss für Bereich, Branche, Leistung, Region und Über uns. B einheitlich kurz: überall der kurze Abschluss mit passendem Text. In A und B entfallen Kontaktformular und Newsletter außerhalb von Startseite und News.</div>' +
-        '<div class="stg-z"><span>Abschluss</span><div class="seg"><button type="button" data-k39w="bisher">Bisher</button><button type="button" data-k39w="a">A je Typ</button><button type="button" data-k39w="b">B kurz</button></div></div>';
-      g.appendChild(gr);
-      gr.querySelectorAll('[data-k39w]').forEach((b) => {
-        b.classList.toggle('on', b.dataset.k39w === v);
-        b.onclick = () => {
-          if (b.dataset.k39w === v) return;
-          MEIN.abschluss39 = b.dataset.k39w;
-          try { localStorage.setItem(OKEY, JSON.stringify(MEIN)); sessionStorage.setItem('cloudvibe-k39-zeigen', '1'); } catch (e) {}
-          const u = new URL(location.href); u.searchParams.delete('abschluss39'); location.href = u.href;
-        };
-      });
-    }
-    let zeigen = false;
-    try { zeigen = !!sessionStorage.getItem('cloudvibe-k39-zeigen'); sessionStorage.removeItem('cloudvibe-k39-zeigen'); } catch (e) {}
-    if (zeigen) addEventListener('load', () => setTimeout(() => {
-      const z = els.find((e) => !e.classList.contains('k39-aus') && !e.classList.contains('mod-aus') && e.offsetHeight);
-      if (z) z.scrollIntoView({ block: 'center' });
-    }, 300));
-  })();
+  /* ---- Konzept 39 „Seitenabschluss je Seitentyp“: Konzept 39 A fest, Leon 02.12.2026. Kein Umschalter mehr (FEST.abschluss39), bauen.mjs gibt nur Fassung A aus. ---- */
 
   /* ---- Module je Seite (Leon 24.11.2026): Abschnitte ein-/ausblenden und anordnen, Zusatzmodule je Bereich ----
      Stand: ?mod=id1,id2 (sichtbar in dieser Reihenfolge) > im Browser gemerkt > in der Datei gespeichert (#module-stand) > Standard.
@@ -2876,7 +2736,7 @@ const CV = (function () {
   (function () {
     const main = document.querySelector('main');
     if (!main || B.classList.contains('ohneModule')) return;
-    const secs = [...main.children].filter((e) => e.tagName === 'SECTION' && !e.matches('.uhero,.hero,#top,.k39-aus')); // k39-aus: Konzept 39, nicht gewählter Abschluss
+    const secs = [...main.children].filter((e) => e.tagName === 'SECTION' && !e.matches('.uhero,.hero,#top'));
     if (secs.length < 2) return;
     const seite = (location.pathname.split('/').pop() || '').replace(/_v\d+\.html$/, '');
     const KEY = 'cloudvibe-module-' + seite;
@@ -2890,8 +2750,14 @@ const CV = (function () {
     if (!st && EINST.module && EINST.module[seite]) st = JSON.parse(JSON.stringify(EINST.module[seite])); // für alle festgelegt (einstellungen.js)
     if (!st) { const d = $('module-stand'); if (d) try { st = JSON.parse(d.textContent); } catch (e) {} }
     if (!st) st = JSON.parse(JSON.stringify(STD));
-    // Konzept 39: neue Abschlussblöcke, die im gemerkten Stand noch nicht vorkommen, mit ihrem Standard (sichtbar) übernehmen
-    if (!q) M.forEach((m) => { if (m.el.hasAttribute('data-k39') && m.std && !st.o.includes(m.id) && !st.an.includes(m.id)) st.an.push(m.id); });
+    // Konzept 39 A fest, Leon 02.12.2026: Abschlussblöcke (Klasse k39), die im gemerkten Stand noch nicht vorkommen, sichtbar und an ihrer Standardstelle übernehmen
+    if (!q) STD.o.forEach((id, i) => {
+      const m = M.find((x) => x.id === id);
+      if (!m.el.classList.contains('k39') || st.o.includes(id)) return;
+      if (m.std && !st.an.includes(id)) st.an.push(id);
+      const vor = STD.o.slice(0, i).reverse().find((x) => st.o.includes(x));
+      st.o.splice(vor ? st.o.indexOf(vor) + 1 : 0, 0, id);
+    });
     st.o = st.o.filter((x) => STD.o.includes(x)).concat(STD.o.filter((x) => !st.o.includes(x)));
     const istStd = () => JSON.stringify(st.o) === JSON.stringify(STD.o) && JSON.stringify([...st.an].sort()) === JSON.stringify([...STD.an].sort());
     const BG = { '': ['Auto', 'Hintergrund automatisch (wechselt hell/Fläche)'], h: ['Hell', 'Hintergrund hell'], f: ['Fläche', 'Hintergrund Fläche'] };
