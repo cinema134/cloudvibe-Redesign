@@ -1522,6 +1522,21 @@ body.dark .lr-echt .logo-maske{background:#fff}
 .stg-welle-nav{display:flex;gap:6px;margin-top:8px}
 .stg-welle-nav button{flex:1;padding:8px 10px;border-radius:100px;border:1px solid var(--edge);background:transparent;color:var(--text);font:700 13px 'Mozilla Text',sans-serif;cursor:pointer}
 .stg-welle-nav button:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+/* ---------- Konzept 44 Hero-Buttons (02.12.2026): ?herobtn44=bisher|a|b|c, Standard bisher (startseite.js setzt body.hb44-<v>) ----------
+   A: Termin + „So arbeiten wir“ (weich nach unten), B: Termin + erklärter Textlink, C: Termin (blau) + Anrufen.
+   In A und C steht der Selbsttest als Leiste unter Managed Services. */
+.k44-weg{display:none!important}
+.tile .k44-tz{display:flex;align-items:flex-start;gap:12px;margin-top:24px;max-width:520px;font-size:15.5px;line-height:1.55;color:var(--muted)}
+.k44-tz>svg{flex:none;width:22px;height:22px;margin-top:1px;fill:none;stroke:var(--gt);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.k44-tz .link{display:inline-flex;margin-top:4px}
+body.hb44-c .tile .btn.termin{background:var(--blue);color:#fff}
+body.hb44-c .tile .btn.termin:hover{box-shadow:0 16px 30px -16px rgba(45,108,223,.75)}
+.k44-test{justify-content:flex-start;margin-top:28px}
+.k44-test .k39-leiste-t{flex:1;max-width:720px;margin-right:auto}
+.k44-test .k39-leiste-t .leise{font-size:15px;line-height:1.5}
+@media(max-width:800px){.k44-test{gap:16px}}
+@media(min-width:901px) and (max-height:1000px){.tile .k44-tz{margin-top:clamp(14px,2vh,24px)}}
+
 /* Leon 24.11.2026: Ticket steht oben in der Leiste, die Zeile 'Schon Kunde und etwas klemmt?' im Hero ist dann doppelt (bei Haupt-Button Termin bleibt sie) */
 body.kTicket .tile .ticket{display:none}
 </style><script src="../einstellungen.js"></script>
@@ -1625,7 +1640,12 @@ body.kTicket .tile .ticket{display:none}
    <div class="btns">
     <a class="btn termin" href="termin.html?art=erst">Termin vereinbaren</a>
     <a class="btn zw selbsttest-btn" href="sicherheits-check.html#selbsttest"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-4.5"/></svg>Selbsttest starten</a><!-- Leon 26.11.2026: Selbsttest statt E-Mail im Hero (Variante A) -->
+    <!-- Konzept 44 Hero-Buttons (02.12.2026): Elemente der Varianten stehen fest im HTML (Speichern zählt die Textelemente),
+         startseite.js blendet je nach ?herobtn44=bisher|a|b|c ein (Klasse k44-weg = ausgeblendet, so bleibt es ohne Panel bei „bisher“) -->
+    <a class="btn zw k44-weg" data-k44="a" href="#arbeit"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>So arbeiten wir</a>
+    <a class="btn zw call k44-weg" data-k44="c" href="tel:+492823890143460"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="cw"><span class="c1">Anrufen</span><span class="c2">02823 8901434-60</span></span></a>
    </div>
+   <p class="k44-tz k44-weg" data-k44="b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-4.5"/></svg><span>Wie sicher ist deine IT? Der Selbsttest zeigt es dir in zwei bis drei Minuten. <a class="link" href="sicherheits-check.html">Zum Selbsttest<svg class="pf" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></span></p>
     <!-- Zeile „Schon Kunde und etwas klemmt?“ entfernt (Leon 26.11.2026: Ticket steht oben in der Leiste) -->
  </div>
 
@@ -1703,6 +1723,12 @@ body.kTicket .tile .ticket{display:none}
    <a class="ms-p" href="managed-services.html#infrastruktur"><h3>Managed Infrastructure</h3><p>Firewall, Server, Arbeitsplätze, WLAN, Telefonie und E-Mail-Security im laufenden Betrieb.</p></a>
    <a class="ms-p" href="managed-services.html#hardware"><h3>Hardware &amp; Netzwerke</h3><p>Server, Workstations, Switche und Firewalls, beschafft und eingerichtet.</p></a>
    <a class="ms-p" href="leistungen-firewall-security.html"><h3>Security &amp; Schulungen</h3><p>Klare Zugriffsrechte, geschützte Postfächer und Schulungen für dein Team.</p></a>
+  </div>
+  <!-- Konzept 44 (02.12.2026): Selbsttest dort, wo er erklärt wird (Varianten A und C, Baustein Leiste aus Konzept 39) -->
+  <div class="k39-leiste glas k44-test k44-weg" data-k44="a c" id="selbsttest-kurz">
+   <span class="k39-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-4.5"/></svg></span>
+   <div class="k39-leiste-t"><b>Wie sicher ist deine IT heute?</b><span class="leise">Rund zehn kurze Fragen zu Datensicherung, Updates und Zugängen, zwei bis drei Minuten. Am Ende siehst du, wo dein Betrieb steht.</span></div>
+   <div class="btns"><a class="btn zw" href="sicherheits-check.html#selbsttest">Selbsttest starten</a></div>
   </div>
  </div>
 </section>
@@ -3835,6 +3861,42 @@ const CV = (function () {
   z.querySelectorAll('[data-herosatz]').forEach((b) => (b.onclick = () => setze(b.dataset.herosatz, true)));
   if (CV.beimSpeichern) CV.beimSpeichern((d) => { const x = d.querySelector('.hero .tile h1'); if (x) x.innerHTML = SATZ.f[1]; });
   setze(CV.wert('herosatz', CV.Q.get('herosatz'), 'f'), false);
+})();
+
+/* Konzept 44 Hero-Buttons (Leon 02.12.2026: „Selbsttest starten“ versteht ein Erstbesucher nicht und springt aus dem Hero).
+   bisher: Termin + Selbsttest starten | A: Termin + „So arbeiten wir“ (springt weich zu #arbeit) | B: nur Termin + erklärter Textlink
+   zum Sicherheits-Check | C: Termin (blau) + Anrufen. In A und C steht der Selbsttest als Leiste unter Managed Services (#selbsttest-kurz).
+   Alle Elemente stehen fest in startseite.html (Klasse k44-weg = aus), hier wird nur umgeschaltet. Umschalter „Diese Seite“,
+   ?herobtn44=bisher|a|b|c, Option herobtn44, Standard bisher. Beim Speichern bleibt die bisherige Fassung in der Datei. */
+(function () {
+  if (typeof CV === 'undefined' || !CV.panelZeile) return;
+  if (typeof CV_SEITE_ID !== 'undefined' && CV_SEITE_ID !== 'startseite') return; // Regionsseiten nutzen startseite.js mit, ihr Hero ist eine Kopie
+  const B = document.body;
+  const selbsttest = document.querySelector('.hero .tile .selbsttest-btn');
+  if (!selbsttest) return;
+  const VAR = { bisher: 'Bisher', a: 'A So arbeiten wir', b: 'B Textlink', c: 'C Anrufen' };
+  const z = document.createElement('div');
+  z.className = 'stg-z'; z.dataset.ziel = '#top';
+  z.style.cssText = 'flex-direction:column;align-items:stretch;gap:8px;padding:6px 0';
+  z.innerHTML = '<span>Hero-Buttons (Konzept 44)</span><div class="seg" style="display:flex;flex-wrap:wrap;gap:2px;flex:1 1 auto;border-radius:18px">' +
+    Object.entries(VAR).map(([k, t]) => `<button type="button" data-herobtn44="${k}">${t}</button>`).join('') + '</div>';
+  CV.panelZeile(z);
+  const setze = (v, merken) => {
+    if (!VAR[v]) v = 'bisher';
+    Object.keys(VAR).forEach((k) => B.classList.toggle('hb44-' + k, k === v));
+    selbsttest.classList.toggle('k44-weg', v !== 'bisher');
+    document.querySelectorAll('[data-k44]').forEach((e) => e.classList.toggle('k44-weg', !e.dataset.k44.split(' ').includes(v)));
+    z.querySelectorAll('[data-herobtn44]').forEach((b) => b.classList.toggle('on', b.dataset.herobtn44 === v));
+    if (merken) CV.merke('herobtn44', v);
+  };
+  z.querySelectorAll('[data-herobtn44]').forEach((b) => (b.onclick = () => setze(b.dataset.herobtn44, true)));
+  // Speichern: bisherige Fassung in die Datei (Selbsttest-Button sichtbar, Varianten-Elemente aus)
+  if (CV.beimSpeichern) CV.beimSpeichern((d) => {
+    d.body.classList.remove(...Object.keys(VAR).map((k) => 'hb44-' + k));
+    const s = d.querySelector('.hero .tile .selbsttest-btn'); if (s) s.classList.remove('k44-weg');
+    d.querySelectorAll('[data-k44]').forEach((e) => e.classList.add('k44-weg'));
+  });
+  setze(CV.wert('herobtn44', CV.Q.get('herobtn44'), 'bisher'), false);
 })();
 </script>
 </body></html>

@@ -274,6 +274,8 @@
     seitenabschluss: { A: ['arztpraxen', '?abschluss39=a#kontakt'], B: ['arztpraxen', '?abschluss39=b#kontakt'], C: ['arztpraxen', '?abschluss39=bisher#kontakt'] }, // Konzept 39 Seitenabschluss je Seitentyp (Auswertung 02.12.2026)
     branchenseiten: { A: ['apotheken', '?branche40=a#tag'], B: ['apotheken', '?branche40=b'], C: ['apotheken', '?branche40=bisher'] }, // Konzept 40 Branchenseiten (Auswertung 02.12.2026)
     herosatz: { A: ['startseite', '?herosatz=a'], B: ['startseite', '?herosatz=b'], C: ['startseite', '?herosatz=c'], D: ['startseite', '?herosatz=d'], F: ['startseite', '?herosatz=f'] }, // Konzept 42 Hero-Satz (02.12.2026)
+    tkaufnahme: { A: ['ticket', '?tkaufnahme=a&schritt=aufnahme'], B: ['ticket', '?tkaufnahme=b&schritt=aufnahme'], F: ['ticket', ''] }, // Konzept 43 Ticket-Aufnahme (02.12.2026)
+    herobtn44: { A: ['startseite', '?herobtn44=a'], B: ['startseite', '?herobtn44=b'], C: ['startseite', '?herobtn44=c'], D: ['startseite', '?herobtn44=bisher'] }, // Konzept 44 Hero-Buttons Startseite (02.12.2026)
   };
   // Konzepte ohne Varianten-Umschalter: Varianten von Hand, sonst nur „So umsetzen“
   const OPT = { kontaktformular: ['A', 'B'], cookies: ['A', 'B', 'C'], kopfleiste: ['A', 'B', 'C'] };

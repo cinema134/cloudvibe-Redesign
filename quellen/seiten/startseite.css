@@ -229,5 +229,20 @@ body.dark .lr-echt .logo-maske{background:#fff}
 .stg-welle-nav{display:flex;gap:6px;margin-top:8px}
 .stg-welle-nav button{flex:1;padding:8px 10px;border-radius:100px;border:1px solid var(--edge);background:transparent;color:var(--text);font:700 13px 'Mozilla Text',sans-serif;cursor:pointer}
 .stg-welle-nav button:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+/* ---------- Konzept 44 Hero-Buttons (02.12.2026): ?herobtn44=bisher|a|b|c, Standard bisher (startseite.js setzt body.hb44-<v>) ----------
+   A: Termin + „So arbeiten wir“ (weich nach unten), B: Termin + erklärter Textlink, C: Termin (blau) + Anrufen.
+   In A und C steht der Selbsttest als Leiste unter Managed Services. */
+.k44-weg{display:none!important}
+.tile .k44-tz{display:flex;align-items:flex-start;gap:12px;margin-top:24px;max-width:520px;font-size:15.5px;line-height:1.55;color:var(--muted)}
+.k44-tz>svg{flex:none;width:22px;height:22px;margin-top:1px;fill:none;stroke:var(--gt);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.k44-tz .link{display:inline-flex;margin-top:4px}
+body.hb44-c .tile .btn.termin{background:var(--blue);color:#fff}
+body.hb44-c .tile .btn.termin:hover{box-shadow:0 16px 30px -16px rgba(45,108,223,.75)}
+.k44-test{justify-content:flex-start;margin-top:28px}
+.k44-test .k39-leiste-t{flex:1;max-width:720px;margin-right:auto}
+.k44-test .k39-leiste-t .leise{font-size:15px;line-height:1.5}
+@media(max-width:800px){.k44-test{gap:16px}}
+@media(min-width:901px) and (max-height:1000px){.tile .k44-tz{margin-top:clamp(14px,2vh,24px)}}
+
 /* Leon 24.11.2026: Ticket steht oben in der Leiste, die Zeile 'Schon Kunde und etwas klemmt?' im Hero ist dann doppelt (bei Haupt-Button Termin bleibt sie) */
 body.kTicket .tile .ticket{display:none}

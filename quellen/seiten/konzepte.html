@@ -52,6 +52,8 @@
     <li><a href="#seitenabschluss"><span>39</span>Seitenabschluss je Seitentyp</a></li>
     <li><a href="#branchenseiten"><span>40</span>Branchenseiten mit eigenem Gesicht</a></li>
     <li><a href="#herosatz"><span>42</span>Hero-Satz</a></li>
+    <li><a href="#tkaufnahme"><span>43</span>Ticket-Aufnahme bei Arbeitsplatz</a></li>
+    <li><a href="#herobtn44"><span>44</span>Hero-Buttons Startseite</a></li>
    </ol>
   </nav>
  </div>
@@ -2302,6 +2304,124 @@
   <div class="ko-empf"><b>Empfehlung</b><p>Variante D. Sie behält, was am bisherigen Satz gut war, wirkt eigenständig und ergänzt das Versprechen für den Notfall, ohne den Text darunter zu wiederholen. Als lockerere Alternative B.</p></div>
  </div>
 </section>
+
+<!-- ================= 43 Ticket-Aufnahme bei Arbeitsplatz (02.12.2026, Leon: „Wenn ein Kunde auf Arbeitsplatz klickt, erfolgt eine Prüfung, ob uns das Gerät bekannt ist.
+     Wenn ja, erscheint ein Button, mit dem eine Aufnahme läuft, die Bild für Bild zeigt, was der Kunde uns zeigen möchte; am Ende optional Text. Wenn nicht bekannt, das normale geführte Ticket.“
+     „Wie genau das Gerät geprüft und erkannt wird, ist nicht unser Problem, wir designen nur.“)
+     Umschalter auf der Ticketseite: Panel „Diese Seite“ → „Ticket-Aufnahme (Konzept 43)“ bzw. ?tkaufnahme=bisher|a|b, Standard bisher.
+     Testgerät: Panel „Gerät bei Arbeitsplatz“ bzw. ?geraet=bekannt|unbekannt (Standard bekannt); mit ?tkv=b&g=CV-8M2D kommt das Gerät aus dem Geräte-Code.
+     Direkt zur Stelle: ?tkaufnahme=a|b&schritt=aufnahme (Gerät erkannt) bzw. &schritt=bilder (Aufnahme fertig).
+     Einbau: Abschnitt in konzepte.html vor dem Skript-Block einsetzen, O-Zeile in konzepte.js. ================= -->
+<section class="ab ko" id="tkaufnahme">
+ <div class="wrap">
+  <div class="ko-kopf">
+   <div><div class="eb">Konzept 43 · Ticket</div><h2>Zeigen statt <b>beschreiben</b>.</h2></div>
+   <div class="ko-worum">
+    <h3>Worum es geht</h3>
+    <p>Wählt jemand „Arbeitsplatz“, prüfen wir kurz, ob wir das Gerät kennen. Kennen wir es, steht es schon im Ticket und der Kunde kann uns das Problem zeigen: Eine Aufnahme hält Bild für Bild fest, was er vormacht. Danach sieht er alle Bilder, nimmt heraus, was wir nicht sehen sollen, und schreibt bei Bedarf noch etwas dazu. Der Geräte-Schritt entfällt, die Firma ist vorausgefüllt. Kennen wir das Gerät nicht, läuft das Ticket wie bisher. Wie das Gerät erkannt und die Aufnahme gemacht wird, kommt aus der Anbindung, hier geht es nur um den Ablauf auf der Seite.</p>
+   </div>
+  </div>
+
+  <div class="ko-wahl" role="group" aria-label="Variante Ticket-Aufnahme" data-wahl="tkaufnahme">
+   <button type="button" data-v="A" class="on">A Direkt aufnehmen</button>
+   <button type="button" data-v="B">B Zeigen oder beschreiben</button>
+   <button type="button" data-v="F">Bisher</button>
+  </div>
+
+  <div class="ko-var" data-teil="tkaufnahme" data-v="A">
+   <div style="display:grid;gap:18px;min-width:0">
+    <div class="ko-fenster"><div class="ko-fl" aria-hidden="true"><i></i><i></i><i></i><span>cloudvibe.de</span></div>
+     <img class="ko-bild" src="{{BILD:konzepte/aufnahme_k43_a.jpg}}" alt="Ticket nach der Wahl Arbeitsplatz: Gerät erkannt, Button Zeig uns das Problem und Link Lieber beschreiben."></div>
+    <div class="ko-fenster"><div class="ko-fl" aria-hidden="true"><i></i><i></i><i></i><span>cloudvibe.de</span></div>
+     <img class="ko-bild" src="{{BILD:konzepte/aufnahme_k43_bildfolge.jpg}}" alt="Nach der Aufnahme: vier Bilder in Reihe, jedes mit Knopf zum Herausnehmen, darunter Neu aufnehmen und Weiter."></div>
+   </div>
+   <div class="ko-erkl"><h3>A: Aufnahme direkt nach der Prüfung</h3><p>Nach der Prüfung zeigt das Ticket das erkannte Gerät und einen klaren Button „Zeig uns das Problem“. Wer lieber schreibt, kommt über „Lieber beschreiben“ zu den bisherigen Folgefragen.</p>
+    <div class="ko-pk">Spricht dafür</div><ul><li>Ein Klick bis zur Aufnahme, der schnellste Weg zu einem Ticket ohne Rückfrage.</li><li>Lenkt sanft auf das, was uns am meisten hilft.</li><li>Gleich viele Schritte wie bisher, der Geräte-Schritt fällt weg.</li></ul>
+    <div class="ko-pk">Spricht dagegen</div><ul class="minus"><li>Wer nicht aufnehmen möchte, muss den kleineren Link finden.</li></ul></div>
+  </div>
+  <div class="ko-var" data-teil="tkaufnahme" data-v="B" hidden>
+   <div style="display:grid;gap:18px;min-width:0">
+    <div class="ko-fenster"><div class="ko-fl" aria-hidden="true"><i></i><i></i><i></i><span>cloudvibe.de</span></div>
+     <img class="ko-bild" src="{{BILD:konzepte/aufnahme_k43_b.jpg}}" alt="Ticket nach der Wahl Arbeitsplatz: Gerät erkannt, zwei gleich große Kacheln Zeigen und Beschreiben."></div>
+    <div class="ko-fenster"><div class="ko-fl" aria-hidden="true"><i></i><i></i><i></i><span>cloudvibe.de</span></div>
+     <img class="ko-bild" src="{{BILD:konzepte/aufnahme_k43_bildfolge.jpg}}" alt="Nach der Aufnahme: vier Bilder in Reihe, jedes mit Knopf zum Herausnehmen, darunter Neu aufnehmen und Weiter."></div>
+   </div>
+   <div class="ko-erkl"><h3>B: Zeigen oder beschreiben</h3><p>Nach der Prüfung zeigt das Ticket das erkannte Gerät und zwei gleich große Kacheln im Stil der übrigen Fragen: „Zeigen“ startet die Aufnahme, „Beschreiben“ führt zu den bisherigen Folgefragen.</p>
+    <div class="ko-pk">Spricht dafür</div><ul><li>Beide Wege sind gleich sichtbar, niemand fühlt sich zur Aufnahme gedrängt.</li><li>Passt zum Muster „eine Frage pro Ansicht, Kachel antippen“.</li></ul>
+    <div class="ko-pk">Spricht dagegen</div><ul class="minus"><li>Eine Entscheidung mehr, bevor es losgeht.</li><li>Die Aufnahme, die uns am meisten hilft, wird seltener gewählt.</li></ul></div>
+  </div>
+  <div class="ko-var" data-teil="tkaufnahme" data-v="F" hidden>
+   <div class="ko-fenster"><div class="ko-fl" aria-hidden="true"><i></i><i></i><i></i><span>cloudvibe.de</span></div>
+    <img class="ko-bild" src="{{BILD:konzepte/aufnahme_k43_bisher.jpg}}" alt="Bisheriges Ticket nach der Wahl Arbeitsplatz: Folgefrage Was passiert genau mit sechs Kacheln."></div>
+   <div class="ko-erkl"><h3>Bisher: geführtes Ticket</h3><p>Nach „Arbeitsplatz“ folgt die Frage „Was passiert genau?“, später Gerätename oder Standort von Hand.</p>
+    <div class="ko-pk">Spricht dafür</div><ul><li>Funktioniert für jedes Gerät, ohne Anbindung.</li></ul>
+    <div class="ko-pk">Spricht dagegen</div><ul class="minus"><li>Wir sehen das Problem nicht selbst und müssen öfter nachfragen.</li><li>Der Kunde trägt ein Gerät ein, das wir eigentlich schon kennen.</li></ul></div>
+  </div>
+
+  <div class="ko-empf"><b>Empfehlung</b><p>Variante A. Sie führt mit einem Klick zur Aufnahme und lässt den bisherigen Weg trotzdem offen. Kennen wir das Gerät nicht, ändert sich für den Kunden nichts. Soll niemand den Eindruck bekommen, aufnehmen zu müssen, ist B die zurückhaltendere Wahl.</p></div>
+ </div>
+</section>
+
+
+<!-- ================= 44 Hero-Buttons Startseite (02.12.2026): Leon: „Selbsttest starten“ im Hero versteht ein Erstbesucher nicht,
+     und der Button springt direkt in den Test auf der Sicherheits-Check-Seite und übergeht deren Hero. Drei Varianten, der Selbsttest bleibt,
+     steht aber dort, wo er erklärt wird. Umschalter auf der Startseite: Panel „Diese Seite“ bzw. ?herobtn44=bisher|a|b|c, Standard bisher.
+     Bei Wahl mitziehen: Hero-Kopien auf Niederrhein und den sechs Ortsseiten (dort steht {{CHECKBTN}} fest im kopierten Hero).
+     Bilder: assets/konzepte/herobtn_k44_<a|b|c|bisher>.jpg (Hero 1440 hell), herobtn_k44_selbsttest.jpg (Leiste unter Managed Services). ================= -->
+<section class="ab alt ko" id="herobtn44">
+ <div class="wrap">
+  <div class="ko-kopf">
+   <div><div class="eb">Konzept 44 · Startseite</div><h2>Hero-Buttons, <b>die jeder versteht</b>.</h2></div>
+   <div class="ko-worum">
+    <h3>Worum es geht</h3>
+    <p>Neben „Termin vereinbaren“ steht heute „Selbsttest starten“. Wer cloudvibe noch nicht kennt, weiß nicht, was ihn dort erwartet, und landet mit einem Klick mitten im Test auf einer anderen Seite. Drei Varianten, die im Hero bleiben oder klar sagen, wohin es geht. Der Selbsttest verschwindet nicht: In A und C steht er als eigene Leiste unter Managed Services, mit kurzer Erklärung.</p>
+   </div>
+  </div>
+
+  <div class="ko-wahl" role="group" aria-label="Variante Hero-Buttons" data-wahl="herobtn44">
+   <button type="button" data-v="A" class="on">A So arbeiten wir</button>
+   <button type="button" data-v="B">B Textlink</button>
+   <button type="button" data-v="C">C Anrufen</button>
+   <button type="button" data-v="D">Bisher</button>
+  </div>
+
+  <div class="ko-var" data-teil="herobtn44" data-v="A">
+   <div style="display:grid;gap:20px;min-width:0"><!-- zwei Bilder: Hero und Selbsttest-Leiste -->
+   <div class="ko-fenster"><div class="ko-fl" aria-hidden="true"><i></i><i></i><i></i><span>cloudvibe.de</span></div>
+    <img class="ko-bild" src="{{BILD:konzepte/herobtn_k44_a.jpg}}" alt="Startseiten-Hero mit den Buttons Termin vereinbaren und So arbeiten wir"></div>
+   <div class="ko-fenster"><div class="ko-fl" aria-hidden="true"><i></i><i></i><i></i><span>cloudvibe.de</span></div>
+    <img class="ko-bild" src="{{BILD:konzepte/herobtn_k44_selbsttest.jpg}}" alt="Abschnitt Managed Services mit der Leiste: Wie sicher ist deine IT heute? und dem Button Selbsttest starten"></div>
+   </div>
+   <div class="ko-erkl"><h3>A: Termin vereinbaren + So arbeiten wir</h3><p>Der zweite Button führt weich zum nächsten Abschnitt auf derselben Seite. Den Selbsttest findet man direkt danach unter Managed Services, mit Erklärung.</p>
+    <div class="ko-pk">Spricht dafür</div><ul><li>Wer noch nicht bereit für einen Termin ist, bleibt auf der Startseite und liest weiter.</li><li>Der Button heißt wie der Abschnitt, in dem man landet.</li><li>Der Selbsttest steht dort, wo es um Datensicherung und Sicherheit geht, und erklärt sich selbst.</li></ul>
+    <div class="ko-pk">Spricht dagegen</div><ul class="minus"><li>Der zweite Button tut nur, was Scrollen auch tut.</li><li>Der Selbsttest ist nicht mehr auf dem ersten Bildschirm.</li></ul></div>
+  </div>
+  <div class="ko-var" data-teil="herobtn44" data-v="B" hidden>
+   <div class="ko-fenster"><div class="ko-fl" aria-hidden="true"><i></i><i></i><i></i><span>cloudvibe.de</span></div>
+    <img class="ko-bild" src="{{BILD:konzepte/herobtn_k44_b.jpg}}" alt="Startseiten-Hero mit einem Button Termin vereinbaren und darunter der Zeile: Wie sicher ist deine IT? Zum Selbsttest"></div>
+   <div class="ko-erkl"><h3>B: Ein Hauptbutton + erklärter Textlink</h3><p>Nur noch „Termin vereinbaren“ als Button. Darunter eine leise Zeile mit Schild: „Wie sicher ist deine IT? Der Selbsttest zeigt es dir in zwei bis drei Minuten.“ Der Link führt auf die Sicherheits-Check-Seite oben, deren Hero beide Wege erklärt.</p>
+    <div class="ko-pk">Spricht dafür</div><ul><li>Ein klarer Hauptweg, der Hero wirkt ruhiger.</li><li>Der Selbsttest bleibt auf dem ersten Bildschirm, aber erklärt.</li><li>Kein Sprung mehr mitten in den Test.</li></ul>
+    <div class="ko-pk">Spricht dagegen</div><ul class="minus"><li>Wer den Link nutzt, verlässt die Startseite trotzdem.</li><li>Ein Klick mehr bis zum Test.</li></ul></div>
+  </div>
+  <div class="ko-var" data-teil="herobtn44" data-v="C" hidden>
+   <div class="ko-fenster"><div class="ko-fl" aria-hidden="true"><i></i><i></i><i></i><span>cloudvibe.de</span></div>
+    <img class="ko-bild" src="{{BILD:konzepte/herobtn_k44_c.jpg}}" alt="Startseiten-Hero mit den Buttons Termin vereinbaren in Blau und Anrufen in Grün"></div>
+   <div class="ko-erkl"><h3>C: Termin vereinbaren + Anrufen</h3><p>Zwei direkte Wege zu uns. „Anrufen“ wie im Rest der Website: am Desktop zeigt der Button die Nummer, am Handy ruft er direkt an. „Termin vereinbaren“ wird dafür blau, damit nicht zwei grüne Buttons nebeneinander stehen. Selbsttest wie in A unter Managed Services.</p>
+    <div class="ko-pk">Spricht dafür</div><ul><li>Für viele Praxen und Kanzleien ist ein Anruf der natürlichste erste Schritt.</li><li>Gleicher Baustein wie im Seitenabschluss der Leistungs- und Ortsseiten.</li></ul>
+    <div class="ko-pk">Spricht dagegen</div><ul class="minus"><li>Mehr Anrufe ohne Vorbereitung beim Vertrieb.</li><li>Kein Weg für Besucher, die sich erst umsehen wollen.</li></ul></div>
+  </div>
+  <div class="ko-var" data-teil="herobtn44" data-v="D" hidden>
+   <div class="ko-fenster"><div class="ko-fl" aria-hidden="true"><i></i><i></i><i></i><span>cloudvibe.de</span></div>
+    <img class="ko-bild" src="{{BILD:konzepte/herobtn_k44_bisher.jpg}}" alt="Startseiten-Hero mit den bisherigen Buttons Termin vereinbaren und Selbsttest starten"></div>
+   <div class="ko-erkl"><h3>Bisher: Termin vereinbaren + Selbsttest starten</h3><p>Die heutige Fassung zum Vergleich.</p>
+    <div class="ko-pk">Spricht dafür</div><ul><li>Der Selbsttest ist sofort sichtbar.</li></ul>
+    <div class="ko-pk">Spricht dagegen</div><ul class="minus"><li>Ohne Erklärung weiß ein Erstbesucher nicht, was der Selbsttest ist.</li><li>Der Button springt mitten in den Test und übergeht den Hero der Sicherheits-Check-Seite.</li></ul></div>
+  </div>
+
+  <div class="ko-empf"><b>Empfehlung</b><p>Variante A. Der Hero hat einen klaren Hauptweg, der zweite Button hält Besucher auf der Startseite, und der Selbsttest steht mit Erklärung dort, wo es um Sicherheit geht. Soll der Selbsttest auf dem ersten Bildschirm bleiben, ist B die Alternative.</p></div>
+ </div>
+</section>
+
 
 
 

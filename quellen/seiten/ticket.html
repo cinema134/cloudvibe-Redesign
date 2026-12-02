@@ -74,6 +74,40 @@
      </div>
 
      </div>
+     <!-- Konzept 43 „Ticket-Aufnahme bei Arbeitsplatz“ (Leon 02.12.2026). Nur mit Panel „Ticket-Aufnahme“ bzw. ?tkaufnahme=a|b, Standard bisher.
+          Nach „Arbeitsplatz“ kurze Prüfung, ob wir das Gerät kennen (im Mockup simuliert: ?geraet=bekannt|unbekannt oder Geräte-Code aus ?tkv=b&g=…).
+          Bekannt: A Aufnahme direkt starten, B Wahl Zeigen oder Beschreiben. Unbekannt: weiter wie bisher. Erkennung und Aufnahme kommen später aus der Anbindung. -->
+     <div class="tk-ans" data-a="erk" hidden>
+      <div class="tk-pruef" role="status"><span class="tk-pruef-r" aria-hidden="true"></span><span>Wir prüfen, ob wir dein Gerät kennen.</span></div>
+      <div class="tk-ger-in" hidden>
+       <div class="tk-ger">
+        <span class="tk-erk-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+        <span class="tk-erk-t"><b class="tk-ger-n">PC Behandlung 2</b><span class="tk-ger-i">Praxis Dr. Beispiel · Behandlung 2</span></span>
+       </div>
+       <div class="tk-zeig-a">
+        <span class="tk-zeig-t">Zeig uns am besten direkt, was nicht klappt. Wir sehen es dann Bild für Bild.</span>
+        <div class="tk-zeig-z"><button type="button" class="btn" data-aufnahme>Zeig uns das Problem</button><button type="button" class="tk-link" data-beschreiben>Lieber beschreiben</button></div>
+        <small class="tk-tipp tk-zeig-ds">Aufgenommen wird nur, solange die Aufnahme läuft. Vor dem Senden siehst du jedes Bild.</small>
+       </div>
+       <div class="feld tk-gruppe tk-zeig-b" data-gruppe="weg">
+        <label>Zeigen oder beschreiben? <span class="tk-pf">*</span></label>
+        <div class="tk-art tk-weg">
+         <label class="tk-opt"><input type="radio" name="tk-weg" value="zeigen"><b>Zeigen</b><small>Du machst vor, was nicht klappt. Wir sehen es Bild für Bild.</small></label>
+         <label class="tk-opt"><input type="radio" name="tk-weg" value="beschreiben"><b>Beschreiben</b><small>Du wählst aus, was passiert, und schreibst kurz dazu.</small></label>
+        </div>
+        <small class="tk-fm">Bitte auswählen.</small>
+       </div>
+      </div>
+     </div>
+     <div class="tk-ans" data-a="bilder" hidden>
+      <div class="tk-rec" hidden><span class="tk-rec-p" aria-hidden="true"></span><b>Aufnahme läuft</b><span class="tk-rec-z">00:00</span><span class="tk-rec-n" role="status">0 Bilder</span></div>
+      <small class="tk-tipp tk-rec-t" hidden>Mach jetzt vor, was nicht klappt. Jeder Schritt wird als Bild festgehalten. Aufgenommen wird nur, solange die Aufnahme läuft.</small>
+      <div class="tk-rec-akt" hidden><button type="button" class="btn" data-stopp><span class="tk-stopp-ic" aria-hidden="true"></span>Aufnahme beenden</button></div><!-- über den Bildern, damit der Knopf nicht wandert, während Bilder dazukommen -->
+      <small class="tk-tipp tk-bilder-t">Prüf kurz die Bilder. Was wir nicht sehen sollen, nimmst du einfach heraus.</small>
+      <div class="tk-bilder"></div>
+      <small class="tk-tipp tk-bilder-leer" hidden>Keine Bilder mehr. Nimm neu auf oder schreib im nächsten Schritt kurz, was los ist.</small>
+      <div class="tk-bild-akt"><button type="button" class="tk-link" data-neu-auf>Neu aufnehmen</button></div>
+     </div>
      <div class="tk-ans" data-a="sym" hidden>
      <div class="feld tk-gruppe tk-sym" data-gruppe="sym" hidden>
       <label>Was passiert genau? <span class="tk-pf">*</span></label>
@@ -185,7 +219,7 @@
      </div>
      </div>
 
-     <div class="tk-akt"><button type="button" class="btn leise-btn" data-zurueck hidden>Zurück</button><button type="button" class="btn" data-weiter="2" hidden>Weiter{{PFEIL}}</button></div>
+     <div class="tk-akt"><button type="button" class="btn leise-btn" data-zurueck hidden>Zurück</button><button type="button" class="btn" data-ans-weiter hidden>Weiter{{PFEIL}}</button><button type="button" class="btn" data-weiter="2" hidden>Weiter{{PFEIL}}</button></div>
     </fieldset>
 
     <fieldset class="tk-s" data-s="2" hidden>

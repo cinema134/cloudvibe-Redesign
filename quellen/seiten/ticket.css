@@ -65,7 +65,7 @@ body.dark .tk-fm{color:#FF8D76}
 .feld input::placeholder,.feld textarea::placeholder{color:color-mix(in srgb,var(--muted) 70%,transparent)}
 .tk-chips{display:flex;flex-wrap:wrap;gap:8px}
 .tk-chip{position:relative;display:inline-flex}
-.tk-chip input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.tk-chip input{position:absolute;inset:0;z-index:1;width:100%;height:100%;opacity:0;margin:0;cursor:pointer} /* z-index: Die Kachel hebt sich beim Zeigen per transform (Konzept 35 B) und läge sonst über dem unsichtbaren Radio, der Klick ginge ins Leere (Fehler 02.12.2026) */
 .tk-chip>span{display:inline-flex;align-items:center;padding:9px 16px;border-radius:100px;border:1px solid var(--edge);background:var(--bg);font-size:15px;font-weight:700;color:var(--muted);transition:border-color .2s,color .2s,background .2s}
 .tk-chip:hover>span{color:var(--text)}
 .tk-chip input:checked+span{border-color:var(--blue);color:var(--blau-t);background:color-mix(in srgb,var(--blue) 8%,var(--bg))}
@@ -319,6 +319,54 @@ body.dark .tk-fm{color:#FF8D76}
 .tk .tk-art .tk-opt:last-child:after{background:var(--gt)}
 @media(max-width:560px){.tk .tk-kacheln .tk-ki{width:46px;height:46px;padding:11px}}
 .tk-akt>.btn:only-child{margin-left:auto} /* Schritt 1 ohne „* Pflichtfeld“ (Leon: macht bei reiner Auswahl keinen Sinn) */
+/* ===== Konzept 43 „Ticket-Aufnahme bei Arbeitsplatz“ (Leon 02.12.2026): Prüfen, Gerät erkannt, Aufnahme als Bildfolge ===== */
+.tk-pruef{display:flex;align-items:center;gap:16px;padding:22px 24px;border-radius:20px;border:1px solid var(--edge);background:var(--bg);font-size:16px;font-weight:700;color:var(--muted)}
+.tk-pruef-r{width:26px;height:26px;flex:none;border-radius:50%;border:3px solid color-mix(in srgb,var(--blue) 18%,transparent);border-top-color:var(--blue);animation:tkDreh .8s linear infinite}
+@keyframes tkDreh{to{transform:rotate(360deg)}}
+@keyframes tkPuls{50%{opacity:.35}}
+@media(prefers-reduced-motion:reduce){.tk-pruef-r{animation-duration:2.4s}.tk-rec-p{animation:none}}
+.tk-ger{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:18px;background:var(--gbg);margin-bottom:26px}
+.tk-ger .tk-erk-t b{font-size:16px}
+.tk-zeig-t{display:block;font-size:16px;line-height:1.55;color:var(--muted);max-width:680px}
+.tk-zeig-z{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:20px}
+.tk-zeig-ds{display:block;margin-top:16px}
+.tk-stopp-ic{display:inline-block;width:11px;height:11px;margin-right:10px;border-radius:2px;background:currentColor}
+.tk .tk-art.tk-weg .tk-opt:first-child{--tk-m:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='4' width='18' height='13' rx='2'/><path d='M8 21h8M12 17v4'/><circle cx='12' cy='10.5' r='2.5' fill='black'/></svg>")}
+.tk .tk-art.tk-weg .tk-opt:last-child{--tk-m:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z'/><path d='M13.5 6.5l4 4'/></svg>")}
+.tk .tk-art.tk-weg .tk-opt:last-child:before{background:color-mix(in srgb,var(--blue) 11%,transparent)}
+.tk .tk-art.tk-weg .tk-opt:last-child:after{background:var(--blau-t)}
+.tk .tk-art.tk-weg .tk-opt:has(input:checked){border-color:var(--blue)}
+.tk-ans[data-a="erk"] .tk-gruppe>label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tk-rec{display:flex;align-items:center;gap:12px;padding:14px 20px;border-radius:100px;border:1px solid var(--edge);background:var(--bg);font-size:15.5px}
+.tk-rec-p{width:12px;height:12px;flex:none;border-radius:50%;background:#D7473A;animation:tkPuls 1.2s ease-in-out infinite}
+.tk-rec-z{color:var(--muted);font-variant-numeric:tabular-nums}
+.tk-rec-n{margin-left:auto;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.tk-rec-t{display:block;margin-top:14px}
+.tk-bilder-t,.tk-bilder-leer{display:block}
+.tk-bilder{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-top:18px}
+.tk-bilder:empty{display:none}
+.tk-bk{position:relative;display:flex;flex-direction:column;gap:8px;animation:spRein .3s ease}
+.tk-bk-b{display:block;aspect-ratio:16/10;border-radius:12px;overflow:hidden;border:1px solid var(--edge)}
+.tk-mini{display:block;width:100%;height:100%}
+.tk-mini .m0{fill:var(--bg2)}
+.tk-mini .m1{fill:var(--edge)}
+.tk-mini .m2{fill:var(--bg)}
+.tk-mini .m3{fill:color-mix(in srgb,var(--edge) 45%,var(--bg))}
+.tk-mini .ms{stroke:var(--edge);stroke-width:1}
+.tk-mini .ma{fill:color-mix(in srgb,var(--blue) 55%,var(--bg))}
+.tk-bk-t{font:700 13px 'Mozilla Text',sans-serif;color:var(--muted)}
+.tk-bk-x{position:absolute;top:6px;right:6px;display:grid;place-items:center;width:30px;height:30px;padding:0;border-radius:50%;border:1px solid var(--edge);background:var(--bg);color:var(--text);cursor:pointer;transition:border-color .2s,color .2s}
+.tk-bk-x:hover{border-color:#C9543C;color:#C9543C}
+.tk-bk-x svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.rec .tk-bk-x{display:none}
+.tk-rec-akt{margin-top:18px}
+.tk-bild-akt{margin-top:16px}
+.tk-s[data-s="1"] [data-ans-weiter]{margin-left:auto}
+@media(max-width:560px){
+ .tk-bilder{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .tk-zeig-z .btn{flex:1 1 100%}
+ .tk-rec{padding:12px 16px;gap:10px;font-size:14.5px}
+}
 .tk-merk{margin:22px 0 12px}
 .tk-kontakt+.tk-merk{margin-top:22px}
 @media(max-width:560px){
