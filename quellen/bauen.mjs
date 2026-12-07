@@ -256,7 +256,8 @@ function seoKopf(id, seite, html) {
     `<link rel="canonical" href="${url}">`,
     '<meta property="og:type" content="website"><meta property="og:locale" content="de_DE"><meta property="og:site_name" content="cloudvibe">',
     `<meta property="og:title" content="${esc(titel)}"><meta property="og:description" content="${esc(seite.beschreibung || '')}"><meta property="og:url" content="${url}">`,
-    '<meta name="twitter:card" content="summary_large_image">',
+    '<meta property="og:image" content="https://cloudvibe.de/og/og_b.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="cloudvibe: Gute IT fällt nicht auf. Wir sorgen dafür.">',
+    '<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://cloudvibe.de/og/og_b.jpg">',
     `<meta name="cv-mockup" content="${seite.titel} v${String(seite.version).padStart(2, '0')}">`,
     `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')}</script>`,
   ].join('\n');
@@ -606,6 +607,9 @@ ${gruppe(['ueber', 'team', 'referenzen', 'lexikon', 'news'])}
   const QZ = path.join(UZ, 'quellen');
   fs.rmSync(QZ, { recursive: true, force: true });
   for (const x of ['basis', 'seiten', 'assets', 'seiten.json', 'karte.json', 'bauen.mjs', 'sitemap.mjs', 'sitemap.css']) fs.cpSync(path.join(Q, x), path.join(QZ, x), { recursive: true });
+  // Konzept 45 B (Leon 07.12.2026): Teilen-Bild nach og/ der Übergabe
+  fs.mkdirSync(path.join(UZ, 'og'), { recursive: true });
+  fs.copyFileSync(path.join(Q, 'assets', 'og', 'og_b.jpg'), path.join(UZ, 'og', 'og_b.jpg'));
   console.log('Übergabe fertig:', UZ);
 } else {
   // Sitemap aus dem aktuellen Stand erzeugen (Leon 24.11.2026), dann Mockup-Karte und Teilen-Ordner immer mit aktualisieren

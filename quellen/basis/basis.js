@@ -1537,31 +1537,7 @@ const CV = (function () {
     addEventListener('resize', () => { if (aktiv !== 'aus') { ruecken(); schnee(aktiv); } });
     addEventListener('load', () => { if (aktiv !== 'aus') ruecken(); });
   }
-  /* ---- Konzept 47 Links im Fließtext (.link-t): Bisher (ohne Stil) | A Blau mit feiner Linie | B Text mit blauer Linie | C Blau mit Pfeil.
-     ?linkt=a|b|c|bisher, Option linkt, Standard bisher. CSS in basis/k47_linkstil.css über <html data-linkt>. Zeile im Reiter Design, nur wo es .link-t gibt. ---- */
-  {
-    const LT = { bisher: 'Bisher', a: 'A', b: 'B', c: 'C' };
-    const setLinkt = (v, merken) => {
-      if (!(v in LT)) v = 'bisher';
-      if (v === 'bisher') document.documentElement.removeAttribute('data-linkt'); else document.documentElement.dataset.linkt = v;
-      document.querySelectorAll('button[data-linkt]').forEach((b) => b.classList.toggle('on', b.dataset.linkt === v));
-      if (merken) merke('linkt', v);
-    };
-    const erster = document.querySelector('main .link-t');
-    if (inhSp && erster) {
-      const g = document.createElement('section');
-      g.className = 'stg-gr'; g.dataset.tab = 'design';
-      const ab = erster.closest('main>section[id]');
-      if (ab) g.dataset.ziel = '#' + ab.id;
-      g.innerHTML = '<h5>Links im Text</h5><div class="stg-z"><span>Darstellung</span><div class="seg">' +
-        Object.entries(LT).map(([k, t]) => `<button type="button" data-linkt="${k}">${t}</button>`).join('') + '</div></div>';
-      const bs = [...inhSp.querySelectorAll(':scope>section')].find((s) => s.querySelector('h5')?.textContent === 'Bausteine');
-      if (bs) bs.after(g); else inhSp.appendChild(g);
-      g.querySelectorAll('[data-linkt]').forEach((b) => (b.onclick = () => setLinkt(b.dataset.linkt, true)));
-    }
-    setLinkt(wert('linkt', Q.get('linkt'), 'bisher'), false);
-    if (typeof vorSpeichern !== 'undefined') vorSpeichern.push((d) => d.documentElement.removeAttribute('data-linkt'));
-  }
+  /* Konzept 47 Links im Fließtext: C fest (Leon 07.12.2026), reines CSS in basis/k47_linkstil.css, kein Umschalter mehr. */
   bereit = true;
 
   return { $, Q, panelZeile, meineSenden, htmlNeu, stickyEinmal, setEdit, setBegriff, setDark, zeichne, flaeche, stillWelle, wellenNeu, baender, BAENDER, wert, merke, LOKAL, onDark: (f) => hoerer.dark.push(f),

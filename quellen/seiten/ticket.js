@@ -18,8 +18,8 @@
 
   /* ---- Geräte aus dem Inventar (später Odoo: Code > Gerät, Betrieb, Standort). Unbekannte ?g=-Werte gelten als Gerätename der Desktop-Verknüpfung. ---- */
   const INVENTAR = {
-    'CV-4K7P': { name: 'Drucker Empfang', kat: 'Drucker', betrieb: 'Praxis Dr. Beispiel', ort: 'Empfang links' },
-    'CV-8M2D': { name: 'PC Behandlung 2', kat: 'Arbeitsplatz', betrieb: 'Praxis Dr. Beispiel', ort: 'Behandlung 2' },
+    'CV-4K7P': { name: 'Drucker Empfang', kat: 'Drucker', betrieb: 'Praxis am Markt', ort: 'Empfang links' },
+    'CV-8M2D': { name: 'PC Behandlung 2', kat: 'Arbeitsplatz', betrieb: 'Praxis am Markt', ort: 'Behandlung 2' },
   };
   let geraet = null; // erkanntes Gerät (nur Variante B)
   let variante = 'a';
@@ -514,7 +514,7 @@
 
   /* ---- Start ---- */
   bereich(''); anliegen();
-  zeigeGemerkt(Q.get('gemerkt') === '1' ? { firma: 'Praxis Dr. Beispiel', name: 'Anna Beispiel', tel: '02823 123456', mail: 'anna@beispiel.de' } : ladeKontakt());
+  zeigeGemerkt(Q.get('gemerkt') === '1' ? { firma: 'Praxis am Markt', name: 'Anna Beispiel', tel: '02823 123456', mail: 'anna@beispiel.de' } : ladeKontakt());
   const tkv = ['a', 'b'].includes(Q.get('tkv')) ? Q.get('tkv') : null;
   setVariante(typeof CV !== 'undefined' ? CV.wert('tkv', tkv, 'a') : (tkv || 'a'), false);
   const tkg = ['bekannt', 'unbekannt'].includes(Q.get('geraet')) ? Q.get('geraet') : null;
@@ -532,7 +532,7 @@
     setze('#tk-text', 'Laptop für die neue Kollegin in der Verwaltung, mit Zugang zur Praxissoftware.');
     zeigeAnsicht('det');
     if (ziel === '3' || ziel === 'fertig') {
-      if (!kontaktGemerkt()) { setze('#tk-firma', 'Praxis Dr. Beispiel'); setze('#tk-name', 'Anna Beispiel'); setze('#tk-tel', '02823 123456'); setze('#tk-mail', 'anna@beispiel.de'); $('#tk-merk').checked = false; }
+      if (!kontaktGemerkt()) { setze('#tk-firma', 'Praxis am Markt'); setze('#tk-name', 'Anna Beispiel'); setze('#tk-tel', '02823 123456'); setze('#tk-mail', 'anna@beispiel.de'); $('#tk-merk').checked = false; }
       zeigeSchritt(3);
       if (ziel === 'fertig') { $('#tk-ds').checked = true; form.requestSubmit(); }
     }
@@ -564,7 +564,7 @@
       setze('#tk-seit', 'Seit heute');
       setze('#tk-text', 'Meldung „Drucker offline“, der Drucker selbst zeigt keinen Fehler.');
       tk.dataset.demoBild = 'fehlermeldung.png';
-      if (kontaktGemerkt() === false) { setze('#tk-firma', 'Praxis Dr. Beispiel'); setze('#tk-name', 'Anna Beispiel'); setze('#tk-tel', '02823 123456'); setze('#tk-mail', 'anna@beispiel.de'); $('#tk-merk').checked = false; }
+      if (kontaktGemerkt() === false) { setze('#tk-firma', 'Praxis am Markt'); setze('#tk-name', 'Anna Beispiel'); setze('#tk-tel', '02823 123456'); setze('#tk-mail', 'anna@beispiel.de'); $('#tk-merk').checked = false; }
     }
     zeigeSchritt(ziel === '2' ? 2 : 3);
     if (ziel === 'fertig') { $('#tk-ds').checked = true; form.requestSubmit(); }

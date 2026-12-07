@@ -277,7 +277,7 @@
     tkaufnahme: { A: ['ticket', '?tkaufnahme=a&schritt=aufnahme'], B: ['ticket', '?tkaufnahme=b&schritt=aufnahme'], F: ['ticket', ''] }, // Konzept 43 Ticket-Aufnahme (02.12.2026)
     herobtn44: { C: ['startseite', '#selbsttest-kurz'] }, // Konzept 44 Hero-Buttons: C fest (Leon 02.12.2026), Umschalter entfernt
     ogbild: {}, // Konzept 45 Vorschaubild beim Teilen (og:image): wirkt nur im Seitenkopf, kein Original-Link
-    linkstil: { A: ['arztpraxen', '?linkt=a#managed-services'], B: ['arztpraxen', '?linkt=b#managed-services'], C: ['arztpraxen', '?linkt=c#managed-services'] }, // Konzept 47 Links im Fließtext
+    linkstil: {}, // Konzept 47 (entschieden: C, kein Original-Link) Links im Fließtext
   };
   // Konzepte ohne Varianten-Umschalter: Varianten von Hand, sonst nur „So umsetzen“
   const OPT = { kontaktformular: ['A', 'B'], cookies: ['A', 'B', 'C'], kopfleiste: ['A', 'B', 'C'] };

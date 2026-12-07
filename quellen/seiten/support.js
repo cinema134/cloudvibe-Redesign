@@ -101,7 +101,7 @@
   const Q = new URLSearchParams(location.search), ziel = Q.get('schritt');
   if (ziel === '2' || ziel === '3' || ziel === 'fertig') {
     const setze = (id, v) => { $(id).value = v; };
-    setze('#tk-firma', 'Praxis Dr. Beispiel'); setze('#tk-vor', 'Anna'); setze('#tk-nach', 'Beispiel');
+    setze('#tk-firma', 'Praxis am Markt'); setze('#tk-vor', 'Anna'); setze('#tk-nach', 'Beispiel');
     setze('#tk-tel', '02823 123456'); setze('#tk-mail', 'anna@beispiel.de');
     if (ziel !== '2' || Q.get('dringend')) {
       const dr = Q.get('dringend') === 'betrieb' ? 'Ganzer Betrieb steht' : 'Ein Arbeitsplatz';

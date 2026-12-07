@@ -141,7 +141,6 @@ body.dark .tk-fm{color:#FF8D76}
 .pb-ok{color:var(--gt);background:var(--gbg)}
 
 /* ---------- FAQ und Schlusszeile ---------- */
-.faq-a .link-t{color:var(--blau-t);text-decoration:underline;text-underline-offset:2px}
 .sp-neu{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-top:clamp(56px,6vw,88px);padding-top:28px;border-top:1px solid var(--edge);font-size:16px;color:var(--muted)}
 
 /* ---------- Breiten ---------- */
