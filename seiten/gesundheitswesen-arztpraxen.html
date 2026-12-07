@@ -1303,6 +1303,11 @@ body.dark .kopf .sm-not em{color:#FF8A80}
 .kopf .dd-sup a.sup-ticket,body.kTicket .kopf .mnav .mn-l a.sup-ticket{display:none}
 .sp-notnr{color:#B3261E;font-weight:700;white-space:nowrap}
 body.dark .sp-notnr{color:#FF8A80}
+/* Ticket-Hinweis: zwei Nummern nach Uhrzeit (Leon 07.12.2026) */
+.tk-nrn{display:grid;gap:8px;flex:none}
+.tk-nrn .btn{justify-content:flex-start;gap:12px;padding-top:8px;padding-bottom:8px;text-align:left;white-space:nowrap}
+.tk-alarm .tk-nrn .btn span{display:block;flex:none;line-height:1.3}
+.tk-nrn small{display:block;font-weight:400;font-size:12.5px;color:var(--muted)}
 
 /* ================= Arztpraxen (Vorlage für Apotheken, Pflege, TI, Praxis-Check) ================= */
 .uhero h1{max-width:860px}
@@ -1504,7 +1509,7 @@ body.dark .btr-p{background:color-mix(in srgb,var(--bg) 60%,var(--bg2));box-shad
      <!-- Support-Menü (Leon 07.12.2026, abgenommen): erst Support, dann Notfall hervorgehoben, Trennstrich, Rest mit Symbolen.
           Keine Fernwartung mehr im Menü (blauer Knopf steht daneben); Ticket nur im mobilen Menü. Mobil übernimmt basis.js Links und Trennstrich. -->
      <a class="sm" href="tel:+492823890143400"><i class="sm-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></i><span><em>Support</em><b>02823 8901434-00</b><small>Mo bis Fr 8 bis 17 Uhr</small></span></a>
-     <a class="sm sm-not" href="tel:+492823890143499"><i class="sm-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></i><span><em>Notfall</em><b>02823 8901434-99</b><small>Bei Stillstand, Mehrkosten möglich</small></span></a>
+     <a class="sm sm-not" href="tel:+492823890143499"><i class="sm-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></i><span><em>Notfall</em><b>02823 8901434-99</b><small>Sonst, Mehrkosten möglich</small></span></a>
      <hr>
      <a class="sm sup-ticket" href="support-ticket.html"><i class="sm-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2 2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z"/></svg></i><span><b>Ticket eröffnen</b><small>Geführt, damit wir sofort loslegen können</small></span></a>
      <a class="sm" href="#"><i class="sm-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7zM14 3v4h4M10 13h5M10 17h5"/></svg></i><span><b>Kurzanleitung fürs Team</b><small>PDF zum Ausdrucken</small></span></a>

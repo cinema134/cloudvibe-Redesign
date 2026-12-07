@@ -1289,3 +1289,8 @@ body.dark .kopf .sm-not em{color:#FF8A80}
 .kopf .dd-sup a.sup-ticket,body.kTicket .kopf .mnav .mn-l a.sup-ticket{display:none}
 .sp-notnr{color:#B3261E;font-weight:700;white-space:nowrap}
 body.dark .sp-notnr{color:#FF8A80}
+/* Ticket-Hinweis: zwei Nummern nach Uhrzeit (Leon 07.12.2026) */
+.tk-nrn{display:grid;gap:8px;flex:none}
+.tk-nrn .btn{justify-content:flex-start;gap:12px;padding-top:8px;padding-bottom:8px;text-align:left;white-space:nowrap}
+.tk-alarm .tk-nrn .btn span{display:block;flex:none;line-height:1.3}
+.tk-nrn small{display:block;font-weight:400;font-size:12.5px;color:var(--muted)}

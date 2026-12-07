@@ -271,10 +271,7 @@ body.dark .tk-fm{color:#FF8D76}
 .tk-ans{animation:spRein .25s ease}
 .tk-ans[data-a="kat"] .tk-gruppe>label,.tk-ans[data-a="sym"] .tk-gruppe>label,.tk-ans[data-a="anf"] .tk-gruppe>label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .tk-pfad{display:flex;flex-wrap:wrap;align-items:center;gap:4px 0;margin:-10px 0 18px;font-size:14px;color:var(--muted)}
-.tk-pfad-b{border:0;background:none;padding:2px 0;font:700 14px 'Mozilla Text',sans-serif;color:var(--blau-t);cursor:pointer;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--blue) 35%,transparent);text-underline-offset:3px}
-.tk-pfad-b:hover{text-decoration-color:currentColor}
 .tk-pfad-g{margin-left:18px;padding:3px 10px;border-radius:100px;background:var(--gbg);color:var(--gt);font-weight:700;font-size:13px}
-.tk-pfad-b+.tk-pfad-b:before{content:"›";display:inline-block;margin:0 10px;color:var(--muted);text-decoration:none}
 /* Kacheln mit Symbol (Bereich, Anfrage) */
 .tk.tk-voll{gap:0}
 .tk-chips.tk-kacheln{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
@@ -372,3 +369,14 @@ body.dark .tk-fm{color:#FF8D76}
  .tk-erkannt .tk-link{flex-basis:100%;text-align:left;padding-left:48px}
  .tk-gemerkt .tk-link{flex-basis:100%;text-align:left}
 }
+
+/* ---- Kombi-Fassung (Leon 07.12.2026): breitere, ruhigere Karte. Antworten vier gleich breit, sonst 2x2, am Handy untereinander (nie 3+1). Hilfen als kleine Links. ---- */
+.tk-ab .wrap{max-width:920px}
+.tk-voll .tk-dr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.tk-voll .tk-dr .tk-opt{display:flex;align-items:center;justify-content:center;text-align:center;margin:0;padding:11px 8px}
+@media(max-width:899px){.tk-voll .tk-dr{grid-template-columns:1fr 1fr}}
+@media(max-width:439px){.tk-voll .tk-dr{grid-template-columns:minmax(0,1fr)}}
+.tk-voll [data-gruppe="dr"]{margin-bottom:18px}
+.tk-s[data-s="2"]>.tk-hilfe,.tk-anhang>.tk-hilfe{margin-top:6px;border:0;background:none}
+.tk-s[data-s="2"]>.tk-hilfe>summary,.tk-anhang>.tk-hilfe>summary{padding:4px 0;font-size:14px}
+.tk-s[data-s="2"]>.tk-hilfe>summary:before,.tk-s[data-s="2"]>.tk-hilfe>summary:after,.tk-anhang>.tk-hilfe>summary:before,.tk-anhang>.tk-hilfe>summary:after{display:none}

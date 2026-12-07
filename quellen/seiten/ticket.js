@@ -66,7 +66,7 @@
     'Software installieren': 'Welches Programm, auf welchem PC?',
     'Frage oder Beratung': 'Worum geht es? Wir melden uns mit einer Antwort oder einem Terminvorschlag.',
   };
-  const TIPP_STD = 'Zum Beispiel die Meldung, die angezeigt wird, oder was du schon probiert hast.';
+  const TIPP_STD = 'Zum Beispiel die Fehlermeldung';
   const sichtbar = (el) => !el.closest('[hidden]');
   function schalte(el, an) { el.hidden = !an; $$('input', el).forEach((i) => { if (i.type === 'radio') { i.disabled = !an; if (!an) i.checked = false; } }); el.classList.remove('fehlt'); $$('.fehlt', el).forEach((x) => x.classList.remove('fehlt')); }
   const leere = (n) => $$(`input[name="${n}"]`).forEach((i) => (i.checked = false));
@@ -92,7 +92,7 @@
     const art = gewaehlt('tk-art'), anf = gewaehlt('tk-anf');
     const pw = art === 'anfrage' && anf === 'Passwort vergessen oder gesperrt';
     const dr = $('[data-gruppe="dr"]');
-    if (art !== 'stoerung' && !pw) { $$('input', dr).forEach((i) => (i.checked = false)); $('.tk-alarm:not(.tk-alarm-sich)').hidden = true; }
+    if (art !== 'stoerung' && !pw) { $$('input', dr).forEach((i) => (i.checked = false)); }
     dr.hidden = !(art === 'stoerung' || pw);
     if (dr.hidden) dr.classList.remove('fehlt');
   }
@@ -129,17 +129,7 @@
   const stelle = () => { const l = ablauf1(), i = l.indexOf(ansicht); return i > -1 ? i : l.indexOf('kat') + 1; };
   function pfad() {
     const p = $('.tk-pfad'); p.textContent = '';
-    const l = ablauf1(), i = stelle();
-    const art = gewaehlt('tk-art');
-    const wert = { art: art === 'anfrage' ? 'Anfrage' : art ? 'Störung' : '', kat: gewaehlt('tk-kat'), sym: gewaehlt('tk-sym'), anf: gewaehlt('tk-anf'),
-      erk: weg === 'beschreiben' ? 'Beschreiben' : weg === 'zeigen' ? 'Zeigen' : '', bilder: bilder.length ? bilder.length + (bilder.length === 1 ? ' Bild' : ' Bilder') : '' };
-    l.slice(0, Math.max(0, i)).forEach((a) => {
-      if (!wert[a]) return;
-      const b = document.createElement('button');
-      b.type = 'button'; b.className = 'tk-pfad-b'; b.textContent = wert[a]; b.title = 'Ändern';
-      b.addEventListener('click', () => zeigeAnsicht(a));
-      p.appendChild(b);
-    });
+    // Bisheriger Weg zum Antippen entfernt (Leon 07.12.2026), zurück geht es über den Knopf "Zurück". Hier steht nur noch das erkannte Gerät.
     // Variante B: erkanntes Gerät bleibt sichtbar (nicht in der Wahl Zeigen oder Beschreiben, dort steht es schon als Karte)
     if (variante === 'b' && geraet && !['art', 'erk'].includes(ansicht)) {
       const g = document.createElement('span');
@@ -299,7 +289,9 @@
     const anf = gewaehlt('tk-anf');
     $('.tk-text-l').textContent = etwasAnderes() ? (istAnfrage() ? 'Was brauchst du? Beschreib es kurz.' : 'Was ist los? Beschreib es kurz.')
       : istAnfrage() && anf && !OHNE_TEXT.includes(anf) ? 'Was genau brauchst du?'
-      : aufnahmeAktiv() && weg === 'zeigen' ? (bilder.length ? 'Möchtest du noch etwas dazu schreiben?' : 'Was ist los? Beschreib es kurz.') : 'Noch etwas, das wir wissen sollten?';
+      : aufnahmeAktiv() && weg === 'zeigen' ? (bilder.length ? 'Möchtest du noch etwas dazu schreiben?' : 'Was ist los? Beschreib es kurz.') : 'Möchtest du noch etwas dazu sagen? (optional)';
+    // Foto nur bei Störungen; bei laufender Aufnahme (Zeigen) gibt es die Bilder schon
+    $('.tk-anhang').hidden = istAnfrage() || (aufnahmeAktiv() && weg === 'zeigen');
     // Hinweise zur Folgefrage: Screenshot-Tipp bei Fehlermeldungen, sofort anrufen bei verdächtiger Mail
     const sym = gewaehlt('tk-sym');
     $('.tk-sym-tipp').hidden = !/^Fehlermeldung/.test(sym);
@@ -353,14 +345,11 @@
     obenHalten();
   }));
 
-  // Ganzer Betrieb steht: Hinweis zum Anrufen
-  const alarm = () => { $('.tk-alarm:not(.tk-alarm-sich)').hidden = gewaehlt('tk-dr') !== 'Ganzer Betrieb steht'; };
-  $$('input[name="tk-dr"]').forEach((r) => r.addEventListener('change', alarm));
   // Dateiname anzeigen
   $('#tk-bild').addEventListener('change', (e) => { const f = e.target.files[0]; $('.tk-datei-t').textContent = f ? 'Angehängt: ' + f.name : DATEI_T; });
-  // Bildschirmfoto direkt einfügen (Strg+V) im Geräte-Schritt
+  // Bildschirmfoto direkt einfügen (Strg+V) bei den Angaben
   document.addEventListener('paste', (e) => {
-    if (schritt !== 2 || $('.tk-s[data-s="2"]').hidden) return;
+    if (schritt !== 1 || ansicht !== 'det' || $('.tk-anhang').hidden) return;
     const bild = [...((e.clipboardData || {}).files || [])].find((f) => f.type.startsWith('image/'));
     if (!bild) return;
     e.preventDefault();
@@ -475,7 +464,7 @@
       ['Weiterarbeiten', gewaehlt('tk-dr')],
       ['Gerät', anf ? '' : wert('#tk-geraet')], ['Standort', anf ? '' : wert('#tk-ort')],
       ['Seit wann', anf ? '' : wert('#tk-seit')], ['Hinweis', wert('#tk-text')],
-      ['Anhang', $('#tk-bild').files[0] ? $('#tk-bild').files[0].name : (tk.dataset.demoBild || '')],
+      ['Anhang', $('.tk-anhang').hidden ? '' : $('#tk-bild').files[0] ? $('#tk-bild').files[0].name : (tk.dataset.demoBild || '')],
       ['Gemeldet von', [wert('#tk-name'), wert('#tk-firma')].filter(Boolean).join(', ')],
     ].filter(([, v]) => v);
     z.textContent = '';
@@ -567,8 +556,8 @@
     const r = $(`input[name="tk-kat"][value="${kat}"]`); r.checked = true; bereich(kat);
     $(`.tk-chips[data-fuer="${kat}"] input`).checked = true;
     if (aufnahmeAktiv()) { weg = 'beschreiben'; $('input[name="tk-weg"][value="beschreiben"]').checked = true; } // Konzept 43 B fest: Arbeitsplatz per Code (?g=CV-8M2D) läuft über „Beschreiben“
-    const dr = Q.get('dringend') === 'betrieb' ? 'Ganzer Betrieb steht' : 'Ja, eingeschränkt';
-    $('input[name="tk-dr"][value="' + dr + '"]').checked = true; alarm();
+    const dr = Q.get('dringend') === 'betrieb' ? 'Nein, niemand hier' : 'Ja, eingeschränkt';
+    $('input[name="tk-dr"][value="' + dr + '"]').checked = true;
     if (ziel !== '2') {
       if (!$('#tk-geraet').value) setze('#tk-geraet', 'Drucker am Empfang');
       if (!$('#tk-ort').value) setze('#tk-ort', 'Empfang links');

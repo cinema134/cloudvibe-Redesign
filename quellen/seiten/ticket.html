@@ -21,7 +21,7 @@
    <form class="tk-form" novalidate>
     <fieldset class="tk-s" data-s="1">
      <legend class="tk-leg">Worum geht es?</legend>
-     <!-- Eine Frage pro Ansicht mit Kacheln (Leon 01.12.2026: Variante A, dazu kleine Fortschrittsleiste). Antippen führt direkt weiter, oben steht der bisherige Weg zum Ändern. -->
+     <!-- Eine Frage pro Ansicht mit Kacheln (Leon 01.12.2026: Variante A, dazu kleine Fortschrittsleiste). Antippen führt direkt weiter. -->
      <div class="tk-pfad" hidden></div>
      <div class="tk-ans" data-a="art">
      <!-- Nur Variante B: Gerät über Aufkleber-Code oder Desktop-Verknüpfung -->
@@ -176,10 +176,13 @@
       </div>
      </div>
      <div class="tk-ans" data-a="det" hidden>
-      <small class="tk-tipp tk-sym-tipp" hidden>Mach am besten ein Bildschirmfoto von der Meldung. Wie das geht und wo du es anhängst, steht im nächsten Schritt.</small>
+      <small class="tk-tipp tk-sym-tipp" hidden>Mach am besten ein Bildschirmfoto von der Meldung. Anhängen kannst du es weiter unten.</small>
       <div class="tk-alarm tk-alarm-sich" hidden>
        <span>Ruf uns bitte sofort direkt an und arbeite an diesem Gerät erst einmal nicht weiter. Das Ticket kannst du trotzdem abschicken.</span>
-       <a class="btn zw" href="tel:{{SUPPORT_TEL}}">{{TEL}}{{SUPPORT}}</a>
+       <div class="tk-nrn">
+        <a class="btn zw" href="tel:{{SUPPORT_TEL}}">{{TEL}}<span><small>Mo bis Fr 8 bis 17 Uhr</small>{{SUPPORT}}</span></a>
+        <a class="btn zw" href="tel:{{NOTFALL_TEL}}">{{TEL}}<span><small>Sonst, Mehrkosten möglich</small>{{NOTFALL}}</span></a>
+       </div>
       </div>
       <div class="feld tk-gruppe tk-konto" data-gruppe="konto" hidden>
        <label>Für welches Konto? <span class="tk-pf">*</span></label>
@@ -197,20 +200,28 @@
        <div class="feld"><label for="tk-bis">Bis wann?</label>
         <select id="tk-bis"><option value="">Ohne festen Termin</option><option>Heute noch</option><option>In den nächsten Tagen</option><option>Nächste Woche</option><option>Zu einem bestimmten Datum</option></select></div>
       </div>
-     <div class="feld tk-textfeld"><label for="tk-text"><span class="tk-text-l">Noch etwas, das wir wissen sollten?</span> <span class="tk-pf tk-text-pf" hidden>*</span></label><textarea id="tk-text" rows="3" placeholder="Zum Beispiel die Meldung, die angezeigt wird, oder was du schon probiert hast."></textarea><small class="tk-fm">Beschreib kurz, was los ist. Ein, zwei Sätze reichen.</small></div>
      <div class="feld tk-gruppe" data-gruppe="dr" hidden>
       <label>Kannst du weiterarbeiten? <span class="tk-pf">*</span></label>
       <div class="tk-dr">
        <label class="tk-opt"><input type="radio" name="tk-dr" value="Ja, eingeschränkt"><b>Ja, eingeschränkt</b><small>Es nervt, aber es geht.</small></label>
-       <label class="tk-opt"><input type="radio" name="tk-dr" value="Nein, nur ich"><b>Nein, nur ich</b><small>Ein Gerät oder eine Person.</small></label>
-       <label class="tk-opt"><input type="radio" name="tk-dr" value="Nein, mehrere"><b>Nein, mehrere</b><small>Ein Teil des Teams steht.</small></label>
-       <label class="tk-opt"><input type="radio" name="tk-dr" value="Ganzer Betrieb steht"><b>Ganzer Betrieb steht</b><small>Niemand kann arbeiten.</small></label>
+       <label class="tk-opt"><input type="radio" name="tk-dr" value="Nein, nur ich nicht"><b>Nein, nur ich nicht</b><small>Ein Gerät oder eine Person.</small></label>
+       <label class="tk-opt"><input type="radio" name="tk-dr" value="Nein, mehrere nicht"><b>Nein, mehrere nicht</b><small>Ein Teil des Teams steht.</small></label>
+       <label class="tk-opt"><input type="radio" name="tk-dr" value="Nein, niemand hier"><b>Nein, niemand hier</b><small>Niemand kann arbeiten.</small></label>
       </div>
       <small class="tk-fm">Bitte auswählen.</small>
-      <div class="tk-alarm" hidden>
-       <span>Wenn der ganze Betrieb steht, wähl bitte zusätzlich die Notfallnummer. Dabei können Mehrkosten entstehen. Das Ticket kannst du trotzdem abschicken.</span>
-       <a class="btn zw" href="tel:{{NOTFALL_TEL}}">{{TEL}}{{NOTFALL}}</a>
+     </div>
+     <div class="feld tk-textfeld"><label for="tk-text"><span class="tk-text-l">Möchtest du noch etwas dazu sagen? (optional)</span> <span class="tk-pf tk-text-pf" hidden>*</span></label><textarea id="tk-text" rows="2" placeholder="Zum Beispiel die Fehlermeldung"></textarea><small class="tk-fm">Beschreib kurz, was los ist. Ein, zwei Sätze reichen.</small></div>
+     <div class="tk-anhang">
+      <div class="feld"><span class="tk-dl" aria-hidden="true">Foto oder Screenshot</span><label class="tk-datei" for="tk-bild"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.5l-8.6 8.6a5 5 0 0 1-7.1-7.1l8.6-8.6a3.3 3.3 0 0 1 4.7 4.7l-8.6 8.6a1.7 1.7 0 0 1-2.4-2.4l7.9-7.9"/></svg><span class="tk-datei-t">Datei anhängen (optional)</span><input id="tk-bild" type="file" accept="image/*"></label></div>
+     <!-- Hilfe Bildschirmfoto (Leon 30.11.2026: „kleine Hilfestellung, wie Kunden ein Bildschirmfoto machen“). Einfügen mit Strg+V wird im Skript angenommen. -->
+     <details class="tk-hilfe tk-foto">
+      <summary>So machst du ein Bildschirmfoto</summary>
+      <div class="tk-h-in">
+       <span><b>Am einfachsten:</b> Fotografier den Bildschirm oder das Gerät mit dem Handy und häng das Foto oben über „Datei anhängen“ an.</span>
+       <span><b>Windows:</b> <span class="tk-tasten"><kbd>⊞ Windows</kbd>+<kbd>⇧ Umschalt</kbd>+<kbd>S</kbd></span> gleichzeitig drücken und den Bereich mit der Maus markieren. Unten rechts erscheint ein Hinweis. Klick darauf, speicher das Bild und häng es oben an.</span>
+       <span><b>Mac:</b> <span class="tk-tasten"><kbd>⌘ Befehl</kbd>+<kbd>⇧ Umschalt</kbd>+<kbd>4</kbd></span> gleichzeitig drücken und den Bereich markieren. Das Bild liegt danach auf dem Schreibtisch.</span>
       </div>
+     </details>
      </div>
      </div>
 
@@ -253,12 +264,12 @@
        </div>
        <div class="tk-h" data-fuer="TI oder Kartenterminal" hidden>
         <span><b>Kartenterminal:</b> Das Typenschild klebt auf der Unterseite. Wichtig ist vor allem, an welchem Platz es steht.</span>
-        <span>Kommt eine Meldung in der Praxissoftware, schick uns am besten einen Screenshot: <span class="tk-tasten"><kbd>⊞ Windows</kbd>+<kbd>⇧ Umschalt</kbd>+<kbd>S</kbd></span> gleichzeitig drücken. Wie du es anhängst, steht unten bei „So machst du ein Bildschirmfoto“.</span>
+        <span>Kommt eine Meldung in der Praxissoftware, schick uns am besten einen Screenshot: <span class="tk-tasten"><kbd>⊞ Windows</kbd>+<kbd>⇧ Umschalt</kbd>+<kbd>S</kbd></span> gleichzeitig drücken. Anhängen kannst du ihn im Schritt davor unter „Foto oder Screenshot“.</span>
        </div>
        <div class="tk-h" data-fuer="Software" hidden>
         <span><b>Welcher PC?</b> <span class="tk-tasten"><kbd>⊞ Windows</kbd></span> drücken, „Info“ eintippen, oben steht der Gerätename.</span>
         <span><b>Welches Programm?</b> Schreib es gern in den Standort, zum Beispiel „DATEV, Platz Buchhaltung“.</span>
-        <span>Eine Fehlermeldung am besten als Screenshot: <span class="tk-tasten"><kbd>⊞ Windows</kbd>+<kbd>⇧ Umschalt</kbd>+<kbd>S</kbd></span> gleichzeitig drücken. Wie du es anhängst, steht unten bei „So machst du ein Bildschirmfoto“.</span>
+        <span>Eine Fehlermeldung am besten als Screenshot: <span class="tk-tasten"><kbd>⊞ Windows</kbd>+<kbd>⇧ Umschalt</kbd>+<kbd>S</kbd></span> gleichzeitig drücken. Anhängen kannst du ihn im Schritt davor unter „Foto oder Screenshot“.</span>
        </div>
       </div>
      </details>
@@ -266,17 +277,8 @@
      <div class="tk-gitter tk-gitter-2">
       <div class="feld"><label for="tk-seit">Seit wann?</label>
        <select id="tk-seit"><option value="">Bitte wählen</option><option>Gerade eben</option><option>Seit heute</option><option>Seit ein paar Tagen</option><option>Kommt immer wieder</option></select></div>
-      <div class="feld"><span class="tk-dl" aria-hidden="true">Foto oder Screenshot</span><label class="tk-datei" for="tk-bild"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.5l-8.6 8.6a5 5 0 0 1-7.1-7.1l8.6-8.6a3.3 3.3 0 0 1 4.7 4.7l-8.6 8.6a1.7 1.7 0 0 1-2.4-2.4l7.9-7.9"/></svg><span class="tk-datei-t">Datei anhängen (optional)</span><input id="tk-bild" type="file" accept="image/*"></label></div>
+
      </div>
-     <!-- Hilfe Bildschirmfoto (Leon 30.11.2026: „kleine Hilfestellung, wie Kunden ein Bildschirmfoto machen“). Einfügen mit Strg+V wird im Skript angenommen. -->
-     <details class="tk-hilfe tk-foto">
-      <summary>So machst du ein Bildschirmfoto</summary>
-      <div class="tk-h-in">
-       <span><b>Am einfachsten:</b> Fotografier den Bildschirm oder das Gerät mit dem Handy und häng das Foto oben über „Datei anhängen“ an.</span>
-       <span><b>Windows:</b> <span class="tk-tasten"><kbd>⊞ Windows</kbd>+<kbd>⇧ Umschalt</kbd>+<kbd>S</kbd></span> gleichzeitig drücken und den Bereich mit der Maus markieren. Unten rechts erscheint ein Hinweis. Klick darauf, speicher das Bild und häng es oben an.</span>
-       <span><b>Mac:</b> <span class="tk-tasten"><kbd>⌘ Befehl</kbd>+<kbd>⇧ Umschalt</kbd>+<kbd>4</kbd></span> gleichzeitig drücken und den Bereich markieren. Das Bild liegt danach auf dem Schreibtisch.</span>
-      </div>
-     </details>
      <div class="tk-akt"><button type="button" class="btn leise-btn" data-weiter="1">Zurück</button><button type="button" class="btn" data-weiter="3">Weiter{{PFEIL}}</button></div>
     </fieldset>
 
@@ -287,8 +289,8 @@
       <button type="button" class="tk-link" data-gem-weg>Nicht du? Ändern</button>
      </div>
      <div class="tk-gitter tk-kontakt">
-      <div class="feld voll"><label for="tk-firma">Praxis, Kanzlei oder Firma <span class="tk-pf">*</span></label><input id="tk-firma" required autocomplete="organization"><small class="tk-fm">Bitte ausfüllen.</small></div>
-      <div class="feld voll"><label for="tk-name">Dein Vor- und Nachname <span class="tk-pf">*</span></label><input id="tk-name" required autocomplete="name"><small class="tk-tipp">Bitte deinen eigenen Namen, nicht „Empfang“ oder „Team“. So wissen wir, wen wir zurückrufen.</small><small class="tk-fm">Bitte deinen Vor- und Nachnamen.</small></div>
+      <div class="feld"><label for="tk-firma">Praxis, Kanzlei oder Firma <span class="tk-pf">*</span></label><input id="tk-firma" required autocomplete="organization"><small class="tk-fm">Bitte ausfüllen.</small></div>
+      <div class="feld"><label for="tk-name">Dein Vor- und Nachname <span class="tk-pf">*</span></label><input id="tk-name" required autocomplete="name"><small class="tk-fm">Bitte deinen Vor- und Nachnamen.</small></div>
       <div class="feld"><label for="tk-tel">Rückrufnummer <span class="tk-pf">*</span></label><input id="tk-tel" type="tel" required autocomplete="tel"><small class="tk-fm">Damit wir dich zurückrufen können.</small></div>
       <div class="feld"><label for="tk-mail">E-Mail <span class="tk-pf">*</span></label><input id="tk-mail" type="email" required autocomplete="email"><small class="tk-fm">Bitte eine gültige E-Mail-Adresse.</small></div>
      </div>
@@ -307,15 +309,6 @@
      <button type="button" class="btn leise-btn" data-neu>Neues Ticket</button>
     </div>
    </form>
-  </div>
-  <!-- Kurzanleitung fürs Team (Abstimmung 24.11.2026: nicht auf der Startseite, sondern dort, wo Mitarbeitende ohnehin ein Ticket schreiben) -->
-  <div class="sp-pdf glas">
-   <span class="sp-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H7.5A2.5 2.5 0 0 0 5 5.5v13A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V8z"/><path d="M14 3v5h5M9 13h6M9 16.5h4"/></svg></span>
-   <div class="sp-pdf-t">
-    <b>Das Wichtigste auf einer Seite</b>
-    <span>Die Kurzanleitung für dein Team: Telefon, E-Mail, Fernwartung und was in ein gutes Ticket gehört. Zum Ausdrucken oder Weiterleiten.</span>
-   </div>
-   <a class="btn zw" href="#"><svg class="sp-dl" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></svg>PDF herunterladen</a>
   </div>
  </div>
 </section>
