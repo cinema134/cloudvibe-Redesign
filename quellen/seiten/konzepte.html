@@ -54,6 +54,8 @@
     <li><a href="#herosatz"><span>42</span>Hero-Satz</a></li>
     <li><a href="#tkaufnahme"><span>43</span>Ticket-Aufnahme bei Arbeitsplatz</a></li>
     <li><a href="#herobtn44"><span>44</span>Hero-Buttons Startseite</a></li>
+    <li><a href="#ogbild"><span>45</span>Vorschaubild beim Teilen</a></li>
+    <li><a href="#linkstil"><span>47</span>Links im Fließtext</a></li>
    </ol>
   </nav>
  </div>
@@ -2400,6 +2402,101 @@
   <div class="ko-empf"><b>Empfehlung</b><p>Variante D. Sie verbindet deine Wahl aus B und C: zwei klare Wege zu uns und der Selbsttest gleich sichtbar, aber erklärt.</p></div>
  </div>
 </section>
+
+<!-- ================= 45 Vorschaubild beim Teilen, og:image (Auswertung 02.12.2026, Maßnahme 8: keine Seite hat ein og:image).
+     Bilder 1200 x 630: assets/og/og_a.jpg, og_b.jpg, og_gw.jpg, og_kz.jpg, og_un.jpg (Vorlage og_vorlage.html, Rendern og_rendern.mjs).
+     Variante C hier als Sammelbild assets/konzepte/og_k45_c.jpg (Vorlage og_karte.html).
+     Kein Umschalter auf den Seiten, das Bild wirkt nur im Seitenkopf (og:image, twitter:image) beim Teilen. ================= -->
+<section class="ab ko" id="ogbild">
+ <div class="wrap">
+  <div class="ko-kopf">
+   <div><div class="eb">Konzept 45 · Alle Seiten</div><h2>Ein Bild, wenn jemand <b>uns teilt</b>.</h2></div>
+   <div class="ko-worum">
+    <h3>Worum es geht</h3>
+    <p>Wird ein Link zu uns in WhatsApp, LinkedIn, Teams oder einer Mail geteilt, zeigen diese Dienste ein Vorschaubild. Bisher hat keine Seite eines, die Vorschau bleibt leer oder greift sich irgendein Bild. Das Teilen-Bild ist 1200 × 630 Pixel groß, mit dem Original-Logo und der Welle der Startseite. Titel und Text darunter kommen wie bisher aus Seitentitel und Beschreibung.</p>
+   </div>
+  </div>
+
+  <div class="ko-wahl" role="group" aria-label="Variante Vorschaubild beim Teilen" data-wahl="ogbild">
+   <button type="button" data-v="A" class="on">A Logo und Welle</button>
+   <button type="button" data-v="B">B Logo und Hero-Satz</button>
+   <button type="button" data-v="C">C Je Bereich</button>
+  </div>
+
+  <div class="ko-var" data-teil="ogbild" data-v="A">
+   <div class="ko-fenster"><div class="ko-fl" aria-hidden="true"><i></i><i></i><i></i><span>1200 × 630</span></div>
+    <img class="ko-bild" src="{{BILD:og/og_a.jpg}}" alt="Teilen-Bild mit großem cloudvibe-Logo über der Welle der Startseite"></div>
+   <div class="ko-erkl"><h3>A: Logo und Welle</h3><p>Ein Bild für alle Seiten: das Logo groß in der Mitte, darunter die Welle der Startseite.</p>
+    <div class="ko-pk">Spricht dafür</div><ul><li>Ruhig und zeitlos, passt zu jeder Seite und muss nie neu gemacht werden.</li><li>Manche Dienste zeigen nur einen quadratischen Ausschnitt aus der Mitte, das Logo bleibt dann ganz sichtbar.</li></ul>
+    <div class="ko-pk">Spricht dagegen</div><ul class="minus"><li>Sagt nichts darüber, was wir tun, das muss der Titel darunter allein leisten.</li><li>Der Slogan im Logo ist klein kaum zu lesen.</li></ul></div>
+  </div>
+  <div class="ko-var" data-teil="ogbild" data-v="B" hidden>
+   <div class="ko-fenster"><div class="ko-fl" aria-hidden="true"><i></i><i></i><i></i><span>1200 × 630</span></div>
+    <img class="ko-bild" src="{{BILD:og/og_b.jpg}}" alt="Teilen-Bild mit Logo oben links, dem Satz Gute IT fällt nicht auf. Wir sorgen dafür. und der Welle rechts"></div>
+   <div class="ko-erkl"><h3>B: Logo und Hero-Satz</h3><p>Ein Bild für alle Seiten: Logo oben links, darunter der Satz der Startseite „Gute IT fällt nicht auf. Wir sorgen dafür.“, rechts die Welle.</p>
+    <div class="ko-pk">Spricht dafür</div><ul><li>Der Satz ist auch in der kleinen Vorschau gut lesbar und sagt, wofür wir stehen.</li><li>Gleicher Auftritt wie der erste Bildschirm der Startseite.</li><li>Ein Bild, eine Zeile im Seitenkopf, kein Pflegeaufwand.</li></ul>
+    <div class="ko-pk">Spricht dagegen</div><ul class="minus"><li>Im quadratischen Ausschnitt wird der Satz rechts abgeschnitten.</li><li>Auf Bereichsseiten passt der allgemeine Satz weniger genau zum Titel darunter.</li></ul></div>
+  </div>
+  <div class="ko-var" data-teil="ogbild" data-v="C" hidden>
+   <div class="ko-fenster"><div class="ko-fl" aria-hidden="true"><i></i><i></i><i></i><span>1200 × 630</span></div>
+    <img class="ko-bild" src="{{BILD:konzepte/og_k45_c.jpg}}" alt="Drei Teilen-Bilder für Gesundheitswesen, Kanzleien und Unternehmen, jeweils mit Bereichsname und dem Satz der Bereichsseite"></div>
+   <div class="ko-erkl"><h3>C: Je Bereich ein eigenes Bild</h3><p>Gesundheitswesen, Kanzleien und Unternehmen bekommen je ein Bild mit Bereichsname und dem Satz ihrer Bereichsseite, die Welle in der Farbe des Bereichs. Ihre Unterseiten nehmen das Bild ihres Bereichs, alle übrigen Seiten das Bild aus B.</p>
+    <div class="ko-pk">Spricht dafür</div><ul><li>Wer einen Link für Kanzleien teilt, sieht auch im Bild Kanzleien.</li><li>Passt genauer zu Titel und Beschreibung darunter.</li></ul>
+    <div class="ko-pk">Spricht dagegen</div><ul class="minus"><li>Vier Bilder statt einem; ändert sich ein Satz auf einer Bereichsseite, muss das Bild neu erzeugt werden.</li><li>Etwas mehr Aufwand im Seitenkopf, das Bild hängt am Bereich der Seite.</li></ul></div>
+  </div>
+
+  <div class="ko-empf"><b>Empfehlung</b><p>Variante B als Bild für alle Seiten. Sie ist klein gut lesbar, sagt in einem Satz, wofür wir stehen, und braucht keine Pflege. Wenn die Bereiche beim Teilen eigenständiger wirken sollen, kommt C dazu: dann die drei Bereichsbilder für die Bereiche und ihre Unterseiten, B für den Rest.</p></div>
+ </div>
+</section>
+
+<!-- ================= 47 Links im Fließtext (02.12.2026): .link-t hatte keinen eigenen Stil und sah aus wie normaler Text
+     (Branchenseiten „Sicherheits-Check“, Managed Services „Was du davon hast“, FAQ der Leistungsseiten, Über uns, Startseite, Recht, Kontakt).
+     Umschalter auf allen Seiten mit .link-t: Panel „Design“ → „Links im Text“ bzw. ?linkt=a|b|c|bisher, Option linkt, Standard bisher.
+     CSS in basis/k47_linkstil.css (html[data-linkt]). Bei Wahl: Wert in FEST, übrige Varianten und die Einzelregeln
+     (.check .link-t in basis.css, .link-t in konzepte.css/termin.css, .faq-a .link-t in support.css/ticket.css) zusammenführen. ================= -->
+<section class="ab alt ko" id="linkstil">
+ <div class="wrap">
+  <div class="ko-kopf">
+   <div><div class="eb">Konzept 47 · Alle Seiten</div><h2>Links im Text, <b>sichtbar, aber leise</b>.</h2></div>
+   <div class="ko-worum">
+    <h3>Worum es geht</h3>
+    <p>Verweise mitten im Text, etwa zum Sicherheits-Check auf den Branchenseiten oder zu WLAN und Firewall in den Managed Services, sehen bisher aus wie normaler Text. Man erkennt nicht, dass man klicken kann. Drei Varianten machen sie erkennbar, ohne dass man sie mit Buttons, den Links mit Pfeil wie „Alle Managed Services“ oder den blauen Lexikon-Begriffen verwechselt. Die Bilder zeigen die Praxis-Seite, dort stehen alle drei Arten in einem Absatz.</p>
+   </div>
+  </div>
+
+  <div class="ko-wahl" role="group" aria-label="Variante Links im Text" data-wahl="linkstil">
+   <button type="button" data-v="A" class="on">A Blau mit feiner Linie</button>
+   <button type="button" data-v="B">B Textfarbe, blaue Linie</button>
+   <button type="button" data-v="C">C Blau mit Pfeil</button>
+  </div>
+
+  <div class="ko-var" data-teil="linkstil" data-v="A">
+   <div class="ko-fenster"><div class="ko-fl" aria-hidden="true"><i></i><i></i><i></i><span>cloudvibe.de</span></div>
+    <img class="ko-bild" src="{{BILD:konzepte/linkstil_k47_a.jpg}}" alt="Absatz auf der Praxis-Seite mit dem Link Sicherheits-Check in Blau und feiner Unterstreichung"></div>
+   <div class="ko-erkl"><h3>A: Blau mit feiner Linie</h3><p>Der Link steht in Blau, darunter eine feine, halb durchsichtige Linie. Zeigst du darauf, wird die Linie kräftiger. So sehen die Links in den Formularen und in den FAQ von Support und Ticket heute schon aus.</p>
+    <div class="ko-pk">Spricht dafür</div><ul><li>Sofort als Link erkannt, so wie man es von anderen Seiten kennt.</li><li>Einheitlich mit den Formularen und den FAQ.</li></ul>
+    <div class="ko-pk">Spricht dagegen</div><ul class="minus"><li>Blau tragen schon die Lexikon-Begriffe, nur die Linie unterscheidet beide.</li><li>Mit mehreren Links in einem Absatz wird der Text bunter.</li></ul></div>
+  </div>
+  <div class="ko-var" data-teil="linkstil" data-v="B" hidden>
+   <div class="ko-fenster"><div class="ko-fl" aria-hidden="true"><i></i><i></i><i></i><span>cloudvibe.de</span></div>
+    <img class="ko-bild" src="{{BILD:konzepte/linkstil_k47_b.jpg}}" alt="Absatz auf der Praxis-Seite mit dem Link Sicherheits-Check in Textfarbe und blauer Unterstreichung"></div>
+   <div class="ko-erkl"><h3>B: Textfarbe mit blauer Linie</h3><p>Das Wort bleibt in der Farbe des Absatzes, nur eine blaue Linie mit etwas Abstand zeigt den Link. Zeigst du darauf, wird das Wort blau und die Linie kräftiger.</p>
+    <div class="ko-pk">Spricht dafür</div><ul><li>Das ruhigste Schriftbild, auch mit drei Links in einem Satz.</li><li>Klar getrennt von den Lexikon-Begriffen (Blau ohne Linie) und den Links mit Pfeil (Blau und fett).</li></ul>
+    <div class="ko-pk">Spricht dagegen</div><ul class="minus"><li>Leiser als A, wer schnell liest, übersieht den Link eher.</li></ul></div>
+  </div>
+  <div class="ko-var" data-teil="linkstil" data-v="C" hidden>
+   <div class="ko-fenster"><div class="ko-fl" aria-hidden="true"><i></i><i></i><i></i><span>cloudvibe.de</span></div>
+    <img class="ko-bild" src="{{BILD:konzepte/linkstil_k47_c.jpg}}" alt="Absatz auf der Praxis-Seite mit dem Link Sicherheits-Check in Blau mit kleinem Pfeil"></div>
+   <div class="ko-erkl"><h3>C: Blau mit kleinem Pfeil</h3><p>Blau ohne Linie, dahinter ein kleiner Pfeil. Erst beim Zeigen erscheint eine Linie. Der Pfeil bleibt immer beim letzten Wort, auch beim Zeilenumbruch. E-Mail-Adressen und Telefonnummern bekommen keinen Pfeil.</p>
+    <div class="ko-pk">Spricht dafür</div><ul><li>Zeigt deutlich, dass es hier weitergeht.</li></ul>
+    <div class="ko-pk">Spricht dagegen</div><ul class="minus"><li>Der Pfeil ähnelt den Links „Alle …“ direkt darunter.</li><li>Ohne Linie kaum von den Lexikon-Begriffen zu unterscheiden, der kleine Pfeil fällt wenig auf.</li><li>Mehrere Pfeile in einem Satz wirken unruhig.</li></ul></div>
+  </div>
+
+  <div class="ko-empf"><b>Empfehlung</b><p>Variante B. Sie macht Links erkennbar und lässt den Text trotzdem ruhig, auch dort, wo drei Links hintereinander stehen. Lexikon-Begriffe (Blau), Links im Text (Linie) und Links mit Pfeil bleiben drei klar getrennte Dinge. Soll ein Link stärker auffallen, ist A die bekanntere Form.</p></div>
+ </div>
+</section>
+
+
 
 
 

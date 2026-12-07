@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<!-- Konzept 45: Bild für die Konzepte-Seite, Variante C (assets/konzepte/og_k45_c.jpg): die drei Bereichsbilder in einem Bild,
+     oben groß Gesundheitswesen, darunter Kanzleien und Unternehmen. Rendern: node og_rendern.mjs karte -->
+<html lang="de"><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:1440px;background:#EEF2F8;padding:40px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.g img{display:block;width:100%;border-radius:14px;box-shadow:0 8px 30px rgba(20,23,28,.10)}
+.g img:first-child{grid-column:1/3}
+</style></head>
+<body>
+<div class="g"><img src="og_gw.jpg" alt=""><img src="og_kz.jpg" alt=""><img src="og_un.jpg" alt=""></div>
+</body></html>

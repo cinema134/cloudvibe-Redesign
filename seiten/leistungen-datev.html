@@ -1308,6 +1308,33 @@ body.dark .sp-notnr{color:#FF8A80}
 .tk-nrn .btn{justify-content:flex-start;gap:12px;padding-top:8px;padding-bottom:8px;text-align:left;white-space:nowrap}
 .tk-alarm .tk-nrn .btn span{display:block;flex:none;line-height:1.3}
 .tk-nrn small{display:block;font-weight:400;font-size:12.5px;color:var(--muted)}
+/* ---------- Konzept 47 Links im Fließtext (.link-t), 02.12.2026 ----------
+   Umschalter: Design → „Links im Text“, ?linkt=a|b|c, Standard bisher (ohne Stil, kein Attribut).
+   basis.js setzt <html data-linkt="a|b|c">. Blau als Textfarbe nur über var(--blau-t), im Dunkelmodus #5B8EF0.
+   Abgrenzung: .lx (Lexikon) ist Blau ohne Linie, .link („Alle …“ mit Pfeil) ist Blau und fett, Buttons sind Flächen.
+   A  Blau mit feiner Unterstreichung (wie bisher schon in Formularen und FAQ von Support/Ticket)
+   B  Text bleibt in seiner Farbe, darunter eine blaue Linie mit Abstand
+   C  Blau mit kleinem Pfeil, Linie erst beim Zeigen */
+
+html[data-linkt] .link-t{transition:color .2s,text-decoration-color .2s,text-decoration-thickness .2s;border-radius:3px}
+html[data-linkt] .link-t:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+
+/* A Blau, feine Linie */
+html[data-linkt="a"] .link-t{color:var(--blau-t);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,var(--blau-t) 45%,transparent)}
+html[data-linkt="a"] .link-t:hover,html[data-linkt="a"] .link-t:focus-visible{text-decoration-color:var(--blau-t);text-decoration-thickness:2px}
+
+/* B Textfarbe bleibt, blaue Linie */
+html[data-linkt="b"] .link-t{color:var(--text);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px;text-decoration-color:color-mix(in srgb,var(--blau-t) 70%,transparent)}
+html[data-linkt="b"] .link-t:hover,html[data-linkt="b"] .link-t:focus-visible{color:var(--blau-t);text-decoration-color:var(--blau-t);text-decoration-thickness:2px}
+
+/* C Blau mit kleinem Pfeil */
+html[data-linkt="c"] .link-t{color:var(--blau-t);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:transparent}
+/* geschütztes Leerzeichen vor dem Pfeil: der Pfeil rutscht nie allein in die nächste Zeile */
+html[data-linkt="c"] .link-t:after{content:"\00a0\2192";font-size:.86em}
+html[data-linkt="c"] .link-t[href^="mailto:"]:after,html[data-linkt="c"] .link-t[href^="tel:"]:after{content:none}
+html[data-linkt="c"] .link-t:hover,html[data-linkt="c"] .link-t:focus-visible{text-decoration-color:color-mix(in srgb,var(--blau-t) 55%,transparent)}
+
+@media (prefers-reduced-motion:reduce){html[data-linkt] .link-t{transition:none}}
 
 /* ================= Arztpraxen (Vorlage für Apotheken, Pflege, TI, Praxis-Check) ================= */
 .uhero h1{max-width:860px}
@@ -3564,6 +3591,31 @@ const CV = (function () {
     setSaison(wert('saison', Q.get('saison'), 'auto'), false);
     addEventListener('resize', () => { if (aktiv !== 'aus') { ruecken(); schnee(aktiv); } });
     addEventListener('load', () => { if (aktiv !== 'aus') ruecken(); });
+  }
+  /* ---- Konzept 47 Links im Fließtext (.link-t): Bisher (ohne Stil) | A Blau mit feiner Linie | B Text mit blauer Linie | C Blau mit Pfeil.
+     ?linkt=a|b|c|bisher, Option linkt, Standard bisher. CSS in basis/k47_linkstil.css über <html data-linkt>. Zeile im Reiter Design, nur wo es .link-t gibt. ---- */
+  {
+    const LT = { bisher: 'Bisher', a: 'A', b: 'B', c: 'C' };
+    const setLinkt = (v, merken) => {
+      if (!(v in LT)) v = 'bisher';
+      if (v === 'bisher') document.documentElement.removeAttribute('data-linkt'); else document.documentElement.dataset.linkt = v;
+      document.querySelectorAll('button[data-linkt]').forEach((b) => b.classList.toggle('on', b.dataset.linkt === v));
+      if (merken) merke('linkt', v);
+    };
+    const erster = document.querySelector('main .link-t');
+    if (inhSp && erster) {
+      const g = document.createElement('section');
+      g.className = 'stg-gr'; g.dataset.tab = 'design';
+      const ab = erster.closest('main>section[id]');
+      if (ab) g.dataset.ziel = '#' + ab.id;
+      g.innerHTML = '<h5>Links im Text</h5><div class="stg-z"><span>Darstellung</span><div class="seg">' +
+        Object.entries(LT).map(([k, t]) => `<button type="button" data-linkt="${k}">${t}</button>`).join('') + '</div></div>';
+      const bs = [...inhSp.querySelectorAll(':scope>section')].find((s) => s.querySelector('h5')?.textContent === 'Bausteine');
+      if (bs) bs.after(g); else inhSp.appendChild(g);
+      g.querySelectorAll('[data-linkt]').forEach((b) => (b.onclick = () => setLinkt(b.dataset.linkt, true)));
+    }
+    setLinkt(wert('linkt', Q.get('linkt'), 'bisher'), false);
+    if (typeof vorSpeichern !== 'undefined') vorSpeichern.push((d) => d.documentElement.removeAttribute('data-linkt'));
   }
   bereit = true;
 

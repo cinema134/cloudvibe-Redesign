@@ -28,6 +28,22 @@ const cdp = (method, params = {}) => new Promise((r) => { const i = ++id; offen.
 const js = async (e) => (await cdp('Runtime.evaluate', { expression: e, returnByValue: true, awaitPromise: true })).result?.result?.value;
 await cdp('Runtime.enable'); await cdp('Page.enable');
 await cdp('Emulation.setDeviceMetricsOverride', { width: 1200, height: 630, deviceScaleFactor: 1, mobile: false });
+// Modus karte: node og_rendern.mjs karte [zielordner=../konzepte] -> og_k45_c.jpg aus og_karte.html (Bild für die Konzepte-Seite, Variante C)
+if (process.argv[2] === 'karte') {
+  const zk = path.resolve(process.argv[3] || path.join(HIER, '..', 'konzepte'));
+  await cdp('Emulation.setDeviceMetricsOverride', { width: 1440, height: 700, deviceScaleFactor: 1, mobile: false });
+  for (const v of ['c']) {
+    await cdp('Page.navigate', { url: pathToFileURL(path.join(HIER, 'og_karte.html')).href });
+    await warte(1200);
+    await js('Promise.all([...document.images].map(i=>i.complete?1:new Promise(r=>i.onload=r))).then(()=>document.fonts.ready).then(()=>1)');
+    const h = await js('Math.ceil(document.body.getBoundingClientRect().height)');
+    const s = await cdp('Page.captureScreenshot', { format: 'jpeg', quality: 86, captureBeyondViewport: true, clip: { x: 0, y: 0, width: 1440, height: h, scale: 1 } });
+    const datei = path.join(zk, `og_k45_${v}.jpg`);
+    fs.writeFileSync(datei, Buffer.from(s.result.data, 'base64'));
+    console.log('ok', datei, '1440x' + h, Math.round(fs.statSync(datei).size / 1024) + ' KB');
+  }
+  fassungen.length = 0;
+}
 for (const v of fassungen) {
   await cdp('Page.navigate', { url: pathToFileURL(path.join(HIER, 'og_vorlage.html')).href + '?v=' + v });
   await warte(1200);

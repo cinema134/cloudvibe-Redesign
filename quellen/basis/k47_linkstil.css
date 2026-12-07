@@ -19,9 +19,9 @@ html[data-linkt="b"] .link-t:hover,html[data-linkt="b"] .link-t:focus-visible{co
 
 /* C Blau mit kleinem Pfeil */
 html[data-linkt="c"] .link-t{color:var(--blau-t);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:transparent}
-html[data-linkt="c"] .link-t:after{content:"\2192";display:inline-block;margin-left:.22em;font-size:.86em;line-height:1;transition:transform .2s}
+/* geschütztes Leerzeichen vor dem Pfeil: der Pfeil rutscht nie allein in die nächste Zeile */
+html[data-linkt="c"] .link-t:after{content:"\00a0\2192";font-size:.86em}
 html[data-linkt="c"] .link-t[href^="mailto:"]:after,html[data-linkt="c"] .link-t[href^="tel:"]:after{content:none}
 html[data-linkt="c"] .link-t:hover,html[data-linkt="c"] .link-t:focus-visible{text-decoration-color:color-mix(in srgb,var(--blau-t) 55%,transparent)}
-html[data-linkt="c"] .link-t:hover:after,html[data-linkt="c"] .link-t:focus-visible:after{transform:translateX(2px)}
 
-@media (prefers-reduced-motion:reduce){html[data-linkt] .link-t,html[data-linkt] .link-t:after{transition:none}}
+@media (prefers-reduced-motion:reduce){html[data-linkt] .link-t{transition:none}}
