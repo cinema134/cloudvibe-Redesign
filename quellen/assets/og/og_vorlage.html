@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<!-- Konzept 45 Vorschaubild beim Teilen (og:image), 1200 x 630 px.
+     Fassungen über die Adresse: ?v=a (Logo + Welle), ?v=b (Logo + Hero-Satz + Welle), ?v=gw | kz | un (C je Bereich).
+     Logo = Original aus ../logo.txt, setzt og_rendern.mjs vor dem Bild ein. Welle = Bänder „Original ruhig“ wie auf der Startseite
+     (Zeichnung aus basis.js „baender“, fester Zeitpunkt, hell). Rendern: node og_rendern.mjs (Chrome headless, JPG Qualität 88). -->
+<html lang="de"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../schriften.css">
+<style>
+:root{--text:#14171C;--muted:#4F5663;--blue:#2D6CDF;--a1:#2D6CDF}
+*{box-sizing:border-box;margin:0}
+html,body{width:1200px;height:630px;overflow:hidden}
+body{background:linear-gradient(180deg,#fff 0%,#F4F7FC 55%,#E6EDF8 100%);color:var(--text);font-family:'Mozilla Text',sans-serif;position:relative}
+canvas{position:absolute;inset:0;width:1200px;height:630px}
+.in{position:absolute;inset:0;z-index:1}
+#logo{display:block;height:auto}
+h1{font:300 76px/1.07 Comfortaa,sans-serif;letter-spacing:-.02em}
+h1 b{font-weight:700;color:var(--blue)}
+.eb{font:700 30px Comfortaa,sans-serif;color:var(--a1);margin-bottom:22px}
+/* A: Logo groß, Welle darunter */
+.va .in{display:flex;justify-content:center;padding-top:118px}
+.va #logo{width:560px}
+/* B und C: Logo oben links, Satz darunter, Welle rechts */
+.vb .in,.vc .in{padding:72px 0 0 84px}
+.vb #logo,.vc #logo{width:250px;margin-bottom:62px}
+.vc #logo{margin-bottom:46px}
+.vc .eb{margin-bottom:14px}
+.vc h1{font-size:60px}
+</style></head>
+<body>
+<canvas id="cv" width="1200" height="630"></canvas>
+<div class="in"><div>
+ <img id="logo" alt="cloudvibe">
+ <div id="text"></div>
+</div></div>
+<script>
+const v = new URLSearchParams(location.search).get('v') || 'a';
+const TEXT = {
+  b: '<h1>Gute IT fällt nicht&nbsp;auf.<br><b>Wir sorgen&nbsp;dafür.</b></h1>',
+  // H1 der Bereichsseiten (seiten/gesundheitswesen.html, kanzleien.html, unternehmen.html)
+  gw: '<div class="eb">Gesundheitswesen</div><h1>Mehr Zeit für Menschen,<br><b>weniger für IT</b>.</h1>',
+  kz: '<div class="eb">Kanzleien</div><h1>Vertrauliche Daten&nbsp;brauchen<br><b>verlässliche&nbsp;IT</b>.</h1>',
+  un: '<div class="eb">Unternehmen</div><h1>IT, die <b>mitwächst</b><br>und nicht auffällt.</h1>',
+};
+document.body.className = v === 'a' ? 'va' : v === 'b' ? 'vb' : 'vc';
+document.getElementById('text').innerHTML = TEXT[v] || '';
+// Bandfarben je Bereich wie die Wellenkanten in basis.js (FARBEN): Gesundheit Grün → Blau, Kanzleien Petrol → Blau, Unternehmen Blau
+const FB = {
+  gruen: [[110, 214, 140], [110, 200, 238], [45, 108, 223]],
+  kz: [[32, 150, 150], [40, 130, 200], [45, 108, 223]],
+  un: [[45, 108, 223], [60, 120, 230], [45, 108, 223]],
+}[v === 'kz' || v === 'un' ? v : 'gruen'];
+
+// ---- Bänder-Welle, übernommen aus basis.js (baender), hell, Einstellung „Original ruhig“ ----
+const O = { form: 's', n: 4, a: 0.27, gl: 0.6, kanten: 1, amp: 0.016, steig: 0.52, breite: 0.17, bogen: 0.07, dreh: 0.3 };
+// A: Welle flacher und tiefer, damit sie unter dem Logo bleibt
+if (v === 'a') Object.assign(O, { steig: 0.34 });
+const sm = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
+const zufall = (i) => { const x = Math.sin(i * 12.9898 + 4.1) * 43758.5453; return x - Math.floor(x); };
+const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+function baender(ctx, W, H, o, t) {
+  ctx.clearRect(0, 0, W, H);
+  const g = ctx.createRadialGradient(W * 0.95, H * 0.45, 0, W * 0.95, H * 0.45, W * 0.6);
+  g.addColorStop(0, 'rgba(45,108,223,0.13)'); g.addColorStop(1, 'rgba(45,108,223,0)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  const N = Math.max(120, Math.round(W / 10)), n = o.n, dreh = o.dreh, kanten = o.kanten;
+  const liste = [{ k: 0.5, ph: 0.6, sp: 0.5, breit: 2.2, a: o.a * 0.45, grund: true },
+    ...Array.from({ length: n }, (_, i) => ({ i, k: n > 1 ? i / (n - 1) : 0.5, ph: i * 1.7 + zufall(i) * 2, sp: 0.55 + 0.25 * Math.sin(i * 2.3), breit: 0.75 + 0.5 * zufall(i + 7) }))];
+  const mitKante = new Set(liste.filter((b) => !b.grund).slice(-kanten).map((b) => b.i));
+  for (const bd of liste) {
+    const { k, ph, sp } = bd, oben = [], unten = [];
+    for (let j = 0; j <= N; j++) {
+      const u = -0.04 + (1.08 * j) / N, x = u * W;
+      const sh = (k - 0.5) * 0.12, st = o.steig * (0.3 + 0.75 * k);
+      const c = H * (0.80 - (k - 0.5) * 0.05 + 0.035 * Math.sin(Math.PI * Math.min(1, Math.max(0, u) / 0.55)) - st * sm(0.3 + sh, 0.98 + sh, u) + o.bogen * k * sm(0.85, 1.12, u))
+        + H * o.amp * (Math.sin(u * Math.PI * 1.6 + ph + t * sp) + 0.5 * Math.sin(u * Math.PI * 2.7 - t * 0.35 + ph));
+      const d = H * (0.05 + o.breite * sm(0, 1, u)) * bd.breit;
+      const dr = bd.grund ? 1 : 1 - dreh + dreh * Math.sin(u * Math.PI * 1.4 + ph + t * 0.3 * sp);
+      oben.push([x, c - (d / 2) * dr]); unten.push([x, c + (d / 2) * dr]);
+    }
+    const a = bd.a ?? o.a * (0.6 + 0.6 * k);
+    const f = ctx.createLinearGradient(0, 0, W, 0);
+    const mitte = Math.min(0.7, Math.max(0.25, 0.55 - 0.25 * k));
+    f.addColorStop(0, rgba(FB[0], a)); f.addColorStop(mitte, rgba(FB[1], a)); f.addColorStop(1, rgba(FB[2], Math.min(1, a * 1.4)));
+    ctx.beginPath();
+    oben.forEach(([x, y], j) => (j ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
+    for (let j = unten.length - 1; j >= 0; j--) ctx.lineTo(unten[j][0], unten[j][1]);
+    ctx.closePath(); ctx.fillStyle = f; ctx.fill();
+    if (!bd.grund && mitKante.has(bd.i) && o.gl > 0) {
+      const ST = 6;
+      for (let j = 0; j < oben.length - 1; j += ST) {
+        const u = -0.04 + (1.08 * (j + ST / 2)) / N;
+        const e = sm(0.12 + 0.1 * zufall(bd.i + 3), 0.45, u) * (1 - sm(0.82, 1.02, u)) * (0.75 + 0.25 * Math.sin(u * 9 + ph));
+        if (e < 0.02) continue;
+        ctx.beginPath();
+        for (let m = j; m <= Math.min(j + ST, oben.length - 1); m++) (m === j ? ctx.moveTo : ctx.lineTo).call(ctx, oben[m][0], oben[m][1]);
+        ctx.strokeStyle = `rgba(255,255,255,${o.gl * e * 0.14})`; ctx.lineWidth = 7; ctx.stroke();
+        ctx.strokeStyle = `rgba(255,255,255,${o.gl * e})`; ctx.lineWidth = 1.3; ctx.stroke();
+      }
+    }
+  }
+}
+baender(document.getElementById('cv').getContext('2d'), 1200, 630, O, 2.0);
+</script>
+</body></html>

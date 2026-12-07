@@ -1285,6 +1285,24 @@ body.dark .sz-ns{opacity:.5}
 .sz-ohr{transform-origin:15px 26px;transform-box:view-box;animation:szOhr 5s ease-in-out infinite}
 @keyframes szOhr{0%,80%,100%{transform:rotate(0)}86%{transform:rotate(-14deg)}92%{transform:rotate(4deg)}}
 @media(prefers-reduced-motion:reduce),(max-width:700px){.sz-pendel,.sz-ohr{animation:none}}
+/* ---------- Support-Menü (Leon 07.12.2026): Symbolzeilen, Notfall rot hinterlegt, Nummern in Titelgröße ---------- */
+.kopf .dd-sup{min-width:330px}
+.kopf .dd-m a.sm,.kopf .mnav .mn-l a.sm{display:grid;grid-template-columns:38px 1fr;column-gap:14px;align-items:center;padding:9px 12px;border-radius:14px}
+.kopf .sm>span{display:block;min-width:0}
+.kopf .sm-i{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--text) 7%,transparent);color:var(--muted);font-style:normal}
+.kopf .sm-i svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.kopf .sm em{display:block;font:700 12.5px/1.3 'Mozilla Text',sans-serif;color:var(--muted)}
+.kopf .dd-m .sm b,.kopf .mnav .sm b{display:block;font:700 14px/1.35 'Mozilla Text',sans-serif;font-variant-numeric:tabular-nums}
+.kopf .dd-m .sm small,.kopf .mnav .sm small{display:block;font:400 12.5px/1.35 'Mozilla Text',sans-serif;color:var(--muted)}
+.kopf .dd-m a.sm-not,.kopf .mnav .mn-l a.sm-not,.kopf .dd-m a.sm-not:hover,.kopf .mnav .mn-l a.sm-not:hover{margin-top:4px;background:color-mix(in srgb,#C8281E 9%,transparent)}
+.kopf .dd-m a.sm-not:hover,.kopf .mnav .mn-l a.sm-not:hover{background:color-mix(in srgb,#C8281E 15%,transparent)}
+.kopf .sm-not .sm-i{background:#C8281E;color:#fff}
+.kopf .sm-not em{color:#B3261E}
+body.dark .kopf .sm-not em{color:#FF8A80}
+.kopf .dd-sup hr,.kopf .mnav .mn-l hr{width:auto;margin:8px 12px;border:0;border-top:1px solid var(--edge)}
+.kopf .dd-sup a.sup-ticket,body.kTicket .kopf .mnav .mn-l a.sup-ticket{display:none}
+.sp-notnr{color:#B3261E;font-weight:700;white-space:nowrap}
+body.dark .sp-notnr{color:#FF8A80}
 
 /* ================= Arztpraxen (Vorlage für Apotheken, Pflege, TI, Praxis-Check) ================= */
 .uhero h1{max-width:860px}
@@ -1487,12 +1505,14 @@ body.dark .btr-p{background:color-mix(in srgb,var(--bg) 60%,var(--bg2));box-shad
    <div class="dd dd-rechts">
     <button type="button" class="sup" aria-haspopup="true" aria-label="Support" title="Support"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/><path d="M19 20a3 3 0 0 1-3 2h-2"/></svg><span>Support</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></button>
     <div class="dd-m dd-sup">
-     <!-- Fernwartung als erster, hervorgehobener Punkt (Leon 23.11.2026, Variante A); lädt direkt die RustDesk-.exe, keine eigene Seite (Leon 24.11.2026) -->
-     <a class="dd-haupt" href="#" data-fw="02823 8901434-00"><b>Fernwartung starten</b><small>RustDesk herunterladen, ID und Passwort nennen</small></a>
-     <!-- Prüfdokument 24.11.2026: Ticket wird Hauptbutton, dafür hier raus; Termin wandert ins Menü (Umschalter „Haupt-Button“, Bisher: ?kbtn=termin) -->
-     <a class="sup-ticket" href="support-ticket.html"><b>Ticket eröffnen</b><small>Geführt, damit wir sofort loslegen können</small></a>
-     <a href="tel:+492823890143400"><b>Anrufen</b><small>02823 8901434-00</small></a>     <a href="#"><b>Kurzanleitung fürs Team</b><small>PDF zum Ausdrucken</small></a>
-     <a href="login.html"><b>Kundenportal</b><small>Login und Stand deiner Tickets</small></a>
+     <!-- Support-Menü (Leon 07.12.2026, abgenommen): erst Support, dann Notfall hervorgehoben, Trennstrich, Rest mit Symbolen.
+          Keine Fernwartung mehr im Menü (blauer Knopf steht daneben); Ticket nur im mobilen Menü. Mobil übernimmt basis.js Links und Trennstrich. -->
+     <a class="sm" href="tel:+492823890143400"><i class="sm-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></i><span><em>Support</em><b>02823 8901434-00</b><small>Mo bis Fr 8 bis 17 Uhr</small></span></a>
+     <a class="sm sm-not" href="tel:+492823890143499"><i class="sm-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></i><span><em>Notfall</em><b>02823 8901434-99</b><small>Bei Stillstand, Mehrkosten möglich</small></span></a>
+     <hr>
+     <a class="sm sup-ticket" href="support-ticket.html"><i class="sm-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2 2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z"/></svg></i><span><b>Ticket eröffnen</b><small>Geführt, damit wir sofort loslegen können</small></span></a>
+     <a class="sm" href="#"><i class="sm-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7zM14 3v4h4M10 13h5M10 17h5"/></svg></i><span><b>Kurzanleitung fürs Team</b><small>PDF zum Ausdrucken</small></span></a>
+     <a class="sm" href="login.html"><i class="sm-i"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></i><span><b>Kundenportal</b><small>Login und Stand deiner Tickets</small></span></a>
     </div>
    </div>
    <a class="kt-ticket" href="support-ticket.html" aria-label="Ticket eröffnen" title="Ticket eröffnen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a3 3 0 0 0 0 6v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a3 3 0 0 0 0-6z"/><path d="M10 5v14" stroke-dasharray="2 2.5"/></svg><span>Ticket</span></a>
@@ -2457,7 +2477,7 @@ const CV = (function () {
     const nv = document.querySelector('.kopf nav.nav-neu'), kr = document.querySelector('.kopf .kopf-r.nav-neu'), kopf = $('kopf');
     if (!nv || !kr || !kopf) return;
     const CH = '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg>';
-    const liste = (m) => '<div class="mn-l">' + [...m.querySelectorAll(':scope>a')].map((a) => a.outerHTML).join('') + '</div>';
+    const liste = (m) => '<div class="mn-l">' + [...m.querySelectorAll(':scope>a,:scope>hr')].map((a) => a.outerHTML).join('') + '</div>';
     let h = '';
     for (const el of nv.children) {
       if (el.classList.contains('dd')) {

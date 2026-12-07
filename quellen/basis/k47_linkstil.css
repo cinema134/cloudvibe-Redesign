@@ -1,0 +1,27 @@
+/* ---------- Konzept 47 Links im Fließtext (.link-t), 02.12.2026 ----------
+   Umschalter: Design → „Links im Text“, ?linkt=a|b|c, Standard bisher (ohne Stil, kein Attribut).
+   basis.js setzt <html data-linkt="a|b|c">. Blau als Textfarbe nur über var(--blau-t), im Dunkelmodus #5B8EF0.
+   Abgrenzung: .lx (Lexikon) ist Blau ohne Linie, .link („Alle …“ mit Pfeil) ist Blau und fett, Buttons sind Flächen.
+   A  Blau mit feiner Unterstreichung (wie bisher schon in Formularen und FAQ von Support/Ticket)
+   B  Text bleibt in seiner Farbe, darunter eine blaue Linie mit Abstand
+   C  Blau mit kleinem Pfeil, Linie erst beim Zeigen */
+
+html[data-linkt] .link-t{transition:color .2s,text-decoration-color .2s,text-decoration-thickness .2s;border-radius:3px}
+html[data-linkt] .link-t:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+
+/* A Blau, feine Linie */
+html[data-linkt="a"] .link-t{color:var(--blau-t);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,var(--blau-t) 45%,transparent)}
+html[data-linkt="a"] .link-t:hover,html[data-linkt="a"] .link-t:focus-visible{text-decoration-color:var(--blau-t);text-decoration-thickness:2px}
+
+/* B Textfarbe bleibt, blaue Linie */
+html[data-linkt="b"] .link-t{color:var(--text);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px;text-decoration-color:color-mix(in srgb,var(--blau-t) 70%,transparent)}
+html[data-linkt="b"] .link-t:hover,html[data-linkt="b"] .link-t:focus-visible{color:var(--blau-t);text-decoration-color:var(--blau-t);text-decoration-thickness:2px}
+
+/* C Blau mit kleinem Pfeil */
+html[data-linkt="c"] .link-t{color:var(--blau-t);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:transparent}
+html[data-linkt="c"] .link-t:after{content:"\2192";display:inline-block;margin-left:.22em;font-size:.86em;line-height:1;transition:transform .2s}
+html[data-linkt="c"] .link-t[href^="mailto:"]:after,html[data-linkt="c"] .link-t[href^="tel:"]:after{content:none}
+html[data-linkt="c"] .link-t:hover,html[data-linkt="c"] .link-t:focus-visible{text-decoration-color:color-mix(in srgb,var(--blau-t) 55%,transparent)}
+html[data-linkt="c"] .link-t:hover:after,html[data-linkt="c"] .link-t:focus-visible:after{transform:translateX(2px)}
+
+@media (prefers-reduced-motion:reduce){html[data-linkt] .link-t,html[data-linkt] .link-t:after{transition:none}}

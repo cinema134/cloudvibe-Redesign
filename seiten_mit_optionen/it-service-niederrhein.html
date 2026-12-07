@@ -1285,6 +1285,24 @@ body.dark .sz-ns{opacity:.5}
 .sz-ohr{transform-origin:15px 26px;transform-box:view-box;animation:szOhr 5s ease-in-out infinite}
 @keyframes szOhr{0%,80%,100%{transform:rotate(0)}86%{transform:rotate(-14deg)}92%{transform:rotate(4deg)}}
 @media(prefers-reduced-motion:reduce),(max-width:700px){.sz-pendel,.sz-ohr{animation:none}}
+/* ---------- Support-Menü (Leon 07.12.2026): Symbolzeilen, Notfall rot hinterlegt, Nummern in Titelgröße ---------- */
+.kopf .dd-sup{min-width:330px}
+.kopf .dd-m a.sm,.kopf .mnav .mn-l a.sm{display:grid;grid-template-columns:38px 1fr;column-gap:14px;align-items:center;padding:9px 12px;border-radius:14px}
+.kopf .sm>span{display:block;min-width:0}
+.kopf .sm-i{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--text) 7%,transparent);color:var(--muted);font-style:normal}
+.kopf .sm-i svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.kopf .sm em{display:block;font:700 12.5px/1.3 'Mozilla Text',sans-serif;color:var(--muted)}
+.kopf .dd-m .sm b,.kopf .mnav .sm b{display:block;font:700 14px/1.35 'Mozilla Text',sans-serif;font-variant-numeric:tabular-nums}
+.kopf .dd-m .sm small,.kopf .mnav .sm small{display:block;font:400 12.5px/1.35 'Mozilla Text',sans-serif;color:var(--muted)}
+.kopf .dd-m a.sm-not,.kopf .mnav .mn-l a.sm-not,.kopf .dd-m a.sm-not:hover,.kopf .mnav .mn-l a.sm-not:hover{margin-top:4px;background:color-mix(in srgb,#C8281E 9%,transparent)}
+.kopf .dd-m a.sm-not:hover,.kopf .mnav .mn-l a.sm-not:hover{background:color-mix(in srgb,#C8281E 15%,transparent)}
+.kopf .sm-not .sm-i{background:#C8281E;color:#fff}
+.kopf .sm-not em{color:#B3261E}
+body.dark .kopf .sm-not em{color:#FF8A80}
+.kopf .dd-sup hr,.kopf .mnav .mn-l hr{width:auto;margin:8px 12px;border:0;border-top:1px solid var(--edge)}
+.kopf .dd-sup a.sup-ticket,body.kTicket .kopf .mnav .mn-l a.sup-ticket{display:none}
+.sp-notnr{color:#B3261E;font-weight:700;white-space:nowrap}
+body.dark .sp-notnr{color:#FF8A80}
 
 /* ================= Startseite ================= */
 :root{--gx:36px}
@@ -1516,20 +1534,14 @@ body.dark .lr-echt .logo-maske{background:#fff}
 .stg-welle-nav{display:flex;gap:6px;margin-top:8px}
 .stg-welle-nav button{flex:1;padding:8px 10px;border-radius:100px;border:1px solid var(--edge);background:transparent;color:var(--text);font:700 13px 'Mozilla Text',sans-serif;cursor:pointer}
 .stg-welle-nav button:hover{background:var(--blue);border-color:var(--blue);color:#fff}
-/* ---------- Konzept 44 Hero-Buttons (Leon 02.12.2026: Kombi aus B und C, alternativ nur C): ?herobtn44=d|c, Standard d ----------
-   Beide: Termin (blau) + Anrufen. D: darunter erklärte Selbsttest-Zeile (.k44-tz). C: Selbsttest als Leiste unter Managed Services.
-   .k44-blau nur am Termin-Button der Startseite (Niederrhein und Ortsseiten laden dieses CSS mit, ihr Hero bleibt unverändert). */
-.k44-weg{display:none!important}
-.tile .k44-tz{display:flex;align-items:flex-start;gap:12px;margin-top:24px;max-width:520px;font-size:15.5px;line-height:1.55;color:var(--muted)}
-.k44-tz>svg{flex:none;width:22px;height:22px;margin-top:1px;fill:none;stroke:var(--gt);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.k44-tz .link{display:inline-flex;margin-top:4px}
+/* ---------- Konzept 44 C entschieden (Leon 02.12.2026): Termin (blau) + Anrufen im Hero, Selbsttest als Leiste unter Managed Services.
+   .k44-blau am Termin-Button der Startseite, Niederrhein und Ortsseiten (laden dieses CSS mit). */
 .tile .btn.termin.k44-blau{background:var(--blue);color:#fff}
 .tile .btn.termin.k44-blau:hover{box-shadow:0 16px 30px -16px rgba(45,108,223,.75)}
 .k44-test{justify-content:flex-start;margin-top:28px}
 .k44-test .k39-leiste-t{flex:1;max-width:720px;margin-right:auto}
 .k44-test .k39-leiste-t .leise{font-size:15px;line-height:1.5}
 @media(max-width:800px){.k44-test{gap:16px}}
-@media(min-width:901px) and (max-height:1000px){.tile .k44-tz{margin-top:clamp(14px,2vh,24px)}}
 
 /* Leon 24.11.2026: Ticket steht oben in der Leiste, die Zeile 'Schon Kunde und etwas klemmt?' im Hero ist dann doppelt (bei Haupt-Button Termin bleibt sie) */
 body.kTicket .tile .ticket{display:none}
@@ -1852,12 +1864,14 @@ body.dark .btr-p{background:color-mix(in srgb,var(--bg) 60%,var(--bg2));box-shad
    <div class="dd dd-rechts">
     <button type="button" class="sup" aria-haspopup="true" aria-label="Support" title="Support"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/><path d="M19 20a3 3 0 0 1-3 2h-2"/></svg><span>Support</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></button>
     <div class="dd-m dd-sup">
-     <!-- Fernwartung als erster, hervorgehobener Punkt (Leon 23.11.2026, Variante A); lädt direkt die RustDesk-.exe, keine eigene Seite (Leon 24.11.2026) -->
-     <a class="dd-haupt" href="#" data-fw="02823 8901434-00"><b>Fernwartung starten</b><small>RustDesk herunterladen, ID und Passwort nennen</small></a>
-     <!-- Prüfdokument 24.11.2026: Ticket wird Hauptbutton, dafür hier raus; Termin wandert ins Menü (Umschalter „Haupt-Button“, Bisher: ?kbtn=termin) -->
-     <a class="sup-ticket" href="support-ticket.html"><b>Ticket eröffnen</b><small>Geführt, damit wir sofort loslegen können</small></a>
-     <a href="tel:+492823890143400"><b>Anrufen</b><small>02823 8901434-00</small></a>     <a href="#"><b>Kurzanleitung fürs Team</b><small>PDF zum Ausdrucken</small></a>
-     <a href="login.html"><b>Kundenportal</b><small>Login und Stand deiner Tickets</small></a>
+     <!-- Support-Menü (Leon 07.12.2026, abgenommen): erst Support, dann Notfall hervorgehoben, Trennstrich, Rest mit Symbolen.
+          Keine Fernwartung mehr im Menü (blauer Knopf steht daneben); Ticket nur im mobilen Menü. Mobil übernimmt basis.js Links und Trennstrich. -->
+     <a class="sm" href="tel:+492823890143400"><i class="sm-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></i><span><em>Support</em><b>02823 8901434-00</b><small>Mo bis Fr 8 bis 17 Uhr</small></span></a>
+     <a class="sm sm-not" href="tel:+492823890143499"><i class="sm-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></i><span><em>Notfall</em><b>02823 8901434-99</b><small>Bei Stillstand, Mehrkosten möglich</small></span></a>
+     <hr>
+     <a class="sm sup-ticket" href="support-ticket.html"><i class="sm-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2 2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z"/></svg></i><span><b>Ticket eröffnen</b><small>Geführt, damit wir sofort loslegen können</small></span></a>
+     <a class="sm" href="#"><i class="sm-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7zM14 3v4h4M10 13h5M10 17h5"/></svg></i><span><b>Kurzanleitung fürs Team</b><small>PDF zum Ausdrucken</small></span></a>
+     <a class="sm" href="login.html"><i class="sm-i"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></i><span><b>Kundenportal</b><small>Login und Stand deiner Tickets</small></span></a>
     </div>
    </div>
    <a class="kt-ticket" href="support-ticket.html" aria-label="Ticket eröffnen" title="Ticket eröffnen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a3 3 0 0 0 0 6v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a3 3 0 0 0 0-6z"/><path d="M10 5v14" stroke-dasharray="2 2.5"/></svg><span>Ticket</span></a>
@@ -1899,10 +1913,10 @@ body.dark .btr-p{background:color-mix(in srgb,var(--bg) 60%,var(--bg2));box-shad
    <!-- Hero-Satz F entschieden (Leon 30.11.2026). bisher: „IT, die man <b>nicht merkt</b>, bis man sie braucht.“ -->
    <h1 class="h1-lang">Gute IT am&nbsp;Niederrhein.<br> <b>Wir sorgen&nbsp;dafür.</b></h1>
    <p class="lead uz">Von Goch aus betreuen wir Praxen, Kanzleien und Unternehmen am ganzen Niederrhein. Muss es vor Ort sein, sind wir schnell bei dir.</p>
-   <!-- Hero-Buttons (Leon 26.11.2026): Termin vereinbaren + E-Mail schreiben -->
+   <!-- Hero-Buttons wie Startseite, Konzept 44 C (Leon 02.12.2026): Termin (blau) + Anrufen. bisher: Termin + „Selbsttest starten“ (CHECKBTN) -->
    <div class="btns">
-    <a class="btn termin" href="termin.html?art=erst">Termin vereinbaren</a>
-    <a class="btn zw selbsttest-btn" href="sicherheits-check.html#selbsttest"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-4.5"/></svg>Selbsttest starten</a><!-- Leon 26.11.2026: Selbsttest statt E-Mail im Hero (Variante A) -->
+    <a class="btn termin k44-blau" href="termin.html?art=erst">Termin vereinbaren</a>
+    <a class="btn zw call" href="tel:+492823890143460"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="cw"><span class="c1">Anrufen</span><span class="c2">02823 8901434-60</span></span></a>
    </div>
     <!-- Zeile „Schon Kunde und etwas klemmt?“ entfernt (Leon 26.11.2026: Ticket steht oben in der Leiste) -->
  </div>
@@ -2030,8 +2044,8 @@ body.dark .btr-p{background:color-mix(in srgb,var(--bg) 60%,var(--bg2));box-shad
    <a class="ms-p" href="managed-services.html#hardware"><h3>Hardware &amp; Netzwerke</h3><p>Server, Workstations, Switche und Firewalls, beschafft und eingerichtet.</p></a>
    <a class="ms-p" href="leistungen-firewall-security.html"><h3>Security &amp; Schulungen</h3><p>Klare Zugriffsrechte, geschützte Postfächer und Schulungen für dein Team.</p></a>
   </div>
-  <!-- Konzept 44 (02.12.2026): Selbsttest dort, wo er erklärt wird (nur Variante C, Baustein Leiste aus Konzept 39; in D steht die Zeile im Hero) -->
-  <div class="k39-leiste glas k44-test k44-weg" data-k44="c" id="selbsttest-kurz">
+  <!-- Konzept 44 C entschieden (Leon 02.12.2026): Selbsttest dort, wo er erklärt wird (Baustein Leiste aus Konzept 39) -->
+  <div class="k39-leiste glas k44-test" id="selbsttest-kurz">
    <span class="k39-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-4.5"/></svg></span>
    <div class="k39-leiste-t"><b>Wie sicher ist deine IT heute?</b><span class="leise">Rund zehn kurze Fragen zu Datensicherung, Updates und Zugängen, zwei bis drei Minuten. Am Ende siehst du, wo dein Betrieb steht.</span></div>
    <div class="btns"><a class="btn zw" href="sicherheits-check.html#selbsttest">Selbsttest starten</a></div>
@@ -2947,7 +2961,7 @@ const CV = (function () {
     const nv = document.querySelector('.kopf nav.nav-neu'), kr = document.querySelector('.kopf .kopf-r.nav-neu'), kopf = $('kopf');
     if (!nv || !kr || !kopf) return;
     const CH = '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg>';
-    const liste = (m) => '<div class="mn-l">' + [...m.querySelectorAll(':scope>a')].map((a) => a.outerHTML).join('') + '</div>';
+    const liste = (m) => '<div class="mn-l">' + [...m.querySelectorAll(':scope>a,:scope>hr')].map((a) => a.outerHTML).join('') + '</div>';
     let h = '';
     for (const el of nv.children) {
       if (el.classList.contains('dd')) {
@@ -4132,66 +4146,13 @@ const CV = (function () {
 /* Hero-Satz F (Leon 30.11.2026) und Zeile darüber d „Dein IT-Systemhaus für den Arbeitsalltag“ (Leon 01.12.2026)
    stehen fest in startseite.html. Umschalter ?herozeile entfernt. */
 
-/* Konzept 42 Hero-Satz (02.12.2026): F wird fast wortgleich von your-admins.de genutzt, sinngemäß bei weiteren Systemhäusern.
-   Alternativen a bis d am 02.12.2026 bei Google in Anführungszeichen ohne wortgleichen Treffer. Umschalter „Diese Seite“,
-   ?herosatz=f|a|b|c|d, Option herosatz, Standard f. Beim Speichern im Bearbeiten-Modus bleibt immer F in der Datei. */
-(function () {
-  if (typeof CV === 'undefined' || !CV.panelZeile) return;
-  if (typeof CV_SEITE_ID !== 'undefined' && CV_SEITE_ID !== 'startseite') return; // Regionsseiten nutzen startseite.js mit, haben eigene Sätze
-  const h1 = document.querySelector('.hero .tile h1');
-  if (!h1) return;
-  const SATZ = {
-    f: ['F bisher', h1.innerHTML],
-    a: ['A Läuft bei dir', 'Läuft bei&nbsp;dir.<br> <b>Dafür sorgen&nbsp;wir.</b>'],
-    b: ['B Hintergrund', 'IT&nbsp;im Hintergrund.<br> <b>Du&nbsp;im Vordergrund.</b>'],
-    c: ['C Arbeit zuerst', 'Deine Arbeit&nbsp;zuerst.<br> <b>Die IT machen&nbsp;wir.</b>'],
-    d: ['D Ernstfall', 'Still&nbsp;im Hintergrund.<br> <b>Stark&nbsp;im Ernstfall.</b>'],
-  };
-  const z = document.createElement('div');
-  z.className = 'stg-z'; z.dataset.ziel = '#top';
-  z.style.cssText = 'flex-direction:column;align-items:stretch;gap:8px;padding:6px 0';
-  z.innerHTML = '<span>Hero-Satz (Konzept 42)</span><div class="seg" style="display:flex;flex-wrap:wrap;gap:2px;flex:1 1 auto;border-radius:18px">' +
-    Object.entries(SATZ).map(([k, [t]]) => `<button type="button" data-herosatz="${k}">${t}</button>`).join('') + '</div>';
-  CV.panelZeile(z);
-  const setze = (v, merken) => {
-    if (!SATZ[v]) v = 'f';
-    h1.innerHTML = SATZ[v][1];
-    z.querySelectorAll('[data-herosatz]').forEach((b) => b.classList.toggle('on', b.dataset.herosatz === v));
-    if (merken) CV.merke('herosatz', v);
-  };
-  z.querySelectorAll('[data-herosatz]').forEach((b) => (b.onclick = () => setze(b.dataset.herosatz, true)));
-  if (CV.beimSpeichern) CV.beimSpeichern((d) => { const x = d.querySelector('.hero .tile h1'); if (x) x.innerHTML = SATZ.f[1]; });
-  setze(CV.wert('herosatz', CV.Q.get('herosatz'), 'f'), false);
-})();
+/* Konzept 42 Hero-Satz entschieden (Leon 02.12.2026): bisheriger Satz F bleibt, trotz Ähnlichkeit zu your-admins.de.
+   Umschalter ?herosatz entfernt. Verworfen: A „Läuft bei dir. Dafür sorgen wir.“, B „IT im Hintergrund. Du im Vordergrund.“,
+   C „Deine Arbeit zuerst. Die IT machen wir.“, D „Still im Hintergrund. Stark im Ernstfall.“ */
 
-/* Konzept 44 Hero-Buttons (Leon 02.12.2026: „Kombi aus B und C, alternativ nur C“; bisher, A und B verworfen).
-   Beide: Termin (blau) + Anrufen fest in startseite.html. D: darunter erklärte Zeile zum Selbsttest (.k44-tz) |
-   C: Selbsttest als Leiste unter Managed Services (#selbsttest-kurz). Elemente mit data-k44 stehen fest im HTML
-   (Klasse k44-weg = aus), hier wird nur umgeschaltet. Umschalter „Diese Seite“, ?herobtn44=d|c, Option herobtn44,
-   Standard d. Beim Speichern steht D in der Datei. */
-(function () {
-  if (typeof CV === 'undefined' || !CV.panelZeile) return;
-  if (typeof CV_SEITE_ID !== 'undefined' && CV_SEITE_ID !== 'startseite') return; // Regionsseiten nutzen startseite.js mit, ihr Hero ist eine Kopie
-  if (!document.querySelector('[data-k44]')) return;
-  const VAR = { d: 'D Anrufen + Zeile', c: 'C Anrufen + Leiste' };
-  const z = document.createElement('div');
-  z.className = 'stg-z'; z.dataset.ziel = '#top';
-  z.style.cssText = 'flex-direction:column;align-items:stretch;gap:8px;padding:6px 0';
-  z.innerHTML = '<span>Hero-Buttons (Konzept 44)</span><div class="seg" style="display:flex;flex-wrap:wrap;gap:2px;flex:1 1 auto;border-radius:18px">' +
-    Object.entries(VAR).map(([k, t]) => `<button type="button" data-herobtn44="${k}">${t}</button>`).join('') + '</div>';
-  CV.panelZeile(z);
-  const zeige = (doc, v) => doc.querySelectorAll('[data-k44]').forEach((e) => e.classList.toggle('k44-weg', e.dataset.k44 !== v));
-  const setze = (v, merken) => {
-    if (!VAR[v]) v = 'd';
-    zeige(document, v);
-    z.querySelectorAll('[data-herobtn44]').forEach((b) => b.classList.toggle('on', b.dataset.herobtn44 === v));
-    if (merken) CV.merke('herobtn44', v);
-  };
-  z.querySelectorAll('[data-herobtn44]').forEach((b) => (b.onclick = () => setze(b.dataset.herobtn44, true)));
-  // Speichern: D in die Datei (Zeile im Hero an, Leiste unter Managed Services aus)
-  if (CV.beimSpeichern) CV.beimSpeichern((doc) => zeige(doc, 'd'));
-  setze(CV.wert('herobtn44', CV.Q.get('herobtn44'), 'd'), false);
-})();
+/* Konzept 44 Hero-Buttons entschieden (Leon 02.12.2026): C. Termin (blau) + Anrufen fest in startseite.html,
+   Selbsttest als Leiste #selbsttest-kurz unter Managed Services. Umschalter ?herobtn44 entfernt.
+   Verworfen: D (erklärte Selbsttest-Zeile im Hero), bisher, A „So arbeiten wir“, B nur Termin + Zeile. */
 
 </script>
 </body></html>

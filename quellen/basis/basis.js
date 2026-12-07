@@ -597,7 +597,7 @@ const CV = (function () {
     const nv = document.querySelector('.kopf nav.nav-neu'), kr = document.querySelector('.kopf .kopf-r.nav-neu'), kopf = $('kopf');
     if (!nv || !kr || !kopf) return;
     const CH = '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg>';
-    const liste = (m) => '<div class="mn-l">' + [...m.querySelectorAll(':scope>a')].map((a) => a.outerHTML).join('') + '</div>';
+    const liste = (m) => '<div class="mn-l">' + [...m.querySelectorAll(':scope>a,:scope>hr')].map((a) => a.outerHTML).join('') + '</div>';
     let h = '';
     for (const el of nv.children) {
       if (el.classList.contains('dd')) {

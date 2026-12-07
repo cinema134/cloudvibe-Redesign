@@ -441,5 +441,5 @@
         }
       }
     }
-  } else if (Q.get('vorwahl') === 'erst') waehleArt('erst'); // Konzept 10 „bisher“: Erstberatung vorgewählt (entspricht ?art=erst)
+  } // ?vorwahl=erst entfernt (Chat 20), gleichwertig: ?art=erst
 })();

@@ -3,7 +3,7 @@
 <section class="uhero artikel-hero" id="top">
  <div class="wrap uhero-in">
   <nav class="krumen" aria-label="Pfad"><a href="{{LINK:startseite}}">Startseite</a><span>/</span><a href="{{LINK:news}}">News</a><span>/</span>Datensicherung in der Praxis</nav>
-  <div class="nk-meta"><span>{{HC}}</span><span>Datensicherung</span><span>12. November 2026</span><span>4 Minuten Lesezeit</span><em class="st-bsp" title="Beispielbeitrag für das Mockup">Beispiel</em></div>
+  <div class="nk-meta"><span>{{HC}}</span><span>Datensicherung</span><span><time datetime="2026-11-12">12. November 2026</time></span><span>4 Minuten Lesezeit</span><em class="st-bsp" title="Beispielbeitrag für das Mockup">Beispiel</em></div>
   <h1>Datensicherung in der Praxis: <b>drei Fragen</b>, die du dir stellen solltest.</h1>
   <p class="lead">Eine Sicherung ist nur so gut wie die Wiederherstellung. Mit drei einfachen Fragen findest du heraus, ob deine Praxisdaten im Ernstfall wirklich zurückkommen.</p>
  </div>
@@ -92,12 +92,17 @@
    <div class="rechts"><a class="link" href="{{LINK:news}}">Alle Beiträge{{PFEIL}}</a></div>
   </div>
   <div class="news-reihe">
-   <a class="nk" href="{{LINK:newsbeitrag}}"><div class="nk-bild"></div><div class="nk-txt"><div class="nk-meta"><span>IT-Sicherheit</span><span>22. Oktober 2026</span><em class="st-bsp">Beispiel</em></div><h3>Phishing erkennen: woran gefälschte E-Mails sich verraten</h3><p>Absender, Links, Zeitdruck: die typischen Zeichen, die dein Team kennen sollte.</p></div></a>
-   <a class="nk" href="{{LINK:newsbeitrag}}"><div class="nk-bild"></div><div class="nk-txt"><div class="nk-meta"><span>Telematikinfrastruktur</span><span>15. Oktober 2026</span><em class="st-bsp">Beispiel</em></div><h3>Konnektor oder TI-Gateway: was der Unterschied im Alltag bedeutet</h3><p>Zwei Wege in die TI, einfach erklärt, und woran du erkennst, welcher zu dir passt.</p></div></a>
-   <a class="nk" href="{{LINK:newsbeitrag}}"><div class="nk-bild"></div><div class="nk-txt"><div class="nk-meta"><span>Kanzleien</span><span>5. November 2026</span><em class="st-bsp">Beispiel</em></div><h3>DATEV von unterwegs: sicher arbeiten außerhalb der Kanzlei</h3><p>Worauf es beim Zugriff von zu Hause oder beim Mandanten ankommt.</p></div></a>
+   <a class="nk" href="{{LINK:newsbeitrag}}"><div class="nk-bild"></div><div class="nk-txt"><div class="nk-meta"><span>IT-Sicherheit</span><span><time datetime="2026-10-22">22. Oktober 2026</time></span><em class="st-bsp">Beispiel</em></div><h3>Phishing erkennen: woran gefälschte E-Mails sich verraten</h3><p>Absender, Links, Zeitdruck: die typischen Zeichen, die dein Team kennen sollte.</p></div></a>
+   <a class="nk" href="{{LINK:newsbeitrag}}"><div class="nk-bild"></div><div class="nk-txt"><div class="nk-meta"><span>Telematikinfrastruktur</span><span><time datetime="2026-10-15">15. Oktober 2026</time></span><em class="st-bsp">Beispiel</em></div><h3>Konnektor oder TI-Gateway: was der Unterschied im Alltag bedeutet</h3><p>Zwei Wege in die TI, einfach erklärt, und woran du erkennst, welcher zu dir passt.</p></div></a>
+   <a class="nk" href="{{LINK:newsbeitrag}}"><div class="nk-bild"></div><div class="nk-txt"><div class="nk-meta"><span>Kanzleien</span><span><time datetime="2026-11-05">5. November 2026</time></span><em class="st-bsp">Beispiel</em></div><h3>DATEV von unterwegs: sicher arbeiten außerhalb der Kanzlei</h3><p>Worauf es beim Zugriff von zu Hause oder beim Mandanten ankommt.</p></div></a>
   </div>
  </div>
 </section>
 
 <!-- Kein Kontaktformular (Leon 24.11.2026): Formular nur, wo jemand konkret Hilfe sucht -->
+
+<!-- GEO (Auswertung 02.12.2026, Maßnahme 10): Beitrag als BlogPosting mit Veröffentlichungsdatum. Ergänzt den @graph aus bauen.mjs
+     (gleiche @id für Firma und Seite). Autor vorerst die Firma; Person kommt später von Leon. dateModified = Veröffentlichung, bis es eine Überarbeitung gibt.
+     Später erzeugt der Odoo-Blog diese Angaben je Beitrag selbst. -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://cloudvibe.de/news/datensicherung-in-der-praxis#beitrag","mainEntityOfPage":{"@id":"https://cloudvibe.de/news/datensicherung-in-der-praxis#seite"},"url":"https://cloudvibe.de/news/datensicherung-in-der-praxis","headline":"Datensicherung in der Praxis: drei Fragen, die du dir stellen solltest","description":"Eine Sicherung ist nur so gut wie die Wiederherstellung. Mit drei einfachen Fragen findest du heraus, ob deine Praxisdaten im Ernstfall wirklich zurückkommen.","datePublished":"2026-11-12","dateModified":"2026-11-12","inLanguage":"de-DE","articleSection":"Datensicherung","timeRequired":"PT4M","author":{"@type":"Organization","@id":"https://cloudvibe.de/#firma","name":"cloudvibe GmbH","url":"https://cloudvibe.de/"},"publisher":{"@id":"https://cloudvibe.de/#firma"},"isPartOf":{"@id":"https://cloudvibe.de/news#blog"}}</script>
 </main>

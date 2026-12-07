@@ -103,7 +103,7 @@ Jede Seite hat im `<head>` Titel (~60 Zeichen), Beschreibung (~155), Canonical, 
 
 - Ansprache **Du**. **Keine Gedankenstriche** (– oder —) als Satzzeichen. **Nie Preise, Rabatte, Prozente.** SLA ohne Zeiten und Zahlen. „Kein Callcenter“ nirgends.
 - Zahlen, Fristen, Zertifikate, Zitate nur mit Beleg. Drei Zielgruppen gleichberechtigt; Apotheken und Pflege immer einzeln nennen.
-- Telefonnummern sichtbar national (`02823 8901434-60` Beratung, `-00` Support), nur im Footer mit +49; `tel:`-Links und JSON-LD international.
+- Telefonnummern sichtbar national (`02823 8901434-60` Beratung, `-00` Support, `-99` Notfall), nur im Footer mit +49; `tel:`-Links und JSON-LD international.
 - Begriff „Gesundheitswesen“ (Alternative „Healthcare“ noch umschaltbar).
 
 ## Nur Mockup, nicht umsetzen

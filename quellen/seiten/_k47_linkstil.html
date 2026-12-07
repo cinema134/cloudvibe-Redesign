@@ -1,0 +1,46 @@
+<!-- ================= 47 Links im Fließtext (02.12.2026): .link-t hatte keinen eigenen Stil und sah aus wie normaler Text
+     (Branchenseiten „Sicherheits-Check“, Managed Services „Was du davon hast“, FAQ der Leistungsseiten, Über uns, Startseite, Recht, Kontakt).
+     Umschalter auf allen Seiten mit .link-t: Panel „Design“ → „Links im Text“ bzw. ?linkt=a|b|c|bisher, Option linkt, Standard bisher.
+     CSS in basis/k47_linkstil.css (html[data-linkt]). Bei Wahl: Wert in FEST, übrige Varianten und die Einzelregeln
+     (.check .link-t in basis.css, .link-t in konzepte.css/termin.css, .faq-a .link-t in support.css/ticket.css) zusammenführen. ================= -->
+<section class="ab ko" id="linkstil">
+ <div class="wrap">
+  <div class="ko-kopf">
+   <div><div class="eb">Konzept 47 · Alle Seiten</div><h2>Links im Text, <b>sichtbar, aber leise</b>.</h2></div>
+   <div class="ko-worum">
+    <h3>Worum es geht</h3>
+    <p>Verweise mitten im Text, etwa zum Sicherheits-Check auf den Branchenseiten oder zu WLAN und Firewall in den Managed Services, sehen bisher aus wie normaler Text. Man erkennt nicht, dass man klicken kann. Drei Varianten machen sie erkennbar, ohne dass man sie mit Buttons, den Links mit Pfeil wie „Alle Managed Services“ oder den blauen Lexikon-Begriffen verwechselt. Die Bilder zeigen die Praxis-Seite, dort stehen alle drei Arten in einem Absatz.</p>
+   </div>
+  </div>
+
+  <div class="ko-wahl" role="group" aria-label="Variante Links im Text" data-wahl="linkstil">
+   <button type="button" data-v="A" class="on">A Blau mit feiner Linie</button>
+   <button type="button" data-v="B">B Textfarbe, blaue Linie</button>
+   <button type="button" data-v="C">C Blau mit Pfeil</button>
+  </div>
+
+  <div class="ko-var" data-teil="linkstil" data-v="A">
+   <div class="ko-fenster"><div class="ko-fl" aria-hidden="true"><i></i><i></i><i></i><span>cloudvibe.de</span></div>
+    <img class="ko-bild" src="{{BILD:konzepte/linkstil_k47_a.jpg}}" alt="Absatz auf der Praxis-Seite mit dem Link Sicherheits-Check in Blau und feiner Unterstreichung"></div>
+   <div class="ko-erkl"><h3>A: Blau mit feiner Linie</h3><p>Der Link steht in Blau, darunter eine feine, halb durchsichtige Linie. Zeigst du darauf, wird die Linie kräftiger. So sehen die Links in den Formularen und in den FAQ von Support und Ticket heute schon aus.</p>
+    <div class="ko-pk">Spricht dafür</div><ul><li>Sofort als Link erkannt, so wie man es von anderen Seiten kennt.</li><li>Einheitlich mit den Formularen und den FAQ.</li></ul>
+    <div class="ko-pk">Spricht dagegen</div><ul class="minus"><li>Blau tragen schon die Lexikon-Begriffe, nur die Linie unterscheidet beide.</li><li>Mit mehreren Links in einem Absatz wird der Text bunter.</li></ul></div>
+  </div>
+  <div class="ko-var" data-teil="linkstil" data-v="B" hidden>
+   <div class="ko-fenster"><div class="ko-fl" aria-hidden="true"><i></i><i></i><i></i><span>cloudvibe.de</span></div>
+    <img class="ko-bild" src="{{BILD:konzepte/linkstil_k47_b.jpg}}" alt="Absatz auf der Praxis-Seite mit dem Link Sicherheits-Check in Textfarbe und blauer Unterstreichung"></div>
+   <div class="ko-erkl"><h3>B: Textfarbe mit blauer Linie</h3><p>Das Wort bleibt in der Farbe des Absatzes, nur eine blaue Linie mit etwas Abstand zeigt den Link. Zeigst du darauf, wird das Wort blau und die Linie kräftiger.</p>
+    <div class="ko-pk">Spricht dafür</div><ul><li>Das ruhigste Schriftbild, auch mit drei Links in einem Satz.</li><li>Klar getrennt von den Lexikon-Begriffen (Blau ohne Linie) und den Links mit Pfeil (Blau und fett).</li></ul>
+    <div class="ko-pk">Spricht dagegen</div><ul class="minus"><li>Leiser als A, wer schnell liest, übersieht den Link eher.</li></ul></div>
+  </div>
+  <div class="ko-var" data-teil="linkstil" data-v="C" hidden>
+   <div class="ko-fenster"><div class="ko-fl" aria-hidden="true"><i></i><i></i><i></i><span>cloudvibe.de</span></div>
+    <img class="ko-bild" src="{{BILD:konzepte/linkstil_k47_c.jpg}}" alt="Absatz auf der Praxis-Seite mit dem Link Sicherheits-Check in Blau mit kleinem Pfeil"></div>
+   <div class="ko-erkl"><h3>C: Blau mit kleinem Pfeil</h3><p>Blau ohne Linie, dahinter ein kleiner Pfeil. Erst beim Zeigen erscheint eine Linie und der Pfeil rückt ein Stück nach rechts. E-Mail-Adressen und Telefonnummern bekommen keinen Pfeil.</p>
+    <div class="ko-pk">Spricht dafür</div><ul><li>Zeigt deutlich, dass es hier weitergeht.</li></ul>
+    <div class="ko-pk">Spricht dagegen</div><ul class="minus"><li>Der Pfeil ähnelt den Links „Alle …“ direkt darunter.</li><li>Ohne Linie nah an den Lexikon-Begriffen.</li><li>Mehrere Pfeile in einem Satz wirken unruhig.</li></ul></div>
+  </div>
+
+  <div class="ko-empf"><b>Empfehlung</b><p>Variante B. Sie macht Links erkennbar und lässt den Text trotzdem ruhig, auch dort, wo drei Links hintereinander stehen. Lexikon-Begriffe (Blau), Links im Text (Linie) und Links mit Pfeil bleiben drei klar getrennte Dinge. Soll ein Link stärker auffallen, ist A die bekanntere Form.</p></div>
+ </div>
+</section>

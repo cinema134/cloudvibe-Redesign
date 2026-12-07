@@ -95,6 +95,8 @@ function ersetze(s, seite, id) {
     .replaceAll('{{SUPPORT_INT}}', cfg.support)
     .replaceAll('{{SALES_TEL}}', cfg.sales.replace(/[^\d+]/g, ''))
     .replaceAll('{{SUPPORT_TEL}}', cfg.support.replace(/[^\d+]/g, ''))
+    .replaceAll('{{NOTFALL_TEL}}', cfg.notfall.replace(/[^\d+]/g, ''))
+    .replaceAll('{{NOTFALL}}', cfg.notfall.replace(/^\+49\s*/, '0'))
     .replaceAll('{{SALES}}', cfg.sales.replace(/^\+49\s*/, '0'))
     .replaceAll('{{SUPPORT}}', cfg.support.replace(/^\+49\s*/, '0'))
     // Saison-Logos (Leon 26.11.2026), siehe basis.js „Saison“

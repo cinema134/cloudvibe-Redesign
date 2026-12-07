@@ -246,7 +246,7 @@
     ticket: { A: ['startseite', ''], B: ['support', ''] }, teaminfo: { _: ['support', ''] }, newsletter: { _: ['newsletter', ''] },
     cookies: { _: ['startseite', ''] }, ki: { _: ['ki', ''] }, karriere: { _: ['karriere', ''] }, kopfleiste: { _: ['startseite', ''] },
     terminauswahl: { A: ['termin', '?termin=spalten'], B: ['termin', '?termin=kompakt'], C: ['termin', '?termin=bisher'] },
-    vorwahl: { A: ['termin', '?vorwahl=erst'], B: ['termin', ''] }, supportmail: { _: ['support', ''] },
+    vorwahl: { A: ['termin', '?art=erst'], B: ['termin', ''] }, supportmail: { _: ['support', ''] },
     hauptbutton: { A: ['startseite', '?kbtn=ticket'], B: ['startseite', '?kbtn=termin'] },
     heroaufbau: { A: ['kanzleien', '?heroauf=kachel'], B: ['kanzleien', '?heroauf=bisher'] },
     einstiege: { A: ['gesundheitswesen', '?einstieg=raster'], B: ['gesundheitswesen', '?einstieg=liste'] },
@@ -273,9 +273,9 @@
     osterdeko: { B: ['ueber', '?saison=ostern'] }, // Konzept 38 B fest (Leon 02.12.2026)
     seitenabschluss: { A: ['arztpraxen', '?abschluss39=a#kontakt'], B: ['arztpraxen', '?abschluss39=b#kontakt'], C: ['arztpraxen', '?abschluss39=bisher#kontakt'] }, // Konzept 39 Seitenabschluss je Seitentyp (Auswertung 02.12.2026)
     branchenseiten: { A: ['apotheken', '?branche40=a#tag'], B: ['apotheken', '?branche40=b'], C: ['apotheken', '?branche40=bisher'] }, // Konzept 40 Branchenseiten (Auswertung 02.12.2026)
-    herosatz: { A: ['startseite', '?herosatz=a'], B: ['startseite', '?herosatz=b'], C: ['startseite', '?herosatz=c'], D: ['startseite', '?herosatz=d'], F: ['startseite', '?herosatz=f'] }, // Konzept 42 Hero-Satz (02.12.2026)
+    herosatz: { F: ['startseite', ''] }, // Konzept 42 Hero-Satz: bisher F fest (Leon 02.12.2026), Umschalter entfernt
     tkaufnahme: { A: ['ticket', '?tkaufnahme=a&schritt=aufnahme'], B: ['ticket', '?tkaufnahme=b&schritt=aufnahme'], F: ['ticket', ''] }, // Konzept 43 Ticket-Aufnahme (02.12.2026)
-    herobtn44: { D: ['startseite', '?herobtn44=d'], C: ['startseite', '?herobtn44=c'] }, // Konzept 44 Hero-Buttons (Leon 02.12.2026: Kombi B+C, alternativ C)
+    herobtn44: { C: ['startseite', '#selbsttest-kurz'] }, // Konzept 44 Hero-Buttons: C fest (Leon 02.12.2026), Umschalter entfernt
   };
   // Konzepte ohne Varianten-Umschalter: Varianten von Hand, sonst nur „So umsetzen“
   const OPT = { kontaktformular: ['A', 'B'], cookies: ['A', 'B', 'C'], kopfleiste: ['A', 'B', 'C'] };

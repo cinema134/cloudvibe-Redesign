@@ -47,12 +47,14 @@
    <div class="dd dd-rechts">
     <button type="button" class="sup" aria-haspopup="true" aria-label="Support" title="Support"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/><path d="M19 20a3 3 0 0 1-3 2h-2"/></svg><span>Support</span>{{CHEV}}</button>
     <div class="dd-m dd-sup">
-     <!-- Fernwartung als erster, hervorgehobener Punkt (Leon 23.11.2026, Variante A); lädt direkt die RustDesk-.exe, keine eigene Seite (Leon 24.11.2026) -->
-     <a class="dd-haupt" {{FW}}><b>Fernwartung starten</b><small>RustDesk herunterladen, ID und Passwort nennen</small></a>
-     <!-- Prüfdokument 24.11.2026: Ticket wird Hauptbutton, dafür hier raus; Termin wandert ins Menü (Umschalter „Haupt-Button“, Bisher: ?kbtn=termin) -->
-     <a class="sup-ticket" href="{{LINK:ticket}}"><b>Ticket eröffnen</b><small>Geführt, damit wir sofort loslegen können</small></a>
-     <a href="tel:{{SUPPORT_TEL}}"><b>Anrufen</b><small>{{SUPPORT}}</small></a>     <a href="#"><b>Kurzanleitung fürs Team</b><small>PDF zum Ausdrucken</small></a>
-     <a href="{{LINK:login}}"><b>Kundenportal</b><small>Login und Stand deiner Tickets</small></a>
+     <!-- Support-Menü (Leon 07.12.2026, abgenommen): erst Support, dann Notfall hervorgehoben, Trennstrich, Rest mit Symbolen.
+          Keine Fernwartung mehr im Menü (blauer Knopf steht daneben); Ticket nur im mobilen Menü. Mobil übernimmt basis.js Links und Trennstrich. -->
+     <a class="sm" href="tel:{{SUPPORT_TEL}}"><i class="sm-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></i><span><em>Support</em><b>{{SUPPORT}}</b><small>Mo bis Fr 8 bis 17 Uhr</small></span></a>
+     <a class="sm sm-not" href="tel:{{NOTFALL_TEL}}"><i class="sm-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></i><span><em>Notfall</em><b>{{NOTFALL}}</b><small>Bei Stillstand, Mehrkosten möglich</small></span></a>
+     <hr>
+     <a class="sm sup-ticket" href="{{LINK:ticket}}"><i class="sm-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2 2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z"/></svg></i><span><b>Ticket eröffnen</b><small>Geführt, damit wir sofort loslegen können</small></span></a>
+     <a class="sm" href="#"><i class="sm-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7zM14 3v4h4M10 13h5M10 17h5"/></svg></i><span><b>Kurzanleitung fürs Team</b><small>PDF zum Ausdrucken</small></span></a>
+     <a class="sm" href="{{LINK:login}}"><i class="sm-i"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></i><span><b>Kundenportal</b><small>Login und Stand deiner Tickets</small></span></a>
     </div>
    </div>
    <a class="kt-ticket" href="{{LINK:ticket}}" aria-label="Ticket eröffnen" title="Ticket eröffnen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a3 3 0 0 0 0 6v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a3 3 0 0 0 0-6z"/><path d="M10 5v14" stroke-dasharray="2 2.5"/></svg><span>Ticket</span></a>
