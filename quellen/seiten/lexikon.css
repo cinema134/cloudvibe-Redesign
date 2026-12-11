@@ -23,4 +23,13 @@
 .lx-eintrag dt{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;font:700 clamp(19px,1.6vw,22px)/1.35 Comfortaa,sans-serif}
 .lx-ber{font:700 12px 'Mozilla Text',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .lx-eintrag dd{margin:8px 0 0;max-width:760px;color:var(--muted);font-size:16.5px;line-height:1.65}
+/* Langtext je Begriff (Leon 11.12.2026): aufklappbar, Kurztext bleibt oben stehen */
+.lx-mehr{margin-top:10px}
+.lx-mehr summary{display:inline-flex;align-items:center;gap:8px;cursor:pointer;list-style:none;font:700 15px 'Mozilla Text',sans-serif;color:var(--blau-t)}
+.lx-mehr summary::-webkit-details-marker{display:none}
+.lx-mehr summary:after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.lx-mehr[open] summary:after{transform:translateY(2px) rotate(-135deg)}
+.lx-lang{margin-top:12px;padding-left:16px;border-left:2px solid var(--edge);color:var(--text)}
+.lx-lang p{margin:0 0 12px;font-size:16.5px;line-height:1.7}
+.lx-lang p:last-child{margin-bottom:0}
 @media(max-width:700px){.lx-gruppe{grid-template-columns:1fr;gap:6px}}

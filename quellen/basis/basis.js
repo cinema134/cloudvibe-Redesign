@@ -446,7 +446,7 @@ const CV = (function () {
     clearTimeout(popZu);
     document.querySelectorAll('.lx.an').forEach((x) => x.classList.remove('an'));
     el.classList.add('an');
-    pop.innerHTML = '<div class="lx-k">Lexikon · ' + e.b + '</div><b>' + e.t + '</b><p>' + e.d + '</p><a href="{{LINK:lexikon}}#lx-' + el.dataset.lx + '">Im Lexikon ansehen →</a>';
+    pop.innerHTML = '<div class="lx-k">Lexikon · ' + e.b + '</div><b>' + e.t + '</b><p>' + e.d + '</p><a href="{{LINK:lexikon}}#lx-' + el.dataset.lx + '">Mehr dazu im Lexikon →</a>';
     const r = el.getBoundingClientRect(), w = Math.min(340, innerWidth - 32);
     let x = r.left + scrollX + r.width / 2 - w / 2;
     x = Math.max(16 + scrollX, Math.min(x, scrollX + innerWidth - w - 16));
@@ -1538,6 +1538,33 @@ const CV = (function () {
     addEventListener('load', () => { if (aktiv !== 'aus') ruecken(); });
   }
   /* Konzept 47 Links im Fließtext: C fest (Leon 07.12.2026), reines CSS in basis/k47_linkstil.css, kein Umschalter mehr. */
+  /* Konzept 48 Branchen-Zeichen im Hero (11.12.2026: „wirkt platt, nicht sauber eingearbeitet“), ?hz48=a|b|c|bisher, Option hz48.
+     CSS in basis/k48_hz.css. Je Zeichen zwei Kopien der Form als zusätzliche Lagen (Tiefe unten, Glanz oben), anfangs per Attribut aus,
+     die Varianten schalten sie per CSS ein. A Milchglas-Körper, B Glas-Medaille, C auf der Welle. */
+  if (document.querySelector('.uhero>.hz')) {
+    document.querySelectorAll('.uhero>.hz').forEach((svg) => {
+      const form = svg.querySelector('.hz-form');
+      if (!form || svg.querySelector('.hz-lage')) return;
+      const lage = (k) => { const c = form.cloneNode(true); c.removeAttribute('id'); c.setAttribute('class', 'hz-lage ' + k); c.setAttribute('display', 'none'); return c; };
+      svg.insertBefore(lage('hz-tiefe'), svg.querySelector('.hz-echo') || form);
+      form.after(lage('hz-glanz'));
+    });
+    const HZ48 = ['a', 'b', 'c', 'bisher'];
+    const setHz48 = (v) => {
+      if (!HZ48.includes(v)) v = 'bisher';
+      HZ48.forEach((k) => B.classList.toggle('hz48-' + k, k === v));
+      document.querySelectorAll('[data-hz48]').forEach((b) => b.classList.toggle('on', b.dataset.hz48 === v));
+      merke('hz48', v);
+    };
+    if (inhSp) {
+      const z = document.createElement('div');
+      z.className = 'stg-z'; z.dataset.ziel = '.uhero';
+      z.innerHTML = '<span>Branchen-Zeichen (K48)</span><div class="seg"><button type="button" data-hz48="a">A</button><button type="button" data-hz48="b">B</button><button type="button" data-hz48="c">C</button><button type="button" data-hz48="bisher">Bisher</button></div>';
+      panelZeile(z);
+      z.querySelectorAll('[data-hz48]').forEach((b) => (b.onclick = () => setHz48(b.dataset.hz48)));
+    }
+    setHz48(wert('hz48', Q.get('hz48'), 'b')); // Standard = Empfehlung B (wie bei Konzept 37)
+  }
   bereit = true;
 
   return { $, Q, panelZeile, meineSenden, htmlNeu, stickyEinmal, setEdit, setBegriff, setDark, zeichne, flaeche, stillWelle, wellenNeu, baender, BAENDER, wert, merke, LOKAL, onDark: (f) => hoerer.dark.push(f),

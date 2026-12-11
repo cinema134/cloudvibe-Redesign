@@ -1,7 +1,7 @@
 /* Termin vereinbaren: Buchungs-Mockup (alles simuliert, nichts wird gesendet).
    Geführte Terminwahl (Konzept 36 B fest, Leon 01.12.2026): geführt, Tag als Tagesleiste, Gesprächsweg in den Angaben. Keine Umschalter mehr.
    Ablauf: Terminart -> Tag und Uhrzeit -> Angaben -> Bestätigung; je nach Terminart Schulung (Angebot und feste Termine) bzw. Kundentermin („Mit wem?“).
-   Zum Prüfen: ?art=erst|ti|check|datev|sl|ki|schulung|rueck|kunde (springt in Schritt 2), dazu &demo=angaben|fertig; mit art=schulung auch &kurs=word|excel|cyber */
+   Zum Prüfen: ?art=erst|ti|check|datev|sl|ki|website|schulung|rueck|kunde (springt in Schritt 2), dazu &demo=angaben|fertig; mit art=schulung auch &kurs=word|excel|cyber */
 (function () {
   const $ = (i) => document.getElementById(i);
   const bp = $('bp');

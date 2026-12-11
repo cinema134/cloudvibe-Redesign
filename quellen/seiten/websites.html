@@ -8,11 +8,10 @@
   <h1>Websites, die <b>für dich mitarbeiten</b>.</h1>
   <p class="lead">Wir entwickeln deine neue Website oder bringen die bestehende auf den aktuellen Stand. Auf Wunsch mit Online-Terminbuchung und Anbindung an dein <span class="lx" data-lx="pvs">Praxisverwaltungssystem</span>, damit Termine dort landen, wo dein Team ohnehin plant.</p>
   <div class="btns nur-alt">
-   <a class="btn termin" href="{{LINK:termin}}?art=erst">Termin vereinbaren</a>
-   {{MAILBTN}}
+   <a class="btn termin" href="{{LINK:termin}}?art=website">Termin vereinbaren</a>
   </div>
   <div class="btns nur-neu">
-   <a class="btn" href="{{LINK:termin}}?art=erst">Erstgespräch vereinbaren</a>
+   <a class="btn" href="{{LINK:termin}}?art=website">Website-Beratung vereinbaren</a>
   </div>
   </div>
  </div>
@@ -274,8 +273,8 @@
   <div class="faq-kopf">
    <div class="eb">Häufige Fragen</div>
    <h2>Was Kunden <b>uns fragen</b>.</h2>
-   <p class="lead">Deine Frage ist nicht dabei? Schreib uns kurz, wir melden uns.</p>
-   <a class="link" href="#kontakt">Frage stellen{{PFEIL}}</a>
+   <p class="lead">Deine Frage ist nicht dabei? Dann klären wir sie in einer kurzen Website-Beratung.</p>
+   <a class="link" href="{{LINK:termin}}?art=website">Termin vereinbaren{{PFEIL}}</a>
   </div>
   <div class="faq-liste">
    <details name="faq"><summary>Könnt ihr unsere bestehende Website übernehmen?</summary><div class="faq-a"><p>Ja. Wir sehen uns Inhalte und Technik an und sagen dir, ob sich eine Modernisierung lohnt oder ein Neuaufbau sinnvoller ist. Gute Inhalte übernehmen wir in jedem Fall.</p></div></details>
@@ -286,5 +285,17 @@
  </div>
 </section>
 
-<!--@kontakt-->
+<!-- Leon 11.12.2026: Kontaktblock mit E-Mail-Formular komplett raus, stattdessen eigene Terminart „Website-Beratung“ (termin.html, art=website) -->
+<section class="ab ti-kurz" id="termin">
+ <div class="wrap ti-kurz-in">
+  <div>
+   <div class="eb">Dein nächster Schritt</div>
+   <h2>Lass uns über <b>deine Website</b> sprechen.</h2>
+  </div>
+  <div class="ti-kurz-text">
+   <p class="lead">In der Website-Beratung schauen wir uns deine bestehende Seite oder deine Ideen an und klären, was du brauchst: Neuaufbau oder Modernisierung, Online-Terminbuchung und die Anbindung an deine Software.</p>
+   <div class="btns abs-btns"><a class="btn" href="{{LINK:termin}}?art=website">Website-Beratung vereinbaren</a></div>
+  </div>
+ </div>
+</section>
 </main>

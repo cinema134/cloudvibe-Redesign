@@ -56,6 +56,7 @@
     <li><a href="#herobtn44"><span>44</span>Hero-Buttons Startseite</a></li>
     <li><a href="#ogbild"><span>45</span>Vorschaubild beim Teilen</a></li>
     <li><a href="#linkstil"><span>47</span>Links im Fließtext</a></li>
+    <li><a href="#wasserzeichen"><span>48</span>Branchen-Zeichen im Hero</a></li>
    </ol>
   </nav>
  </div>
@@ -2495,6 +2496,63 @@
   <div class="ko-empf"><b>Empfehlung</b><p>Variante B. Sie macht Links erkennbar und lässt den Text trotzdem ruhig, auch dort, wo drei Links hintereinander stehen. Lexikon-Begriffe (Blau), Links im Text (Linie) und Links mit Pfeil bleiben drei klar getrennte Dinge. Soll ein Link stärker auffallen, ist A die bekanntere Form.</p></div>
  </div>
 </section>
+
+<!-- ================= 48 Branchen-Zeichen im Hero (11.12.2026): Leon „wirkt noch recht platt, nicht sauber eingearbeitet“.
+     Betrifft die Bereichsseiten mit <svg class="hz"> im Hero: Arztpraxen (Äskulapstab), Apotheken (Kapsel), Pflege (Herz mit Puls),
+     Kanzleien (Paragraph), Unternehmen (drei Würfel). Umschalter: Panel „Diese Seite“ → „Branchen-Zeichen (K48)“ bzw. ?hz48=a|b|c|bisher,
+     Option hz48, Standard bisher. CSS in basis/k48_hz.css (Body-Klassen hz48-*), Lagen (Tiefe, Glanz) legt basis.js als Kopien der Form an.
+     Ab 1100 px sichtbar, darunter aus wie bisher. Bilder: links Arztpraxen hell, rechts Unternehmen dunkel.
+     Bei Wahl: Variante fest, Regeln von body.hz-glas in basis.css ersetzen, übrige Varianten entfernen. Hintergrund alt nach Reihenfolge setzen. ================= -->
+<section class="ab ko" id="wasserzeichen">
+ <div class="wrap">
+  <div class="ko-kopf">
+   <div><div class="eb">Konzept 48 · Bereichsseiten</div><h2>Das Branchen-Zeichen, <b>richtig eingebunden</b>.</h2></div>
+   <div class="ko-worum">
+    <h3>Worum es geht</h3>
+    <p>Rechts im Hero der Bereichsseiten steht ein Zeichen für die Branche: Äskulapstab, Kapsel, Herz, Paragraph und Würfel. Heute sind das weiße Linien mit blauem Schein, die frei neben der Text-Kachel schweben. Sie wirken flach und haben keinen Bezug zu Kachel oder Welle. Drei Varianten geben dem Zeichen Tiefe und einen festen Platz, alle in den Farben der Seite, hell und dunkel, ohne Bewegung. Auf schmalen Bildschirmen bleibt das Zeichen wie bisher aus.</p>
+   </div>
+  </div>
+
+  <div class="ko-wahl" role="group" aria-label="Variante Branchen-Zeichen im Hero" data-wahl="wasserzeichen">
+   <button type="button" data-v="A" class="on">A Milchglas-Körper</button>
+   <button type="button" data-v="B">B Glas-Medaille</button>
+   <button type="button" data-v="C">C Auf der Welle</button>
+   <button type="button" data-v="F">Bisher</button>
+  </div>
+
+  <div class="ko-var" data-teil="wasserzeichen" data-v="A">
+   <div class="ko-fenster"><div class="ko-fl" aria-hidden="true"><i></i><i></i><i></i><span>cloudvibe.de</span></div>
+    <img class="ko-bild" src="{{BILD:konzepte/k48_a.jpg}}" alt="Hero der Praxis-Seite hell mit Äskulapstab als plastischem Körper aus Milchglas, daneben die Unternehmen-Seite dunkel mit drei Würfeln aus Glas"></div>
+   <div class="ko-erkl"><h3>A: Milchglas-Körper</h3><p>Das Zeichen wird zu einem Gegenstand aus demselben Milchglas wie die Text-Kachel: oben eine helle Kante, unten eine dunklere, darunter ein weicher Schatten in derselben Richtung wie bei der Kachel. Linien wie Äskulapstab und Paragraph werden zu runden Glassträngen, Kapsel, Herz und Würfel zu Glaskörpern. Platz und Größe bleiben wie heute.</p>
+    <div class="ko-pk">Spricht dafür</div><ul><li>Deutlich plastischer als heute, das Zeichen wirkt wie ein echtes Objekt im Raum.</li><li>Licht und Schatten passen zur Text-Kachel.</li><li>Das Zeichen bleibt groß und gut erkennbar.</li></ul>
+    <div class="ko-pk">Spricht dagegen</div><ul class="minus"><li>Es schwebt weiter frei neben der Kachel, der Bezug entsteht nur über Licht und Schatten.</li><li>Die runden Glasstränge wirken etwas verspielt.</li></ul></div>
+  </div>
+  <div class="ko-var" data-teil="wasserzeichen" data-v="B" hidden>
+   <div class="ko-fenster"><div class="ko-fl" aria-hidden="true"><i></i><i></i><i></i><span>cloudvibe.de</span></div>
+    <img class="ko-bild" src="{{BILD:konzepte/k48_b.jpg}}" alt="Hero der Praxis-Seite hell mit runder Milchglas-Scheibe, darin der Äskulapstab eingeprägt, daneben die Unternehmen-Seite dunkel mit den Würfeln in der Scheibe"></div>
+   <div class="ko-erkl"><h3>B: Glas-Medaille</h3><p>Das Zeichen bekommt eine eigene runde Scheibe aus Milchglas, mit Kante, Schatten und feinem Innenring wie die Text-Kachel. Das Zeichen ist darin eingeprägt: eine flache Rille mit dunkler Oberkante und heller Unterkante. Die Scheibe steht mittig im freien Raum, auf Höhe der Kachel.</p>
+    <div class="ko-pk">Spricht dafür</div><ul><li>Klar gefasst und ruhig, das Zeichen hat einen festen Platz statt zu schweben.</li><li>Gleiches Material wie die Kachel, Kachel und Scheibe wirken wie aus einem Guss.</li><li>Wirkt bei allen fünf Zeichen gleich, hell und dunkel.</li></ul>
+    <div class="ko-pk">Spricht dagegen</div><ul class="minus"><li>Das Zeichen selbst wird kleiner und leiser.</li><li>Eine runde Scheibe kann auf den ersten Blick wie ein Knopf oder Siegel wirken.</li></ul></div>
+  </div>
+  <div class="ko-var" data-teil="wasserzeichen" data-v="C" hidden>
+   <div class="ko-fenster"><div class="ko-fl" aria-hidden="true"><i></i><i></i><i></i><span>cloudvibe.de</span></div>
+    <img class="ko-bild" src="{{BILD:konzepte/k48_c.jpg}}" alt="Hero der Praxis-Seite hell mit Äskulapstab aus Milchglas, der unten in die Welle eintaucht, daneben die Unternehmen-Seite dunkel mit den Würfeln in der Welle"></div>
+   <div class="ko-erkl"><h3>C: Auf der Welle</h3><p>Das Zeichen aus Milchglas wie bei A rückt nach unten und steht in der Welle: Die Bänder laufen vor seinem unteren Teil entlang, das Glas nimmt dort ihre Farbe an. So gehören Zeichen und Welle sichtbar zusammen.</p>
+    <div class="ko-pk">Spricht dafür</div><ul><li>Der stärkste Bezug, das Zeichen ist Teil der Welle statt ein Zusatz daneben.</li><li>Der Raum neben der Kachel bleibt oben frei und ruhig.</li></ul>
+    <div class="ko-pk">Spricht dagegen</div><ul class="minus"><li>Ein Teil des Zeichens liegt unter der Welle, kleine Teile wie die runde Tablette neben der Kapsel verschwinden fast.</li><li>Die Welle verläuft je nach Bildschirm anders, das Zeichen taucht mal mehr, mal weniger ein.</li><li>Unten rechts weiter weg vom Text, auf großen Bildschirmen leicht zu übersehen.</li></ul></div>
+  </div>
+  <div class="ko-var" data-teil="wasserzeichen" data-v="F" hidden>
+   <div class="ko-fenster"><div class="ko-fl" aria-hidden="true"><i></i><i></i><i></i><span>cloudvibe.de</span></div>
+    <img class="ko-bild" src="{{BILD:konzepte/k48_bisher.jpg}}" alt="Bisheriger Hero der Praxis-Seite hell mit Äskulapstab aus weißen Linien mit blauem Schein, daneben die Unternehmen-Seite dunkel mit den Würfeln"></div>
+   <div class="ko-erkl"><h3>Bisher: Glas-Linien</h3><p>Weiße Linien mit blauem Schein, frei rechts neben der Kachel. Flächen sind kaum zu sehen.</p>
+    <div class="ko-pk">Spricht dafür</div><ul><li>Sehr zurückhaltend, lenkt nicht vom Text ab.</li></ul>
+    <div class="ko-pk">Spricht dagegen</div><ul class="minus"><li>Wirkt flach und nicht eingebunden, ohne Bezug zu Kachel und Welle.</li><li>Im Dunkeln nur graue Linien.</li></ul></div>
+  </div>
+
+  <div class="ko-empf"><b>Empfehlung</b><p>Variante B. Die Scheibe gibt dem Zeichen einen festen Platz, nimmt das Milchglas der Text-Kachel auf und bleibt ruhig, auf allen fünf Seiten und im Dunkeln gleich sauber. Soll das Zeichen größer und plastischer bleiben, ist A die Wahl. C ist die verspielteste Lösung und hängt am Verlauf der Welle.</p></div>
+ </div>
+</section>
+
 
 
 

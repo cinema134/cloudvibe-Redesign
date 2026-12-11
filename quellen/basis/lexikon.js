@@ -44,4 +44,13 @@ const LEX = {
   '3cx': { t: '3CX', b: 'Technik', d: 'Eine Telefonanlage als Software. Telefoniert wird über das Internet statt über eine klassische Anlage.' },
   // Prüfdokument 24.11.2026: auf den Seiten keinen Anbieter nennen, sondern hierher verweisen (Partner: 3CX, easybell)
   telefonie: { t: 'Cloud-Telefonie', b: 'Technik', d: 'Telefonie über das Internet statt über eine klassische Anlage im Keller. Wir richten sie ein und betreuen sie, je nach Bedarf mit <b>3CX</b> als Telefonanlage oder mit <b>easybell</b> als Anbieter.' },
+  // Leon 11.12.2026: fehlende Begriffe aus der Inhaltsliste (Langtexte in lexikon_lang.json)
+  wlan: { t: 'WLAN / Gäste-WLAN', b: 'Technik', d: 'Ein drahtloses Netzwerk, über das Geräte ohne Kabel ins Internet und ins Firmennetz kommen. Ein Gäste-WLAN ist davon getrennt, damit Besucher surfen können, ohne an deine Daten zu kommen.' },
+  emailsec: { t: 'E-Mail-Security', b: 'Technik', d: 'Schutzmaßnahmen rund um dein E-Mail-Postfach, die Spam, Phishing und Schadsoftware abfangen und verhindern, dass Fremde in deinem Namen Mails verschicken.' },
+  restore: { t: 'Wiederherstellung / Restore', b: 'Technik', d: 'Das Zurückholen von Daten oder ganzen Systemen aus einer Datensicherung, zum Beispiel nach einem Defekt, einem Löschversehen oder einem Angriff.' },
+  ransomware: { t: 'Ransomware', b: 'Technik', d: 'Schadsoftware, die Daten verschlüsselt oder stiehlt und dann Lösegeld fordert. Gegen den Totalausfall helfen vor allem aktuelle Systeme und eine getrennte, geprüfte Datensicherung.' },
+  zfa: { t: 'Zwei-Faktor-Anmeldung', b: 'Technik', d: 'Eine Anmeldung mit zwei Nachweisen statt nur einem Passwort, zum Beispiel Passwort plus Bestätigung in einer App. Ein gestohlenes Passwort allein reicht dann nicht mehr.' },
+  switch: { t: 'Switch', b: 'Technik', d: 'Ein Netzwerkgerät, das Computer, Drucker, Telefone und andere Geräte per Kabel miteinander verbindet und die Daten gezielt an den richtigen Empfänger weiterleitet.' },
+  mdm: { t: 'Mobile-Device-Management (MDM)', b: 'Technik', d: 'Die zentrale Verwaltung von Smartphones, Tablets und Laptops im Betrieb: Einstellungen, Apps und Sicherheitsregeln werden einheitlich verteilt, verlorene Geräte lassen sich sperren.' },
+  portierung: { t: 'Rufnummernportierung', b: 'Technik', d: 'Die Mitnahme deiner bestehenden Telefonnummern zu einem neuen Anbieter, zum Beispiel beim Umstieg auf Cloud-Telefonie. Kunden und Patienten erreichen dich weiter unter der gewohnten Nummer.' },
 };

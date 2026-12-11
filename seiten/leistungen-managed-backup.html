@@ -1321,6 +1321,74 @@ body.dark .sp-notnr{color:#FF8A80}
 .link-t:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 
 @media (prefers-reduced-motion:reduce){.link-t{transition:none}}
+/* ---------- Konzept 48 Branchen-Zeichen im Hero (11.12.2026) ----------
+   Leon: „wirkt noch recht platt, nicht sauber eingearbeitet“. Umschalter ?hz48=a|b|c|bisher (Body-Klassen hz48-*), Option hz48, Standard bisher.
+   Aufbau im SVG (basis.js): g.hz-lage.hz-tiefe · use.hz-echo · g.hz-form · g.hz-lage.hz-glanz. Die Lagen sind Kopien der Form,
+   anfangs per Attribut display="none", hier je Variante eingeschaltet. Linien-Zeichen (Äskulapstab, Paragraph) und Flächen-Zeichen
+   (Kapsel, Herz, Würfel) werden über :has(.f) unterschieden. Regeln auf .hz-form * schlagen die Glas-Regeln aus basis.css (hz-glas).
+   Unter 1100 px aus wie bisher (Regel in basis.css). Keine Bewegung. Bei Wahl: Variante fest, Regeln von body.hz-glas ersetzen. */
+body:is(.hz48-a,.hz48-b,.hz48-c) .uhero>svg.hz .hz-lage{display:inline}
+body:is(.hz48-a,.hz48-b,.hz48-c) .uhero>svg.hz .hz-echo{display:none}
+
+/* ===== A und C: das Zeichen als Körper aus Milchglas. Licht von oben wie bei der Text-Kachel: helle Oberkante, dunklere Unterkante, Schatten nach unten ===== */
+/* Linien-Zeichen: runder Glasstrang */
+body:is(.hz48-a,.hz48-c) .uhero>svg.hz:not(:has(.f)) .hz-tiefe{stroke:rgba(30,45,80,.16);stroke-width:15px;transform:translate(0,.9px)}
+body:is(.hz48-a,.hz48-c) .uhero>svg.hz:not(:has(.f)) .hz-form *{stroke:color-mix(in srgb,#fff 90%,var(--blue));stroke-width:13px}
+body:is(.hz48-a,.hz48-c) .uhero>svg.hz:not(:has(.f)) .hz-glanz{stroke:#fff;stroke-width:4px;transform:translate(-.45px,-.6px)}
+/* Flächen-Zeichen: Glaskörper mit feiner Kante */
+body:is(.hz48-a,.hz48-c) .uhero>svg.hz:has(.f) .hz-tiefe{stroke:rgba(30,45,80,.18);stroke-width:3px;transform:translate(0,1.4px)}
+body:is(.hz48-a,.hz48-c) .uhero>svg.hz:has(.f) .hz-tiefe .f{fill:rgba(30,45,80,.16)}
+body:is(.hz48-a,.hz48-c) .uhero>svg.hz:has(.f) .hz-form *{stroke:color-mix(in srgb,var(--text) 14%,transparent);stroke-width:1.2px}
+body:is(.hz48-a,.hz48-c) .uhero>svg.hz:has(.f) .hz-form .f{fill:color-mix(in srgb,#fff 88%,var(--blue))}
+body:is(.hz48-a,.hz48-c) .uhero>svg.hz:has(.f) .hz-form :not(.f,g){stroke:color-mix(in srgb,var(--text) 18%,transparent);stroke-width:1.6px}
+body:is(.hz48-a,.hz48-c) .uhero>svg.hz:has(.f) .hz-glanz{stroke:#fff;stroke-width:2px;transform:translate(-.3px,-.45px)}
+body:is(.hz48-a,.hz48-c) .uhero>svg.hz:has(.f) .hz-glanz :not(.f,g){display:none}
+/* Dunkel: Glas mit leichtem Blau, Kante dunkel, Glanz gedämpft */
+body.dark:is(.hz48-a,.hz48-c) .uhero>svg.hz:not(:has(.f)) .hz-tiefe{stroke:rgba(0,0,0,.55)}
+body.dark:is(.hz48-a,.hz48-c) .uhero>svg.hz:not(:has(.f)) .hz-form *{stroke:color-mix(in srgb,var(--blue) 14%,color-mix(in srgb,#fff 10%,var(--bg2)))}
+body.dark:is(.hz48-a,.hz48-c) .uhero>svg.hz:not(:has(.f)) .hz-glanz{stroke:rgba(255,255,255,.30)}
+body.dark:is(.hz48-a,.hz48-c) .uhero>svg.hz:has(.f) .hz-tiefe{stroke:rgba(0,0,0,.5)}
+body.dark:is(.hz48-a,.hz48-c) .uhero>svg.hz:has(.f) .hz-tiefe .f{fill:rgba(0,0,0,.5)}
+body.dark:is(.hz48-a,.hz48-c) .uhero>svg.hz:has(.f) .hz-form *{stroke:rgba(255,255,255,.14)}
+body.dark:is(.hz48-a,.hz48-c) .uhero>svg.hz:has(.f) .hz-form .f{fill:color-mix(in srgb,var(--blue) 14%,color-mix(in srgb,#fff 8%,var(--bg2)))}
+body.dark:is(.hz48-a,.hz48-c) .uhero>svg.hz:has(.f) .hz-form :not(.f,g){stroke:rgba(255,255,255,.22)}
+body.dark:is(.hz48-a,.hz48-c) .uhero>svg.hz:has(.f) .hz-glanz{stroke:rgba(255,255,255,.30)}
+
+/* A Milchglas-Körper: frei rechts neben der Kachel, auf Höhe ihrer Mitte, Schatten wie die Kachel */
+body.hz48-a .uhero>svg.hz{opacity:1;width:clamp(230px,19vw,300px);filter:drop-shadow(0 30px 26px rgba(20,30,60,.13)) drop-shadow(0 4px 5px rgba(20,30,60,.07))}
+body.dark.hz48-a .uhero>svg.hz{filter:drop-shadow(0 30px 30px rgba(0,0,0,.55)) drop-shadow(0 0 22px rgba(45,108,223,.16))}
+
+/* C Auf der Welle: tiefer gesetzt, die Welle liegt davor (Canvas über dem Zeichen), der untere Teil taucht ein.
+   Höhe folgt der Wellenkante (gemessen 1440 und 1920 px Breite bei 900 px Höhe) */
+body.hz48-c .uhero>canvas.welle{z-index:1}
+body.hz48-c .uhero>svg.hz{opacity:1;width:clamp(210px,17vw,270px);top:auto;bottom:calc(35% - 7.3vw);transform:none;
+  filter:drop-shadow(0 16px 12px rgba(20,30,60,.16)) drop-shadow(0 3px 4px rgba(20,30,60,.08))}
+body.hz48-c .uhero>svg.hz:not(:has(.f)) .hz-tiefe{stroke-width:14px}
+body.hz48-c .uhero>svg.hz:not(:has(.f)) .hz-form *{stroke-width:12px}
+body.dark.hz48-c .uhero>svg.hz{filter:drop-shadow(0 16px 14px rgba(0,0,0,.6))}
+
+/* ===== B Glas-Medaille: runde Milchglas-Scheibe aus demselben Material wie die Text-Kachel, das Zeichen darin eingeprägt ===== */
+body.hz48-b .uhero>svg.hz{opacity:1;filter:none;box-sizing:border-box;width:clamp(200px,18vw,262px);height:auto;aspect-ratio:1;padding:clamp(38px,3.4vw,50px);
+  right:calc(max(36px,(100% - 1240px)/2) + clamp(40px,7vw,104px));top:45%;border-radius:50%;
+  background:radial-gradient(circle closest-side,transparent calc(100% - 15px),var(--edge) calc(100% - 15px) calc(100% - 14px),transparent calc(100% - 14px)) var(--glass);
+  -webkit-backdrop-filter:blur(34px) saturate(1.15);backdrop-filter:blur(34px) saturate(1.15);border:1px solid var(--edge);box-shadow:var(--sh),var(--hi)}
+/* Linien-Zeichen: Rille, oben Schattenkante, unten Lichtkante */
+body.hz48-b .uhero>svg.hz:not(:has(.f)) .hz-tiefe{stroke:#fff;stroke-width:8px;transform:translate(0,.8px)}
+body.hz48-b .uhero>svg.hz:not(:has(.f)) .hz-form *{stroke:color-mix(in srgb,var(--blue) 9%,color-mix(in srgb,var(--text) 9%,var(--bg2)));stroke-width:7px}
+body.hz48-b .uhero>svg.hz:not(:has(.f)) .hz-glanz{stroke:color-mix(in srgb,var(--blue) 16%,color-mix(in srgb,var(--text) 20%,var(--bg2)));stroke-width:2.5px;transform:translate(0,-.8px)}
+/* Flächen-Zeichen: vertiefte Fläche mit Lichtkante unten */
+body.hz48-b .uhero>svg.hz:has(.f) .hz-tiefe{stroke:#fff;stroke-width:2px;transform:translate(0,.8px)}
+body.hz48-b .uhero>svg.hz:has(.f) .hz-tiefe .f{fill:none}
+body.hz48-b .uhero>svg.hz:has(.f) .hz-form *{stroke:color-mix(in srgb,var(--blue) 14%,color-mix(in srgb,var(--text) 20%,var(--bg2)));stroke-width:1.4px}
+body.hz48-b .uhero>svg.hz:has(.f) .hz-form .f{fill:color-mix(in srgb,var(--blue) 6%,color-mix(in srgb,var(--text) 5%,var(--bg2)))}
+body.hz48-b .uhero>svg.hz:has(.f) .hz-glanz{display:none}
+/* Dunkel */
+body.dark.hz48-b .uhero>svg.hz:not(:has(.f)) .hz-tiefe{stroke:rgba(255,255,255,.15)}
+body.dark.hz48-b .uhero>svg.hz:not(:has(.f)) .hz-form *{stroke:color-mix(in srgb,var(--blue) 20%,var(--bg))}
+body.dark.hz48-b .uhero>svg.hz:not(:has(.f)) .hz-glanz{stroke:rgba(0,0,0,.6)}
+body.dark.hz48-b .uhero>svg.hz:has(.f) .hz-tiefe{stroke:rgba(255,255,255,.16)}
+body.dark.hz48-b .uhero>svg.hz:has(.f) .hz-form *{stroke:rgba(0,0,0,.6)}
+body.dark.hz48-b .uhero>svg.hz:has(.f) .hz-form .f{fill:color-mix(in srgb,var(--blue) 16%,var(--bg))}
 
 /* ================= Arztpraxen (Vorlage für Apotheken, Pflege, TI, Praxis-Check) ================= */
 .uhero h1{max-width:860px}
@@ -1980,6 +2048,15 @@ const LEX = {
   '3cx': { t: '3CX', b: 'Technik', d: 'Eine Telefonanlage als Software. Telefoniert wird über das Internet statt über eine klassische Anlage.' },
   // Prüfdokument 24.11.2026: auf den Seiten keinen Anbieter nennen, sondern hierher verweisen (Partner: 3CX, easybell)
   telefonie: { t: 'Cloud-Telefonie', b: 'Technik', d: 'Telefonie über das Internet statt über eine klassische Anlage im Keller. Wir richten sie ein und betreuen sie, je nach Bedarf mit <b>3CX</b> als Telefonanlage oder mit <b>easybell</b> als Anbieter.' },
+  // Leon 11.12.2026: fehlende Begriffe aus der Inhaltsliste (Langtexte in lexikon_lang.json)
+  wlan: { t: 'WLAN / Gäste-WLAN', b: 'Technik', d: 'Ein drahtloses Netzwerk, über das Geräte ohne Kabel ins Internet und ins Firmennetz kommen. Ein Gäste-WLAN ist davon getrennt, damit Besucher surfen können, ohne an deine Daten zu kommen.' },
+  emailsec: { t: 'E-Mail-Security', b: 'Technik', d: 'Schutzmaßnahmen rund um dein E-Mail-Postfach, die Spam, Phishing und Schadsoftware abfangen und verhindern, dass Fremde in deinem Namen Mails verschicken.' },
+  restore: { t: 'Wiederherstellung / Restore', b: 'Technik', d: 'Das Zurückholen von Daten oder ganzen Systemen aus einer Datensicherung, zum Beispiel nach einem Defekt, einem Löschversehen oder einem Angriff.' },
+  ransomware: { t: 'Ransomware', b: 'Technik', d: 'Schadsoftware, die Daten verschlüsselt oder stiehlt und dann Lösegeld fordert. Gegen den Totalausfall helfen vor allem aktuelle Systeme und eine getrennte, geprüfte Datensicherung.' },
+  zfa: { t: 'Zwei-Faktor-Anmeldung', b: 'Technik', d: 'Eine Anmeldung mit zwei Nachweisen statt nur einem Passwort, zum Beispiel Passwort plus Bestätigung in einer App. Ein gestohlenes Passwort allein reicht dann nicht mehr.' },
+  switch: { t: 'Switch', b: 'Technik', d: 'Ein Netzwerkgerät, das Computer, Drucker, Telefone und andere Geräte per Kabel miteinander verbindet und die Daten gezielt an den richtigen Empfänger weiterleitet.' },
+  mdm: { t: 'Mobile-Device-Management (MDM)', b: 'Technik', d: 'Die zentrale Verwaltung von Smartphones, Tablets und Laptops im Betrieb: Einstellungen, Apps und Sicherheitsregeln werden einheitlich verteilt, verlorene Geräte lassen sich sperren.' },
+  portierung: { t: 'Rufnummernportierung', b: 'Technik', d: 'Die Mitnahme deiner bestehenden Telefonnummern zu einem neuen Anbieter, zum Beispiel beim Umstieg auf Cloud-Telefonie. Kunden und Patienten erreichen dich weiter unter der gewohnten Nummer.' },
 };
 
 /* ================= cloudvibe Mockup-Basis (Script) ================= */
@@ -2430,7 +2507,7 @@ const CV = (function () {
     clearTimeout(popZu);
     document.querySelectorAll('.lx.an').forEach((x) => x.classList.remove('an'));
     el.classList.add('an');
-    pop.innerHTML = '<div class="lx-k">Lexikon · ' + e.b + '</div><b>' + e.t + '</b><p>' + e.d + '</p><a href="lexikon.html#lx-' + el.dataset.lx + '">Im Lexikon ansehen →</a>';
+    pop.innerHTML = '<div class="lx-k">Lexikon · ' + e.b + '</div><b>' + e.t + '</b><p>' + e.d + '</p><a href="lexikon.html#lx-' + el.dataset.lx + '">Mehr dazu im Lexikon →</a>';
     const r = el.getBoundingClientRect(), w = Math.min(340, innerWidth - 32);
     let x = r.left + scrollX + r.width / 2 - w / 2;
     x = Math.max(16 + scrollX, Math.min(x, scrollX + innerWidth - w - 16));
@@ -3522,6 +3599,33 @@ const CV = (function () {
     addEventListener('load', () => { if (aktiv !== 'aus') ruecken(); });
   }
   /* Konzept 47 Links im Fließtext: C fest (Leon 07.12.2026), reines CSS in basis/k47_linkstil.css, kein Umschalter mehr. */
+  /* Konzept 48 Branchen-Zeichen im Hero (11.12.2026: „wirkt platt, nicht sauber eingearbeitet“), ?hz48=a|b|c|bisher, Option hz48.
+     CSS in basis/k48_hz.css. Je Zeichen zwei Kopien der Form als zusätzliche Lagen (Tiefe unten, Glanz oben), anfangs per Attribut aus,
+     die Varianten schalten sie per CSS ein. A Milchglas-Körper, B Glas-Medaille, C auf der Welle. */
+  if (document.querySelector('.uhero>.hz')) {
+    document.querySelectorAll('.uhero>.hz').forEach((svg) => {
+      const form = svg.querySelector('.hz-form');
+      if (!form || svg.querySelector('.hz-lage')) return;
+      const lage = (k) => { const c = form.cloneNode(true); c.removeAttribute('id'); c.setAttribute('class', 'hz-lage ' + k); c.setAttribute('display', 'none'); return c; };
+      svg.insertBefore(lage('hz-tiefe'), svg.querySelector('.hz-echo') || form);
+      form.after(lage('hz-glanz'));
+    });
+    const HZ48 = ['a', 'b', 'c', 'bisher'];
+    const setHz48 = (v) => {
+      if (!HZ48.includes(v)) v = 'bisher';
+      HZ48.forEach((k) => B.classList.toggle('hz48-' + k, k === v));
+      document.querySelectorAll('[data-hz48]').forEach((b) => b.classList.toggle('on', b.dataset.hz48 === v));
+      merke('hz48', v);
+    };
+    if (inhSp) {
+      const z = document.createElement('div');
+      z.className = 'stg-z'; z.dataset.ziel = '.uhero';
+      z.innerHTML = '<span>Branchen-Zeichen (K48)</span><div class="seg"><button type="button" data-hz48="a">A</button><button type="button" data-hz48="b">B</button><button type="button" data-hz48="c">C</button><button type="button" data-hz48="bisher">Bisher</button></div>';
+      panelZeile(z);
+      z.querySelectorAll('[data-hz48]').forEach((b) => (b.onclick = () => setHz48(b.dataset.hz48)));
+    }
+    setHz48(wert('hz48', Q.get('hz48'), 'b')); // Standard = Empfehlung B (wie bei Konzept 37)
+  }
   bereit = true;
 
   return { $, Q, panelZeile, meineSenden, htmlNeu, stickyEinmal, setEdit, setBegriff, setDark, zeichne, flaeche, stillWelle, wellenNeu, baender, BAENDER, wert, merke, LOKAL, onDark: (f) => hoerer.dark.push(f),

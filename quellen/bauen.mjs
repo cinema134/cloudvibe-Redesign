@@ -132,9 +132,9 @@ function stimmenFilter() {
   <div class="kopfzeile">
    <div><div class="eb">Kundenstimmen</div><h2>Aus Praxen, Kanzleien <b>und Unternehmen</b>.</h2></div>
   </div>
-  <div class="st-filter" role="group" aria-label="Kundenstimmen filtern"><button type="button" data-stf="alle" class="on" aria-pressed="true">Alle</button>${da.map((b) => `<button type="button" data-stf="${b}" aria-pressed="false">${ALLE_KOPF[b][0]}</button>`).join('')}</div>
+  <!-- Leon 11.12.2026: „Referenzen, da müssen die Unterteilungen raus“: keine Filterknöpfe, keine Bereichszeile auf den Karten -->
   <div class="st-raster">
-${STIMMEN.filter((s) => da.includes(s.branche)).map((s) => stimme(s, true).replace('<figure class="st">', `<figure class="st" data-b="${s.branche}">`)).join('')}  </div>
+${STIMMEN.filter((s) => da.includes(s.branche)).map((s) => stimme(s, false).replace('<figure class="st">', `<figure class="st" data-b="${s.branche}">`)).join('')}  </div>
  </div>
 </section>`;
 }
@@ -182,6 +182,11 @@ ${liste.map((s) => stimme(s, false)).join('')}  </div>
 // ---------- Lexikon-Seite: <!--@lexikon--> schreibt alle Begriffe aus basis/lexikon.js fest ins HTML (A–Z, mit DefinedTermSet für Suchmaschinen) ----------
 function lexikonHtml() {
   const LEX = new Function(lies('basis', 'lexikon.js') + '\nreturn LEX;')();
+  // Langtexte (Leon 11.12.2026: im Lexikon 800 bis 1000 Zeichen je Begriff, SEO/GEO; Hover bleibt beim Kurztext d).
+  // Stehen nur in basis/lexikon_lang.json und nur auf der Lexikon-Seite, damit lexikon.js (auf jeder Seite eingebettet) klein bleibt.
+  const LJ = fs.existsSync(path.join(Q, 'basis', 'lexikon_lang.json')) ? JSON.parse(lies('basis', 'lexikon_lang.json')) : {};
+  const LANG = { ...(LJ.lang || {}), ...Object.fromEntries(Object.entries(LJ.neu || {}).map(([k, e]) => [k, e.l])) };
+  const absaetze = (s) => s.split(/\n\s*\n/).map((p) => `<p>${p.trim()}</p>`).join('');
   const ohne = (s) => s.replace(/<[^>]+>/g, '');
   const liste = Object.entries(LEX).map(([k, e]) => ({ k, ...e })).sort((a, b) => a.t.localeCompare(b.t, 'de'));
   const buchst = (e) => { const c = e.t[0].toUpperCase(); return /[A-ZÄÖÜ]/.test(c) ? c.replace('Ä', 'A').replace('Ö', 'O').replace('Ü', 'U') : '#'; };
@@ -201,7 +206,7 @@ function lexikonHtml() {
 ${Object.keys(gruppen).sort((a, b) => a.localeCompare(b, 'de')).map((c) => ` <section class="lx-gruppe" id="lx-${c === '#' ? '0' : c}" aria-label="Buchstabe ${c}">
   <div class="lx-bst" aria-hidden="true">${c}</div>
   <dl>
-${gruppen[c].map((e) => `   <div class="lx-eintrag" id="lx-${e.k}" data-lxb="${e.b}"><dt>${e.t}<span class="lx-ber">${e.b === 'Gesundheitswesen' ? '{{HC}}' : e.b}</span></dt><dd>${e.d}</dd></div>`).join('\n')}
+${gruppen[c].map((e) => `   <div class="lx-eintrag" id="lx-${e.k}" data-lxb="${e.b}"><dt>${e.t}<span class="lx-ber">${e.b === 'Gesundheitswesen' ? '{{HC}}' : e.b}</span></dt><dd>${e.d}${LANG[e.k] ? `<details class="lx-mehr"><summary>Mehr zu ${ohne(e.t)}</summary><div class="lx-lang">${absaetze(LANG[e.k])}</div></details>` : ''}</dd></div>`).join('\n')}
   </dl>
  </section>`).join('\n')}
  </div>
@@ -457,7 +462,7 @@ function baue(id, seite) {
   const q = seite.quelle || id; // mehrere Probeseiten können eine Quelle teilen
   // "stil" in seiten.json: CSS von Vorlagenseiten mitnehmen, mehrere mit Komma (z. B. "arztpraxen" oder "arztpraxen,unternehmen")
   const vorlagen = (seite.stil || '').split(',').map((s) => s.trim()).filter(Boolean).map((s) => teil(s + '.css')).join('');
-  const css = lies('assets', 'schriften.css') + lies('basis', 'basis.css') + lies('basis', 'k47_linkstil.css') + vorlagen + teil(q + '.css');
+  const css = lies('assets', 'schriften.css') + lies('basis', 'basis.css') + lies('basis', 'k47_linkstil.css') + lies('basis', 'k48_hz.css') + vorlagen + teil(q + '.css');
   const body =
     lies('basis', 'kopf.html') +
     mitZusatz(id, seite, vonSeite(teil(q + '.html')))
