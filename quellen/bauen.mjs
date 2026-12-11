@@ -423,7 +423,8 @@ function k39Bloecke(id, seite) {
     const [kand, frage] = K39_LEISTUNG[id] || [K39_STD_VERWANDT, `Fragen zu <b>${seite.titel}</b>?`];
     const verw = kand.filter((x) => x !== id && cfg.seiten[x] && K39_TEASER[x]).slice(0, 3);
     return (verw.length ? fuell(T.leistung, { KARTEN: verw.map((x) => k39Karte(`{{LINK:${x}}}`, '', cfg.seiten[x].titel, K39_TEASER[x])).join('\n') }) + '\n' : '')
-      + k39Kontakt('Jetzt beraten lassen', frage, `Schreib uns kurz, worum es geht, wir melden uns bei dir. ${K39_DIREKT}`);
+      // Websites ohne Kontaktformular (Leon 11.12.2026: „Kontaktmail komplett weg“, dafür Website-Beratung in der Seite selbst)
+      + (id === 'websites' ? '' : k39Kontakt('Jetzt beraten lassen', frage, `Schreib uns kurz, worum es geht, wir melden uns bei dir. ${K39_DIREKT}`));
   }
   if (typ === 'region') {
     const titel = id === 'goch' ? 'Wir sind <b>hier zu Hause</b>.' : 'Wir kommen <b>zu dir</b>.';
