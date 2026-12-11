@@ -1,23 +1,29 @@
 
 /* ================= Lexikon: A–Z, Suche, Filter (Pillen .nf aus news.css) ================= */
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.lx-werkzeug{display:grid;gap:22px;margin-bottom:clamp(36px,4vw,56px)}
+.lx-werkzeug{display:grid;gap:22px;margin-bottom:22px}
 .lx-werkzeug .nf{margin-bottom:0}
 .lx-suche{display:flex;align-items:center;gap:12px;max-width:520px;height:54px;padding:0 20px;border-radius:100px;border:1px solid var(--edge);background:var(--bg);box-shadow:var(--sh2)}
 .lx-suche:focus-within{border-color:color-mix(in srgb,var(--blue) 50%,transparent)}
 .lx-suche svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round}
 .lx-suche input{flex:1;min-width:0;border:0;background:none;color:var(--text);font:400 17px 'Mozilla Text',sans-serif;outline:none}
-.lx-abc{display:flex;flex-wrap:wrap;gap:4px;padding-top:18px;border-top:1px solid var(--edge)}
+/* A–Z (Prüfung 11.12.2026): an Suche/Filter gekoppelt (.aus), beim Scrollen unter der Kopfleiste fixiert (.steht), aktueller Buchstabe (.jetzt) */
+.lx-abc{position:sticky;top:var(--lx-oben,96px);z-index:5;display:flex;flex-wrap:wrap;gap:4px;padding:12px 0;margin-bottom:clamp(24px,3vw,40px);border-top:1px solid var(--edge);background:var(--bg)}
+/* festgesetzt: ruhiger Streifen über die volle Breite bis zum oberen Rand, damit kein Text zwischen Kopfleiste und Leiste durchscheint */
+.lx-abc.steht:before{content:"";position:absolute;z-index:-1;left:calc(50% - 50vw);width:100vw;top:calc(-1 * var(--lx-oben,96px));bottom:0;background:var(--bg);border-bottom:1px solid var(--edge)}
+.lx-abc.steht{border-top-color:transparent}
 .lx-abc a,.lx-abc span{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;font:700 15px Comfortaa,sans-serif}
 .lx-abc a{color:var(--blau-t)}
 .lx-abc a:hover{background:color-mix(in srgb,var(--blue) 8%,transparent)}
-.lx-abc span{color:color-mix(in srgb,var(--text) 25%,transparent)}
-.lx-gruppe{display:grid;grid-template-columns:90px minmax(0,1fr);gap:24px;padding:28px 0;border-top:1px solid var(--edge);scroll-margin-top:100px}
+.lx-abc a.jetzt{background:color-mix(in srgb,var(--blue) 12%,transparent)}
+.lx-abc span,.lx-abc a.aus{color:color-mix(in srgb,var(--text) 25%,transparent)}
+.lx-abc a.aus{pointer-events:none;background:none}
+.lx-gruppe{display:grid;grid-template-columns:90px minmax(0,1fr);gap:24px;padding:28px 0;border-top:1px solid var(--edge);scroll-margin-top:170px}
 .lx-gruppe[hidden]{display:none}
 .lx-bst{font:300 clamp(40px,4vw,56px)/1 Comfortaa,sans-serif;color:var(--blau-t)}
 .lx-gruppe dl{margin:0;display:grid}
 /* Leon 11.12.2026 (Prüfung Lexikon): Linie nur zwischen sichtbaren Einträgen, ohne runde Enden; Radius nur beim Sprungziel */
-.lx-eintrag{padding:14px 0 18px;scroll-margin-top:110px;transition:background .6s}
+.lx-eintrag{padding:14px 0 18px;scroll-margin-top:180px;transition:background .6s}
 .lx-eintrag:not([hidden])~.lx-eintrag:not([hidden]){border-top:1px solid var(--edge)}
 .lx-eintrag[hidden]{display:none}
 .lx-eintrag:target{background:color-mix(in srgb,var(--blue) 7%,transparent);padding-left:14px;padding-right:14px;border-radius:14px}
@@ -35,4 +41,11 @@
 .lx-lang{margin-top:12px;padding-left:16px;border-left:2px solid var(--edge);color:var(--muted);max-width:660px}
 .lx-lang p{margin:0 0 12px;font-size:16.5px;line-height:1.7}
 .lx-lang p:last-child{margin-bottom:0}
-@media(max-width:700px){.lx-gruppe{grid-template-columns:1fr;gap:6px}}
+@media(max-width:700px){.lx-gruppe{grid-template-columns:1fr;gap:6px}
+  /* mobil: eine Zeile, kleinere Buchstaben, seitlich wischbar */
+  .lx-abc{flex-wrap:nowrap;gap:2px;overflow-x:auto;scrollbar-width:none;padding:8px 0}
+  .lx-abc::-webkit-scrollbar{display:none}
+  /* overflow-x schneidet :before ab, deshalb hier der Streifen als Schatten */
+  .lx-abc.steht:before{display:none}
+  .lx-abc.steht{box-shadow:0 -60px 0 60px var(--bg),0 1px 0 var(--edge)}
+  .lx-abc a,.lx-abc span{flex:none;width:27px;height:30px;border-radius:8px;font-size:13px}}

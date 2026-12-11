@@ -1,68 +1,36 @@
-/* ---------- Konzept 48 Branchen-Zeichen im Hero (11.12.2026) ----------
-   Leon: „wirkt noch recht platt, nicht sauber eingearbeitet“. Umschalter ?hz48=a|b|c|bisher (Body-Klassen hz48-*), Option hz48, Standard bisher.
+/* ---------- Konzept 48 Branchen-Zeichen im Hero: A Milchglas-Körper fest (Leon 11.12.2026) ----------
+   Vorher „wirkt noch recht platt, nicht sauber eingearbeitet“. Umschalter ?hz48 entfernt, basis.js setzt immer body.hz48-a.
    Aufbau im SVG (basis.js): g.hz-lage.hz-tiefe · use.hz-echo · g.hz-form · g.hz-lage.hz-glanz. Die Lagen sind Kopien der Form,
-   anfangs per Attribut display="none", hier je Variante eingeschaltet. Linien-Zeichen (Äskulapstab, Paragraph) und Flächen-Zeichen
+   anfangs per Attribut display="none", hier eingeschaltet. Linien-Zeichen (Äskulapstab, Paragraph) und Flächen-Zeichen
    (Kapsel, Herz, Würfel) werden über :has(.f) unterschieden. Regeln auf .hz-form * schlagen die Glas-Regeln aus basis.css (hz-glas).
-   Unter 1100 px aus wie bisher (Regel in basis.css). Keine Bewegung. Bei Wahl: Variante fest, Regeln von body.hz-glas ersetzen. */
-body:is(.hz48-a,.hz48-b,.hz48-c) .uhero>svg.hz .hz-lage{display:inline}
-body:is(.hz48-a,.hz48-b,.hz48-c) .uhero>svg.hz .hz-echo{display:none}
+   Unter 1100 px aus wie bisher (Regel in basis.css). Keine Bewegung.
+   Das Zeichen ist ein Körper aus Milchglas. Licht von oben wie bei der Text-Kachel: helle Oberkante, dunklere Unterkante, Schatten nach unten. */
+body.hz48-a .uhero>svg.hz .hz-lage{display:inline}
+body.hz48-a .uhero>svg.hz .hz-echo{display:none}
 
-/* ===== A und C: das Zeichen als Körper aus Milchglas. Licht von oben wie bei der Text-Kachel: helle Oberkante, dunklere Unterkante, Schatten nach unten ===== */
 /* Linien-Zeichen: runder Glasstrang */
-body:is(.hz48-a,.hz48-c) .uhero>svg.hz:not(:has(.f)) .hz-tiefe{stroke:rgba(30,45,80,.16);stroke-width:15px;transform:translate(0,.9px)}
-body:is(.hz48-a,.hz48-c) .uhero>svg.hz:not(:has(.f)) .hz-form *{stroke:color-mix(in srgb,#fff 90%,var(--blue));stroke-width:13px}
-body:is(.hz48-a,.hz48-c) .uhero>svg.hz:not(:has(.f)) .hz-glanz{stroke:#fff;stroke-width:4px;transform:translate(-.45px,-.6px)}
+body.hz48-a .uhero>svg.hz:not(:has(.f)) .hz-tiefe{stroke:rgba(30,45,80,.16);stroke-width:15px;transform:translate(0,.9px)}
+body.hz48-a .uhero>svg.hz:not(:has(.f)) .hz-form *{stroke:color-mix(in srgb,#fff 90%,var(--blue));stroke-width:13px}
+body.hz48-a .uhero>svg.hz:not(:has(.f)) .hz-glanz{stroke:#fff;stroke-width:4px;transform:translate(-.45px,-.6px)}
 /* Flächen-Zeichen: Glaskörper mit feiner Kante */
-body:is(.hz48-a,.hz48-c) .uhero>svg.hz:has(.f) .hz-tiefe{stroke:rgba(30,45,80,.18);stroke-width:3px;transform:translate(0,1.4px)}
-body:is(.hz48-a,.hz48-c) .uhero>svg.hz:has(.f) .hz-tiefe .f{fill:rgba(30,45,80,.16)}
-body:is(.hz48-a,.hz48-c) .uhero>svg.hz:has(.f) .hz-form *{stroke:color-mix(in srgb,var(--text) 14%,transparent);stroke-width:1.2px}
-body:is(.hz48-a,.hz48-c) .uhero>svg.hz:has(.f) .hz-form .f{fill:color-mix(in srgb,#fff 88%,var(--blue))}
-body:is(.hz48-a,.hz48-c) .uhero>svg.hz:has(.f) .hz-form :not(.f,g){stroke:color-mix(in srgb,var(--text) 18%,transparent);stroke-width:1.6px}
-body:is(.hz48-a,.hz48-c) .uhero>svg.hz:has(.f) .hz-glanz{stroke:#fff;stroke-width:2px;transform:translate(-.3px,-.45px)}
-body:is(.hz48-a,.hz48-c) .uhero>svg.hz:has(.f) .hz-glanz :not(.f,g){display:none}
+body.hz48-a .uhero>svg.hz:has(.f) .hz-tiefe{stroke:rgba(30,45,80,.18);stroke-width:3px;transform:translate(0,1.4px)}
+body.hz48-a .uhero>svg.hz:has(.f) .hz-tiefe .f{fill:rgba(30,45,80,.16)}
+body.hz48-a .uhero>svg.hz:has(.f) .hz-form *{stroke:color-mix(in srgb,var(--text) 14%,transparent);stroke-width:1.2px}
+body.hz48-a .uhero>svg.hz:has(.f) .hz-form .f{fill:color-mix(in srgb,#fff 88%,var(--blue))}
+body.hz48-a .uhero>svg.hz:has(.f) .hz-form :not(.f,g){stroke:color-mix(in srgb,var(--text) 18%,transparent);stroke-width:1.6px}
+body.hz48-a .uhero>svg.hz:has(.f) .hz-glanz{stroke:#fff;stroke-width:2px;transform:translate(-.3px,-.45px)}
+body.hz48-a .uhero>svg.hz:has(.f) .hz-glanz :not(.f,g){display:none}
 /* Dunkel: Glas mit leichtem Blau, Kante dunkel, Glanz gedämpft */
-body.dark:is(.hz48-a,.hz48-c) .uhero>svg.hz:not(:has(.f)) .hz-tiefe{stroke:rgba(0,0,0,.55)}
-body.dark:is(.hz48-a,.hz48-c) .uhero>svg.hz:not(:has(.f)) .hz-form *{stroke:color-mix(in srgb,var(--blue) 14%,color-mix(in srgb,#fff 10%,var(--bg2)))}
-body.dark:is(.hz48-a,.hz48-c) .uhero>svg.hz:not(:has(.f)) .hz-glanz{stroke:rgba(255,255,255,.30)}
-body.dark:is(.hz48-a,.hz48-c) .uhero>svg.hz:has(.f) .hz-tiefe{stroke:rgba(0,0,0,.5)}
-body.dark:is(.hz48-a,.hz48-c) .uhero>svg.hz:has(.f) .hz-tiefe .f{fill:rgba(0,0,0,.5)}
-body.dark:is(.hz48-a,.hz48-c) .uhero>svg.hz:has(.f) .hz-form *{stroke:rgba(255,255,255,.14)}
-body.dark:is(.hz48-a,.hz48-c) .uhero>svg.hz:has(.f) .hz-form .f{fill:color-mix(in srgb,var(--blue) 14%,color-mix(in srgb,#fff 8%,var(--bg2)))}
-body.dark:is(.hz48-a,.hz48-c) .uhero>svg.hz:has(.f) .hz-form :not(.f,g){stroke:rgba(255,255,255,.22)}
-body.dark:is(.hz48-a,.hz48-c) .uhero>svg.hz:has(.f) .hz-glanz{stroke:rgba(255,255,255,.30)}
+body.dark.hz48-a .uhero>svg.hz:not(:has(.f)) .hz-tiefe{stroke:rgba(0,0,0,.55)}
+body.dark.hz48-a .uhero>svg.hz:not(:has(.f)) .hz-form *{stroke:color-mix(in srgb,var(--blue) 14%,color-mix(in srgb,#fff 10%,var(--bg2)))}
+body.dark.hz48-a .uhero>svg.hz:not(:has(.f)) .hz-glanz{stroke:rgba(255,255,255,.30)}
+body.dark.hz48-a .uhero>svg.hz:has(.f) .hz-tiefe{stroke:rgba(0,0,0,.5)}
+body.dark.hz48-a .uhero>svg.hz:has(.f) .hz-tiefe .f{fill:rgba(0,0,0,.5)}
+body.dark.hz48-a .uhero>svg.hz:has(.f) .hz-form *{stroke:rgba(255,255,255,.14)}
+body.dark.hz48-a .uhero>svg.hz:has(.f) .hz-form .f{fill:color-mix(in srgb,var(--blue) 14%,color-mix(in srgb,#fff 8%,var(--bg2)))}
+body.dark.hz48-a .uhero>svg.hz:has(.f) .hz-form :not(.f,g){stroke:rgba(255,255,255,.22)}
+body.dark.hz48-a .uhero>svg.hz:has(.f) .hz-glanz{stroke:rgba(255,255,255,.30)}
 
-/* A Milchglas-Körper: frei rechts neben der Kachel, auf Höhe ihrer Mitte, Schatten wie die Kachel */
+/* Frei rechts neben der Kachel, auf Höhe ihrer Mitte, Schatten wie die Kachel */
 body.hz48-a .uhero>svg.hz{opacity:1;width:clamp(230px,19vw,300px);filter:drop-shadow(0 30px 26px rgba(20,30,60,.13)) drop-shadow(0 4px 5px rgba(20,30,60,.07))}
 body.dark.hz48-a .uhero>svg.hz{filter:drop-shadow(0 30px 30px rgba(0,0,0,.55)) drop-shadow(0 0 22px rgba(45,108,223,.16))}
-
-/* C Auf der Welle: tiefer gesetzt, die Welle liegt davor (Canvas über dem Zeichen), der untere Teil taucht ein.
-   Höhe folgt der Wellenkante (gemessen 1440 und 1920 px Breite bei 900 px Höhe) */
-body.hz48-c .uhero>canvas.welle{z-index:1}
-body.hz48-c .uhero>svg.hz{opacity:1;width:clamp(210px,17vw,270px);top:auto;bottom:calc(35% - 7.3vw);transform:none;
-  filter:drop-shadow(0 16px 12px rgba(20,30,60,.16)) drop-shadow(0 3px 4px rgba(20,30,60,.08))}
-body.hz48-c .uhero>svg.hz:not(:has(.f)) .hz-tiefe{stroke-width:14px}
-body.hz48-c .uhero>svg.hz:not(:has(.f)) .hz-form *{stroke-width:12px}
-body.dark.hz48-c .uhero>svg.hz{filter:drop-shadow(0 16px 14px rgba(0,0,0,.6))}
-
-/* ===== B Glas-Medaille: runde Milchglas-Scheibe aus demselben Material wie die Text-Kachel, das Zeichen darin eingeprägt ===== */
-body.hz48-b .uhero>svg.hz{opacity:1;filter:none;box-sizing:border-box;width:clamp(200px,18vw,262px);height:auto;aspect-ratio:1;padding:clamp(38px,3.4vw,50px);
-  right:calc(max(36px,(100% - 1240px)/2) + clamp(40px,7vw,104px));top:45%;border-radius:50%;
-  background:radial-gradient(circle closest-side,transparent calc(100% - 15px),var(--edge) calc(100% - 15px) calc(100% - 14px),transparent calc(100% - 14px)) var(--glass);
-  -webkit-backdrop-filter:blur(34px) saturate(1.15);backdrop-filter:blur(34px) saturate(1.15);border:1px solid var(--edge);box-shadow:var(--sh),var(--hi)}
-/* Linien-Zeichen: Rille, oben Schattenkante, unten Lichtkante */
-body.hz48-b .uhero>svg.hz:not(:has(.f)) .hz-tiefe{stroke:#fff;stroke-width:8px;transform:translate(0,.8px)}
-body.hz48-b .uhero>svg.hz:not(:has(.f)) .hz-form *{stroke:color-mix(in srgb,var(--blue) 9%,color-mix(in srgb,var(--text) 9%,var(--bg2)));stroke-width:7px}
-body.hz48-b .uhero>svg.hz:not(:has(.f)) .hz-glanz{stroke:color-mix(in srgb,var(--blue) 16%,color-mix(in srgb,var(--text) 20%,var(--bg2)));stroke-width:2.5px;transform:translate(0,-.8px)}
-/* Flächen-Zeichen: vertiefte Fläche mit Lichtkante unten */
-body.hz48-b .uhero>svg.hz:has(.f) .hz-tiefe{stroke:#fff;stroke-width:2px;transform:translate(0,.8px)}
-body.hz48-b .uhero>svg.hz:has(.f) .hz-tiefe .f{fill:none}
-body.hz48-b .uhero>svg.hz:has(.f) .hz-form *{stroke:color-mix(in srgb,var(--blue) 14%,color-mix(in srgb,var(--text) 20%,var(--bg2)));stroke-width:1.4px}
-body.hz48-b .uhero>svg.hz:has(.f) .hz-form .f{fill:color-mix(in srgb,var(--blue) 6%,color-mix(in srgb,var(--text) 5%,var(--bg2)))}
-body.hz48-b .uhero>svg.hz:has(.f) .hz-glanz{display:none}
-/* Dunkel */
-body.dark.hz48-b .uhero>svg.hz:not(:has(.f)) .hz-tiefe{stroke:rgba(255,255,255,.15)}
-body.dark.hz48-b .uhero>svg.hz:not(:has(.f)) .hz-form *{stroke:color-mix(in srgb,var(--blue) 20%,var(--bg))}
-body.dark.hz48-b .uhero>svg.hz:not(:has(.f)) .hz-glanz{stroke:rgba(0,0,0,.6)}
-body.dark.hz48-b .uhero>svg.hz:has(.f) .hz-tiefe{stroke:rgba(255,255,255,.16)}
-body.dark.hz48-b .uhero>svg.hz:has(.f) .hz-form *{stroke:rgba(0,0,0,.6)}
-body.dark.hz48-b .uhero>svg.hz:has(.f) .hz-form .f{fill:color-mix(in srgb,var(--blue) 16%,var(--bg))}

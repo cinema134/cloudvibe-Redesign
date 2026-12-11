@@ -1,0 +1,56 @@
+<!-- ================= 49 Aktuelle Störungen auf der Support-Seite (11.12.2026), Grundlage Recherche_Status_und_News_2026-12-11.md Abschnitt 1.
+     Links zu gematik TI-Status, DATEV-Status, Microsoft-365-Status; für die TI zusätzlich eine Ampel je Dienst (E-Rezept, ePA, KIM, VSDM)
+     aus der gematik TI-Lage-API, direkt im Browser abgefragt (CORS offen, ohne Gewähr, kann ohne Ankündigung wegfallen). DATEV nur verlinkt.
+     Umschalter: Panel „Diese Seite“ → „Aktuelle Störungen (K49)“ bzw. ?stoer49=a|b|c|bisher, Option stoer49, Standard b (Empfehlung).
+     CSS in basis/k49_stoerung.css (nur Support), Abfrage und Umschalter in seiten/support.js. Prüfhilfe ?ti49=demo (E-Rezept teilweise gestört, KIM Ausfall).
+     Bilder: links hell, rechts dunkel, A und B mit ?ti49=demo. Bei Wahl: Variante fest, übrige Varianten und Umschalter entfernen.
+     Später (Recherche Empfehlung 4): Abruf über eigenen Server alle 5 Minuten, dann gehen keine Besucher-IPs an gematik. ================= -->
+<section class="ab alt ko" id="stoerung">
+ <div class="wrap">
+  <div class="ko-kopf">
+   <div><div class="eb">Konzept 49 · Support</div><h2>Aktuelle Störungen, <b>auf einen Blick</b>.</h2></div>
+   <div class="ko-worum">
+    <h3>Worum es geht</h3>
+    <p>Fällt das E-Rezept aus oder hängt DATEV, liegt es oft nicht an der Praxis oder Kanzlei, sondern am Anbieter. Auf der Support-Seite fehlt bisher ein Hinweis darauf. Neu sind Links zu den offiziellen Statusseiten von gematik, DATEV und Microsoft 365. Für die Telematikinfrastruktur zeigt eine Ampel je Dienst den aktuellen Stand, abgefragt bei der gematik, mit Quelle und ohne Gewähr. Ist die Abfrage nicht möglich, bleiben nur die Links stehen. DATEV wird nur verlinkt, solange DATEV keine Schnittstelle freigibt.</p>
+   </div>
+  </div>
+
+  <div class="ko-wahl" role="group" aria-label="Variante Aktuelle Störungen" data-wahl="stoerung">
+   <button type="button" data-v="A" class="on">A Zeile unter den drei Wegen</button>
+   <button type="button" data-v="B">B Eigene Kachel mit Ampel</button>
+   <button type="button" data-v="C">C Kachel nur mit Links</button>
+   <button type="button" data-v="F">Bisher</button>
+  </div>
+
+  <div class="ko-var" data-teil="stoerung" data-v="A">
+   <div class="ko-fenster"><div class="ko-fl" aria-hidden="true"><i></i><i></i><i></i><span>cloudvibe.de/support</span></div>
+    <img class="ko-bild" src="{{BILD:konzepte/k49_a.jpg}}" alt="Support-Seite mit schmaler Zeile unter den drei Wegen: Aktuelle Störungen, vier Punkte für E-Rezept, ePA, KIM und VSDM, rechts Links zu TI-Status, DATEV-Status und Microsoft 365, links hell, rechts dunkel"></div>
+   <div class="ko-erkl"><h3>A: Zeile unter den drei Wegen</h3><p>Direkt unter dem Feld mit Fernwartung, Ticket und Anrufen steht eine schmale Zeile: links die vier TI-Dienste mit farbigem Punkt, darunter klein Stand und Quelle, rechts die drei Statusseiten als Links. Bei einer Störung steht sie fett im Text, etwa „E-Rezept teilweise gestört“.</p>
+    <div class="ko-pk">Spricht dafür</div><ul><li>Sehr ruhig, kein eigener Abschnitt, die Seite wird kaum länger.</li><li>Steht genau dort, wo jemand mit einem Problem zuerst hinschaut.</li></ul>
+    <div class="ko-pk">Spricht dagegen</div><ul class="minus"><li>Leicht zu übersehen, eine echte Störung fällt wenig auf.</li><li>Auf dem Handy brechen Punkte und Links auf mehrere Zeilen um.</li></ul></div>
+  </div>
+  <div class="ko-var" data-teil="stoerung" data-v="B" hidden>
+   <div class="ko-fenster"><div class="ko-fl" aria-hidden="true"><i></i><i></i><i></i><span>cloudvibe.de/support</span></div>
+    <img class="ko-bild" src="{{BILD:konzepte/k49_b.jpg}}" alt="Abschnitt Aktuelle Störungen: links hell die Telematikinfrastruktur mit Ampel, E-Rezept teilweise gestört und KIM Ausfall als Beispiel, rechts dunkel DATEV und Microsoft 365 mit Link zur Statusseite"></div>
+   <div class="ko-erkl"><h3>B: Eigene Kachel mit Ampel</h3><p>Ein eigener Abschnitt „Liegt es am Anbieter?“ direkt nach den drei Wegen. Links die Telematikinfrastruktur mit einer Zeile je Dienst, rechts DATEV und Microsoft 365 übereinander, jeweils mit Link zur Statusseite. Läuft alles, steht einmal „Keine Störung gemeldet“, bei einer Störung steht sie farbig neben dem Dienst. Ohne Daten wird daraus die Kachel aus C.</p>
+    <div class="ko-pk">Spricht dafür</div><ul><li>Klar und gut sichtbar, eine Störung fällt sofort auf.</li><li>Gleiches Milchglas und gleiche Haarlinien wie das Feld darüber.</li><li>Fällt die Abfrage aus, bleibt eine saubere Kachel mit Links.</li></ul>
+    <div class="ko-pk">Spricht dagegen</div><ul class="minus"><li>Ein Abschnitt mehr auf der Support-Seite.</li><li>Kunden ohne TI sehen den TI-Teil trotzdem.</li></ul></div>
+  </div>
+  <div class="ko-var" data-teil="stoerung" data-v="C" hidden>
+   <div class="ko-fenster"><div class="ko-fl" aria-hidden="true"><i></i><i></i><i></i><span>cloudvibe.de/support</span></div>
+    <img class="ko-bild" src="{{BILD:konzepte/k49_c.jpg}}" alt="Abschnitt Aktuelle Störungen mit drei gleichen Spalten für Telematikinfrastruktur, DATEV und Microsoft 365, je mit kurzer Zeile und Link zur Statusseite, links hell, rechts dunkel"></div>
+   <div class="ko-erkl"><h3>C: Kachel nur mit Links</h3><p>Derselbe Abschnitt wie B, aber ohne Ampel: drei gleiche Spalten mit kurzer Zeile, was dazugehört, und dem Link zur Statusseite. Die Seite fragt nichts bei Dritten ab.</p>
+    <div class="ko-pk">Spricht dafür</div><ul><li>Am einfachsten, nichts kann ausfallen oder falsch anzeigen.</li><li>Keine Abfrage bei der gematik, also keine Besucherdaten an Dritte.</li></ul>
+    <div class="ko-pk">Spricht dagegen</div><ul class="minus"><li>Wer wissen will, ob etwas gestört ist, muss erst auf eine andere Seite.</li><li>Nutzt die frei verfügbaren Daten der gematik nicht.</li></ul></div>
+  </div>
+  <div class="ko-var" data-teil="stoerung" data-v="F" hidden>
+   <div class="ko-fenster"><div class="ko-fl" aria-hidden="true"><i></i><i></i><i></i><span>cloudvibe.de/support</span></div>
+    <img class="ko-bild" src="{{BILD:konzepte/k49_bisher.jpg}}" alt="Bisherige Support-Seite: Feld mit Fernwartung, Ticket und Anrufen, darunter kein Hinweis auf Störungen, links hell, rechts dunkel"></div>
+   <div class="ko-erkl"><h3>Bisher: ohne Störungen</h3><p>Nach den drei Wegen folgt gleich das Kundenportal. Ein Hinweis auf Störungen bei TI, DATEV oder Microsoft fehlt.</p>
+    <div class="ko-pk">Spricht dafür</div><ul><li>Die Seite bleibt kurz.</li></ul>
+    <div class="ko-pk">Spricht dagegen</div><ul class="minus"><li>Bei einer großen Störung kommen Anrufe und Tickets, die sich mit einem Blick erledigt hätten.</li></ul></div>
+  </div>
+
+  <div class="ko-empf"><b>Empfehlung</b><p>Variante B. Die Kachel ist gut sichtbar, ruhig und passt zum Feld darüber. Die Ampel zeigt eine TI-Störung sofort, und fällt die Abfrage aus, bleibt automatisch die Kachel mit Links wie in C. Soll die Seite nichts bei Dritten abfragen, ist C die Wahl. A ist die leiseste Lösung, eine Störung geht darin aber leicht unter.</p></div>
+ </div>
+</section>

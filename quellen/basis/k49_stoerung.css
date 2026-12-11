@@ -1,0 +1,75 @@
+/* ---------- Konzept 49 Aktuelle Störungen auf der Support-Seite (11.12.2026) ----------
+   Umschalter ?stoer49=a|b|c|bisher (Body-Klassen st49-*), Option stoer49, Standard b (Empfehlung).
+   A schmale Zeile unter dem Hilfe-Feld · B eigene Kachel mit TI-Ampel · C dieselbe Kachel nur mit Links · bisher ohne.
+   Ampel (E-Rezept, ePA, KIM, VSDM) füllt support.js aus der gematik TI-Lage-API; ohne Daten bleibt nur der Link.
+   Bei Wahl: Variante fest, Klassen der übrigen Varianten und den Umschalter entfernen. */
+body{--st49-ok:var(--gt);--st49-teil:#9A6412;--st49-aus:#B8402A}
+body.dark{--st49-teil:#F2B84B;--st49-aus:#FF8D76}
+
+/* Sichtbarkeit je Variante */
+.st49-zeile{display:none}
+body.st49-a .st49-zeile{display:flex}
+body:is(.st49-a,.st49-bisher) #stoerung{display:none!important}
+body.st49-c .st49-ampel{display:none}
+
+/* Punkt der Ampel, Farbe über data-s, Text steht immer daneben (nicht nur Farbe) */
+.st49-d{width:9px;height:9px;border-radius:50%;flex:none;background:var(--st49-ok);box-shadow:0 0 0 3px color-mix(in srgb,var(--st49-ok) 16%,transparent)}
+[data-s="teil"]>.st49-d{background:var(--st49-teil);box-shadow:0 0 0 3px color-mix(in srgb,var(--st49-teil) 18%,transparent)}
+[data-s="aus"]>.st49-d{background:var(--st49-aus);box-shadow:0 0 0 3px color-mix(in srgb,var(--st49-aus) 18%,transparent)}
+
+/* ===== A: Zeile unter dem Hilfe-Feld ===== */
+.st49-zeile{align-items:baseline;gap:10px 28px;margin-top:18px;padding:0 clamp(28px,3vw,40px);font-size:15px;color:var(--muted)}
+.st49-zt{flex:none;font:700 14px Comfortaa,sans-serif;color:var(--text)}
+.st49-ti:empty{display:none}
+.st49-ti{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}
+.st49-k{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.st49-k[data-s="teil"],.st49-k[data-s="aus"]{color:var(--text);font-weight:700}
+.st49-q{flex-basis:100%;font-size:13px}
+.st49-links{flex:none;display:inline-flex;flex-wrap:wrap;gap:6px 20px;margin-left:auto}
+.st49-links a{font-weight:700;color:var(--text);white-space:nowrap;transition:color .2s}
+.st49-links a:after{content:"\2197";margin-left:4px;font-weight:400;color:var(--muted)}
+.st49-links a:hover{color:var(--blau-t)}
+
+/* ===== B und C: eigene Kachel, drei Spalten wie das Hilfe-Feld ===== */
+.ab.st49-ab{padding-top:0}
+body.st49-b #hilfe,body.st49-c #hilfe{padding-bottom:clamp(56px,6vw,80px)}
+/* B: TI links über die volle Höhe, DATEV und Microsoft rechts übereinander. C: drei gleiche Spalten */
+.st49{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:hidden}
+.st49-sp-ti{grid-row:span 2;border-right:1px solid var(--edge)}
+.st49-sp+.st49-sp+.st49-sp{border-top:1px solid var(--edge)}
+/* C, und B ohne Daten (Fehler, kein JS): drei gleiche Spalten */
+:is(body.st49-c .st49,.st49:has(.st49-ampel:empty)){grid-template-columns:repeat(3,minmax(0,1fr))}
+:is(body.st49-c,.st49:has(.st49-ampel:empty)) .st49-sp-ti{grid-row:auto}
+:is(body.st49-c,.st49:has(.st49-ampel:empty)) .st49-sp+.st49-sp+.st49-sp{border-top:0;border-left:1px solid var(--edge)}
+.st49-sp{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:clamp(26px,2.6vw,34px) clamp(26px,3vw,40px)}
+.st49-sp h3{font-size:clamp(19px,1.5vw,21px)}
+.st49-was{font-size:15px;line-height:1.55;color:var(--muted);flex:1}
+.st49-sp .link{margin-top:auto;padding-top:6px}
+.st49-sp-ti:has(.st49-ampel:not(:empty)) .st49-was{display:none} /* mit Ampel überflüssig, ohne Daten (C, Fehler) steht die Zeile */
+.st49-ampel:empty{display:none}
+.st49-ampel{align-self:stretch;flex:1;display:grid;grid-template-columns:minmax(0,1fr);gap:0 26px;margin:2px 0 4px;border-top:1px solid var(--edge)}
+.st49-z{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--edge);font-size:15px;min-width:0}
+.st49-z b{font-weight:700;color:var(--text);white-space:nowrap}
+.st49-z span:last-child{margin-left:auto;color:var(--muted);font-size:14px;white-space:nowrap}
+.st49-z[data-s="teil"] span:last-child{color:var(--st49-teil);font-weight:700}
+.st49-z[data-s="aus"] span:last-child{color:var(--st49-aus);font-weight:700}
+.st49-stand{grid-column:1/-1;padding-top:12px;font-size:13.5px;line-height:1.5;color:var(--muted)}
+.st49-stand b,.st49-q b{color:var(--gt);font-weight:700}
+
+/* ---------- Breiten ---------- */
+@media(max-width:1100px){
+ :is(.st49,body.st49-c .st49,.st49:has(.st49-ampel:empty)){grid-template-columns:minmax(0,1fr)}
+ .st49-sp-ti{grid-row:auto;border-right:0}
+ .st49-sp+.st49-sp,:is(body.st49-c,.st49:has(.st49-ampel:empty)) .st49-sp+.st49-sp+.st49-sp{border-left:0;border-top:1px solid var(--edge)}
+ .st49-sp{padding:22px clamp(22px,3vw,36px)}
+ .st49-ampel{grid-template-columns:repeat(2,minmax(0,1fr));border-top:0}
+ .st49-z:nth-child(-n+2){border-top:1px solid var(--edge)}
+ .st49-zeile{padding:0 4px}
+ .st49-links{margin-left:0}
+}
+@media(max-width:560px){
+ .st49-sp{padding:20px 18px}
+ .st49-ampel{grid-template-columns:minmax(0,1fr);border-top:1px solid var(--edge)}
+ .st49-z:nth-child(-n+2){border-top:0}
+ .st49-zeile{flex-direction:column;align-items:flex-start;gap:10px}
+}

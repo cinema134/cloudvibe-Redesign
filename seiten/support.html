@@ -1321,74 +1321,117 @@ body.dark .sp-notnr{color:#FF8A80}
 .link-t:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 
 @media (prefers-reduced-motion:reduce){.link-t{transition:none}}
-/* ---------- Konzept 48 Branchen-Zeichen im Hero (11.12.2026) ----------
-   Leon: „wirkt noch recht platt, nicht sauber eingearbeitet“. Umschalter ?hz48=a|b|c|bisher (Body-Klassen hz48-*), Option hz48, Standard bisher.
+/* ---------- Konzept 48 Branchen-Zeichen im Hero: A Milchglas-Körper fest (Leon 11.12.2026) ----------
+   Vorher „wirkt noch recht platt, nicht sauber eingearbeitet“. Umschalter ?hz48 entfernt, basis.js setzt immer body.hz48-a.
    Aufbau im SVG (basis.js): g.hz-lage.hz-tiefe · use.hz-echo · g.hz-form · g.hz-lage.hz-glanz. Die Lagen sind Kopien der Form,
-   anfangs per Attribut display="none", hier je Variante eingeschaltet. Linien-Zeichen (Äskulapstab, Paragraph) und Flächen-Zeichen
+   anfangs per Attribut display="none", hier eingeschaltet. Linien-Zeichen (Äskulapstab, Paragraph) und Flächen-Zeichen
    (Kapsel, Herz, Würfel) werden über :has(.f) unterschieden. Regeln auf .hz-form * schlagen die Glas-Regeln aus basis.css (hz-glas).
-   Unter 1100 px aus wie bisher (Regel in basis.css). Keine Bewegung. Bei Wahl: Variante fest, Regeln von body.hz-glas ersetzen. */
-body:is(.hz48-a,.hz48-b,.hz48-c) .uhero>svg.hz .hz-lage{display:inline}
-body:is(.hz48-a,.hz48-b,.hz48-c) .uhero>svg.hz .hz-echo{display:none}
+   Unter 1100 px aus wie bisher (Regel in basis.css). Keine Bewegung.
+   Das Zeichen ist ein Körper aus Milchglas. Licht von oben wie bei der Text-Kachel: helle Oberkante, dunklere Unterkante, Schatten nach unten. */
+body.hz48-a .uhero>svg.hz .hz-lage{display:inline}
+body.hz48-a .uhero>svg.hz .hz-echo{display:none}
 
-/* ===== A und C: das Zeichen als Körper aus Milchglas. Licht von oben wie bei der Text-Kachel: helle Oberkante, dunklere Unterkante, Schatten nach unten ===== */
 /* Linien-Zeichen: runder Glasstrang */
-body:is(.hz48-a,.hz48-c) .uhero>svg.hz:not(:has(.f)) .hz-tiefe{stroke:rgba(30,45,80,.16);stroke-width:15px;transform:translate(0,.9px)}
-body:is(.hz48-a,.hz48-c) .uhero>svg.hz:not(:has(.f)) .hz-form *{stroke:color-mix(in srgb,#fff 90%,var(--blue));stroke-width:13px}
-body:is(.hz48-a,.hz48-c) .uhero>svg.hz:not(:has(.f)) .hz-glanz{stroke:#fff;stroke-width:4px;transform:translate(-.45px,-.6px)}
+body.hz48-a .uhero>svg.hz:not(:has(.f)) .hz-tiefe{stroke:rgba(30,45,80,.16);stroke-width:15px;transform:translate(0,.9px)}
+body.hz48-a .uhero>svg.hz:not(:has(.f)) .hz-form *{stroke:color-mix(in srgb,#fff 90%,var(--blue));stroke-width:13px}
+body.hz48-a .uhero>svg.hz:not(:has(.f)) .hz-glanz{stroke:#fff;stroke-width:4px;transform:translate(-.45px,-.6px)}
 /* Flächen-Zeichen: Glaskörper mit feiner Kante */
-body:is(.hz48-a,.hz48-c) .uhero>svg.hz:has(.f) .hz-tiefe{stroke:rgba(30,45,80,.18);stroke-width:3px;transform:translate(0,1.4px)}
-body:is(.hz48-a,.hz48-c) .uhero>svg.hz:has(.f) .hz-tiefe .f{fill:rgba(30,45,80,.16)}
-body:is(.hz48-a,.hz48-c) .uhero>svg.hz:has(.f) .hz-form *{stroke:color-mix(in srgb,var(--text) 14%,transparent);stroke-width:1.2px}
-body:is(.hz48-a,.hz48-c) .uhero>svg.hz:has(.f) .hz-form .f{fill:color-mix(in srgb,#fff 88%,var(--blue))}
-body:is(.hz48-a,.hz48-c) .uhero>svg.hz:has(.f) .hz-form :not(.f,g){stroke:color-mix(in srgb,var(--text) 18%,transparent);stroke-width:1.6px}
-body:is(.hz48-a,.hz48-c) .uhero>svg.hz:has(.f) .hz-glanz{stroke:#fff;stroke-width:2px;transform:translate(-.3px,-.45px)}
-body:is(.hz48-a,.hz48-c) .uhero>svg.hz:has(.f) .hz-glanz :not(.f,g){display:none}
+body.hz48-a .uhero>svg.hz:has(.f) .hz-tiefe{stroke:rgba(30,45,80,.18);stroke-width:3px;transform:translate(0,1.4px)}
+body.hz48-a .uhero>svg.hz:has(.f) .hz-tiefe .f{fill:rgba(30,45,80,.16)}
+body.hz48-a .uhero>svg.hz:has(.f) .hz-form *{stroke:color-mix(in srgb,var(--text) 14%,transparent);stroke-width:1.2px}
+body.hz48-a .uhero>svg.hz:has(.f) .hz-form .f{fill:color-mix(in srgb,#fff 88%,var(--blue))}
+body.hz48-a .uhero>svg.hz:has(.f) .hz-form :not(.f,g){stroke:color-mix(in srgb,var(--text) 18%,transparent);stroke-width:1.6px}
+body.hz48-a .uhero>svg.hz:has(.f) .hz-glanz{stroke:#fff;stroke-width:2px;transform:translate(-.3px,-.45px)}
+body.hz48-a .uhero>svg.hz:has(.f) .hz-glanz :not(.f,g){display:none}
 /* Dunkel: Glas mit leichtem Blau, Kante dunkel, Glanz gedämpft */
-body.dark:is(.hz48-a,.hz48-c) .uhero>svg.hz:not(:has(.f)) .hz-tiefe{stroke:rgba(0,0,0,.55)}
-body.dark:is(.hz48-a,.hz48-c) .uhero>svg.hz:not(:has(.f)) .hz-form *{stroke:color-mix(in srgb,var(--blue) 14%,color-mix(in srgb,#fff 10%,var(--bg2)))}
-body.dark:is(.hz48-a,.hz48-c) .uhero>svg.hz:not(:has(.f)) .hz-glanz{stroke:rgba(255,255,255,.30)}
-body.dark:is(.hz48-a,.hz48-c) .uhero>svg.hz:has(.f) .hz-tiefe{stroke:rgba(0,0,0,.5)}
-body.dark:is(.hz48-a,.hz48-c) .uhero>svg.hz:has(.f) .hz-tiefe .f{fill:rgba(0,0,0,.5)}
-body.dark:is(.hz48-a,.hz48-c) .uhero>svg.hz:has(.f) .hz-form *{stroke:rgba(255,255,255,.14)}
-body.dark:is(.hz48-a,.hz48-c) .uhero>svg.hz:has(.f) .hz-form .f{fill:color-mix(in srgb,var(--blue) 14%,color-mix(in srgb,#fff 8%,var(--bg2)))}
-body.dark:is(.hz48-a,.hz48-c) .uhero>svg.hz:has(.f) .hz-form :not(.f,g){stroke:rgba(255,255,255,.22)}
-body.dark:is(.hz48-a,.hz48-c) .uhero>svg.hz:has(.f) .hz-glanz{stroke:rgba(255,255,255,.30)}
+body.dark.hz48-a .uhero>svg.hz:not(:has(.f)) .hz-tiefe{stroke:rgba(0,0,0,.55)}
+body.dark.hz48-a .uhero>svg.hz:not(:has(.f)) .hz-form *{stroke:color-mix(in srgb,var(--blue) 14%,color-mix(in srgb,#fff 10%,var(--bg2)))}
+body.dark.hz48-a .uhero>svg.hz:not(:has(.f)) .hz-glanz{stroke:rgba(255,255,255,.30)}
+body.dark.hz48-a .uhero>svg.hz:has(.f) .hz-tiefe{stroke:rgba(0,0,0,.5)}
+body.dark.hz48-a .uhero>svg.hz:has(.f) .hz-tiefe .f{fill:rgba(0,0,0,.5)}
+body.dark.hz48-a .uhero>svg.hz:has(.f) .hz-form *{stroke:rgba(255,255,255,.14)}
+body.dark.hz48-a .uhero>svg.hz:has(.f) .hz-form .f{fill:color-mix(in srgb,var(--blue) 14%,color-mix(in srgb,#fff 8%,var(--bg2)))}
+body.dark.hz48-a .uhero>svg.hz:has(.f) .hz-form :not(.f,g){stroke:rgba(255,255,255,.22)}
+body.dark.hz48-a .uhero>svg.hz:has(.f) .hz-glanz{stroke:rgba(255,255,255,.30)}
 
-/* A Milchglas-Körper: frei rechts neben der Kachel, auf Höhe ihrer Mitte, Schatten wie die Kachel */
+/* Frei rechts neben der Kachel, auf Höhe ihrer Mitte, Schatten wie die Kachel */
 body.hz48-a .uhero>svg.hz{opacity:1;width:clamp(230px,19vw,300px);filter:drop-shadow(0 30px 26px rgba(20,30,60,.13)) drop-shadow(0 4px 5px rgba(20,30,60,.07))}
 body.dark.hz48-a .uhero>svg.hz{filter:drop-shadow(0 30px 30px rgba(0,0,0,.55)) drop-shadow(0 0 22px rgba(45,108,223,.16))}
+/* ---------- Konzept 49 Aktuelle Störungen auf der Support-Seite (11.12.2026) ----------
+   Umschalter ?stoer49=a|b|c|bisher (Body-Klassen st49-*), Option stoer49, Standard b (Empfehlung).
+   A schmale Zeile unter dem Hilfe-Feld · B eigene Kachel mit TI-Ampel · C dieselbe Kachel nur mit Links · bisher ohne.
+   Ampel (E-Rezept, ePA, KIM, VSDM) füllt support.js aus der gematik TI-Lage-API; ohne Daten bleibt nur der Link.
+   Bei Wahl: Variante fest, Klassen der übrigen Varianten und den Umschalter entfernen. */
+body{--st49-ok:var(--gt);--st49-teil:#9A6412;--st49-aus:#B8402A}
+body.dark{--st49-teil:#F2B84B;--st49-aus:#FF8D76}
 
-/* C Auf der Welle: tiefer gesetzt, die Welle liegt davor (Canvas über dem Zeichen), der untere Teil taucht ein.
-   Höhe folgt der Wellenkante (gemessen 1440 und 1920 px Breite bei 900 px Höhe) */
-body.hz48-c .uhero>canvas.welle{z-index:1}
-body.hz48-c .uhero>svg.hz{opacity:1;width:clamp(210px,17vw,270px);top:auto;bottom:calc(35% - 7.3vw);transform:none;
-  filter:drop-shadow(0 16px 12px rgba(20,30,60,.16)) drop-shadow(0 3px 4px rgba(20,30,60,.08))}
-body.hz48-c .uhero>svg.hz:not(:has(.f)) .hz-tiefe{stroke-width:14px}
-body.hz48-c .uhero>svg.hz:not(:has(.f)) .hz-form *{stroke-width:12px}
-body.dark.hz48-c .uhero>svg.hz{filter:drop-shadow(0 16px 14px rgba(0,0,0,.6))}
+/* Sichtbarkeit je Variante */
+.st49-zeile{display:none}
+body.st49-a .st49-zeile{display:flex}
+body:is(.st49-a,.st49-bisher) #stoerung{display:none!important}
+body.st49-c .st49-ampel{display:none}
 
-/* ===== B Glas-Medaille: runde Milchglas-Scheibe aus demselben Material wie die Text-Kachel, das Zeichen darin eingeprägt ===== */
-body.hz48-b .uhero>svg.hz{opacity:1;filter:none;box-sizing:border-box;width:clamp(200px,18vw,262px);height:auto;aspect-ratio:1;padding:clamp(38px,3.4vw,50px);
-  right:calc(max(36px,(100% - 1240px)/2) + clamp(40px,7vw,104px));top:45%;border-radius:50%;
-  background:radial-gradient(circle closest-side,transparent calc(100% - 15px),var(--edge) calc(100% - 15px) calc(100% - 14px),transparent calc(100% - 14px)) var(--glass);
-  -webkit-backdrop-filter:blur(34px) saturate(1.15);backdrop-filter:blur(34px) saturate(1.15);border:1px solid var(--edge);box-shadow:var(--sh),var(--hi)}
-/* Linien-Zeichen: Rille, oben Schattenkante, unten Lichtkante */
-body.hz48-b .uhero>svg.hz:not(:has(.f)) .hz-tiefe{stroke:#fff;stroke-width:8px;transform:translate(0,.8px)}
-body.hz48-b .uhero>svg.hz:not(:has(.f)) .hz-form *{stroke:color-mix(in srgb,var(--blue) 9%,color-mix(in srgb,var(--text) 9%,var(--bg2)));stroke-width:7px}
-body.hz48-b .uhero>svg.hz:not(:has(.f)) .hz-glanz{stroke:color-mix(in srgb,var(--blue) 16%,color-mix(in srgb,var(--text) 20%,var(--bg2)));stroke-width:2.5px;transform:translate(0,-.8px)}
-/* Flächen-Zeichen: vertiefte Fläche mit Lichtkante unten */
-body.hz48-b .uhero>svg.hz:has(.f) .hz-tiefe{stroke:#fff;stroke-width:2px;transform:translate(0,.8px)}
-body.hz48-b .uhero>svg.hz:has(.f) .hz-tiefe .f{fill:none}
-body.hz48-b .uhero>svg.hz:has(.f) .hz-form *{stroke:color-mix(in srgb,var(--blue) 14%,color-mix(in srgb,var(--text) 20%,var(--bg2)));stroke-width:1.4px}
-body.hz48-b .uhero>svg.hz:has(.f) .hz-form .f{fill:color-mix(in srgb,var(--blue) 6%,color-mix(in srgb,var(--text) 5%,var(--bg2)))}
-body.hz48-b .uhero>svg.hz:has(.f) .hz-glanz{display:none}
-/* Dunkel */
-body.dark.hz48-b .uhero>svg.hz:not(:has(.f)) .hz-tiefe{stroke:rgba(255,255,255,.15)}
-body.dark.hz48-b .uhero>svg.hz:not(:has(.f)) .hz-form *{stroke:color-mix(in srgb,var(--blue) 20%,var(--bg))}
-body.dark.hz48-b .uhero>svg.hz:not(:has(.f)) .hz-glanz{stroke:rgba(0,0,0,.6)}
-body.dark.hz48-b .uhero>svg.hz:has(.f) .hz-tiefe{stroke:rgba(255,255,255,.16)}
-body.dark.hz48-b .uhero>svg.hz:has(.f) .hz-form *{stroke:rgba(0,0,0,.6)}
-body.dark.hz48-b .uhero>svg.hz:has(.f) .hz-form .f{fill:color-mix(in srgb,var(--blue) 16%,var(--bg))}
+/* Punkt der Ampel, Farbe über data-s, Text steht immer daneben (nicht nur Farbe) */
+.st49-d{width:9px;height:9px;border-radius:50%;flex:none;background:var(--st49-ok);box-shadow:0 0 0 3px color-mix(in srgb,var(--st49-ok) 16%,transparent)}
+[data-s="teil"]>.st49-d{background:var(--st49-teil);box-shadow:0 0 0 3px color-mix(in srgb,var(--st49-teil) 18%,transparent)}
+[data-s="aus"]>.st49-d{background:var(--st49-aus);box-shadow:0 0 0 3px color-mix(in srgb,var(--st49-aus) 18%,transparent)}
+
+/* ===== A: Zeile unter dem Hilfe-Feld ===== */
+.st49-zeile{align-items:baseline;gap:10px 28px;margin-top:18px;padding:0 clamp(28px,3vw,40px);font-size:15px;color:var(--muted)}
+.st49-zt{flex:none;font:700 14px Comfortaa,sans-serif;color:var(--text)}
+.st49-ti:empty{display:none}
+.st49-ti{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}
+.st49-k{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.st49-k[data-s="teil"],.st49-k[data-s="aus"]{color:var(--text);font-weight:700}
+.st49-q{flex-basis:100%;font-size:13px}
+.st49-links{flex:none;display:inline-flex;flex-wrap:wrap;gap:6px 20px;margin-left:auto}
+.st49-links a{font-weight:700;color:var(--text);white-space:nowrap;transition:color .2s}
+.st49-links a:after{content:"\2197";margin-left:4px;font-weight:400;color:var(--muted)}
+.st49-links a:hover{color:var(--blau-t)}
+
+/* ===== B und C: eigene Kachel, drei Spalten wie das Hilfe-Feld ===== */
+.ab.st49-ab{padding-top:0}
+body.st49-b #hilfe,body.st49-c #hilfe{padding-bottom:clamp(56px,6vw,80px)}
+/* B: TI links über die volle Höhe, DATEV und Microsoft rechts übereinander. C: drei gleiche Spalten */
+.st49{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:hidden}
+.st49-sp-ti{grid-row:span 2;border-right:1px solid var(--edge)}
+.st49-sp+.st49-sp+.st49-sp{border-top:1px solid var(--edge)}
+/* C, und B ohne Daten (Fehler, kein JS): drei gleiche Spalten */
+:is(body.st49-c .st49,.st49:has(.st49-ampel:empty)){grid-template-columns:repeat(3,minmax(0,1fr))}
+:is(body.st49-c,.st49:has(.st49-ampel:empty)) .st49-sp-ti{grid-row:auto}
+:is(body.st49-c,.st49:has(.st49-ampel:empty)) .st49-sp+.st49-sp+.st49-sp{border-top:0;border-left:1px solid var(--edge)}
+.st49-sp{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:clamp(26px,2.6vw,34px) clamp(26px,3vw,40px)}
+.st49-sp h3{font-size:clamp(19px,1.5vw,21px)}
+.st49-was{font-size:15px;line-height:1.55;color:var(--muted);flex:1}
+.st49-sp .link{margin-top:auto;padding-top:6px}
+.st49-sp-ti:has(.st49-ampel:not(:empty)) .st49-was{display:none} /* mit Ampel überflüssig, ohne Daten (C, Fehler) steht die Zeile */
+.st49-ampel:empty{display:none}
+.st49-ampel{align-self:stretch;flex:1;display:grid;grid-template-columns:minmax(0,1fr);gap:0 26px;margin:2px 0 4px;border-top:1px solid var(--edge)}
+.st49-z{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--edge);font-size:15px;min-width:0}
+.st49-z b{font-weight:700;color:var(--text);white-space:nowrap}
+.st49-z span:last-child{margin-left:auto;color:var(--muted);font-size:14px;white-space:nowrap}
+.st49-z[data-s="teil"] span:last-child{color:var(--st49-teil);font-weight:700}
+.st49-z[data-s="aus"] span:last-child{color:var(--st49-aus);font-weight:700}
+.st49-stand{grid-column:1/-1;padding-top:12px;font-size:13.5px;line-height:1.5;color:var(--muted)}
+.st49-stand b,.st49-q b{color:var(--gt);font-weight:700}
+
+/* ---------- Breiten ---------- */
+@media(max-width:1100px){
+ :is(.st49,body.st49-c .st49,.st49:has(.st49-ampel:empty)){grid-template-columns:minmax(0,1fr)}
+ .st49-sp-ti{grid-row:auto;border-right:0}
+ .st49-sp+.st49-sp,:is(body.st49-c,.st49:has(.st49-ampel:empty)) .st49-sp+.st49-sp+.st49-sp{border-left:0;border-top:1px solid var(--edge)}
+ .st49-sp{padding:22px clamp(22px,3vw,36px)}
+ .st49-ampel{grid-template-columns:repeat(2,minmax(0,1fr));border-top:0}
+ .st49-z:nth-child(-n+2){border-top:1px solid var(--edge)}
+ .st49-zeile{padding:0 4px}
+ .st49-links{margin-left:0}
+}
+@media(max-width:560px){
+ .st49-sp{padding:20px 18px}
+ .st49-ampel{grid-template-columns:minmax(0,1fr);border-top:1px solid var(--edge)}
+ .st49-z:nth-child(-n+2){border-top:0}
+ .st49-zeile{flex-direction:column;align-items:flex-start;gap:10px}
+}
 
 /* ================= Support (/support) ================= */
 main [hidden]{display:none!important}
@@ -1749,6 +1792,52 @@ body.dark .tk-fm{color:#FF8D76}
     <span class="sp-mail">Es eilt nicht? Schreib an <a href="mailto:support@cloudvibe.de">support@cloudvibe.de</a></span>
    </div>
   </div>
+
+  <!-- Konzept 49 A (11.12.2026): Störungen als schmale Zeile unter dem Hilfe-Feld. Ampel füllt support.js aus der gematik TI-Lage-API,
+       ohne Daten (Fehler, kein JS) bleiben nur die Links. Nur sichtbar bei body.st49-a -->
+  <div class="st49-zeile" aria-label="Aktuelle Störungen">
+   <span class="st49-zt">Aktuelle Störungen</span>
+   <span class="st49-ti" data-ti49="kurz"></span>
+   <span class="st49-links">
+    <a href="https://fachportal.gematik.de/ti-status" target="_blank" rel="noopener">TI-Status</a>
+    <a href="https://www.datev-status.de" target="_blank" rel="noopener">DATEV-Status</a>
+    <a href="https://status.cloud.microsoft/" target="_blank" rel="noopener">Microsoft 365</a>
+   </span>
+  </div>
+ </div>
+</section>
+
+<!-- ================= Konzept 49 Aktuelle Störungen (11.12.2026, Recherche_Status_und_News_2026-12-11.md Abschnitt 1) =================
+     B: eigene Kachel mit TI-Ampel je Dienst (E-Rezept, ePA, KIM, VSDM) aus der gematik TI-Lage-API (im Browser, CORS offen, ohne Gewähr),
+     DATEV und Microsoft 365 nur verlinkt. C: dieselbe Kachel nur mit Links (keine Abfrage bei Dritten). Umschalter ?stoer49=a|b|c|bisher.
+     Ohne Daten bleibt bei TI nur der Link stehen. DATEV-Status-API nicht nutzen, bis DATEV sie freigibt. -->
+<section class="ab st49-ab" id="stoerung" data-name="Aktuelle Störungen">
+ <div class="wrap">
+  <div class="kopfzeile">
+   <div>
+    <div class="eb">Aktuelle Störungen</div>
+    <h2>Liegt es <b>am Anbieter</b>?</h2>
+   </div>
+  </div>
+
+  <div class="st49 glas">
+   <div class="st49-sp st49-sp-ti">
+    <h3>Telematik&shy;infrastruktur</h3>
+    <span class="st49-was">E&#8209;Rezept, ePA, KIM und Versichertendaten</span>
+    <div class="st49-ampel" data-ti49="lang"></div>
+    <a class="link" href="https://fachportal.gematik.de/ti-status" target="_blank" rel="noopener"><span class="st49-lt">TI-Status bei gematik</span><svg class="pf" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+   </div>
+   <div class="st49-sp">
+    <h3>DATEV</h3>
+    <span class="st49-was">Rechenzentrum, DATEV&#8209;Cloud und Online&#8209;Anwendungen</span>
+    <a class="link" href="https://www.datev-status.de" target="_blank" rel="noopener">DATEV-Status<svg class="pf" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+   </div>
+   <div class="st49-sp">
+    <h3>Microsoft 365</h3>
+    <span class="st49-was">Outlook, Teams, OneDrive, SharePoint und Exchange</span>
+    <a class="link" href="https://status.cloud.microsoft/" target="_blank" rel="noopener">Microsoft-Status<svg class="pf" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+   </div>
+  </div>
  </div>
 </section>
 
@@ -2070,7 +2159,7 @@ const LEX = {
   ti: { t: 'Telematikinfrastruktur (TI)', b: 'Gesundheitswesen', d: 'Das gesicherte Netz des Gesundheitswesens. Darüber tauschen Praxen, Apotheken, Pflegeeinrichtungen und Krankenkassen Daten aus, zum Beispiel für das E-Rezept oder die elektronische Patientenakte.' },
   erezept: { t: 'E-Rezept', b: 'Gesundheitswesen', d: 'Das elektronische Rezept. Es wird über die Telematikinfrastruktur ausgestellt und in der Apotheke eingelöst.' },
   epa: { t: 'Elektronische Patientenakte (ePA)', b: 'Gesundheitswesen', d: 'Eine digitale Akte für Gesundheitsdaten von Versicherten. Praxen greifen über die Telematikinfrastruktur darauf zu.' },
-  smcb: { t: 'SMC-B', b: 'Gesundheitswesen', d: 'Der Ausweis einer Praxis, Apotheke oder Einrichtung in der Telematikinfrastruktur, als Karte oder digital.' },
+  smcb: { t: 'SMC-B', b: 'Gesundheitswesen', d: 'Der Ausweis einer Praxis, Apotheke oder Einrichtung in der Telematikinfrastruktur.' },
   konnektor: { t: 'Konnektor', b: 'Gesundheitswesen', d: 'Ein Gerät, das die Praxis sicher mit der Telematikinfrastruktur verbindet, ähnlich einem besonders gesicherten Router.' },
   tigateway: { t: 'TI-Gateway', b: 'Gesundheitswesen', d: 'Der Zugang zur Telematikinfrastruktur über ein Rechenzentrum, statt über einen eigenen Konnektor vor Ort.' },
   kartenterminal: { t: 'Kartenterminal', b: 'Gesundheitswesen', d: 'Ein Lesegerät für Gesundheitskarten und den Praxis- oder Institutionsausweis (SMC-B), angebunden an die Telematikinfrastruktur.' },
@@ -2098,7 +2187,7 @@ const LEX = {
   bebpo: { t: 'beBPo', b: 'Recht', d: 'Besonderes elektronisches Behördenpostfach: das Postfach von Behörden und Körperschaften des öffentlichen Rechts für den elektronischen Rechtsverkehr.' },
   ebo: { t: 'eBO', b: 'Recht', d: 'Elektronisches Bürger- und Organisationenpostfach: damit können Unternehmen, Verbände und Privatpersonen elektronisch mit Gerichten kommunizieren.' },
   // Quellen: KBV-PraxisInfo „Gesetzliche Vorgaben für Cybersicherheit“, BSI #nis2know; in Deutschland seit 6.12.2025 (NIS-2-Umsetzungsgesetz)
-  nis2: { t: 'NIS2', b: 'Recht', d: 'EU-Richtlinie für mehr Cybersicherheit, in Deutschland seit Dezember 2025 in Kraft. Betroffen sind Betriebe bestimmter Branchen, darunter das Gesundheitswesen, ab 50 Beschäftigten oder ab 10 Millionen Euro Jahresumsatz und Bilanzsumme. Sie müssen sich beim BSI registrieren, Risiken systematisch angehen und Sicherheitsvorfälle melden.' },
+  nis2: { t: 'NIS2', b: 'Recht', d: 'EU-Richtlinie für mehr Cybersicherheit, in Deutschland seit Dezember 2025 in Kraft. Betroffen sind Betriebe bestimmter Branchen, darunter das Gesundheitswesen, ab 50 Beschäftigten oder mit mehr als 10 Millionen Euro Jahresumsatz und Jahresbilanzsumme. Sie müssen sich beim BSI registrieren, Risiken systematisch angehen und Sicherheitsvorfälle melden.' },
   avv: { t: 'Auftragsverarbeitungsvertrag (AVV)', b: 'Recht', d: 'Vertrag nach Art. 28 DSGVO, den ein Betrieb mit jedem Dienstleister schließt, der in seinem Auftrag personenbezogene Daten verarbeitet, zum Beispiel mit seinem IT-Dienstleister. Er regelt, wofür die Daten genutzt werden dürfen und wie sie geschützt sind.' },
   dsgvo: { t: 'DSGVO', b: 'Recht', d: 'Datenschutz-Grundverordnung: das EU-Gesetz zum Schutz personenbezogener Daten. Es gilt für jeden Betrieb, der Daten von Kundinnen, Patienten oder Mitarbeitenden verarbeitet.' },
   gobd: { t: 'GoBD', b: 'Recht', d: 'Vorgaben der Finanzverwaltung, wie Bücher, Aufzeichnungen und Belege elektronisch geführt und aufbewahrt werden, damit sie steuerlich anerkannt sind.' },
@@ -3658,9 +3747,9 @@ const CV = (function () {
     addEventListener('load', () => { if (aktiv !== 'aus') ruecken(); });
   }
   /* Konzept 47 Links im Fließtext: C fest (Leon 07.12.2026), reines CSS in basis/k47_linkstil.css, kein Umschalter mehr. */
-  /* Konzept 48 Branchen-Zeichen im Hero (11.12.2026: „wirkt platt, nicht sauber eingearbeitet“), ?hz48=a|b|c|bisher, Option hz48.
-     CSS in basis/k48_hz.css. Je Zeichen zwei Kopien der Form als zusätzliche Lagen (Tiefe unten, Glanz oben), anfangs per Attribut aus,
-     die Varianten schalten sie per CSS ein. A Milchglas-Körper, B Glas-Medaille, C auf der Welle. */
+  /* Konzept 48 Branchen-Zeichen im Hero: A Milchglas-Körper fest (Leon 11.12.2026), Umschalter ?hz48 entfernt.
+     CSS in basis/k48_hz.css (Body-Klasse hz48-a). Je Zeichen zwei Kopien der Form als zusätzliche Lagen (Tiefe unten, Glanz oben),
+     anfangs per Attribut aus, das CSS schaltet sie ein. */
   if (document.querySelector('.uhero>.hz')) {
     document.querySelectorAll('.uhero>.hz').forEach((svg) => {
       const form = svg.querySelector('.hz-form');
@@ -3669,21 +3758,7 @@ const CV = (function () {
       svg.insertBefore(lage('hz-tiefe'), svg.querySelector('.hz-echo') || form);
       form.after(lage('hz-glanz'));
     });
-    const HZ48 = ['a', 'b', 'c', 'bisher'];
-    const setHz48 = (v) => {
-      if (!HZ48.includes(v)) v = 'bisher';
-      HZ48.forEach((k) => B.classList.toggle('hz48-' + k, k === v));
-      document.querySelectorAll('[data-hz48]').forEach((b) => b.classList.toggle('on', b.dataset.hz48 === v));
-      merke('hz48', v);
-    };
-    if (inhSp) {
-      const z = document.createElement('div');
-      z.className = 'stg-z'; z.dataset.ziel = '.uhero';
-      z.innerHTML = '<span>Branchen-Zeichen (K48)</span><div class="seg"><button type="button" data-hz48="a">A</button><button type="button" data-hz48="b">B</button><button type="button" data-hz48="c">C</button><button type="button" data-hz48="bisher">Bisher</button></div>';
-      panelZeile(z);
-      z.querySelectorAll('[data-hz48]').forEach((b) => (b.onclick = () => setHz48(b.dataset.hz48)));
-    }
-    setHz48(wert('hz48', Q.get('hz48'), 'b')); // Standard = Empfehlung B (wie bei Konzept 37)
+    B.classList.add('hz48-a');
   }
   bereit = true;
 
@@ -3715,6 +3790,102 @@ const CV = (function () {
   document.addEventListener('toggle', spaeter, true);
   if (document.fonts) document.fonts.ready.then(pruefe);
   pruefe();
+})();
+
+/* Konzept 49 Aktuelle Störungen (11.12.2026), ?stoer49=a|b|c|bisher, Option stoer49, Standard b (Empfehlung). CSS in basis/k49_stoerung.css.
+   TI-Ampel je Dienst aus der gematik TI-Lage-API (https://github.com/gematik/api-tilage, ohne Gewähr, CORS offen), direkt im Browser:
+   offener Vorfall (ohne closedAt) mit status 1 = Ausfall, 4 = teilweise gestört; laufender Ausfall-Zeitraum aus /outage = mindestens teilweise.
+   Fehler oder Zeitüberschreitung: Ampel bleibt leer, nur die Links stehen. Alle 5 Minuten neu, solange die Seite offen ist.
+   Beim Speichern (Bearbeiten) wird der Live-Stand nicht in die Datei geschrieben. Prüfhilfe: ?ti49=demo (E-Rezept teilweise gestört, KIM Ausfall). */
+(function () {
+  const ziele = document.querySelectorAll('[data-ti49]');
+  if (!ziele.length) return;
+  const B = document.body, Q = new URLSearchParams(location.search), hatCV = typeof CV !== 'undefined';
+  const API = 'https://ti-lage.prod.ccs.gematik.solutions/lageapi/v1/tistatus/';
+  const DIENSTE = [['E-Rezept', /e-?rezept|erp\b/i], ['ePA', /\bepa\b|aktensystem/i], ['KIM', /\bkim\b/i], ['VSDM', /vsdm/i]];
+  const TEXT = { ok: 'Keine Störung', teil: 'Teilweise gestört', aus: 'Ausfall' };
+  const RANG = { ok: 0, teil: 1, aus: 2 };
+  let aktiv = false, uhr = null;
+
+  const el = (tag, kl, txt) => { const e = document.createElement(tag); if (kl) e.className = kl; if (txt != null) e.textContent = txt; return e; };
+  function leeren() { ziele.forEach((z) => z.replaceChildren()); }
+  function zeichnen(stand, zeit) {
+    const hhmm = zeit.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+    const ruhig = DIENSTE.every(([n]) => stand[n] === 'ok');
+    ziele.forEach((z) => {
+      z.replaceChildren();
+      const lang = z.dataset.ti49 === 'lang';
+      DIENSTE.forEach(([n]) => {
+        const s = stand[n];
+        const k = el('span', lang ? 'st49-z' : 'st49-k'); k.dataset.s = s; k.title = n + ': ' + TEXT[s];
+        k.append(el('i', 'st49-d'));
+        // Statustext nur bei Störung, sonst steht „Keine Störung gemeldet“ einmal in der Stand-Zeile
+        if (lang) { k.append(el('b', '', n)); if (s !== 'ok') k.append(el('span', '', TEXT[s])); }
+        else k.append(el('span', '', s === 'ok' ? n : s === 'aus' ? n + ': Ausfall' : n + ' teilweise gestört'));
+        z.append(k);
+      });
+      const st = el('span', lang ? 'st49-stand' : 'st49-q');
+      if (ruhig) st.append(el('b', '', 'Keine Störung gemeldet'), ' · ');
+      st.append(`Stand ${hhmm} Uhr · Quelle: gematik, ohne Gewähr`);
+      z.append(st);
+    });
+  }
+  async function hole(pfad) {
+    const ab = new AbortController(), t = setTimeout(() => ab.abort(), 8000);
+    try {
+      const r = await fetch(API + pfad, { signal: ab.signal, cache: 'no-store' });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const j = await r.json();
+      if (!j || !Array.isArray(j.data)) throw new Error('Format');
+      return j.data;
+    } finally { clearTimeout(t); }
+  }
+  async function laden() {
+    const stand = Object.fromEntries(DIENSTE.map(([n]) => [n, 'ok']));
+    const hoch = (n, s) => { if (RANG[s] > RANG[stand[n]]) stand[n] = s; };
+    if (Q.get('ti49') === 'demo') { hoch('E-Rezept', 'teil'); hoch('KIM', 'aus'); zeichnen(stand, new Date()); return; }
+    try {
+      const [vorf, ausf] = await Promise.all([hole('incident'), hole('outage').catch(() => [])]);
+      vorf.filter((v) => !v.closedAt).forEach((v) => {
+        const s = v.status === 1 ? 'aus' : v.status === 4 ? 'teil' : null;
+        if (!s) return;
+        DIENSTE.forEach(([n, re]) => { if ((v.app || []).some((a) => re.test(a))) hoch(n, s); });
+      });
+      const jetzt = Date.now();
+      ausf.forEach((a) => (a.slots || []).forEach((sl) => {
+        if (!(Date.parse(sl.startTimestamp) <= jetzt && jetzt <= Date.parse(sl.endTimestamp))) return;
+        const txt = [a.service, a.component, sl.function].filter(Boolean).join(' ');
+        DIENSTE.forEach(([n, re]) => { if (re.test(txt)) hoch(n, 'teil'); });
+      }));
+      zeichnen(stand, new Date());
+    } catch (e) {
+      leeren(); // nur die Links bleiben stehen
+    }
+  }
+  function start() {
+    if (aktiv) return; aktiv = true;
+    laden();
+    uhr = setInterval(() => { if (!document.hidden) laden(); }, 5 * 60 * 1000);
+  }
+  function stopp() { aktiv = false; clearInterval(uhr); leeren(); }
+
+  const V = ['a', 'b', 'c', 'bisher'];
+  function setStoer(v) {
+    if (!V.includes(v)) v = 'b';
+    V.forEach((k) => B.classList.toggle('st49-' + k, k === v));
+    document.querySelectorAll('[data-stoer49]').forEach((b) => b.classList.toggle('on', b.dataset.stoer49 === v));
+    if (hatCV) CV.merke('stoer49', v);
+    if (v === 'a' || v === 'b') start(); else stopp(); // C und bisher: keine Abfrage bei Dritten
+  }
+  if (hatCV) {
+    const z = document.createElement('div');
+    z.className = 'stg-z'; z.dataset.ziel = '#hilfe';
+    z.innerHTML = '<span>Aktuelle Störungen (K49)</span><div class="seg"><button type="button" data-stoer49="a">A</button><button type="button" data-stoer49="b">B</button><button type="button" data-stoer49="c">C</button><button type="button" data-stoer49="bisher">Bisher</button></div>';
+    CV.panelZeile(z);
+    z.querySelectorAll('[data-stoer49]').forEach((b) => (b.onclick = () => setStoer(b.dataset.stoer49)));
+    CV.beimSpeichern((d) => d.querySelectorAll('[data-ti49]').forEach((x) => x.replaceChildren()));
+  }
+  setStoer(hatCV ? CV.wert('stoer49', Q.get('stoer49'), 'b') : Q.get('stoer49') || 'b');
 })();
 
 /* Support: geführtes Ticket in drei Schritten (aus Konzepte übernommen, alles simuliert, nichts wird gesendet).

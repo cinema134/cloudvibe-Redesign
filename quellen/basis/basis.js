@@ -1538,9 +1538,9 @@ const CV = (function () {
     addEventListener('load', () => { if (aktiv !== 'aus') ruecken(); });
   }
   /* Konzept 47 Links im Fließtext: C fest (Leon 07.12.2026), reines CSS in basis/k47_linkstil.css, kein Umschalter mehr. */
-  /* Konzept 48 Branchen-Zeichen im Hero (11.12.2026: „wirkt platt, nicht sauber eingearbeitet“), ?hz48=a|b|c|bisher, Option hz48.
-     CSS in basis/k48_hz.css. Je Zeichen zwei Kopien der Form als zusätzliche Lagen (Tiefe unten, Glanz oben), anfangs per Attribut aus,
-     die Varianten schalten sie per CSS ein. A Milchglas-Körper, B Glas-Medaille, C auf der Welle. */
+  /* Konzept 48 Branchen-Zeichen im Hero: A Milchglas-Körper fest (Leon 11.12.2026), Umschalter ?hz48 entfernt.
+     CSS in basis/k48_hz.css (Body-Klasse hz48-a). Je Zeichen zwei Kopien der Form als zusätzliche Lagen (Tiefe unten, Glanz oben),
+     anfangs per Attribut aus, das CSS schaltet sie ein. */
   if (document.querySelector('.uhero>.hz')) {
     document.querySelectorAll('.uhero>.hz').forEach((svg) => {
       const form = svg.querySelector('.hz-form');
@@ -1549,21 +1549,7 @@ const CV = (function () {
       svg.insertBefore(lage('hz-tiefe'), svg.querySelector('.hz-echo') || form);
       form.after(lage('hz-glanz'));
     });
-    const HZ48 = ['a', 'b', 'c', 'bisher'];
-    const setHz48 = (v) => {
-      if (!HZ48.includes(v)) v = 'bisher';
-      HZ48.forEach((k) => B.classList.toggle('hz48-' + k, k === v));
-      document.querySelectorAll('[data-hz48]').forEach((b) => b.classList.toggle('on', b.dataset.hz48 === v));
-      merke('hz48', v);
-    };
-    if (inhSp) {
-      const z = document.createElement('div');
-      z.className = 'stg-z'; z.dataset.ziel = '.uhero';
-      z.innerHTML = '<span>Branchen-Zeichen (K48)</span><div class="seg"><button type="button" data-hz48="a">A</button><button type="button" data-hz48="b">B</button><button type="button" data-hz48="c">C</button><button type="button" data-hz48="bisher">Bisher</button></div>';
-      panelZeile(z);
-      z.querySelectorAll('[data-hz48]').forEach((b) => (b.onclick = () => setHz48(b.dataset.hz48)));
-    }
-    setHz48(wert('hz48', Q.get('hz48'), 'b')); // Standard = Empfehlung B (wie bei Konzept 37)
+    B.classList.add('hz48-a');
   }
   bereit = true;
 

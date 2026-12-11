@@ -278,7 +278,8 @@
     herobtn44: { C: ['startseite', '#selbsttest-kurz'] }, // Konzept 44 Hero-Buttons: C fest (Leon 02.12.2026), Umschalter entfernt
     ogbild: {}, // Konzept 45 Vorschaubild beim Teilen (og:image): wirkt nur im Seitenkopf, kein Original-Link
     linkstil: {}, // Konzept 47 (entschieden: C, kein Original-Link) Links im Fließtext
-    wasserzeichen: { A: ['arztpraxen', '?hz48=a'], B: ['arztpraxen', '?hz48=b'], C: ['arztpraxen', '?hz48=c'], F: ['arztpraxen', '?hz48=bisher'] }, // Konzept 48 Branchen-Zeichen im Hero (11.12.2026)
+    wasserzeichen: { A: ['arztpraxen', ''] }, // Konzept 48 Branchen-Zeichen: A fest (Leon 11.12.2026), Umschalter entfernt
+    stoerung: { A: ['support', '?stoer49=a#hilfe'], B: ['support', '?stoer49=b#stoerung'], C: ['support', '?stoer49=c#stoerung'], F: ['support', '?stoer49=bisher#hilfe'] }, // Konzept 49 Aktuelle Störungen (11.12.2026)
   };
   // Konzepte ohne Varianten-Umschalter: Varianten von Hand, sonst nur „So umsetzen“
   const OPT = { kontaktformular: ['A', 'B'], cookies: ['A', 'B', 'C'], kopfleiste: ['A', 'B', 'C'] };

@@ -187,7 +187,8 @@ function lexikonHtml() {
   const LJ = fs.existsSync(path.join(Q, 'basis', 'lexikon_lang.json')) ? JSON.parse(lies('basis', 'lexikon_lang.json')) : {};
   const LANG = { ...(LJ.lang || {}), ...Object.fromEntries(Object.entries(LJ.neu || {}).map(([k, e]) => [k, e.l])) };
   // geschützte Leerzeichen (Prüfung 11.12.2026: „§ 390 SGB V“ brach um)
-  const fest = (s) => s.replace(/§ (\d)/g, '§&nbsp;$1').replace(/SGB ([IVX]+)\b/g, 'SGB&nbsp;$1').replace(/Art\. (\d)/g, 'Art.&nbsp;$1').replace(/(\d) (GB|MB|TB|Mbit|Min\.?|Stunden|Tage|%)/g, '$1&nbsp;$2');
+  const fest = (s) => s.replace(/§ (\d)/g, '§&nbsp;$1').replace(/SGB ([IVX]+)\b/g, 'SGB&nbsp;$1').replace(/Art\. (\d)/g, 'Art.&nbsp;$1').replace(/(\d) (GB|MB|TB|Mbit|Min\.?|Stunden|Tage|%)/g, '$1&nbsp;$2')
+    .replace(/(\d{1,2})\. (Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember)\b/g, '$1.&nbsp;$2');
   const absaetze = (s) => s.split(/\n\s*\n/).map((p) => `<p>${fest(p.trim())}</p>`).join('');
   const ohne = (s) => s.replace(/<[^>]+>/g, '');
   const liste = Object.entries(LEX).map(([k, e]) => ({ k, ...e })).sort((a, b) => a.t.localeCompare(b.t, 'de'));
@@ -202,8 +203,8 @@ function lexikonHtml() {
   return `<div class="lx-werkzeug">
   <label class="lx-suche"><span class="sr">Begriff suchen</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" id="lxSuche" placeholder="Begriff suchen" autocomplete="off"></label>
   <div class="nf" role="group" aria-label="Nach Bereich filtern"><button type="button" data-lxb="alle" class="on">Alle</button>${bereiche.map((b) => `<button type="button" data-lxb="${b}">${b === 'Gesundheitswesen' ? '{{HC}}' : b}</button>`).join('')}</div>
-  <nav class="lx-abc" aria-label="Alphabet">${alle.map((c) => (gruppen[c] ? `<a href="#lx-${c === '#' ? '0' : c}">${c}</a>` : `<span>${c}</span>`)).join('')}</nav>
  </div>
+ <nav class="lx-abc" aria-label="Alphabet">${alle.map((c) => (gruppen[c] ? `<a href="#lx-${c === '#' ? '0' : c}">${c}</a>` : `<span>${c}</span>`)).join('')}</nav>
  <div class="lx-gruppen">
 ${Object.keys(gruppen).sort((a, b) => a.localeCompare(b, 'de')).map((c) => ` <section class="lx-gruppe" id="lx-${c === '#' ? '0' : c}" aria-label="Buchstabe ${c}">
   <div class="lx-bst" aria-hidden="true">${c}</div>
@@ -465,7 +466,7 @@ function baue(id, seite) {
   const q = seite.quelle || id; // mehrere Probeseiten können eine Quelle teilen
   // "stil" in seiten.json: CSS von Vorlagenseiten mitnehmen, mehrere mit Komma (z. B. "arztpraxen" oder "arztpraxen,unternehmen")
   const vorlagen = (seite.stil || '').split(',').map((s) => s.trim()).filter(Boolean).map((s) => teil(s + '.css')).join('');
-  const css = lies('assets', 'schriften.css') + lies('basis', 'basis.css') + lies('basis', 'k47_linkstil.css') + lies('basis', 'k48_hz.css') + vorlagen + teil(q + '.css');
+  const css = lies('assets', 'schriften.css') + lies('basis', 'basis.css') + lies('basis', 'k47_linkstil.css') + lies('basis', 'k48_hz.css') + (q === 'support' ? lies('basis', 'k49_stoerung.css') : '') + vorlagen + teil(q + '.css');
   const body =
     lies('basis', 'kopf.html') +
     mitZusatz(id, seite, vonSeite(teil(q + '.html')))

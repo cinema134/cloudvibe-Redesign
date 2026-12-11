@@ -7,7 +7,7 @@ const LEX = {
   ti: { t: 'Telematikinfrastruktur (TI)', b: 'Gesundheitswesen', d: 'Das gesicherte Netz des Gesundheitswesens. Darüber tauschen Praxen, Apotheken, Pflegeeinrichtungen und Krankenkassen Daten aus, zum Beispiel für das E-Rezept oder die elektronische Patientenakte.' },
   erezept: { t: 'E-Rezept', b: 'Gesundheitswesen', d: 'Das elektronische Rezept. Es wird über die Telematikinfrastruktur ausgestellt und in der Apotheke eingelöst.' },
   epa: { t: 'Elektronische Patientenakte (ePA)', b: 'Gesundheitswesen', d: 'Eine digitale Akte für Gesundheitsdaten von Versicherten. Praxen greifen über die Telematikinfrastruktur darauf zu.' },
-  smcb: { t: 'SMC-B', b: 'Gesundheitswesen', d: 'Der Ausweis einer Praxis, Apotheke oder Einrichtung in der Telematikinfrastruktur, als Karte oder digital.' },
+  smcb: { t: 'SMC-B', b: 'Gesundheitswesen', d: 'Der Ausweis einer Praxis, Apotheke oder Einrichtung in der Telematikinfrastruktur.' },
   konnektor: { t: 'Konnektor', b: 'Gesundheitswesen', d: 'Ein Gerät, das die Praxis sicher mit der Telematikinfrastruktur verbindet, ähnlich einem besonders gesicherten Router.' },
   tigateway: { t: 'TI-Gateway', b: 'Gesundheitswesen', d: 'Der Zugang zur Telematikinfrastruktur über ein Rechenzentrum, statt über einen eigenen Konnektor vor Ort.' },
   kartenterminal: { t: 'Kartenterminal', b: 'Gesundheitswesen', d: 'Ein Lesegerät für Gesundheitskarten und den Praxis- oder Institutionsausweis (SMC-B), angebunden an die Telematikinfrastruktur.' },
@@ -35,7 +35,7 @@ const LEX = {
   bebpo: { t: 'beBPo', b: 'Recht', d: 'Besonderes elektronisches Behördenpostfach: das Postfach von Behörden und Körperschaften des öffentlichen Rechts für den elektronischen Rechtsverkehr.' },
   ebo: { t: 'eBO', b: 'Recht', d: 'Elektronisches Bürger- und Organisationenpostfach: damit können Unternehmen, Verbände und Privatpersonen elektronisch mit Gerichten kommunizieren.' },
   // Quellen: KBV-PraxisInfo „Gesetzliche Vorgaben für Cybersicherheit“, BSI #nis2know; in Deutschland seit 6.12.2025 (NIS-2-Umsetzungsgesetz)
-  nis2: { t: 'NIS2', b: 'Recht', d: 'EU-Richtlinie für mehr Cybersicherheit, in Deutschland seit Dezember 2025 in Kraft. Betroffen sind Betriebe bestimmter Branchen, darunter das Gesundheitswesen, ab 50 Beschäftigten oder ab 10 Millionen Euro Jahresumsatz und Bilanzsumme. Sie müssen sich beim BSI registrieren, Risiken systematisch angehen und Sicherheitsvorfälle melden.' },
+  nis2: { t: 'NIS2', b: 'Recht', d: 'EU-Richtlinie für mehr Cybersicherheit, in Deutschland seit Dezember 2025 in Kraft. Betroffen sind Betriebe bestimmter Branchen, darunter das Gesundheitswesen, ab 50 Beschäftigten oder mit mehr als 10 Millionen Euro Jahresumsatz und Jahresbilanzsumme. Sie müssen sich beim BSI registrieren, Risiken systematisch angehen und Sicherheitsvorfälle melden.' },
   avv: { t: 'Auftragsverarbeitungsvertrag (AVV)', b: 'Recht', d: 'Vertrag nach Art. 28 DSGVO, den ein Betrieb mit jedem Dienstleister schließt, der in seinem Auftrag personenbezogene Daten verarbeitet, zum Beispiel mit seinem IT-Dienstleister. Er regelt, wofür die Daten genutzt werden dürfen und wie sie geschützt sind.' },
   dsgvo: { t: 'DSGVO', b: 'Recht', d: 'Datenschutz-Grundverordnung: das EU-Gesetz zum Schutz personenbezogener Daten. Es gilt für jeden Betrieb, der Daten von Kundinnen, Patienten oder Mitarbeitenden verarbeitet.' },
   gobd: { t: 'GoBD', b: 'Recht', d: 'Vorgaben der Finanzverwaltung, wie Bücher, Aufzeichnungen und Belege elektronisch geführt und aufbewahrt werden, damit sie steuerlich anerkannt sind.' },

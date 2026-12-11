@@ -53,6 +53,52 @@
     <span class="sp-mail">Es eilt nicht? Schreib an <a href="mailto:support@cloudvibe.de">support@cloudvibe.de</a></span>
    </div>
   </div>
+
+  <!-- Konzept 49 A (11.12.2026): Störungen als schmale Zeile unter dem Hilfe-Feld. Ampel füllt support.js aus der gematik TI-Lage-API,
+       ohne Daten (Fehler, kein JS) bleiben nur die Links. Nur sichtbar bei body.st49-a -->
+  <div class="st49-zeile" aria-label="Aktuelle Störungen">
+   <span class="st49-zt">Aktuelle Störungen</span>
+   <span class="st49-ti" data-ti49="kurz"></span>
+   <span class="st49-links">
+    <a href="https://fachportal.gematik.de/ti-status" target="_blank" rel="noopener">TI-Status</a>
+    <a href="https://www.datev-status.de" target="_blank" rel="noopener">DATEV-Status</a>
+    <a href="https://status.cloud.microsoft/" target="_blank" rel="noopener">Microsoft 365</a>
+   </span>
+  </div>
+ </div>
+</section>
+
+<!-- ================= Konzept 49 Aktuelle Störungen (11.12.2026, Recherche_Status_und_News_2026-12-11.md Abschnitt 1) =================
+     B: eigene Kachel mit TI-Ampel je Dienst (E-Rezept, ePA, KIM, VSDM) aus der gematik TI-Lage-API (im Browser, CORS offen, ohne Gewähr),
+     DATEV und Microsoft 365 nur verlinkt. C: dieselbe Kachel nur mit Links (keine Abfrage bei Dritten). Umschalter ?stoer49=a|b|c|bisher.
+     Ohne Daten bleibt bei TI nur der Link stehen. DATEV-Status-API nicht nutzen, bis DATEV sie freigibt. -->
+<section class="ab st49-ab" id="stoerung" data-name="Aktuelle Störungen">
+ <div class="wrap">
+  <div class="kopfzeile">
+   <div>
+    <div class="eb">Aktuelle Störungen</div>
+    <h2>Liegt es <b>am Anbieter</b>?</h2>
+   </div>
+  </div>
+
+  <div class="st49 glas">
+   <div class="st49-sp st49-sp-ti">
+    <h3>Telematik&shy;infrastruktur</h3>
+    <span class="st49-was">E&#8209;Rezept, ePA, KIM und Versichertendaten</span>
+    <div class="st49-ampel" data-ti49="lang"></div>
+    <a class="link" href="https://fachportal.gematik.de/ti-status" target="_blank" rel="noopener"><span class="st49-lt">TI-Status bei gematik</span>{{PFEIL}}</a>
+   </div>
+   <div class="st49-sp">
+    <h3>DATEV</h3>
+    <span class="st49-was">Rechenzentrum, DATEV&#8209;Cloud und Online&#8209;Anwendungen</span>
+    <a class="link" href="https://www.datev-status.de" target="_blank" rel="noopener">DATEV-Status{{PFEIL}}</a>
+   </div>
+   <div class="st49-sp">
+    <h3>Microsoft 365</h3>
+    <span class="st49-was">Outlook, Teams, OneDrive, SharePoint und Exchange</span>
+    <a class="link" href="https://status.cloud.microsoft/" target="_blank" rel="noopener">Microsoft-Status{{PFEIL}}</a>
+   </div>
+  </div>
  </div>
 </section>
 
