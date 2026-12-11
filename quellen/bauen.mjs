@@ -186,7 +186,9 @@ function lexikonHtml() {
   // Stehen nur in basis/lexikon_lang.json und nur auf der Lexikon-Seite, damit lexikon.js (auf jeder Seite eingebettet) klein bleibt.
   const LJ = fs.existsSync(path.join(Q, 'basis', 'lexikon_lang.json')) ? JSON.parse(lies('basis', 'lexikon_lang.json')) : {};
   const LANG = { ...(LJ.lang || {}), ...Object.fromEntries(Object.entries(LJ.neu || {}).map(([k, e]) => [k, e.l])) };
-  const absaetze = (s) => s.split(/\n\s*\n/).map((p) => `<p>${p.trim()}</p>`).join('');
+  // geschützte Leerzeichen (Prüfung 11.12.2026: „§ 390 SGB V“ brach um)
+  const fest = (s) => s.replace(/§ (\d)/g, '§&nbsp;$1').replace(/SGB ([IVX]+)\b/g, 'SGB&nbsp;$1').replace(/Art\. (\d)/g, 'Art.&nbsp;$1').replace(/(\d) (GB|MB|TB|Mbit|Min\.?|Stunden|Tage|%)/g, '$1&nbsp;$2');
+  const absaetze = (s) => s.split(/\n\s*\n/).map((p) => `<p>${fest(p.trim())}</p>`).join('');
   const ohne = (s) => s.replace(/<[^>]+>/g, '');
   const liste = Object.entries(LEX).map(([k, e]) => ({ k, ...e })).sort((a, b) => a.t.localeCompare(b.t, 'de'));
   const buchst = (e) => { const c = e.t[0].toUpperCase(); return /[A-ZÄÖÜ]/.test(c) ? c.replace('Ä', 'A').replace('Ö', 'O').replace('Ü', 'U') : '#'; };
@@ -206,7 +208,7 @@ function lexikonHtml() {
 ${Object.keys(gruppen).sort((a, b) => a.localeCompare(b, 'de')).map((c) => ` <section class="lx-gruppe" id="lx-${c === '#' ? '0' : c}" aria-label="Buchstabe ${c}">
   <div class="lx-bst" aria-hidden="true">${c}</div>
   <dl>
-${gruppen[c].map((e) => `   <div class="lx-eintrag" id="lx-${e.k}" data-lxb="${e.b}"><dt>${e.t}<span class="lx-ber">${e.b === 'Gesundheitswesen' ? '{{HC}}' : e.b}</span></dt><dd>${e.d}${LANG[e.k] ? `<details class="lx-mehr"><summary>Mehr zu ${ohne(e.t)}</summary><div class="lx-lang">${absaetze(LANG[e.k])}</div></details>` : ''}</dd></div>`).join('\n')}
+${gruppen[c].map((e) => `   <div class="lx-eintrag" id="lx-${e.k}" data-lxb="${e.b}"><dt>${e.t}<span class="lx-ber">${e.b === 'Gesundheitswesen' ? '{{HC}}' : e.b}</span></dt><dd>${fest(e.d)}${LANG[e.k] ? `<details class="lx-mehr"><summary>Mehr lesen<span class="sr"> zu ${ohne(e.t)}</span></summary><div class="lx-lang">${absaetze(LANG[e.k])}</div></details>` : ''}</dd></div>`).join('\n')}
   </dl>
  </section>`).join('\n')}
  </div>
