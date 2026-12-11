@@ -1284,7 +1284,7 @@ body.dark .sz-ns{opacity:.5}
 .kopf .sm-not .sm-i{background:#C8281E;color:#fff}
 .kopf .sm-not em{color:#B3261E}
 body.dark .kopf .sm-not em{color:#FF8A80}
-.kopf .dd-sup hr,.kopf .mnav .mn-l hr{width:auto;margin:8px 12px;border:0;border-top:1px solid var(--edge)}
+.kopf .dd-m hr,.kopf .mnav .mn-l hr{width:auto;margin:8px 12px;border:0;border-top:1px solid var(--edge)}
 .kopf .dd-sup a.sup-ticket,body.kTicket .kopf .mnav .mn-l a.sup-ticket{display:none}
 .sp-notnr{color:#B3261E;font-weight:700;white-space:nowrap}
 body.dark .sp-notnr{color:#FF8A80}

@@ -104,6 +104,29 @@ function kappeSchraeg() {
   <circle cx="-6" cy="-74" r="27" fill="${GOLD}" stroke="#B08E3A" stroke-width="4"/>
   <path d="${stern(17)}" transform="translate(-6 -74)" fill="#fff"/></g>`;
 }
+// Karneval neu (Leon 11.12.2026: „am Niederrhein ist die eher nach oben etwas spitzer, fast wie eine Weihnachtsmütze“):
+// niederrheinische Narrenkappe, spitz zulaufend, Rot-Weiß geteilt mit Goldnaht, Goldstern vorn, Goldbommel an der Spitze; keine Federn.
+// Gleiches Band und gleiche Lage wie kappeSchraeg (Krempe von der linken Bogenspitze bis ins Tal).
+function kappeNarr() {
+  const GOLD = '#C9A94B', GOLDD = '#B08E3A', ROTD = '#A81F24';
+  const stern = (r) => { let d = ''; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r * 0.45 : r; d += (i ? 'L' : 'M') + (Math.cos(a) * q).toFixed(1) + ',' + (Math.sin(a) * q).toFixed(1); } return d + 'Z'; };
+  const T = [118, -248]; // Spitze, leicht nach vorn geneigt
+  const links = `M-134,-18 C-132,-112 -70,-196 ${T[0]},${T[1]}`;
+  const rechts = `C${T[0] + 26},${T[1] + 64} 136,-116 134,-20`;
+  const naht = `M14,-26 C24,-112 64,-192 ${T[0]},${T[1]}`;
+  return `<g transform="translate(398.9 89.3) rotate(-15.7)">
+  <path d="${links} ${rechts} Z" fill="${FELL}" stroke="${FELLRAND}" stroke-width="4" stroke-linejoin="round"/>
+  <path d="${links} C64,-192 24,-112 14,-26 Z" fill="${ROT}" stroke="${ROTD}" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M-104,-70 C-92,-128 -48,-176 18,-212" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="9" stroke-linecap="round"/>
+  <path d="${naht}" fill="none" stroke="${GOLD}" stroke-width="7" stroke-linecap="round"/>
+  <!-- Band wie bisher: so hoch wie der Fellrand der Weihnachtsmütze, deckt den Bogen bis ins Tal -->
+  <path d="M-146,-24 Q0,-32 146,-30 Q154,-4 146,22 Q0,30 -146,24 Q-154,0 -146,-24 Z" fill="${FELL}" stroke="${FELLRAND}" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M-144,-14 Q0,-22 144,-20" fill="none" stroke="${GOLD}" stroke-width="6" stroke-linecap="round"/>
+  <path d="M-144,13 Q0,20 144,11" fill="none" stroke="${GOLD}" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="4" cy="-76" r="27" fill="${GOLD}" stroke="${GOLDD}" stroke-width="4"/>
+  <path d="${stern(17)}" transform="translate(4 -76)" fill="#fff"/>
+  <circle cx="${T[0] + 6}" cy="${T[1] - 6}" r="22" fill="${GOLD}" stroke="${GOLDD}" stroke-width="4"/></g>`;
+}
 // Eingefasst (Leon 26.11.2026: „besser in den zwei Bögen eingefasst“): Mützenform = Außenkante des großen Bogens
 // (Kreis um 411,6/146,6, r 147,3), zwischen linker Spitze und Tal; nur oben links ein weicher Zipfel zum Bommel
 function muetzeEingefasst(P, rentier, weit) {
@@ -135,9 +158,10 @@ function muetzeEingefasst(P, rentier, weit) {
 window.vektor = (art, src) => {
   // „weihnachten“ = finale Fassung (Leon 26.11.2026: schräge flache Mütze mit Geweih und Ohren, 12 px weiter heraus)
   if (art === 'weihnachten') art = 'schraeg_rentier_hoch';
-  const oben = { karneval: 160, weihnachten: 70, flach: 80, rentier: 150, schraeg: 90, schraeg_rentier: 175, eingefasst: 70, eingefasst_rentier: 140, weit: 85, weit_rentier: 160, hoch: 80, hoch_rentier: 150, schraeg_rentier_hoch: 187 }[art] || 225;
+  const oben = { karneval: 220, karneval_feder: 160, weihnachten: 70, flach: 80, rentier: 150, schraeg: 90, schraeg_rentier: 175, eingefasst: 70, eingefasst_rentier: 140, weit: 85, weit_rentier: 160, hoch: 80, hoch_rentier: 150, schraeg_rentier_hoch: 187 }[art] || 225;
   let s = src.replace(/width="1496" height="694" viewBox="0 0 1496 694"/, `width="1496" height="${694 + oben}" viewBox="0 -${oben} 1496 ${694 + oben}"`);
-  if (art === 'karneval') s = s.replace(/<\/svg>\s*$/, `<g id="saison-kappe">${kappeSchraeg()}</g>\n</svg>\n`);
+  if (art === 'karneval') s = s.replace(/<\/svg>\s*$/, `<g id="saison-kappe">${kappeNarr()}</g>\n</svg>\n`); // bis 11.12.2026: kappeSchraeg() (Elferratskappe mit Federn, oben 160)
+  else if (art === 'karneval_feder') s = s.replace(/<\/svg>\s*$/, `<g id="saison-kappe">${kappeSchraeg()}</g>\n</svg>\n`);
   else if (art === 'weihnachten') s = s.replace(/<\/svg>\s*$/, `<g id="saison-muetze">${svgMuetze(0)}</g>\n</svg>\n`);
   else if (art === 'flach') s = s.replace(/<\/svg>\s*$/, `<g id="saison-muetze">${svgMuetzeFlach(0)}</g>\n</svg>\n`);
   else if (art === 'rentier') s = s.replace(/<\/svg>\s*$/, `<g id="saison-rentier">${svgRentier(0)}</g>\n</svg>\n`);
