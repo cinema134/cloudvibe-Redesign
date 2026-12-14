@@ -223,3 +223,7 @@ body.dark .tk-fm{color:#FF8D76}
  .sp-zeit{align-items:flex-start}
  .sp-zeit svg{margin-top:2px}
 }
+
+/* Link zu Aktuelle Störungen unter der Hilfe-Kachel (Leon 14.12.2026), leise, bündig mit der Fußzeile */
+.sp-stoer{margin:16px 0 0;padding:0 clamp(28px,3vw,40px);font-size:15px;color:var(--muted)}
+@media(max-width:560px){.sp-stoer{padding:0 18px;font-size:14.5px}}
