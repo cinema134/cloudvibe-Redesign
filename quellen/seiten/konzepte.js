@@ -285,7 +285,7 @@
     newsstatus: { A: ['startseite', '?lage=demo#news'] }, // Konzept 50 Status bei den News: A fest (Leon 14.12.2026), Umschalter entfernt
     editor: {}, // Konzept 51 Editor für die ganze Website (Odoo), nur Bilder, kein Original-Link
     web52: { _: ['websites', '#vorschau'] }, // Konzept 52 Websites-Seite „Website als Teil deiner IT“: entschieden (Leon 14.12.2026), Umschalter entfernt
-    sich53: { A: ['ticket', '?sich53=a&sich53demo=1#ticket'], B: ['ticket', '?sich53=b&sich53demo=1#ticket'], C: ['ticket', '?sich53=c&sich53demo=1#ticket'] }, // Konzept 53 Sicherheitshinweis im Ticket (14.12.2026)
+    sich53: { A: ['ticket', '?sich53demo=1#ticket'] }, // Konzept 53 Sicherheitshinweis im Ticket: A fest (Leon 14.12.2026), Umschalter entfernt
   };
   // Konzepte ohne Varianten-Umschalter: Varianten von Hand, sonst nur „So umsetzen“
   const OPT = { kontaktformular: ['A', 'B'], cookies: ['A', 'B', 'C'], kopfleiste: ['A', 'B', 'C'] };

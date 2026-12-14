@@ -181,33 +181,12 @@
            Feste Regeln: Mo bis Fr 8 bis 17 Uhr immer -00, sonst -99 mit möglichen Mehrkosten. A wählt die Nummer nach der Uhrzeit (Europe/Berlin, ?sich53zeit=tag|nacht zum Prüfen).
            Nach der Wahl: übrige .s53-Blöcke und ihr CSS löschen, Klasse tk-alarm am Rahmen nur bei „bisher“ nötig. -->
       <div class="tk-alarm tk-alarm-sich" hidden>
-       <div class="s53 s53-bisher" data-v="bisher">
-        <span>Ruf uns bitte sofort direkt an und arbeite an diesem Gerät erst einmal nicht weiter. Das Ticket kannst du trotzdem abschicken.</span>
-        <div class="tk-nrn">
-         <a class="btn zw" href="tel:{{SUPPORT_TEL}}">{{TEL}}<span><small>Mo bis Fr 8 bis 17 Uhr</small>{{SUPPORT}}</span></a>
-         <a class="btn zw" href="tel:{{NOTFALL_TEL}}">{{TEL}}<span><small>Sonst, Mehrkosten möglich</small>{{NOTFALL}}</span></a>
-        </div>
-       </div>
-       <!-- A: ein Knopf, Nummer nach Uhrzeit -->
-       <div class="s53 s53-a" data-v="a">
+       <!-- Konzept 53 A entschieden (Leon 14.12.2026): ein Knopf, Nummer nach Uhrzeit (Mo bis Fr 8 bis 17 Uhr Support, sonst Notfall) -->
+       <div class="s53 s53-a">
         <span class="s53-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M12 8.5v4M12 15.5h.01"/></svg></span>
         <span class="s53-t"><b>Bitte ruf uns sofort an.</b><span>Arbeite an diesem Gerät erst einmal nicht weiter.</span></span>
         <a class="btn s53-ruf" data-zeit="tag" href="tel:{{SUPPORT_TEL}}">{{TEL}}<span>{{SUPPORT}}</span></a>
         <a class="btn s53-ruf" data-zeit="nacht" href="tel:{{NOTFALL_TEL}}" hidden>{{TEL}}<span>{{NOTFALL}}<small>Mehrkosten möglich</small></span></a>
-       </div>
-       <!-- B: ruhige Zeile, Nummern als Link -->
-       <div class="s53 s53-b" data-v="b">
-        <span class="s53-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M12 8.5v4M12 15.5h.01"/></svg></span>
-        <span class="s53-t"><b>Arbeite an diesem Gerät nicht weiter und ruf uns sofort an.</b>
-         <span class="s53-nrn"><span>Mo bis Fr 8 bis 17 Uhr <a href="tel:{{SUPPORT_TEL}}">{{SUPPORT}}</a></span><span>sonst <a href="tel:{{NOTFALL_TEL}}">{{NOTFALL}}</a>, Mehrkosten möglich</span></span></span>
-       </div>
-       <!-- C: zwei Schritte -->
-       <div class="s53 s53-c" data-v="c">
-        <span class="s53-k">Jetzt zuerst</span>
-        <span class="s53-sch">
-         <span class="s53-s"><i aria-hidden="true">1</i><span><b>Gerät vom Netz nehmen</b><span>Kabel ziehen oder WLAN aus, nicht weiterarbeiten.</span></span></span>
-         <span class="s53-s"><i aria-hidden="true">2</i><span><b>Uns anrufen</b><span>Mo bis Fr 8 bis 17 Uhr <a href="tel:{{SUPPORT_TEL}}">{{SUPPORT}}</a></span><span>sonst <a href="tel:{{NOTFALL_TEL}}">{{NOTFALL}}</a>, Mehrkosten möglich</span></span></span>
-        </span>
        </div>
       </div>
       <div class="feld tk-gruppe tk-konto" data-gruppe="konto" hidden>
