@@ -4,6 +4,7 @@
 <meta name="description" content="IT für Pflegeeinrichtungen und SAPV-Teams: WLAN und Tablets im Haus, sicherer Zugriff und Rufbereitschaft unterwegs, TI-Anbindung. Aus Goch.">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://cloudvibe.de/gesundheitswesen/pflegeeinrichtungen">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website"><meta property="og:locale" content="de_DE"><meta property="og:site_name" content="cloudvibe">
 <meta property="og:title" content="IT für Pflegeeinrichtungen und SAPV-Teams | cloudvibe"><meta property="og:description" content="IT für Pflegeeinrichtungen und SAPV-Teams: WLAN und Tablets im Haus, sicherer Zugriff und Rufbereitschaft unterwegs, TI-Anbindung. Aus Goch."><meta property="og:url" content="https://cloudvibe.de/gesundheitswesen/pflegeeinrichtungen">
 <meta property="og:image" content="https://cloudvibe.de/og/og_b.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="cloudvibe: Gute IT fällt nicht auf. Wir sorgen dafür.">
@@ -2851,7 +2852,8 @@ const CV = (function () {
       st.o.splice(vor ? st.o.indexOf(vor) + 1 : 0, 0, id);
     });
     st.o = st.o.filter((x) => STD.o.includes(x)).concat(STD.o.filter((x) => !st.o.includes(x)));
-    const istStd = () => JSON.stringify(st.o) === JSON.stringify(STD.o) && JSON.stringify([...st.an].sort()) === JSON.stringify([...STD.an].sort());
+    // Mit eingefügten Bausteinen (Chat 27) nie „Standard“: dann rechnet der Wechsel hell/Fläche immer neu
+    const istStd = () => !(st.neu || []).some((b) => st.an.includes(b.id)) && JSON.stringify(st.o) === JSON.stringify(STD.o) && JSON.stringify([...st.an].sort()) === JSON.stringify([...STD.an].sort());
     const BG = { '': ['Auto', 'Hintergrund automatisch (wechselt hell/Fläche)'], h: ['Hell', 'Hintergrund hell'], f: ['Fläche', 'Hintergrund Fläche'] };
     // Abschnitte mit eigenem Hintergrund behalten ihn; die übrigen wechseln hell/Fläche, sobald vom Standard abgewichen wird
     const EIGEN = '.kontakt,.einstiege,.tk,.abs-ab,.stimmen-start,.k39';
@@ -2859,10 +2861,16 @@ const CV = (function () {
       B.classList.add('modsys');
       const vor = st.o.map((id) => M.find((m) => m.id === id));
       vor.forEach((m, i) => { m.el.style.order = i + 1; m.el.classList.toggle('mod-aus', !st.an.includes(m.id)); });
+      // Wechsel hell/Fläche (Leon 14.12.2026: „dass sie sich immer passend abwechseln“): nach einem Abschnitt mit eigenem
+      // Hintergrund beginnt die Folge wieder hell; ein fest gewählter Hintergrund (st.bg) zählt in der Folge mit
       let k = 0;
+      const bgW = st.bg || {};
       vor.forEach((m) => {
-        if (m.el.classList.contains('mod-aus') || m.el.matches(EIGEN)) return;
-        m.el.classList.toggle('alt', istStd() ? m.alt : k % 2 === 1); k++;
+        if (m.el.classList.contains('mod-aus')) return;
+        if (m.el.matches(EIGEN)) { k = 0; return; }
+        if (istStd()) { m.el.classList.toggle('alt', m.alt); return; }
+        const fl = bgW[m.id] === 'f' ? true : bgW[m.id] === 'h' ? false : k % 2 === 1;
+        m.el.classList.toggle('alt', fl); k = fl ? 0 : 1;
       });
       // Hintergrund je Modul selbst wählen (Leon 25.11.2026): Auto (wie bisher) | Hell | Fläche; übersteuert den automatischen Wechsel
       const bg = st.bg || {};

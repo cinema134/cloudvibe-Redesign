@@ -217,7 +217,7 @@
     neu();
   };
   const seitenWahl = (aktiv, gruppe) => { const ids = Object.keys(SEITEN).filter((id) => !gruppe || SEITEN[id].m.length > 1); return `<label class="ed-wahl-s"><span class="ed-lab">Seite</span><select id="edSeite">${gruppen(ids).map((g) => `<optgroup label="${esc(g.n)}">${g.ids.map((id) => `<option value="${id}"${id === aktiv ? ' selected' : ''}>${esc(SEITEN[id].t)}</option>`).join('')}</optgroup>`).join('')}</select></label>`; };
-  let bsSeite = 'startseite', seoForm = null, bsZuletzt = '';
+  let bsSeite = null, bsWahl = '', seoForm = null, bsZuletzt = ''; // Bausteine: bsSeite null = Schritt 1 Seite wählen, bsWahl = gewählte Art (Schritt 3 Platz)
   // Stand wie basis.js → „Module je Seite“; neu = im Editor hinzugefügte Bausteine [{id, art, t}] (Chat 27)
   const modStand = (id) => {
     const S = SEITEN[id]; if (!S) return null;
@@ -252,13 +252,39 @@
   ];
   const ART = Object.fromEntries(ARTEN.map(([a, n, k, v]) => [a, { n, k, v }]));
   const vorschau = (v) => `<svg class="ed-tn" viewBox="0 0 120 72" aria-hidden="true">${v.map(([c, x, y, w, h]) => c === 'bild' ? `<path class="bl" d="M${x + 12} ${y + h - 12}l${w * 0.22} ${-h * 0.3} ${w * 0.16} ${h * 0.16} ${w * 0.12} ${-h * 0.1} ${w * 0.16} ${h * 0.24}"/><circle class="bl" cx="${x + w * 0.32}" cy="${y + h * 0.32}" r="3.5"/>` : c === 'bildf' ? `<rect class="bf" x="${x}" y="${y}" width="${w}" height="${h}" rx="5"/>` : `<rect class="${c}" x="${x}" y="${y}" width="${w}" height="${h}" rx="${c === 'k' ? 5 : c === 'l' ? 0 : Math.min(h, w) / 2}"/>`).join('')}</svg>`;
+  // Hintergrund je Abschnitt wie basis.js: Ausgangsstand = wie gebaut (f), sonst Wechsel hell/Fläche, nach eigenem Hintergrund wieder hell, feste Wahl (st.bg) zählt mit
+  const EIG = new Set(START.bsEigen || []);
+  const bgFolge = (S, M, ids, neu) => {
+    const info = Object.fromEntries(S.m.map((m) => [m.id, m])), st = M.st, w = st.bg || {};
+    const std = !st.neu.some((b) => st.an.includes(b.id)) && JSON.stringify(st.o) === JSON.stringify(M.std.o) && [...st.an].sort().join() === [...M.std.an].sort().join();
+    let k = 0; const r = {};
+    ids.forEach((id) => {
+      if (neu[id] ? EIG.has(neu[id].art) : (info[id] || {}).e) { r[id] = 'e'; k = 0; return; }
+      const fl = w[id] === 'f' ? true : w[id] === 'h' ? false : std ? !!(info[id] || {}).f : k % 2 === 1;
+      if (!std) k = fl ? 0 : 1;
+      r[id] = fl ? 'f' : 'h';
+    });
+    return r;
+  };
   const modSichern = (id, st) => { try { localStorage.setItem('cloudvibe-module-' + schl(id), JSON.stringify(st)); } catch (e) {} };
 
   const EXTRA = {
     bausteine() {
-      if (!SEITEN[bsSeite] || SEITEN[bsSeite].m.length < 2) bsSeite = Object.keys(SEITEN).find((k) => SEITEN[k].m.length > 1) || bsSeite;
+      /* Ablauf (Leon 14.12.2026: „erst die Seite auswählen, dann das Modul und es dann korrekt in der Reihenfolge platzieren“):
+         1 Seite wählen (nach Bereichen) · 2 Baustein aus der Bibliothek wählen · 3 Platz in der Reihenfolge anklicken.
+         Je Abschnitt zeigt ein Farbfeld den Hintergrund (hell, Fläche, eigener), gerechnet wie basis.js (Wechsel nach jedem Einfügen neu). */
+      const schritte = (n, seite) => `<ol class="ed-schritte">${[['Seite', seite], ['Baustein wählen'], ['Platz wählen']].map(([t, w], i) => `<li class="${i + 1 < n ? 'ok' : i + 1 === n ? 'akt' : ''}"><i>${i + 1}</i><span>${t}${w ? `: <b>${esc(w)}</b>` : ''}</span>${i === 0 && w ? '<button type="button" class="ed-reset" data-a="bsseiten">Andere Seite</button>' : ''}</li>`).join('')}</ol>`;
+      const waehlbar = Object.keys(SEITEN).filter((id) => SEITEN[id].m.length > 0);
+      if (!SEITEN[bsSeite]) {
+        bsSeite = null; bsWahl = '';
+        haupt.innerHTML = kopf('Bausteine je Seite', `${waehlbar.length} Seiten`, '', '') + schritte(1) +
+          `<div class="ed-suche"><input type="search" id="edSuche" placeholder="Seite oder Bereich suchen" aria-label="Seite oder Bereich suchen"></div>
+          <div class="ed-liste ed-gr" style="--sp:1.5fr 1fr 150px"><div class="ed-z ed-zk"><span>Seite</span><span>Abschnitte</span><span></span></div>` +
+          gruppen(waehlbar).map((g) => grKopf(g, `${g.ids.length} ${g.ids.length === 1 ? 'Seite' : 'Seiten'}`) + g.ids.map((id) => { const s = SEITEN[id], M = modStand(id), n = s.m.filter((m) => !m.alt).length + M.st.neu.length; return `<div class="ed-z" data-gr="${g.k}" data-such="${esc((s.t + ' ' + g.n).toLowerCase())}"><b>${esc(s.t)}</b><span class="ed-leise">${n} ${n === 1 ? 'Abschnitt' : 'Abschnitte'}${M.st.neu.length ? ` · ${M.st.neu.length} neu` : ''}</span><span class="ed-akt ed-akt-s"><button type="button" class="btn zw ed-bearb" data-a="bsseite" data-s="${id}">Auswählen</button></span></div>`; }).join('')).join('') + '</div>';
+        gruppenBinden(haupt, 'bausteine');
+        return;
+      }
       const S = SEITEN[bsSeite], M = modStand(bsSeite);
-      if (!S || !M) { haupt.innerHTML = kopf('Bausteine je Seite', '', '', '') + '<p class="ed-leer">Keine Seiten gefunden.</p>'; return; }
       // Links: Abschnitte der Seite mit sauberen Namen (Altvarianten ausgeblendet), dazu die hinzugefügten Bausteine (neu)
       const alt = new Set(S.m.filter((m) => m.alt).map((m) => m.id));
       const neu = Object.fromEntries(M.st.neu.map((b) => [b.id, b]));
@@ -266,17 +292,22 @@
       const name = (id) => (neu[id] ? (ART[neu[id].art] || { n: 'Baustein' }).n + (nr[neu[id].art] > 1 ? ' ' + neu[id]._n : '') : (S.m.find((m) => m.id === id) || {}).n || id);
       const zeigbar = M.st.o.filter((x) => !alt.has(x));
       const an = zeigbar.filter((x) => M.st.an.includes(x)), aus = zeigbar.filter((x) => !M.st.an.includes(x) && !neu[x]);
+      const bg = bgFolge(S, M, an, neu);
+      const BGT = { h: 'Hintergrund hell', f: 'Hintergrund Fläche', e: 'eigener Hintergrund' };
       const runter = IC.hoch.replace('M12 19V5M6 11l6-6 6 6', 'M12 5v14M6 13l6 6 6-6');
       const bearbLink = (id) => `${esc(DATEI[bsSeite])}?bearbeiten=1&amp;vom=editor#${esc(id)}`;
-      const zeile = (id, i) => `<div class="ed-z${neu[id] ? ' ed-bs-neu' : ''}" data-bs="${esc(id)}"><span class="ed-bs-n"><i>${i + 1}</i><b>${esc(name(id))}</b>${neu[id] ? '<em class="ed-bs-tag">neu</em>' : ''}</span><span class="ed-akt"><button type="button" data-a="bshoch" data-m="${esc(id)}" title="Nach oben"${i ? '' : ' disabled'}>${IC.hoch}</button><button type="button" data-a="bsrunter" data-m="${esc(id)}" title="Nach unten"${i < an.length - 1 ? '' : ' disabled'}>${runter}</button><a class="ed-akt-a" href="${bearbLink(id)}" title="Texte auf der Seite bearbeiten">${IC.stift}</a>${neu[id] ? `<button type="button" class="weg" data-a="bsweg" data-m="${esc(id)}" title="Baustein entfernen">${IC.weg}</button>` : `<button type="button" data-a="bsaus" data-m="${esc(id)}" title="Ausblenden">${IC.auge}</button>`}</span></div>`;
-      haupt.innerHTML = kopf('Bausteine je Seite', `${an.length} auf der Seite`, '', DATEI[bsSeite]) +
-        `<div class="ed-bs"><div class="ed-bs-links"><div class="ed-werkzeug">${seitenWahl(bsSeite, true)}</div>
-        <h3 class="ed-h3">Auf der Seite</h3><div class="ed-liste ed-bs-l">${an.map(zeile).join('') || '<p class="ed-leer">Keine Abschnitte sichtbar.</p>'}</div>
+      const platz = (i) => (bsWahl ? `<button type="button" class="ed-bs-platz" data-a="bsplatz" data-pos="${i}">${IC.plus}<span>${esc(ART[bsWahl].n)} hier einfügen</span></button>` : '');
+      const zeile = (id, i) => platz(i) + `<div class="ed-z${neu[id] ? ' ed-bs-neu' : ''}" data-bs="${esc(id)}"><span class="ed-bs-n"><i>${i + 1}</i><em class="ed-bs-bg ${bg[id]}" title="${BGT[bg[id]]}"></em><b>${esc(name(id))}</b>${neu[id] ? '<em class="ed-bs-tag">neu</em>' : ''}</span><span class="ed-akt"><button type="button" data-a="bshoch" data-m="${esc(id)}" title="Nach oben"${i ? '' : ' disabled'}>${IC.hoch}</button><button type="button" data-a="bsrunter" data-m="${esc(id)}" title="Nach unten"${i < an.length - 1 ? '' : ' disabled'}>${runter}</button><a class="ed-akt-a" href="${bearbLink(id)}" title="Texte auf der Seite bearbeiten">${IC.stift}</a>${neu[id] ? `<button type="button" class="weg" data-a="bsweg" data-m="${esc(id)}" title="Baustein entfernen">${IC.weg}</button>` : `<button type="button" data-a="bsaus" data-m="${esc(id)}" title="Ausblenden">${IC.auge}</button>`}</span></div>`;
+      haupt.innerHTML = kopf('Bausteine je Seite', `${an.length} auf der Seite`, '', DATEI[bsSeite]) + schritte(bsWahl ? 3 : 2, S.t) +
+        `<div class="ed-bs${bsWahl ? ' platzieren' : ''}"><div class="ed-bs-links">
+        ${bsWahl ? `<div class="ed-bs-wahl"><span><b>${esc(ART[bsWahl].n)}</b> gewählt: Platz in der Liste anklicken</span><button type="button" class="ed-reset" data-a="bsabbr">Abbrechen</button></div>` : ''}
+        <h3 class="ed-h3">Auf der Seite</h3><div class="ed-liste ed-bs-l">${an.map(zeile).join('') + platz(an.length) || '<p class="ed-leer">Keine Abschnitte sichtbar.</p>'}</div>
+        <p class="ed-bs-leg"><span><em class="ed-bs-bg h"></em>hell</span><span><em class="ed-bs-bg f"></em>Fläche</span><span><em class="ed-bs-bg e"></em>eigener Hintergrund</span></p>
         ${aus.length ? `<h3 class="ed-h3">Ausgeblendet</h3><div class="ed-liste ed-bs-l">${aus.map((id) => `<div class="ed-z aus" data-bs="${esc(id)}"><span class="ed-bs-n"><b>${esc(name(id))}</b></span><button type="button" class="btn zw ed-bearb" data-a="bsan" data-m="${esc(id)}">Zeigen</button></div>`).join('')}</div>` : ''}
         ${M.eigen ? '<p class="ed-fuss"><button type="button" class="ed-reset" data-a="bsreset">Ausgangsstand wiederherstellen</button></p>' : ''}</div>
-        <section class="ed-bib" aria-label="Baustein-Bibliothek"><h3 class="ed-h3">Bibliothek</h3><div class="ed-bib-raster">${ARTEN.map(([a, n, k, v]) => `<button type="button" class="ed-bib-k" data-a="bsneu" data-art="${a}" aria-label="${esc(n)} hinzufügen">${vorschau(v)}<b>${esc(n)}</b><small>${esc(k)}</small><span class="ed-bib-plus">${IC.plus}Hinzufügen</span></button>`).join('')}</div></section></div>`;
-      $('#edSeite').onchange = (e) => { bsSeite = e.target.value; zeige(); };
+        <section class="ed-bib" aria-label="Baustein-Bibliothek"><h3 class="ed-h3">Bibliothek</h3><div class="ed-bib-raster">${ARTEN.map(([a, n, k, v]) => `<button type="button" class="ed-bib-k${bsWahl === a ? ' gewaehlt' : ''}" data-a="bswahl" data-art="${a}" aria-pressed="${bsWahl === a}" aria-label="${esc(n)} wählen">${vorschau(v)}<b>${esc(n)}</b><small>${esc(k)}</small><span class="ed-bib-plus">${bsWahl === a ? 'Gewählt' : IC.plus + 'Wählen'}</span></button>`).join('')}</div></section></div>`;
       if (bsZuletzt) { const z = $(`[data-bs="${CSS.escape(bsZuletzt)}"]`, haupt); bsZuletzt = ''; if (z) { z.classList.add('blitz'); z.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } }
+      else if (bsWahl) { const p = $('.ed-bs-wahl', haupt); if (p && innerWidth < 900) p.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
     },
     seo() {
       if (seoForm) return seoFormular();
@@ -464,19 +495,25 @@
   function bsKlick(a, b) {
     const m = b.dataset.m;
     if (a.startsWith('bs')) {
+      if (a === 'bsseite') { bsSeite = b.dataset.s; bsWahl = ''; zeige(); scrollTo(0, 0); return true; }
+      if (a === 'bsseiten') { bsSeite = null; bsWahl = ''; zeige(); return true; }
       const M = modStand(bsSeite); if (!M) return true;
       const st = M.st, alt = new Set((SEITEN[bsSeite].m || []).filter((x) => x.alt).map((x) => x.id));
       const an = st.o.filter((x) => st.an.includes(x) && !alt.has(x));
       const ansHinter = (id) => { const letzt = an[an.length - 1]; st.o = st.o.filter((x) => x !== id); st.o.splice(letzt ? st.o.indexOf(letzt) + 1 : st.o.length, 0, id); };
       let txt = 'Verschoben';
+      if (a === 'bswahl') { bsWahl = bsWahl === b.dataset.art ? '' : b.dataset.art; zeige(); return true; }
+      if (a === 'bsabbr') { bsWahl = ''; zeige(); return true; }
+      if (a === 'bsplatz') {
+        const p = +b.dataset.pos, art = bsWahl, id = 'neu-' + Date.now().toString(36);
+        if (!ART[art]) return true;
+        st.neu.push({ id, art, t: {} }); st.an.push(id);
+        if (p < an.length) st.o.splice(st.o.indexOf(an[p]), 0, id); else ansHinter(id);
+        txt = `${ART[art].n} an Platz ${p + 1} eingefügt`; bsZuletzt = id; bsWahl = '';
+      }
       if (a === 'bsreset') { try { localStorage.removeItem('cloudvibe-module-' + schl(bsSeite)); } catch (e) {} toast('Ausgangsstand wiederhergestellt'); zeige(); return true; }
       if (a === 'bsaus') { st.an = st.an.filter((x) => x !== m); txt = 'Ausgeblendet'; }
       if (a === 'bsan') { st.an.push(m); ansHinter(m); txt = 'Wieder auf der Seite'; bsZuletzt = m; }
-      if (a === 'bsneu') {
-        const art = b.dataset.art, id = 'neu-' + Date.now().toString(36);
-        st.neu.push({ id, art, t: {} }); st.an.push(id); ansHinter(id);
-        txt = `${(ART[art] || {}).n || 'Baustein'} hinzugefügt, ganz unten auf der Seite`; bsZuletzt = id;
-      }
       if (a === 'bsweg') {
         if (wegBest !== b) { wegBest = b; b.classList.add('frage'); toast('Nochmal klicken zum Entfernen'); setTimeout(() => { if (wegBest === b) { wegBest = null; b.classList.remove('frage'); } }, 3000); return true; }
         wegBest = null; st.neu = st.neu.filter((x) => x.id !== m); st.o = st.o.filter((x) => x !== m); st.an = st.an.filter((x) => x !== m); txt = 'Baustein entfernt';

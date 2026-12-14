@@ -220,6 +220,14 @@ ${gruppen[c].map((e) => `   <div class="lx-eintrag" id="lx-${e.k}" data-lxb="${e
 // ---------- SEO und GEO: Meta-Angaben und strukturierte Daten (schema.org, JSON-LD) ----------
 // Werte für Odoo 1:1 übernehmbar. Adresse/Zeiten aus Projektstand (Servicezeiten noch bestätigen).
 const textAus = (h) => h.replace(/<span class="ph">[\s\S]*?<\/span>/g, '').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&shy;/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').replace(/\s+([.,:;!?])/g, '$1').replace(/:\s*$/, '.').trim();
+// Browser-Logo (Leon 14.12.2026: „Wolke aus dem Logo“), Dateien in assets/favicon (favicon_bauen.mjs, favicon_png.mjs).
+// Mockup: SVG und Startbildschirm-Bild als data-URL (jede Seite bleibt eine Datei); Übergabe: echte Dateien im Hauptverzeichnis plus site.webmanifest.
+function faviconKopf() {
+  if (UEB) return '<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#ffffff">';
+  const d = (n, typ) => `data:${typ};base64,${fs.readFileSync(path.join(Q, 'assets', 'favicon', n)).toString('base64')}`;
+  return `<link rel="icon" href="${d('favicon.svg', 'image/svg+xml')}" type="image/svg+xml"><link rel="apple-touch-icon" href="${d('apple-touch-icon.png', 'image/png')}"><meta name="theme-color" content="#ffffff">`;
+}
+
 function seoKopf(id, seite, html) {
   const D = cfg.domain || 'https://cloudvibe.de';
   const url = D + (seite.pfad || '/');
@@ -262,6 +270,7 @@ function seoKopf(id, seite, html) {
     `<meta name="description" content="${esc(seite.beschreibung || '')}">`,
     seite.noindex ? '<meta name="robots" content="noindex,nofollow">' : '<meta name="robots" content="index,follow,max-image-preview:large">',
     `<link rel="canonical" href="${url}">`,
+    faviconKopf(),
     '<meta property="og:type" content="website"><meta property="og:locale" content="de_DE"><meta property="og:site_name" content="cloudvibe">',
     `<meta property="og:title" content="${esc(titel)}"><meta property="og:description" content="${esc(seite.beschreibung || '')}"><meta property="og:url" content="${url}">`,
     '<meta property="og:image" content="https://cloudvibe.de/og/og_b.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="cloudvibe: Gute IT fällt nicht auf. Wir sorgen dafür.">',
@@ -498,6 +507,17 @@ function bausteinVorlagen(id) {
   }
   return '<template id="cv-bausteine">\n' + aus + '</template>';
 }
+// Abschnitte mit eigenem Hintergrund, nehmen am Wechsel hell/Fläche nicht teil (gleiche Liste wie EIGEN in basis.js)
+const EIGEN_BG = ['kontakt', 'einstiege', 'tk', 'abs-ab', 'stimmen-start', 'k39'];
+// Baustein-Arten mit eigenem Hintergrund (aus den Vorlagen), für die Vorschau im Editor
+function bausteinEigen() {
+  const v = bausteinVorlagen('kanzleien'), aus = [];
+  for (const m of v.matchAll(/<section\b([^>]*)>/g)) {
+    const art = (m[1].match(/data-art="([^"]+)"/) || [])[1], kl = ' ' + ((m[1].match(/class="([^"]*)"/) || [])[1] || '') + ' ';
+    if (art && EIGEN_BG.some((k) => kl.includes(' ' + k + ' '))) aus.push(art);
+  }
+  return aus;
+}
 function editorSeiten() {
   const text = (s) => s.replace(/<[^>]+>/g, ' ').replace(/&shy;/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
   const aus = {};
@@ -522,7 +542,10 @@ function editorSeiten() {
         const mid = att('data-modul') || att('id') || 'm' + i;
         // Chat 27: Altvarianten („(bisher)“, „(entfernt)“, id …-bisher) bleiben im Modul-Stand, der Editor blendet sie aus (alt: true)
         const alt = /\((bisher|entfernt)\)\s*$/.test(name) || /-bisher$/.test(mid);
-        e.m.push({ id: mid, n: bausteinName(name, mid), an: !/ mod-aus /.test(kl), ...(alt ? { alt: true } : {}) });
+        // Hintergrund (Leon 14.12.2026: „wie sorgen wir dafür, dass sich die Farben immer passend abwechseln“): e = eigener Hintergrund
+        // (wie EIGEN in basis.js), f = im Ausgangsstand Fläche (Klasse alt); der Editor zeigt daraus den Wechsel hell/Fläche
+        const eigen = EIGEN_BG.some((k) => kl.includes(' ' + k + ' ')), flaeche = / alt /.test(kl);
+        e.m.push({ id: mid, n: bausteinName(name, mid), an: !/ mod-aus /.test(kl), ...(alt ? { alt: true } : {}), ...(eigen ? { e: true } : flaeche ? { f: true } : {}) });
         i++;
       }
       // SEO-Check: Hauptüberschriften, Zwischenüberschriften, Textprobe, Bilder (img und role="img" in <main>, Reihenfolge wie im Browser)
@@ -561,7 +584,7 @@ function baue(id, seite) {
       .replace('<!--@abschluss:aus-->', () => (seitenTyp(id, seite) ? '' : lies('basis', 'abschluss.html').replace('<section class="ab abs-ab"', '<section class="ab abs-ab mod-aus"')))
       .replace('<!--@lexikon-->', () => lexikonHtml())
       // Konzept 51 Editor (Mockup): Startdaten, die nicht fest im Editor stehen (Kundenstimmen, Stellen, Telefonnummern)
-      .replace('<!--@editordaten-->', () => '<script type="application/json" id="ed-start">' + JSON.stringify({ stimmen: STIMMEN, stellen: JSON.parse((lies('seiten', 'karriere.html').match(/id="stellen-daten"[^>]*>([\s\S]*?)<\/script>/) || [, '[]'])[1]), seiten: editorSeiten() }).replace(/</g, '\\u003c') + '</script>')
+      .replace('<!--@editordaten-->', () => '<script type="application/json" id="ed-start">' + JSON.stringify({ stimmen: STIMMEN, stellen: JSON.parse((lies('seiten', 'karriere.html').match(/id="stellen-daten"[^>]*>([\s\S]*?)<\/script>/) || [, '[]'])[1]), seiten: editorSeiten(), bsEigen: bausteinEigen() }).replace(/</g, '\\u003c') + '</script>')
       // Regionskarte als Inline-SVG (erzeugt von assets/karten/karten.mjs), z. B. <!--@karte:niederrhein--> (30.11.2026)
       .replace(/<!--@karte:([\w-]+)-->/g, (_, n) => lies('assets', 'karten', n + '.svg'))
       // Newsletter-Anmeldung: <!--@newsletter--> (Karte mit Themenwahl) oder <!--@newsletter:zeile--> (schmale Zeile); {{NLB}} macht IDs eindeutig
@@ -707,6 +730,9 @@ ${gruppe(['ueber', 'team', 'referenzen', 'lexikon', 'news'])}
   // Konzept 45 B (Leon 07.12.2026): Teilen-Bild nach og/ der Übergabe
   fs.mkdirSync(path.join(UZ, 'og'), { recursive: true });
   fs.copyFileSync(path.join(Q, 'assets', 'og', 'og_b.jpg'), path.join(UZ, 'og', 'og_b.jpg'));
+  // Browser-Logo (Leon 14.12.2026) ins Hauptverzeichnis der Übergabe
+  for (const n of ['favicon.ico', 'favicon.svg', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png']) fs.copyFileSync(path.join(Q, 'assets', 'favicon', n), path.join(UZ, n));
+  fs.writeFileSync(path.join(UZ, 'site.webmanifest'), JSON.stringify({ name: 'cloudvibe', short_name: 'cloudvibe', icons: [{ src: '/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any maskable' }, { src: '/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' }], theme_color: '#ffffff', background_color: '#ffffff', display: 'browser' }, null, 2));
   console.log('Übergabe fertig:', UZ);
 } else {
   // Sitemap aus dem aktuellen Stand erzeugen (Leon 24.11.2026), dann Mockup-Karte und Teilen-Ordner immer mit aktualisieren

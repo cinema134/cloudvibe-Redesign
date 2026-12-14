@@ -185,6 +185,30 @@ body.dark .ed-google b{color:#8AB4F8}body.dark .ed-google small,body.dark .ed-go
 .ed-fass div{display:flex;gap:12px;font-size:14.5px}
 @media(max-width:1180px){.ed-bib-raster{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* schmal: Name ganz lesbar, Knöpfe darunter */
+/* Bausteine in drei Schritten (Leon 14.12.2026): 1 Seite · 2 Baustein · 3 Platz */
+.ed-schritte{list-style:none;margin:0 0 18px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.ed-schritte li{display:flex;align-items:center;gap:10px;padding:8px 14px 8px 8px;border-radius:100px;background:var(--bg);border:1px solid var(--line);color:var(--muted);font-size:14px}
+.ed-schritte li i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:13px;background:var(--bg2);color:var(--muted)}
+.ed-schritte li.akt{border-color:var(--blue);color:var(--text);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 14%,transparent)}
+.ed-schritte li.akt i{background:var(--blue);color:#fff}
+.ed-schritte li.ok{color:var(--text)}
+.ed-schritte li.ok i{background:color-mix(in srgb,var(--accent) 22%,var(--bg));color:color-mix(in srgb,var(--accent) 70%,var(--text))}
+.ed-schritte .ed-reset{margin-left:4px}
+.ed-bs-wahl{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-radius:14px;background:color-mix(in srgb,var(--blue) 10%,var(--bg));border:1px solid color-mix(in srgb,var(--blue) 35%,transparent);margin-bottom:6px;font-size:14.5px}
+.ed-bs-platz{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:40px;border:0;border-top:1px solid var(--line);background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--blue) 7%,var(--bg)) 0 10px,color-mix(in srgb,var(--blue) 3%,var(--bg)) 10px 20px);color:var(--blue);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
+.ed-bs-platz:first-child{border-top:0}
+.ed-bs-platz:hover,.ed-bs-platz:focus-visible{background:var(--blue);color:#fff;outline:0}
+.ed-bs-platz svg{width:16px;height:16px}
+.ed-bs-bg{width:16px;height:16px;border-radius:5px;flex:none;border:1px solid color-mix(in srgb,var(--text) 22%,transparent)}
+.ed-bs-bg.h{background:#fff}
+.ed-bs-bg.f{background:#b9cdef;border-color:#8fb0e6}
+.ed-bs-bg.e{background:linear-gradient(135deg,#fff 0 45%,#b9cdef 45% 55%,#fff 55%);border-style:dashed}
+.ed-bs-leg{display:flex;flex-wrap:wrap;gap:14px;margin:10px 2px 0;font-size:12.5px;color:var(--muted)}
+.ed-bs-leg span{display:inline-flex;align-items:center;gap:6px}
+.ed-bib-k.gewaehlt{border-color:var(--blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 18%,transparent)}
+.ed-bib-k.gewaehlt .ed-bib-plus{color:var(--blue)}
+.ed-bs.platzieren .ed-bs-l .ed-z:not(.aus) .ed-akt{opacity:.35;pointer-events:none}
+@media(max-width:600px){.ed-schritte li{font-size:13px;padding:6px 12px 6px 6px}.ed-bs-wahl{flex-wrap:wrap}}
 @media(max-width:600px){.ed-bs-l .ed-z:not(.aus){grid-template-columns:minmax(0,1fr)!important;gap:8px}.ed-bs-l .ed-z:not(.aus)>.ed-akt{grid-column:1;grid-row:auto;justify-content:flex-start;padding-left:40px}.ed-bs-n b{white-space:normal}}
 @media(max-width:900px){.ed-bs{grid-template-columns:1fr}.ed-wahl-s{min-width:0;width:100%}.ed-werkzeug{display:block}}
 /* SEO-Check, Bilder, Weiterleitungen */
