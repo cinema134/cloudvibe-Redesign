@@ -180,10 +180,18 @@ ${liste.map((s) => stimme(s, false)).join('')}  </div>
 }
 
 // ---------- Lexikon-Seite: <!--@lexikon--> schreibt alle Begriffe aus basis/lexikon.js fest ins HTML (A–Z, mit DefinedTermSet für Suchmaschinen) ----------
+// Editor „Lexikon“ (Leon 14.12.2026, Chat 28): alle Begriffe als Liste [{k, t, b, d, l, q}] für START.lex; Quelle bleiben lexikon.js und lexikon_lang.json
+function lexListe() {
+  const LEX = new Function(lies('basis', 'lexikon.js') + '\nreturn LEX;')();
+  const LJ = fs.existsSync(path.join(Q, 'basis', 'lexikon_lang.json')) ? JSON.parse(lies('basis', 'lexikon_lang.json')) : {};
+  const LANG = { ...(LJ.lang || {}), ...Object.fromEntries(Object.entries(LJ.neu || {}).map(([k, e]) => [k, e.l])) };
+  return Object.entries(LEX).map(([k, e]) => ({ k, t: e.t, b: e.b, d: e.d, l: LANG[k] || '', q: (LJ.quellen || {})[k] || [] }));
+}
 function lexikonHtml() {
   const LEX = new Function(lies('basis', 'lexikon.js') + '\nreturn LEX;')();
   // Langtexte (Leon 11.12.2026: im Lexikon 800 bis 1000 Zeichen je Begriff, SEO/GEO; Hover bleibt beim Kurztext d).
   // Stehen nur in basis/lexikon_lang.json und nur auf der Lexikon-Seite, damit lexikon.js (auf jeder Seite eingebettet) klein bleibt.
+  // Im Mockup baut basis/inhalte.js diese Ausgabe neu, wenn im Editor „Lexikon“ etwas geändert wurde (gleicher Aufbau, dort lexSeite()).
   const LJ = fs.existsSync(path.join(Q, 'basis', 'lexikon_lang.json')) ? JSON.parse(lies('basis', 'lexikon_lang.json')) : {};
   const LANG = { ...(LJ.lang || {}), ...Object.fromEntries(Object.entries(LJ.neu || {}).map(([k, e]) => [k, e.l])) };
   // geschützte Leerzeichen (Prüfung 11.12.2026: „§ 390 SGB V“ brach um)
@@ -554,6 +562,9 @@ function editorSeiten() {
       e.h1 = h1.length; e.h1t = h1[0] || '';
       e.h2 = [...ohneSkript.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/g)].map((x) => text(x[1])).join(' · ').slice(0, 700);
       e.txt = text(ohneSkript).slice(0, 2500);
+      // Lexikon-Begriffe im Text (Chat 28): Grundlage der Warnung vor dem Löschen oder Ausblenden im Editor
+      const lx = [...new Set([...ohneSkript.matchAll(/data-lx="([\w-]+)"/g)].map((x) => x[1]))];
+      if (lx.length) e.lx = lx;
       e.bilder = [...ohneSkript.matchAll(/<img\b[^>]*>|<[a-z]+\b[^>]*\brole="img"[^>]*>/g)].map((x) => {
         const a = (n) => (x[0].match(new RegExp('\\b' + n + '="([^"]*)"')) || [])[1];
         const src = a('src') || '';
@@ -584,7 +595,7 @@ function baue(id, seite) {
       .replace('<!--@abschluss:aus-->', () => (seitenTyp(id, seite) ? '' : lies('basis', 'abschluss.html').replace('<section class="ab abs-ab"', '<section class="ab abs-ab mod-aus"')))
       .replace('<!--@lexikon-->', () => lexikonHtml())
       // Konzept 51 Editor (Mockup): Startdaten, die nicht fest im Editor stehen (Kundenstimmen, Stellen, Telefonnummern)
-      .replace('<!--@editordaten-->', () => '<script type="application/json" id="ed-start">' + JSON.stringify({ stimmen: STIMMEN, stellen: JSON.parse((lies('seiten', 'karriere.html').match(/id="stellen-daten"[^>]*>([\s\S]*?)<\/script>/) || [, '[]'])[1]), seiten: editorSeiten(), bsEigen: bausteinEigen(), weiter: JSON.parse(lies('basis', 'weiterleitungen.json')).liste, weiterWarum: JSON.parse(lies('basis', 'weiterleitungen.json')).warum }).replace(/</g, '\\u003c') + '</script>')
+      .replace('<!--@editordaten-->', () => '<script type="application/json" id="ed-start">' + JSON.stringify({ stimmen: STIMMEN, stellen: JSON.parse((lies('seiten', 'karriere.html').match(/id="stellen-daten"[^>]*>([\s\S]*?)<\/script>/) || [, '[]'])[1]), seiten: editorSeiten(), bsEigen: bausteinEigen(), weiter: JSON.parse(lies('basis', 'weiterleitungen.json')).liste, weiterWarum: JSON.parse(lies('basis', 'weiterleitungen.json')).warum, lex: lexListe() }).replace(/</g, '\\u003c') + '</script>')
       // Regionskarte als Inline-SVG (erzeugt von assets/karten/karten.mjs), z. B. <!--@karte:niederrhein--> (30.11.2026)
       .replace(/<!--@karte:([\w-]+)-->/g, (_, n) => lies('assets', 'karten', n + '.svg'))
       // Newsletter-Anmeldung: <!--@newsletter--> (Karte mit Themenwahl) oder <!--@newsletter:zeile--> (schmale Zeile); {{NLB}} macht IDs eindeutig

@@ -3658,7 +3658,7 @@ const CV = (function () {
 /* ================= Konzept 51: Inhalte aus dem Editor (Leon 14.12.2026, „im Kundenportal mit admin/admin“) =================
    Nur Mockup: Der Editor (seiten/editor.*, Login admin/admin) speichert in diesem Browser (localStorage 'cloudvibe-inhalte').
    Jede Seite liest hier beim Laden, was geändert wurde, und zeigt es an. Ohne Änderungen bleibt alles wie gebaut.
-   Gespeichert wird je Liste nur, was im Editor wirklich geändert wurde: team, arten, termine, news, stimmen, kontakt.
+   Gespeichert wird je Liste nur, was im Editor wirklich geändert wurde: team, arten, termine, news, stimmen, kontakt, lexikon (Chat 28) und weitere.
    Stellen nutzen den Speicher der Karriere-Seite ('cloudvibe-karriere-stellen'), Seitentexte den Bearbeiten-Modus (basis.js).
    Umsetzung in Odoo: siehe OPTIONEN.md → „Inhalte pflegen (Konzept 51)“; dort kommen die Daten aus Odoo, nicht aus dem Browser. */
 const CV_INHALT = (function () {
@@ -3841,6 +3841,38 @@ const CV_INHALT = (function () {
     };
     laden(window.CV_ZUSTIMMUNG || {});
     addEventListener('cv-zustimmung', (e) => laden(e.detail || {}));
+  }
+
+  /* ---- Lexikon (Chat 28): Erklärungen im Text (LEX aus basis/lexikon.js) und Lexikon-Seite aus der Editor-Liste.
+     Ausgeblendete oder entfernte Begriffe: im Text ohne Erklärung, auf der Lexikon-Seite nicht gelistet. Aufbau der Seite wie bauen.mjs → lexikonHtml(). ---- */
+  if (d.lexikon && typeof LEX !== 'undefined') {
+    const escB = (s) => esc(s).replace(/&lt;(\/?)b&gt;/g, '<$1b>'); // <b> aus den Ausgangstexten bleibt
+    const L = d.lexikon.filter((e) => e.sichtbar !== false && e.k && e.t).sort((a, b) => a.t.localeCompare(b.t, 'de'));
+    Object.keys(LEX).forEach((k) => delete LEX[k]);
+    L.forEach((e) => (LEX[e.k] = { t: escB(e.t), b: esc(e.b), d: escB(e.d) }));
+    $$('.lx').forEach((el) => { if (!LEX[el.dataset.lx]) { el.classList.remove('lx', 'an'); el.removeAttribute('tabindex'); el.removeAttribute('role'); } });
+    const box = document.getElementById('lxSuche') && document.querySelector('.lx-ab > .wrap');
+    if (box) {
+      const fest = (s) => s.replace(/§ (\d)/g, '§&nbsp;$1').replace(/SGB ([IVX]+)\b/g, 'SGB&nbsp;$1').replace(/Art\. (\d)/g, 'Art.&nbsp;$1').replace(/(\d) (GB|MB|TB|Mbit|Min\.?|Stunden|Tage|%)/g, '$1&nbsp;$2')
+        .replace(/(\d{1,2})\. (Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember)\b/g, '$1.&nbsp;$2');
+      const absaetze = (s) => s.split(/\n\s*\n/).map((p) => `<p>${fest(escB(p.trim()))}</p>`).join('');
+      const ohne = (s) => String(s).replace(/<[^>]+>/g, '');
+      const ber = (b) => (b === 'Gesundheitswesen' ? BEGRIFF_START : esc(b));
+      const buchst = (e) => { const c = e.t[0].toUpperCase(); return /[A-ZÄÖÜ]/.test(c) ? c.replace('Ä', 'A').replace('Ö', 'O').replace('Ü', 'U') : '#'; };
+      const gr = {}; L.forEach((e) => (gr[buchst(e)] = gr[buchst(e)] || []).push(e));
+      const REIHE = ['Gesundheitswesen', 'Technik', 'Software', 'Recht'], rang = (b) => (REIHE.includes(b) ? REIHE.indexOf(b) : 99);
+      const bereiche = [...new Set(L.map((e) => e.b))].sort((a, b) => rang(a) - rang(b));
+      const alle = (gr['#'] ? ['#'] : []).concat('ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split(''));
+      const ld = { '@context': 'https://schema.org', '@type': 'DefinedTermSet', name: 'cloudvibe IT-Lexikon', inLanguage: 'de-DE', hasDefinedTerm: L.map((e) => ({ '@type': 'DefinedTerm', '@id': '#lx-' + e.k, name: ohne(e.t), description: ohne(e.d), inDefinedTermSet: 'cloudvibe IT-Lexikon' })) };
+      box.innerHTML = `<div class="lx-werkzeug">
+  <label class="lx-suche"><span class="sr">Begriff suchen</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" id="lxSuche" placeholder="Begriff suchen" autocomplete="off"></label>
+  <div class="nf" role="group" aria-label="Nach Bereich filtern"><button type="button" data-lxb="alle" class="on">Alle</button>${bereiche.map((b) => `<button type="button" data-lxb="${esc(b)}">${ber(b)}</button>`).join('')}</div>
+ </div>
+ <nav class="lx-abc" aria-label="Alphabet">${alle.map((c) => (gr[c] ? `<a href="#lx-${c === '#' ? '0' : c}">${c}</a>` : `<span>${c}</span>`)).join('')}</nav>
+ <div class="lx-gruppen">${Object.keys(gr).sort((a, b) => a.localeCompare(b, 'de')).map((c) => `<section class="lx-gruppe" id="lx-${c === '#' ? '0' : c}" aria-label="Buchstabe ${c}"><div class="lx-bst" aria-hidden="true">${c}</div><dl>${gr[c].map((e) => `<div class="lx-eintrag" id="lx-${esc(e.k)}" data-lxb="${esc(e.b)}"><dt>${escB(e.t)}<span class="lx-ber">${ber(e.b)}</span></dt><dd>${fest(escB(e.d))}${e.l ? `<details class="lx-mehr"><summary>Mehr lesen<span class="sr"> zu ${esc(ohne(e.t))}</span></summary><div class="lx-lang">${absaetze(e.l)}</div></details>` : ''}</dd></div>`).join('')}</dl></section>`).join('')}</div>
+ <p class="lx-leer leise" hidden>Kein Begriff gefunden. Schreib uns, wenn dir eine Erklärung fehlt.</p>`;
+      const s = document.createElement('script'); s.type = 'application/ld+json'; s.textContent = JSON.stringify(ld); box.appendChild(s);
+    }
   }
 
   leiste();

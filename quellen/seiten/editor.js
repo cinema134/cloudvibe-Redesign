@@ -59,6 +59,8 @@
     alt: {},
     // Alle Adressen der bisherigen cloudvibe.de (erfasst 14.12.2026, basis/weiterleitungen.json über START.weiter); anker = Abschnitt auf der Zielseite, z. B. ein Lexikon-Begriff
     weiter: (START.weiter || []).map(([alt, ziel, anker, hinweis, warum]) => ({ alt, ziel, anker: anker || '', hinweis: hinweis || '', warum: warum || '', sichtbar: true })),
+    // Lexikon (Chat 28): Begriffe aus basis/lexikon.js und lexikon_lang.json über START.lex; k = Schlüssel (data-lx, Anker lx-k), d = Kurztext, l = Langtext, q = Quellen
+    lexikon: (START.lex || []).map((e) => ({ ...e, q: e.q || [], sichtbar: true })),
     kontakt: { sales: I.START_TEL.sales, support: I.START_TEL.support, notfall: I.START_TEL.notfall, zeiten: I.START_ZEIT, adresse: I.START_ADR },
   };
   const SKEY = 'cloudvibe-karriere-stellen';
@@ -494,6 +496,51 @@
     },
   };
 
+  /* ---- Lexikon (Leon 14.12.2026, Chat 28: „ja Lexikon im Editor bauen“): Begriffe nach Bereich gruppiert, Suche über Name, Bereich und Text.
+     Vor dem Entfernen, Ausblenden oder Umbenennen des Schlüssels: Liste der Stellen (Seitentexte mit data-lx aus START.seiten[].lx, Weiterleitungen mit Anker lx-…). ---- */
+  const LXB = ['Gesundheitswesen', 'Technik', 'Software', 'Recht'];
+  const lxBereiche = () => [...new Set(LXB.concat(D.lexikon.map((e) => e.b).filter(Boolean)))];
+  const lxSlug = (s) => String(s || '').toLowerCase().replace(/\(.*?\)/g, '').replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  const ohneTags = (s) => String(s || '').replace(/<[^>]+>/g, '');
+  const lxStellen = (k) => (!k ? [] : Object.values(SEITEN).filter((s) => (s.lx || []).includes(k)).map((s) => ['Seite', s.t]).concat(D.weiter.filter((x) => x.anker === 'lx-' + k).map((x) => ['Weiterleitung', x.alt])));
+  const lxLaenge = (n) => (n >= 800 && n <= 1000 ? 'gruen' : n ? 'gelb' : 'rot');
+  LISTEN.lexikon = {
+    titel: 'Lexikon', neu: 'Begriff hinzufügen', ziel: DATEI.lexikon || '', zusatz: () => `${D.lexikon.filter((e) => e.sichtbar !== false).length} auf der Website`,
+    gruppiert: true, suche: 'Begriff, Bereich oder Text suchen',
+    kopf: ['Begriff', 'Kurztext', 'Langtext', 'Website', ''], spalten: '1fr 2fr 118px 128px 80px',
+    gruppen: () => lxBereiche().map((b) => ({ k: lxSlug(b), n: b, ids: D.lexikon.map((e, i) => i).filter((i) => (D.lexikon[i].b || 'Technik') === b).sort((x, y) => D.lexikon[x].t.localeCompare(D.lexikon[y].t, 'de')) })).filter((g) => g.ids.length),
+    grInfo: (g) => `${g.ids.length} ${g.ids.length === 1 ? 'Begriff' : 'Begriffe'}`,
+    such: (e) => [e.t, e.b, e.k, ohneTags(e.d), e.l].join(' '),
+    zeile: (e, i) => { const n = (e.l || '').length; return `<b>${esc(e.t) || '<em>Ohne Namen</em>'}</b><span class="ed-leise ed-kurz">${esc(ohneTags(e.d))}</span><span class="ed-ampel ${lxLaenge(n)}" title="Ziel 800 bis 1000 Zeichen">${n ? n + ' Zeichen' : 'fehlt'}</span>${schalter(e.sichtbar !== false, i)}`; },
+    leer: () => ({ k: '', t: '', b: 'Technik', d: '', l: '', q: [], sichtbar: true }),
+    felder: [['t', 'Name', 'text'], ['k', 'Schlüssel (a–z, 0–9, -)', 'text'], ['b', 'Bereich', 'bereich'], ['d', 'Kurztext', 'textarea', 'voll'], ['l', 'Langtext', 'lang', 'voll'], ['q', 'Quellen (je Zeile eine Adresse)', 'zeilen', 'voll'], ['sichtbar', 'Auf der Website zeigen', 'schalter']],
+    pruefe: (w, i) => {
+      w.t = String(w.t).trim(); w.k = String(w.k || '').trim().toLowerCase() || lxSlug(w.t);
+      if (!/^[a-z0-9-]+$/.test(w.k)) return ['k', 'Schlüssel nur mit a–z, 0–9 und -'];
+      if (D.lexikon.some((x, j) => j !== i && x.k === w.k)) return ['k', 'Diesen Schlüssel gibt es schon'];
+      if (!lxBereiche().includes(w.b)) return ['b', 'Bitte einen Bereich wählen'];
+      w.d = String(w.d).trim(); w.l = String(w.l || '').trim();
+      if (!w.d) return ['d', 'Bitte einen Kurztext eintragen'];
+      w.q = (Array.isArray(w.q) ? w.q : String(w.q || '').split('\n')).map((s) => s.trim()).filter(Boolean);
+      if (w.q.some((u) => !/^https?:\/\/\S+\.\S+$/.test(u))) return ['q', 'Quellen bitte als Adresse mit https://'];
+      return null;
+    },
+    stellen: (e) => lxStellen(e.k),
+  };
+  // Warnung mit Liste der Stellen; weiter() erst nach „Trotzdem …“
+  function warnen(titel, stellen, knopf, weiter) {
+    const m = document.createElement('div');
+    m.className = 'ed-modal'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-labelledby', 'edModalT');
+    m.innerHTML = `<div class="ed-modal-k"><h3 id="edModalT">${esc(titel)}</h3><ul class="ed-stellen">${stellen.map(([a, t]) => `<li><span class="ed-leise">${esc(a)}</span><b class="${a === 'Weiterleitung' ? 'ed-mono' : ''}">${esc(t)}</b></li>`).join('')}</ul><div class="ed-fb"><button type="button" class="btn ed-btn-rot" data-m="ja">${esc(knopf)}</button><button type="button" class="btn zw" data-m="nein">Abbrechen</button></div></div>`;
+    const taste = (e) => { if (e.key === 'Escape') zu(); };
+    const zu = () => { m.remove(); removeEventListener('keydown', taste); };
+    m.addEventListener('click', (e) => { const b = e.target.closest('[data-m]'); if (e.target === m || (b && b.dataset.m === 'nein')) zu(); else if (b) { zu(); weiter(); } });
+    addEventListener('keydown', taste);
+    document.body.appendChild(m);
+    $('[data-m="nein"]', m).focus();
+  }
+  const stellenTitel = (e, n) => `„${ohneTags(e.t)}“ wird an ${n === 1 ? 'einer Stelle' : n + ' Stellen'} verwendet`;
+
   function bsKlick(a, b) {
     const m = b.dataset.m;
     if (a.startsWith('bs')) {
@@ -557,6 +604,16 @@
   }
   function zeigeListe(liste) {
     const L = LISTEN[liste], idx = reihenfolge(liste);
+    if (L.gruppiert) {
+      const gr = L.gruppen(), ohneHoch = (i) => knoepfe(i).replace(/<button type="button" data-a="hoch"[\s\S]*?<\/button>/, '');
+      haupt.innerHTML = kopf(L.titel, L.zusatz(), L.neu, L.ziel) +
+        `<div class="ed-suche"><input type="search" id="edSuche" placeholder="${L.suche}" aria-label="${L.suche}"></div>
+        <div class="ed-liste ed-gr ed-gr-${liste}" style="--sp:${L.spalten}"><div class="ed-z ed-zk">${L.kopf.map((k) => `<span>${k}</span>`).join('')}</div>` +
+        (gr.length ? gr.map((g) => grKopf(g, L.grInfo(g)) + g.ids.map((i) => { const x = D[liste][i]; return `<div class="ed-z${x.sichtbar === false ? ' aus' : ''}" data-gr="${g.k}" data-such="${esc(L.such(x).toLowerCase())}">${L.zeile(x, i)}${ohneHoch(i)}</div>`; }).join('')).join('') : '<p class="ed-leer">Noch keine Einträge.</p>') + '</div>' + fuss(liste);
+      if (!GR_AUF[liste] && gr.length) GR_AUF[liste] = new Set([gr[0].k]);
+      gruppenBinden(haupt, liste);
+      return;
+    }
     if (L.karte) {
       const kn = (i) => (L.sortiert ? knoepfe(i).replace(/<button type="button" data-a="hoch"[\s\S]*?<\/button>/, '') : knoepfe(i).replace('title="Nach oben"', 'title="Nach vorne"'));
       const sch = (x, i) => schalter(x.sichtbar !== false, i).replace('<button ', `<button title="${x.sichtbar !== false ? 'Sichtbar, zum Verstecken klicken' : 'Versteckt, zum Zeigen klicken'}" `);
@@ -612,10 +669,13 @@
       if (typ === 'kat') return `<div class="ed-feld ${kl}"><span class="ed-lab">${label}</span><div class="ed-chips">${KAT.map(([v, t]) => `<label class="ed-chip"><input type="checkbox" data-kat="${v}"${(w.kat || []).includes(v) ? ' checked' : ''}><span>${t}</span></label>`).join('')}</div></div>`;
       if (typ.startsWith('seg:')) return `<div class="ed-feld ${kl}"><span class="ed-lab">${label}</span><div class="ed-seg" data-f="${k}" data-typ="seg">${typ.slice(4).split('|').map((o) => `<button type="button" data-o="${esc(o)}" class="${w[k] === o ? 'an' : ''}" aria-pressed="${w[k] === o}">${esc(o)}</button>`).join('')}</div></div>`;
       if (typ === 'seite') return `<div class="ed-feld ${kl}"><label for="ed-${k}">${label}</label><select id="ed-${k}" data-f="${k}">${gruppen(Object.keys(SEITEN)).map((g) => `<optgroup label="${esc(g.n)}">${g.ids.map((id) => `<option value="${id}"${w[k] === id ? ' selected' : ''}>${esc(SEITEN[id].t)} (${esc(SEITEN[id].pfad)})</option>`).join('')}</optgroup>`).join('')}</select></div>`;
+      if (typ === 'bereich') return `<div class="ed-feld ${kl}"><label for="ed-${k}">${label}</label><select id="ed-${k}" data-f="${k}">${lxBereiche().map((b) => `<option${w[k] === b ? ' selected' : ''}>${esc(b)}</option>`).join('')}</select></div>`;
+      if (typ === 'lang') return `<div class="ed-feld ${kl}"><label for="ed-${k}">${label} <small class="ed-zahl" id="edZL"></small></label><textarea id="ed-${k}" data-f="${k}" rows="9">${esc(w[k])}</textarea></div>`;
+      if (typ === 'zeilen') return `<div class="ed-feld ${kl}"><label for="ed-${k}">${label}</label><textarea id="ed-${k}" data-f="${k}" rows="3" spellcheck="false" placeholder="https://…">${esc(Array.isArray(w[k]) ? w[k].join('\n') : w[k] || '')}</textarea></div>`;
       if (typ.startsWith('select:')) { const o = typ.slice(7).split('|').map((x) => x.split('=')); return `<div class="ed-feld ${kl}"><label for="ed-${k}">${label}</label><select id="ed-${k}" data-f="${k}">${o.map(([v, t]) => `<option value="${esc(v)}"${(w[k] || '') === v ? ' selected' : ''}>${esc(t || v)}</option>`).join('')}</select></div>`; }
       return feld(k, label, typ, w[k], kl);
     }).join('');
-    const ttl = { team: ['Neue Person', 'Person bearbeiten'], termine: ['Neuer Schulungstermin', 'Termin bearbeiten'], arten: ['Neue Schulungsart', 'Schulungsart bearbeiten'], news: ['Neuer Beitrag', 'Beitrag bearbeiten'], stellen: ['Neue Stelle', 'Stelle bearbeiten'], stimmen: ['Neue Kundenstimme', 'Kundenstimme bearbeiten'], banner: ['Neuer Hinweis', 'Hinweis bearbeiten'], weiter: ['Neue Weiterleitung', 'Weiterleitung bearbeiten'] }[form.liste][neu ? 0 : 1];
+    const ttl = { team: ['Neue Person', 'Person bearbeiten'], termine: ['Neuer Schulungstermin', 'Termin bearbeiten'], arten: ['Neue Schulungsart', 'Schulungsart bearbeiten'], news: ['Neuer Beitrag', 'Beitrag bearbeiten'], stellen: ['Neue Stelle', 'Stelle bearbeiten'], stimmen: ['Neue Kundenstimme', 'Kundenstimme bearbeiten'], banner: ['Neuer Hinweis', 'Hinweis bearbeiten'], weiter: ['Neue Weiterleitung', 'Weiterleitung bearbeiten'], lexikon: ['Neuer Begriff', 'Begriff bearbeiten'] }[form.liste][neu ? 0 : 1];
     haupt.innerHTML = `<div class="ed-kopf"><h2><button type="button" class="ed-zur" data-a="abbr" aria-label="Zurück zur Liste">${IC.zur}</button>${ttl}</h2></div>
       <form class="ed-form${L.vorschau ? ' mit-vorschau' : ''}" id="edForm" novalidate><div class="ed-felder">${teile}</div>
       ${L.vorschau ? '<aside class="ed-vor"><span class="ed-lab">So steht es auf der Website</span><div id="edVor"></div></aside>' : ''}
@@ -663,14 +723,22 @@
     const fw = $('#edFotoWeg'); if (fw) fw.onclick = () => { lies(); w.foto = ''; zeigeForm(); };
     f.onsubmit = (e) => {
       e.preventDefault(); lies();
-      const pflicht = { team: 'name', termine: 'datum', arten: 'titel', news: 'titel', stellen: 'titel', stimmen: 'zitat', banner: 'text', weiter: 'alt' }[form.liste];
+      const pflicht = { team: 'name', termine: 'datum', arten: 'titel', news: 'titel', stellen: 'titel', stimmen: 'zitat', banner: 'text', weiter: 'alt', lexikon: 't' }[form.liste];
       if (!String(w[pflicht] || '').trim()) { const x = $(`[data-f="${pflicht}"]`, f); if (x) { x.closest('.ed-feld').classList.add('fehlt'); x.focus(); } return; }
       if (L.pruefe) { const p = L.pruefe(w, form.i); if (p) { const x = $(`[data-f="${p[0]}"]`, f); if (x) { x.closest('.ed-feld').classList.add('fehlt'); x.focus(); } toast(p[1]); return; } }
+      // Lexikon: Schlüssel geändert oder ausgeblendet, obwohl der Begriff verwendet wird → erst warnen
+      if (L.stellen && form.i >= 0 && !form.ok) {
+        const alt = D[form.liste][form.i], st = L.stellen(alt);
+        const was = alt.k !== w.k ? 'Trotzdem Schlüssel ändern' : alt.sichtbar !== false && w.sichtbar === false ? 'Trotzdem ausblenden' : '';
+        if (was && st.length) { warnen(stellenTitel(alt, st.length), st, was, () => { form.ok = true; f.requestSubmit(); }); return; }
+      }
       if (form.liste === 'stimmen' && w.freigabe) w.beispiel = false;
       if (form.i < 0) D[form.liste].push(w); else D[form.liste][form.i] = w;
       sichern(form.liste); form = null; toast('Gespeichert'); zeige();
     };
     vorschau();
+    const zl = $('#edZL');
+    if (zl) { const zaehle = () => { const n = $('#ed-l').value.trim().length; zl.textContent = `${n} Zeichen · Ziel 800 bis 1000`; zl.className = 'ed-zahl' + (n >= 800 && n <= 1000 ? ' ok' : n > 1000 ? ' zuviel' : ''); }; f.addEventListener('input', zaehle); zaehle(); }
     const erst = $('input:not([type=file]),textarea', f); if (erst && neu) erst.focus({ preventScroll: true });
   }
 
@@ -683,10 +751,17 @@
     if (a === 'neu') { form = { liste, i: -1, wert: L.leer() }; zeige(); return; }
     if (a === 'bearb') { form = { liste, i, wert: kopie(D[liste][i]) }; zeige(); return; }
     if (a === 'abbr') { form = null; zeige(); return; }
-    if (a === 'sicht') { D[liste][i].sichtbar = D[liste][i].sichtbar === false; sichern(liste); zeige(); return; }
+    if (a === 'sicht') {
+      const x = D[liste][i], an = () => { x.sichtbar = x.sichtbar === false; sichern(liste); zeige(); };
+      const st = L.stellen && x.sichtbar !== false ? L.stellen(x) : [];
+      if (st.length) { warnen(stellenTitel(x, st.length), st, 'Trotzdem ausblenden', () => { an(); toast('Ausgeblendet'); }); return; }
+      an(); return;
+    }
     if (a === 'hoch' && i > 0) { D[liste].splice(i - 1, 0, D[liste].splice(i, 1)[0]); sichern(liste); zeige(); return; }
     if (a === 'weg') {
       const sperre = L.vorEntfernen && L.vorEntfernen(D[liste][i]); if (sperre) { toast(sperre); return; }
+      const st = L.stellen ? L.stellen(D[liste][i]) : [];
+      if (st.length) { warnen(stellenTitel(D[liste][i], st.length), st, 'Trotzdem entfernen', () => { D[liste].splice(i, 1); sichern(liste); form = null; toast('Entfernt'); zeige(); }); return; }
       if (wegBest !== b) { wegBest = b; b.classList.add('frage'); b.title = 'Nochmal klicken zum Entfernen'; if (b.classList.contains('ed-weg-t')) b.textContent = 'Wirklich entfernen?'; else toast('Nochmal klicken zum Entfernen'); setTimeout(() => { if (wegBest === b) { wegBest = null; b.classList.remove('frage'); if (b.classList.contains('ed-weg-t')) b.textContent = 'Entfernen'; } }, 3000); return; }
       wegBest = null; D[liste].splice(i, 1); sichern(liste); form = null; toast('Entfernt'); zeige(); return;
     }

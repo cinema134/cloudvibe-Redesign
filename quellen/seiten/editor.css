@@ -284,3 +284,17 @@ body.dark .ed-google b{color:#8AB4F8}body.dark .ed-google small,body.dark .ed-go
 .ed-warum p{margin:0;color:var(--text)}
 .ed-wl-alt{display:grid;gap:3px;min-width:0}
 .ed-wl-alt small{font-size:12.5px;line-height:1.35}
+
+/* Lexikon (Chat 28): Zähler Langtext, Warnung mit Liste der Stellen */
+.ed-zahl.ok{color:color-mix(in srgb,var(--accent) 70%,var(--text));font-weight:700}
+.ed-modal{position:fixed;inset:0;z-index:70;background:rgba(20,23,28,.45);display:grid;place-items:center;padding:20px}
+.ed-modal-k{background:var(--bg);color:var(--text);border-radius:18px;padding:24px;width:min(520px,100%);max-height:calc(100vh - 40px);display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:14px;box-shadow:0 30px 80px -30px rgba(0,0,0,.6)}
+.ed-modal-k h3{margin:0;font-size:19px;line-height:1.3}
+.ed-stellen{list-style:none;margin:0;padding:0;overflow:auto;border:1px solid var(--line);border-radius:12px}
+.ed-stellen li{display:grid;grid-template-columns:112px minmax(0,1fr);gap:10px;align-items:baseline;padding:9px 14px;border-top:1px solid var(--line);font-size:14.5px}
+.ed-stellen li:first-child{border-top:0}
+.ed-stellen li span{font-size:13px}
+.ed-stellen b{overflow-wrap:anywhere}
+.ed-btn-rot{background:#C0392B;border-color:#C0392B;color:#fff}
+.ed-gr-lexikon .ed-z .ed-ampel{white-space:nowrap}
+@media(max-width:600px){.ed-stellen li{grid-template-columns:1fr;gap:2px}.ed-modal-k{padding:18px}}
