@@ -62,6 +62,26 @@ Stand 26.11.2026 fest (kein Umschalter mehr, Adress-Parameter wirken nicht): Fu�
 
 Eyebrow-Farbe Grau (`?ebf=B|G|S`), Hero der Unterseiten mit Wellenkante (`?hero=A|B|C`), Footer-Spalte „cloudvibe“ entfällt, Kontaktformular nur wo jemand Hilfe sucht, Kopfleiste neu. Diese brauchen keine Option, die Werte stehen im Standard.
 
+## Inhalte pflegen (Konzept 51, Stand 14.12.2026, Empfehlung, wartet auf Leon)
+
+Zielsystem Odoo (Website-Modul). Leon 14.12.2026: nur der Entscheider pflegt, keine Freigabestufe; Schulungen vorerst nur als Anfrage, keine Anmeldung mit Plätzen. Grundsatz: Das Design wird einmal als **festes Odoo-Theme** gebaut (QWeb-Vorlagen aus `quellen/basis` und `quellen/seiten`, Bausteine als Snippets). Der Pfleger arbeitet mit der Rolle **Eingeschränkter Editor** (Inhalte ja, Theme/Design nein). Listen werden von den Vorlagen ausgegeben, nicht frei gestaltet. Bilder des Editors: Konzepte-Seite `#editor`, Vorlage `quellen/assets/konzepte/k51_vorlage.html`.
+
+| Inhalt | Heute im Mockup | In Odoo | Felder |
+|---|---|---|---|
+| Team | fest in `seiten/team.html` (7 Beispiele) | eigene kleine Liste (Modell) oder `hr.employee` mit Feld „Auf Website“ | Foto, Name, Rolle, Reihenfolge, sichtbar |
+| Schulungsarten | fest in `seiten/schulungen.html` und doppelt in `termin.html` `.t36-kursdaten` | Event-Kategorie bzw. Event-Vorlage | Name, Kurztext, übliche Dauer, Icon (Auswahl aus festem Satz) |
+| Schulungstermine | Rhythmus in `.t36-kursdaten` | Odoo Events, nur Anfrage (kein Ticketverkauf, keine Platzzahl sichtbar), Anfrage landet als Lead/Anmeldung | Art, Datum, Uhrzeit, Dauer, Ort (vor Ort in Goch / online), Hinweis, sichtbar |
+| News | fest an 4 Stellen (news, startseite, newsbeitrag, JSON-LD) | Odoo-Blog; Startseite zeigt die 3 neuesten automatisch, JSON-LD je Beitrag automatisch | wie bisher |
+| Stellen | Daten `#stellen-daten` | Odoo Recruitment | titel, ort, art, kurz, aufgaben, profil |
+| Kundenstimmen | `basis/stimmen.json` | eigene kleine Liste | wie `stimmen.json` (branche, unterbereich, zitat, name, rolle, betrieb, ort, freigabe, foto) |
+| Kontakt und Zeiten | Telefon in `seiten.json`, Mails in `bauen.mjs`, Adresse und „8 bis 17“ verstreut in ~10 Dateien | eine Einstellungsseite (Firmendaten), alle Vorlagen lesen daraus | Telefon Beratung/Support/Notfall, Mails je Bereich, Adresse Büro/Sitz, Servicezeiten |
+| Seitentexte, FAQ | fest je Seite | direkt im Website-Editor (Text in festen Snippets) | – |
+| Lexikon | `basis/lexikon.js`, `lexikon_lang.json` | später eigene Liste, zunächst statisch | – |
+
+**Icon-Regel (Leon fragte, welches Icon ein neuer Termin bekommt):** Das Icon gehört zur **Schulungsart**, nicht zum einzelnen Termin. Beim Termin wird nur die Art gewählt, Icon, Titel und Kurztext kommen von dort. Eine neue Art bekommt ein Icon aus einem **festen Satz von etwa 12 Linien-Icons** (SVG, `stroke` in Website-Blau, Strichstärke wie `termin.html`), ohne Auswahl das Schulungs-Icon (Doktorhut). Kein Bild-Upload je Termin oder Art. Weitere Icons ergänzen die Programmierer im Theme.
+
+**Aktuelle Störungen:** Den Abruf aus `status/abruf.mjs` als geplante Aktion in Odoo (`ir.cron`, alle 5 Minuten mit Versatz) umsetzen statt eigenem Server-Cron.
+
 ## Keine Optionen, sondern Zustände zum Durchklicken
 
 Termin `?art=erst|ti|check|datev|sl|ki|schulung|rueck|kunde&demo=angaben|fertig`, `?art=schulung&kurs=word|excel|cyber` · Ticket `?schritt=1|2|3|fertig&dringend=betrieb`, `?anfrage=1` (Anfrage „Neues Gerät“), `&gemerkt=1` (Kontakt gemerkt), `?tkv=b&g=CV-4K7P` (Gerät erkannt) · Login `?demo=vergessen|gesendet|drin` · Newsletter `?nl=bestaetigt|einstellungen|abgemeldet` · Karriere `#stelle-1` · DATEV-FAQ `?fuer=unternehmen` (live-Funktion: Umschalter Kanzleien/Unternehmen auf der Seite) · Managed Services `#backup|#infrastruktur|#hardware|#security` · Lexikon `#lx-<schlüssel>` · mobiles Menü `?menue=auf|1…5` · Cookie-Karte aus `?cookie=aus`.
