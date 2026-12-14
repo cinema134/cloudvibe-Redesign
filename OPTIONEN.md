@@ -64,7 +64,7 @@ Eyebrow-Farbe Grau (`?ebf=B|G|S`), Hero der Unterseiten mit Wellenkante (`?hero=
 
 ## Inhalte pflegen (Konzept 51, Stand 14.12.2026, Empfehlung, wartet auf Leon)
 
-Zielsystem Odoo (Website-Modul). Leon 14.12.2026: nur der Entscheider pflegt, keine Freigabestufe; Schulungen vorerst nur als Anfrage, keine Anmeldung mit Plätzen. Grundsatz: Das Design wird einmal als **festes Odoo-Theme** gebaut (QWeb-Vorlagen aus `quellen/basis` und `quellen/seiten`, Bausteine als Snippets). Der Pfleger arbeitet mit der Rolle **Eingeschränkter Editor** (Inhalte ja, Theme/Design nein). Listen werden von den Vorlagen ausgegeben, nicht frei gestaltet. Bilder des Editors: Konzepte-Seite `#editor`, Vorlage `quellen/assets/konzepte/k51_vorlage.html`.
+Zielsystem Odoo (Website-Modul). Leon 14.12.2026: nur der Entscheider pflegt, keine Freigabestufe; Schulungen vorerst nur als Anfrage, keine Anmeldung mit Plätzen. **Umfang zum Start (Leon): alle Listen der Tabelle plus Seitentexte, FAQ und übrige Texte.** Grundsatz: Das Design wird einmal als **festes Odoo-Theme** gebaut (QWeb-Vorlagen aus `quellen/basis` und `quellen/seiten`, Bausteine als Snippets). Der Pfleger arbeitet mit der Rolle **Eingeschränkter Editor** (Inhalte ja, Theme/Design nein). Listen werden von den Vorlagen ausgegeben, nicht frei gestaltet. Bilder des Editors: Konzepte-Seite `#editor`, Vorlage `quellen/assets/konzepte/k51_vorlage.html`.
 
 | Inhalt | Heute im Mockup | In Odoo | Felder |
 |---|---|---|---|
@@ -75,8 +75,8 @@ Zielsystem Odoo (Website-Modul). Leon 14.12.2026: nur der Entscheider pflegt, ke
 | Stellen | Daten `#stellen-daten` | Odoo Recruitment | titel, ort, art, kurz, aufgaben, profil |
 | Kundenstimmen | `basis/stimmen.json` | eigene kleine Liste | wie `stimmen.json` (branche, unterbereich, zitat, name, rolle, betrieb, ort, freigabe, foto) |
 | Kontakt und Zeiten | Telefon in `seiten.json`, Mails in `bauen.mjs`, Adresse und „8 bis 17“ verstreut in ~10 Dateien | eine Einstellungsseite (Firmendaten), alle Vorlagen lesen daraus | Telefon Beratung/Support/Notfall, Mails je Bereich, Adresse Büro/Sitz, Servicezeiten |
-| Seitentexte, FAQ | fest je Seite | direkt im Website-Editor (Text in festen Snippets) | – |
-| Lexikon | `basis/lexikon.js`, `lexikon_lang.json` | später eigene Liste, zunächst statisch | – |
+| Seitentexte, FAQ, übrige Texte (zum Start) | fest je Seite | direkt im Website-Editor: jeder Abschnitt ein festes Snippet (Überschrift, Absatz, Knopf, FAQ-Liste mit Hinzufügen/Verschieben/Entfernen); FAQPage-JSON-LD aus dem FAQ-Snippet erzeugen; Theme-Optionen (Farben, Schrift, Abstände) für den Pfleger gesperrt | Texte, Linkziele der Knöpfe |
+| Lexikon | `basis/lexikon.js`, `lexikon_lang.json` | eigene kleine Liste (gehört zu „Texte und co.“), Tooltips lesen daraus | Begriff, Schlüssel, Kurztext, Langtext, Bereiche, Quellen |
 
 **Icon-Regel (Leon fragte, welches Icon ein neuer Termin bekommt):** Das Icon gehört zur **Schulungsart**, nicht zum einzelnen Termin. Beim Termin wird nur die Art gewählt, Icon, Titel und Kurztext kommen von dort. Eine neue Art bekommt ein Icon aus einem **festen Satz von etwa 12 Linien-Icons** (SVG, `stroke` in Website-Blau, Strichstärke wie `termin.html`), ohne Auswahl das Schulungs-Icon (Doktorhut). Kein Bild-Upload je Termin oder Art. Weitere Icons ergänzen die Programmierer im Theme.
 

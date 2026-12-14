@@ -9,7 +9,7 @@
     "startseite": {
       "datei": "Startseite",
       "titel": "Startseite",
-      "version": 198,
+      "version": 199,
       "regler": true,
       "pfad": "/",
       "seoTitel": "IT für Praxen, Kanzleien & Mittelstand aus Goch | cloudvibe",
@@ -19,7 +19,7 @@
     "gesundheitswesen": {
       "datei": "Gesundheitswesen",
       "titel": "Gesundheitswesen",
-      "version": 197,
+      "version": 198,
       "bereich": "gesundheit",
       "body": "hcseite",
       "pfad": "/gesundheitswesen",
@@ -30,7 +30,7 @@
     "arztpraxen": {
       "datei": "Arztpraxen",
       "titel": "Arztpraxen und MVZ",
-      "version": 192,
+      "version": 193,
       "aktiv": "gesundheitswesen",
       "bereich": "gesundheit",
       "body": "hcseite",
@@ -43,7 +43,7 @@
     "apotheken": {
       "datei": "Apotheken",
       "titel": "Apotheken",
-      "version": 154,
+      "version": 155,
       "aktiv": "gesundheitswesen",
       "bereich": "gesundheit",
       "body": "hcseite",
@@ -57,7 +57,7 @@
     "pflege": {
       "datei": "Pflegeeinrichtungen",
       "titel": "Pflege und SAPV",
-      "version": 154,
+      "version": 155,
       "aktiv": "gesundheitswesen",
       "bereich": "gesundheit",
       "body": "hcseite",
@@ -71,7 +71,7 @@
     "ti": {
       "datei": "Telematikinfrastruktur",
       "titel": "Telematikinfrastruktur",
-      "version": 149,
+      "version": 150,
       "aktiv": "gesundheitswesen",
       "bereich": "gesundheit",
       "body": "hcseite",
@@ -85,7 +85,7 @@
     "sicherheitscheck": {
       "datei": "Sicherheits-Check",
       "titel": "Sicherheits-Check",
-      "version": 77,
+      "version": 78,
       "pfad": "/sicherheits-check",
       "seoTitel": "Sicherheits-Check: IT-Selbsttest für Betriebe | cloudvibe",
       "beschreibung": "Wie sicher ist deine IT? Selbsttest in zwei Minuten für Praxen, Apotheken, Pflege, Kanzleien und Unternehmen, oder Prüfung durch cloudvibe aus Goch."
@@ -93,13 +93,13 @@
     "welten": {
       "datei": "Bereichswelten",
       "titel": "Bereichs-Welten",
-      "version": 193,
+      "version": 194,
       "noindex": true
     },
     "kanzleien": {
       "datei": "Kanzleien",
       "titel": "Kanzleien",
-      "version": 190,
+      "version": 191,
       "aktiv": "kanzleien",
       "bereich": "kanzlei",
       "body": "kzseite kzC",
@@ -111,7 +111,7 @@
     "unternehmen": {
       "datei": "Unternehmen",
       "titel": "Unternehmen",
-      "version": 192,
+      "version": 193,
       "aktiv": "unternehmen",
       "bereich": "unternehmen",
       "body": "unseite",
@@ -123,7 +123,7 @@
     "datev": {
       "datei": "DATEV",
       "titel": "DATEV",
-      "version": 150,
+      "version": 151,
       "aktiv": "managed",
       "bereich": "unternehmen",
       "stil": "arztpraxen,unternehmen",
@@ -136,7 +136,7 @@
     "selectline": {
       "datei": "SelectLine",
       "titel": "SelectLine",
-      "version": 149,
+      "version": 150,
       "aktiv": "managed",
       "bereich": "unternehmen",
       "stil": "arztpraxen,unternehmen",
@@ -149,7 +149,7 @@
     "managed": {
       "datei": "Managed-Services",
       "titel": "Managed Services",
-      "version": 148,
+      "version": 149,
       "stil": "arztpraxen",
       "pfad": "/managed-services",
       "seoTitel": "Managed Services: Backup, Betrieb, Security | cloudvibe",
@@ -159,7 +159,7 @@
     "ki": {
       "datei": "KI-sicher-nutzen",
       "titel": "KI sicher nutzen",
-      "version": 147,
+      "version": 148,
       "aktiv": "managed",
       "stil": "arztpraxen",
       "pfad": "/ki-sicher-nutzen",
@@ -170,7 +170,7 @@
     "schulungen": {
       "datei": "Schulungen",
       "titel": "Schulungen",
-      "version": 99,
+      "version": 100,
       "aktiv": "managed",
       "stil": "arztpraxen",
       "eltern": "managed",
@@ -182,7 +182,7 @@
     "websites": {
       "datei": "Websites",
       "titel": "Websites",
-      "version": 18,
+      "version": 19,
       "aktiv": "managed",
       "stil": "arztpraxen",
       "eltern": "managed",
@@ -194,7 +194,7 @@
     "backup": {
       "datei": "Managed-Backup",
       "titel": "Managed Backup",
-      "version": 16,
+      "version": 17,
       "aktiv": "managed",
       "stil": "arztpraxen,managed",
       "eltern": "managed",
@@ -206,7 +206,7 @@
     "microsoft_backup": {
       "datei": "Microsoft-365-Backup",
       "titel": "Microsoft-365-Backup",
-      "version": 16,
+      "version": 17,
       "aktiv": "managed",
       "stil": "arztpraxen,unternehmen",
       "eltern": "managed",
@@ -218,7 +218,7 @@
     "firewall": {
       "datei": "Firewall-und-Security",
       "titel": "Firewall und Security",
-      "version": 16,
+      "version": 17,
       "aktiv": "managed",
       "stil": "arztpraxen,gesundheitswesen",
       "eltern": "managed",
@@ -230,7 +230,7 @@
     "wlan": {
       "datei": "WLAN",
       "titel": "WLAN",
-      "version": 16,
+      "version": 17,
       "aktiv": "managed",
       "stil": "arztpraxen,pflege,unternehmen",
       "eltern": "managed",
@@ -242,7 +242,7 @@
     "telefonie": {
       "datei": "Cloud-Telefonie",
       "titel": "Cloud-Telefonie",
-      "version": 16,
+      "version": 17,
       "aktiv": "managed",
       "stil": "arztpraxen",
       "eltern": "managed",
@@ -255,7 +255,7 @@
       "datei": "Ueber-uns",
       "titel": "Über uns",
       "hero": "kompakt",
-      "version": 146,
+      "version": 147,
       "aktiv": "ueber",
       "stil": "arztpraxen",
       "pfad": "/ueber-uns",
@@ -265,7 +265,7 @@
     "team": {
       "datei": "Team",
       "titel": "Team",
-      "version": 146,
+      "version": 147,
       "aktiv": "ueber",
       "stil": "arztpraxen,ueber",
       "pfad": "/ueber-uns/team",
@@ -277,7 +277,7 @@
       "datei": "Referenzen",
       "titel": "Referenzen",
       "hero": "kompakt",
-      "version": 145,
+      "version": 146,
       "aktiv": "ueber",
       "stil": "arztpraxen",
       "pfad": "/ueber-uns/referenzen",
@@ -288,7 +288,7 @@
     "karriere": {
       "datei": "Karriere",
       "titel": "Karriere",
-      "version": 145,
+      "version": 146,
       "aktiv": "ueber",
       "bereich": "karriere",
       "stil": "arztpraxen",
@@ -301,7 +301,7 @@
     "niederrhein": {
       "datei": "Niederrhein",
       "titel": "Niederrhein",
-      "version": 47,
+      "version": 48,
       "aktiv": "ueber",
       "stil": "startseite,arztpraxen,ueber",
       "pfad": "/it-service-niederrhein",
@@ -314,7 +314,7 @@
     "kleve": {
       "datei": "Kleve",
       "titel": "Kleve",
-      "version": 31,
+      "version": 32,
       "aktiv": "ueber",
       "stil": "startseite,arztpraxen,ueber,niederrhein,ort",
       "pfad": "/it-service-kleve",
@@ -328,7 +328,7 @@
     "emmerich": {
       "datei": "Emmerich",
       "titel": "Emmerich am Rhein",
-      "version": 31,
+      "version": 32,
       "aktiv": "ueber",
       "stil": "startseite,arztpraxen,ueber,niederrhein,ort",
       "pfad": "/it-service-emmerich",
@@ -342,7 +342,7 @@
     "kalkar": {
       "datei": "Kalkar",
       "titel": "Kalkar",
-      "version": 31,
+      "version": 32,
       "aktiv": "ueber",
       "stil": "startseite,arztpraxen,ueber,niederrhein,ort",
       "pfad": "/it-service-kalkar",
@@ -356,7 +356,7 @@
     "goch": {
       "datei": "Goch",
       "titel": "Goch",
-      "version": 31,
+      "version": 32,
       "aktiv": "ueber",
       "stil": "startseite,arztpraxen,ueber,niederrhein,ort",
       "pfad": "/it-service-goch",
@@ -370,7 +370,7 @@
     "kevelaer": {
       "datei": "Kevelaer",
       "titel": "Kevelaer",
-      "version": 31,
+      "version": 32,
       "aktiv": "ueber",
       "stil": "startseite,arztpraxen,ueber,niederrhein,ort",
       "pfad": "/it-service-kevelaer",
@@ -384,7 +384,7 @@
     "geldern": {
       "datei": "Geldern",
       "titel": "Geldern",
-      "version": 31,
+      "version": 32,
       "aktiv": "ueber",
       "stil": "startseite,arztpraxen,ueber,niederrhein,ort",
       "pfad": "/it-service-geldern",
@@ -398,7 +398,7 @@
     "news": {
       "datei": "News",
       "titel": "News",
-      "version": 144,
+      "version": 145,
       "aktiv": "ueber",
       "stil": "arztpraxen",
       "pfad": "/news",
@@ -408,7 +408,7 @@
     "newsletter": {
       "datei": "Newsletter",
       "titel": "Newsletter",
-      "version": 139,
+      "version": 140,
       "aktiv": "ueber",
       "stil": "arztpraxen,news",
       "pfad": "/news/newsletter",
@@ -419,7 +419,7 @@
     "newsbeitrag": {
       "datei": "News-Beitrag",
       "titel": "Datensicherung in der Praxis",
-      "version": 144,
+      "version": 145,
       "aktiv": "ueber",
       "stil": "arztpraxen,news",
       "pfad": "/news/datensicherung-in-der-praxis",
@@ -431,7 +431,7 @@
     "recht": {
       "datei": "Rechtliches",
       "titel": "Impressum, Datenschutz, AGB",
-      "version": 143,
+      "version": 144,
       "pfad": "/impressum",
       "seoTitel": "Impressum, Datenschutz und AGB | cloudvibe GmbH",
       "beschreibung": "Impressum der cloudvibe GmbH aus Goch mit Anbieterangaben, Handelsregister und Umsatzsteuer-ID, dazu Datenschutzerklärung und Allgemeine Geschäftsbedingungen.",
@@ -440,7 +440,7 @@
     "lexikon": {
       "datei": "Lexikon",
       "titel": "Lexikon",
-      "version": 142,
+      "version": 143,
       "stil": "arztpraxen,news",
       "pfad": "/lexikon",
       "seoTitel": "IT-Lexikon: TI, Backup, Firewall und mehr erklärt | cloudvibe",
@@ -450,7 +450,7 @@
     "stoerungen": {
       "datei": "Aktuelle-Stoerungen",
       "titel": "Aktuelle Störungen",
-      "version": 5,
+      "version": 6,
       "pfad": "/aktuelle-stoerungen",
       "seoTitel": "Aktuelle Störungen: TI, DATEV und Microsoft 365 | cloudvibe",
       "beschreibung": "Läuft die TI gerade? E-Rezept, ePA, KIM, VSDM und TI-Anschluss im Überblick, dazu DATEV und Microsoft 365 und was du bei einer Störung tun kannst.",
@@ -460,19 +460,19 @@
     "konzepte": {
       "datei": "Konzepte",
       "titel": "Konzepte",
-      "version": 162,
+      "version": 163,
       "noindex": true
     },
     "wellen": {
       "datei": "Wellen-Varianten",
       "titel": "Wellen-Varianten",
-      "version": 139,
+      "version": 140,
       "noindex": true
     },
     "termin": {
       "datei": "Termin",
       "titel": "Termin vereinbaren",
-      "version": 162,
+      "version": 163,
       "pfad": "/termin",
       "seoTitel": "Termin vereinbaren: Erstberatung und mehr | cloudvibe",
       "beschreibung": "Buche deinen Termin bei cloudvibe aus Goch: Erstberatung, TI-Beratung, Sicherheits-Check, DATEV- oder SelectLine-Termin oder Rückruf. Online oder vor Ort.",
@@ -483,7 +483,7 @@
       "datei": "Support",
       "titel": "Support",
       "body": "spseite ohneTermin",
-      "version": 160,
+      "version": 161,
       "pfad": "/support",
       "seoTitel": "Support: Ticket eröffnen und schnelle Hilfe | cloudvibe",
       "beschreibung": "Schnelle Hilfe von cloudvibe: Ticket eröffnen, Fernwartung starten oder anrufen. Servicezeiten, Kurzanleitung fürs Team und Zugang zum Kundenportal.",
@@ -493,7 +493,7 @@
       "datei": "Ticket",
       "titel": "Ticket eröffnen",
       "body": "spseite ohneTermin ohneTicket",
-      "version": 159,
+      "version": 160,
       "aktiv": "support",
       "pfad": "/support/ticket",
       "eltern": "support",
@@ -505,7 +505,7 @@
       "datei": "Login",
       "titel": "Kundenportal",
       "body": "spseite ohneTermin",
-      "version": 124,
+      "version": 125,
       "stil": "ticket",
       "aktiv": "support",
       "pfad": "/login",
