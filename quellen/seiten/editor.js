@@ -57,9 +57,8 @@
     recht: { impressum: { stand: '', fassungen: [] }, datenschutz: { stand: '', fassungen: [] }, agb: { stand: '', fassungen: [] } },
     seo: {},
     alt: {},
-    // Alte Adressen der bisherigen cloudvibe.de, die schon belegt sind (README Uebergabe_Coding, SEO_GEO_Luecken.md); Ziele vor Livegang bestätigen
-    weiter: [['/gesundheitswesen/praxis-check', 'sicherheitscheck'], ['/it-fuer-arztpraxen', 'arztpraxen'], ['/ti-fuer-apotheken', 'apotheken'], ['/datev-support', 'datev'], ['/einsatzgebiet', 'niederrhein']]
-      .map(([alt, ziel]) => ({ alt, ziel, sichtbar: true })),
+    // Alle Adressen der bisherigen cloudvibe.de (erfasst 14.12.2026, basis/weiterleitungen.json über START.weiter); anker = Abschnitt auf der Zielseite, z. B. ein Lexikon-Begriff
+    weiter: (START.weiter || []).map(([alt, ziel, anker, hinweis]) => ({ alt, ziel, anker: anker || '', hinweis: hinweis || '', sichtbar: true })),
     kontakt: { sales: I.START_TEL.sales, support: I.START_TEL.support, notfall: I.START_TEL.notfall, zeiten: I.START_ZEIT, adresse: I.START_ADR },
   };
   const SKEY = 'cloudvibe-karriere-stellen';
@@ -477,9 +476,9 @@
   LISTEN.weiter = {
     titel: 'Weiterleitungen', neu: 'Weiterleitung hinzufügen', ziel: '', zusatz: () => `${D.weiter.filter((x) => x.sichtbar !== false).length} aktiv`,
     kopf: ['', 'Alte Adresse', 'Neue Seite', 'Aktiv', ''], spalten: '28px 1.3fr 1.5fr 128px 116px',
-    zeile: (x, i) => { const S = SEITEN[x.ziel]; return `<span></span><b class="ed-kurz ed-mono">${esc(x.alt)}</b><span class="ed-kurz">${S ? `${esc(S.t)} <a class="ed-leise ed-mono" href="${esc(DATEI[x.ziel] || '#')}" target="_blank" rel="noopener">${esc(S.pfad)}</a>` : '<em class="ed-rot">Zielseite fehlt</em>'}</span>${schalter(x.sichtbar !== false, i).replace(/>sichtbar<|>versteckt</, x.sichtbar !== false ? '>aktiv<' : '>aus<')}`; },
-    leer: () => ({ alt: '/', ziel: 'startseite', sichtbar: true }),
-    felder: [['alt', 'Alte Adresse (Pfad, z. B. /it-fuer-arztpraxen)', 'text', 'voll'], ['ziel', 'Neue Seite', 'seite', 'voll'], ['sichtbar', 'Aktiv', 'schalter']],
+    zeile: (x, i) => { const S = SEITEN[x.ziel]; return `<span></span><b class="ed-kurz ed-mono">${esc(x.alt)}</b><span class="ed-kurz">${S ? `${esc(S.t)} <a class="ed-leise ed-mono" href="${esc((DATEI[x.ziel] || '#') + (x.anker ? '#' + x.anker : ''))}" target="_blank" rel="noopener">${esc(S.pfad + (x.anker ? '#' + x.anker : ''))}</a>` : '<em class="ed-rot">Zielseite fehlt</em>'}</span>${schalter(x.sichtbar !== false, i).replace(/>sichtbar<|>versteckt</, x.sichtbar !== false ? '>aktiv<' : '>aus<')}`; },
+    leer: () => ({ alt: '/', ziel: 'startseite', anker: '', hinweis: '', sichtbar: true }),
+    felder: [['alt', 'Alte Adresse (Pfad, z. B. /it-fuer-arztpraxen)', 'text', 'voll'], ['ziel', 'Neue Seite', 'seite', 'voll'], ['anker', 'Abschnitt auf der Seite (optional, z. B. lx-backup)', 'text', 'voll'], ['hinweis', 'Notiz (optional)', 'text', 'voll'], ['sichtbar', 'Aktiv', 'schalter']],
     pruefe: (w, i) => {
       const a = String(w.alt).trim().replace(/^https?:\/\/(www\.)?cloudvibe\.de/, '').replace(/\/+$/, '') || '/';
       w.alt = a;
@@ -488,6 +487,8 @@
       if (neuSeite) return ['alt', `Diese Adresse gehört zur neuen Seite „${neuSeite.t}“`];
       if (D.weiter.some((x, j) => j !== i && x.alt === a)) return ['alt', 'Für diese Adresse gibt es schon eine Weiterleitung'];
       if (!SEITEN[w.ziel]) return ['ziel', 'Bitte eine neue Seite wählen'];
+      w.anker = String(w.anker || '').trim().replace(/^#/, '');
+      if (/\s/.test(w.anker)) return ['anker', 'Abschnitt ohne Leerzeichen, z. B. lx-backup'];
       return null;
     },
   };

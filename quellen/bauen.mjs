@@ -584,7 +584,7 @@ function baue(id, seite) {
       .replace('<!--@abschluss:aus-->', () => (seitenTyp(id, seite) ? '' : lies('basis', 'abschluss.html').replace('<section class="ab abs-ab"', '<section class="ab abs-ab mod-aus"')))
       .replace('<!--@lexikon-->', () => lexikonHtml())
       // Konzept 51 Editor (Mockup): Startdaten, die nicht fest im Editor stehen (Kundenstimmen, Stellen, Telefonnummern)
-      .replace('<!--@editordaten-->', () => '<script type="application/json" id="ed-start">' + JSON.stringify({ stimmen: STIMMEN, stellen: JSON.parse((lies('seiten', 'karriere.html').match(/id="stellen-daten"[^>]*>([\s\S]*?)<\/script>/) || [, '[]'])[1]), seiten: editorSeiten(), bsEigen: bausteinEigen() }).replace(/</g, '\\u003c') + '</script>')
+      .replace('<!--@editordaten-->', () => '<script type="application/json" id="ed-start">' + JSON.stringify({ stimmen: STIMMEN, stellen: JSON.parse((lies('seiten', 'karriere.html').match(/id="stellen-daten"[^>]*>([\s\S]*?)<\/script>/) || [, '[]'])[1]), seiten: editorSeiten(), bsEigen: bausteinEigen(), weiter: JSON.parse(lies('basis', 'weiterleitungen.json')).liste }).replace(/</g, '\\u003c') + '</script>')
       // Regionskarte als Inline-SVG (erzeugt von assets/karten/karten.mjs), z. B. <!--@karte:niederrhein--> (30.11.2026)
       .replace(/<!--@karte:([\w-]+)-->/g, (_, n) => lies('assets', 'karten', n + '.svg'))
       // Newsletter-Anmeldung: <!--@newsletter--> (Karte mit Themenwahl) oder <!--@newsletter:zeile--> (schmale Zeile); {{NLB}} macht IDs eindeutig
@@ -698,6 +698,13 @@ if (UEB) {
     fs.mkdirSync(LG, { recursive: true });
     const oeffentlich = Object.entries(cfg.seiten).filter(([, s]) => s.pfad && !s.noindex);
     const heute = new Date().toISOString().slice(0, 10);
+    // Weiterleitungen alte Seite → neue Seite (basis/weiterleitungen.json, erfasst mit Werkzeuge/alte_seite_holen.mjs)
+    {
+      const WL = JSON.parse(lies('basis', 'weiterleitungen.json'));
+      const ziel = (id, a) => { const s = cfg.seiten[id]; if (!s || !s.pfad) throw new Error('Weiterleitung ohne Zielseite: ' + id); return s.pfad + (a ? '#' + a : ''); };
+      const csv = (z) => z.map((x) => /[;"\n]/.test(x) ? '"' + x.replace(/"/g, '""') + '"' : x).join(';');
+      fs.writeFileSync(path.join(LG, 'weiterleitungen.csv'), '\ufeff' + [csv(['Alte Adresse', 'Neue Adresse', 'Art', 'Hinweis']), ...WL.liste.map(([a, id, an, h]) => csv([a, ziel(id, an), '301', h || ''])), ...WL.bleiben.map(([a, h]) => csv([a, a, 'bleibt', h]))].join('\r\n') + '\r\n');
+    }
     fs.writeFileSync(path.join(LG, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /login\n\nSitemap: ${D}/sitemap.xml\n`);
     fs.writeFileSync(path.join(LG, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${oeffentlich.map(([, s]) => `  <url><loc>${D}${s.pfad}</loc><lastmod>${heute}</lastmod></url>`).join('\n')}\n</urlset>\n`);
     const gruppe = (ids) => oeffentlich.filter(([id]) => ids.includes(id)).map(([, s]) => `- [${s.seoTitel ? s.seoTitel.replace(/ \| cloudvibe.*$/, '') : s.titel}](${D}${s.pfad}): ${s.beschreibung || ''}`).join('\n');

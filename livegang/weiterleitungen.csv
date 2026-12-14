@@ -1,0 +1,56 @@
+﻿Alte Adresse;Neue Adresse;Art;Hinweis
+/healthcare;/gesundheitswesen;301;
+/it-fuer-arztpraxen;/gesundheitswesen/arztpraxen;301;
+/ti-anbindung-arztpraxis;/gesundheitswesen/telematikinfrastruktur;301;
+/telematikinfrastruktur;/gesundheitswesen/telematikinfrastruktur;301;
+/ti-fuer-apotheken;/gesundheitswesen/apotheken;301;
+/ti-fuer-pflegeeinrichtungen;/gesundheitswesen/pflegeeinrichtungen;301;
+/datev-support;/leistungen/datev;301;
+/selectline-software;/leistungen/selectline;301;
+/managed-backup;/leistungen/managed-backup;301;
+/managed-firewall;/leistungen/firewall-security;301;
+/managed-security;/leistungen/firewall-security;301;
+/managed-phone-service;/leistungen/cloud-telefonie;301;
+/managed-infrastructure;/managed-services;301;keine eigene neue Seite
+/managed-server;/managed-services;301;keine eigene neue Seite
+/referenzen;/ueber-uns/referenzen;301;
+/kontakt;/termin;301;"neue Seite hat kein /kontakt; Termin und Kontaktwege"
+/appointment;/termin;301;Odoo-Terminbuchung
+/appointment/5;/termin;301;Kostenlose IT-Erstberatung
+/appointment/6;/termin;301;Technikgespräch (30 Minuten)
+/calendar;/termin;301;leitet heute schon auf /appointment
+/events;/leistungen/schulungen;301;Odoo-Veranstaltungen
+/event;/leistungen/schulungen;301;Odoo-Veranstaltungen
+/helpdesk;/support/ticket;301;
+/helpdesk/support-team-1;/support/ticket;301;
+/helpdesk/support-team-1/knowledgebase;/support;301;
+/datenschutz;/impressum#datenschutz;301;
+/einsatzgebiet;/it-service-niederrhein;301;
+/it-dienstleister-goch;/it-service-goch;301;
+/it-dienstleister-kleve;/it-service-kleve;301;
+/it-dienstleister-kreis-kleve;/it-service-niederrhein;301;
+/it-dienstleister-kreis-wesel;/it-service-niederrhein;301;keine eigene neue Seite
+/it-dienstleister-kreis-borken;/it-service-niederrhein;301;keine eigene neue Seite
+/it-dienstleister-kreis-viersen;/it-service-niederrhein;301;keine eigene neue Seite
+/it-dienstleister-krefeld;/it-service-niederrhein;301;keine eigene neue Seite
+/it-dienstleister-duisburg;/it-service-niederrhein;301;keine eigene neue Seite
+/it-dienstleister-duesseldorf;/it-service-niederrhein;301;keine eigene neue Seite
+/it-dienstleister-moenchengladbach;/it-service-niederrhein;301;keine eigene neue Seite
+/it-dienstleister-rhein-kreis-neuss;/it-service-niederrhein;301;keine eigene neue Seite
+/lexikon/backup;/lexikon#lx-backup;301;
+/lexikon/cloud-backup;/lexikon#lx-backup;301;
+/lexikon/kim;/lexikon#lx-kim;301;
+/lexikon/ransomware-angriff;/lexikon#lx-ransomware;301;
+/lexikon/telematikinfrastruktur-ti;/lexikon#lx-ti;301;
+/lexikon/ti-gateway;/lexikon#lx-tigateway;301;
+/lexikon/ti-konnektor;/lexikon#lx-konnektor;301;
+/lexikon/vpn;/lexikon#lx-vpn;301;
+/lexikon/erp-software;/lexikon;301;Begriff fehlt im neuen Lexikon
+/lexikon/hosting;/lexikon;301;Begriff fehlt im neuen Lexikon
+/lexikon/patch;/lexikon;301;Begriff fehlt im neuen Lexikon
+/;/;bleibt;Startseite, gleiche Adresse
+/impressum;/impressum;bleibt;gleiche Adresse
+/lexikon;/lexikon;bleibt;gleiche Adresse
+/ueber-uns;/ueber-uns;bleibt;gleiche Adresse
+/fernwartung/cloudvibe-quicksupport.exe;/fernwartung/cloudvibe-quicksupport.exe;bleibt;Fernwartungs-Download: Datei muss unter dieser Adresse weiter laden (Kunden haben Verknüpfungen), oder auf die neue Download-Datei umleiten
+/website/info;/website/info;bleibt;Odoo-Systemseite (noindex), keine Weiterleitung nötig
