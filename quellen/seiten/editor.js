@@ -172,9 +172,9 @@
     const titel = Object.fromEntries(CV_SEITEN.map((s) => [s.id, s.t]));
     const l = [{ id: 'startseite', t: 'Startseite', f: Z.startseite }].concat(CV_SEITEN.filter((s) => !['editor', 'login', 'konzepte', 'wellen', 'ticket'].includes(s.id)));
     const gesamt = l.reduce((a, s) => a + n(s.f), 0);
-    haupt.innerHTML = kopf('Seiten und Texte', gesamt ? `${gesamt} Texte geändert` : `${l.length} Seiten`, '', '') +
+    haupt.innerHTML = kopf('Seiten und Texte', gesamt ? `${gesamt} ${gesamt === 1 ? 'Text' : 'Texte'} geändert` : `${l.length} Seiten`, '', '') +
       `<div class="ed-suche"><input type="search" id="edSuche" placeholder="Seite suchen" aria-label="Seite suchen"></div>` +
-      `<div class="ed-liste" style="--sp:1.4fr 1fr 140px 210px"><div class="ed-z ed-zk"><span>Seite</span><span>Bereich</span><span>Geändert</span><span></span></div>` +
+      `<div class="ed-liste" style="--sp:1.4fr 1fr 110px 290px"><div class="ed-z ed-zk"><span>Seite</span><span>Bereich</span><span>Geändert</span><span></span></div>` +
       l.map((s) => { const c = n(s.f); return `<div class="ed-z" data-such="${esc((s.t + ' ' + (titel[s.e] || '')).toLowerCase())}"><b>${esc(s.t)}</b><span class="ed-leise">${esc(titel[s.e] || 'Hauptseite')}</span><span class="ed-leise">${c ? `${c} ${c === 1 ? 'Text' : 'Texte'}` : '–'}</span><span class="ed-akt ed-akt-s">${c ? `<button type="button" class="ed-reset" data-a="txreset" data-f="${esc(s.f)}">Zurücksetzen</button>` : ''}<a class="btn zw ed-bearb" href="${esc(s.f)}?bearbeiten=1&amp;vom=editor">Seite bearbeiten</a></span></div>`; }).join('') + '</div>';
     $('#edSuche').oninput = (e) => { const q = e.target.value.trim().toLowerCase(); $$('.ed-z[data-such]').forEach((z) => (z.hidden = q && !z.dataset.such.includes(q))); };
   }
