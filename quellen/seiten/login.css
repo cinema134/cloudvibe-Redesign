@@ -22,6 +22,8 @@
 .lg-zurueck{align-self:flex-start}
 .lg-neu{padding-top:18px;border-top:1px solid var(--edge);font-size:14.5px;line-height:1.55;color:var(--muted)}
 .lg-form .tk-haken{margin-bottom:2px}
+.lg-wahl{margin-top:0}
+.lg-wahl a:hover .sp-ic{background:var(--blue);color:#fff}
 
 /* Ohne Anmeldung */
 .lg-ohne{padding-top:clamp(0px,1vw,12px)}

@@ -663,8 +663,16 @@ const CV = (function () {
     const cc = $('cc');
     if (!cc) return;
     const KEY = 'cloudvibe-cookie-wahl';
-    let wahl = { statistik: false, medien: false };
-    try { wahl = JSON.parse(sessionStorage.getItem(KEY)) || wahl; } catch (e) {}
+    let wahl = { statistik: false, marketing: false, medien: false };
+    try { wahl = Object.assign(wahl, JSON.parse(sessionStorage.getItem(KEY))); } catch (e) {}
+    /* Consent Mode v2 (Leon 14.12.2026, Chat 26): Google bekommt vorab „abgelehnt“, nach der Wahl die Zustimmung je Kategorie.
+       Statistik → analytics_storage; Marketing → ad_storage, ad_user_data, ad_personalization. Die Tags selbst lädt inhalte.js erst nach Zustimmung (Basis-Modus). */
+    window.dataLayer = window.dataLayer || [];
+    const gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+    window.gtag = gtag;
+    const signale = () => ({ analytics_storage: wahl.statistik ? 'granted' : 'denied', ad_storage: wahl.marketing ? 'granted' : 'denied', ad_user_data: wahl.marketing ? 'granted' : 'denied', ad_personalization: wahl.marketing ? 'granted' : 'denied' });
+    gtag('consent', 'default', Object.assign(signale(), { wait_for_update: 500 }));
+    window.CV_ZUSTIMMUNG = wahl;
     const auf = (einst) => {
       cc.querySelector('.cc-start').hidden = !!einst;
       cc.querySelector('.cc-einst').hidden = !einst;
@@ -674,13 +682,16 @@ const CV = (function () {
     const zu = () => {
       cc.hidden = true;
       try { sessionStorage.setItem(KEY, JSON.stringify(wahl)); } catch (e) {}
+      window.CV_ZUSTIMMUNG = wahl;
+      gtag('consent', 'update', signale());
+      dispatchEvent(new CustomEvent('cv-zustimmung', { detail: wahl }));
     };
     cc.addEventListener('click', (e) => {
       const w = e.target.closest('[data-cc]')?.dataset.cc;
       if (!w) return;
       if (w === 'einst') return auf(true);
-      if (w === 'alle') wahl = { statistik: true, medien: true };
-      if (w === 'noetig') wahl = { statistik: false, medien: false };
+      if (w === 'alle') wahl = { statistik: true, marketing: true, medien: true };
+      if (w === 'noetig') wahl = { statistik: false, marketing: false, medien: false };
       if (w === 'auswahl') cc.querySelectorAll('[data-cc-k]').forEach((s) => (wahl[s.dataset.ccK] = s.checked));
       zu();
     });

@@ -48,5 +48,5 @@
     zb.setAttribute('aria-label', an ? 'Passwort verbergen' : 'Passwort anzeigen');
   };
   const demo = CV.Q.get('demo');
-  if (['vergessen', 'gesendet', 'drin'].includes(demo)) zeige(demo);
+  if (['vergessen', 'gesendet', 'drin', 'ui', 'odoo'].includes(demo)) zeige(demo);
 })();

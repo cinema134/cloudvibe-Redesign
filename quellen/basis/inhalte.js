@@ -166,6 +166,24 @@ const CV_INHALT = (function () {
     }
   }
 
+  /* ---- Werbung und Statistik (Leon 14.12.2026, Chat 26): Tags erst nach Zustimmung (Cookie-Abfrage in basis.js, Consent Mode v2).
+     Google Analytics → Statistik, Google Ads und Meta-Pixel → Marketing, Tag Manager → Statistik oder Marketing.
+     Nur Mockup: statt der echten Skripte ein nicht ausgeführter Platzhalter <script type="text/plain" data-cv-tag>, damit nichts an Google oder Meta geht. ---- */
+  if (d.werbung && !document.body.classList.contains('edseite')) {
+    const w = d.werbung;
+    const laden = (z) => {
+      [['ga', w.ga, z.statistik], ['ads', w.ads, z.marketing], ['gtm', w.gtm, z.statistik || z.marketing], ['meta', w.meta, z.marketing]].forEach(([k, id, ok]) => {
+        if (!id || !ok || document.querySelector(`script[data-cv-tag="${k}"]`)) return;
+        const s = document.createElement('script');
+        s.type = 'text/plain'; s.dataset.cvTag = k; s.dataset.id = id;
+        s.textContent = `/* Mockup: live lädt hier ${{ ga: 'Google Analytics', ads: 'Google Ads', gtm: 'Google Tag Manager', meta: 'Meta-Pixel' }[k]} ${id} */`;
+        document.head.appendChild(s);
+      });
+    };
+    laden(window.CV_ZUSTIMMUNG || {});
+    addEventListener('cv-zustimmung', (e) => laden(e.detail || {}));
+  }
+
   leiste();
   return api;
 

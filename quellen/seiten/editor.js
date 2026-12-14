@@ -52,6 +52,7 @@
     stimmen: (START.stimmen || []).map((s) => ({ sichtbar: true, ...s })),
     banner: [],
     social: { linkedin: '', facebook: '', instagram: '', youtube: '', xing: '' },
+    werbung: { ga: '', ads: '', gtm: '', meta: '' },
     dateien: { fw: { name: '', version: '', datum: '', url: '', daten: '' } },
     recht: { impressum: { stand: '', fassungen: [] }, datenschutz: { stand: '', fassungen: [] }, agb: { stand: '', fassungen: [] } },
     seo: {},
@@ -153,6 +154,17 @@
     },
   };
 
+  /* ---- Karten statt Zeilen (Leon 14.12.2026, Chat 26): Team, Schulungsarten, News, Stellen, Kundenstimmen ----
+     karte(eintrag) liefert den Inhalt, unten im Kartenfuß stehen Schalter bzw. Angabe und die Knöpfe */
+  const ohne = (t) => `<em class="ed-k-ohne">${t}</em>`;
+  LISTEN.team.karte = (p) => `<div class="ed-k-bild ed-k-person${p.foto ? ' mit' : ''}"${p.foto ? ` style="background-image:url(${p.foto})"` : ''}>${p.foto ? '' : `<span>${esc((p.name || '?').split(' ').map((w) => w[0]).slice(0, 2).join(''))}</span>`}</div><div class="ed-k-in"><b>${esc(p.name) || ohne('Ohne Namen')}</b><span class="ed-leise">${esc(p.rolle)}</span></div>`;
+  LISTEN.arten.karte = (a) => `<div class="ed-k-in"><span class="ed-ic gross">${I.svg(a.icon)}</span><b>${esc(a.titel) || ohne('Ohne Namen')}</b><p class="ed-leise ed-kurz">${esc(a.text)}</p><span class="ed-k-meta">${esc(a.dauer)}</span></div>`;
+  LISTEN.arten.fussText = (a) => { const n = D.termine.filter((t) => t.art === a.id && t.datum >= heuteIso).length; return n ? `${n} ${n === 1 ? 'Termin' : 'Termine'}` : 'keine Termine'; };
+  LISTEN.news.karte = (n) => `<div class="ed-k-in"><span class="ed-k-meta">${esc(n.rubrik)} · ${esc(I.datumLang(n.datum))}${n.beispiel ? ' <em class="ed-bsp">Beispiel</em>' : ''}</span><b class="ed-kurz">${esc(n.titel) || ohne('Ohne Titel')}</b><p class="ed-leise ed-kurz">${esc(n.text)}</p></div>`;
+  LISTEN.stellen.karte = (s) => `<div class="ed-k-in"><span class="ed-k-meta">${esc([s.ort, s.art].filter(Boolean).join(' · '))}${s.beispiel ? ' <em class="ed-bsp">Beispiel</em>' : ''}</span><b>${esc(s.titel) || ohne('Ohne Titel')}</b><p class="ed-leise ed-kurz">${esc(s.kurz)}</p></div>`;
+  LISTEN.stellen.fussText = () => '';
+  LISTEN.stimmen.karte = (s) => { const br = (BRANCHE.find((b) => b[0] === s.branche) || ['', ''])[1], un = (UNTER.find((b) => b[0] === s.unterbereich) || ['', ''])[1]; const fehlt = !s.rolle || !s.ort || (s.offen && !s.freigabe); return `<div class="ed-k-in"><span class="ed-k-meta">${esc([br, s.unterbereich ? un : ''].filter(Boolean).join(' · '))}${s.beispiel ? ' <em class="ed-bsp">Beispiel</em>' : ''}${fehlt && !s.beispiel ? ' <em class="ed-bsp ed-fehlt">Angaben fehlen</em>' : ''}</span><blockquote class="ed-kurz ed-k-zitat">„${esc(s.zitat)}“</blockquote><b>${esc(s.name) || ohne('Ohne Namen')}</b><span class="ed-leise">${esc([s.rolle, s.betrieb, s.ort].filter(Boolean).join(', '))}</span></div>`; };
+
   LISTEN.banner = {
     titel: 'Hinweisbanner', neu: 'Hinweis hinzufügen', ziel: Z.startseite, zusatz: () => { const h = new Date().toISOString().slice(0, 10); const a = D.banner.filter((b) => b.sichtbar !== false && (!b.von || b.von <= h) && (!b.bis || b.bis >= h)); return a.length ? '1 aktiv auf der Website' : 'keiner aktiv'; },
     kopf: ['', 'Hinweis', 'Zeitraum', 'Art', 'Website', ''], spalten: '28px 2fr 1.1fr 0.7fr 128px 116px',
@@ -239,6 +251,27 @@
         const falsch = Object.entries(neu).find(([, v]) => v && !/^https:\/\/[^\s.]+\.[^\s]+$/.test(v));
         if (falsch) { const x = $(`[data-f="${falsch[0]}"]`, e.target); x.closest('.ed-feld').classList.add('fehlt'); x.focus(); toast('Adresse bitte mit https:// beginnen'); return; }
         D.social = neu; sichern('social'); toast('Gespeichert'); zeige();
+      };
+    },
+    werbung() {
+      // Leon 14.12.2026 (Chat 26): Meta-Pixel, Google-Tag, GTM; neue Cookie-Kategorie Marketing; Consent Mode v2 (basis.js)
+      const w = D.werbung;
+      const T = [
+        ['ga', 'Google Analytics', 'G-XXXXXXXXXX', ['Statistik'], /^G-[A-Z0-9]{4,}$/],
+        ['ads', 'Google Ads', 'AW-XXXXXXXXX', ['Marketing'], /^AW-\d{6,}$/],
+        ['gtm', 'Google Tag Manager', 'GTM-XXXXXXX', ['Statistik', 'Marketing'], /^GTM-[A-Z0-9]{4,}$/],
+        ['meta', 'Meta-Pixel (Facebook, Instagram)', '15 bis 16 Ziffern', ['Marketing'], /^\d{15,16}$/],
+      ];
+      const aktiv = T.filter(([k]) => w[k]);
+      haupt.innerHTML = kopf('Werbung und Statistik', aktiv.length ? `${aktiv.length} eingebunden` : 'nichts eingebunden', '', Z.startseite) +
+        `<form class="ed-form ed-form-k" id="edWerbung" novalidate><div class="ed-felder">${T.map(([k, t, ph, z]) => `<div class="ed-feld voll"><label for="ed-w-${k}">${t} <span class="ed-zust" title="Lädt erst nach Zustimmung in der Cookie-Abfrage">nach Zustimmung zu ${z.join(' oder ')}</span></label><input id="ed-w-${k}" data-f="${k}" type="text" placeholder="${ph}" value="${esc(w[k])}" autocomplete="off" spellcheck="false"></div>`).join('')}</div>
+        <div class="ed-fb"><button class="btn" type="submit">Speichern</button><span class="ed-ampel gruen ed-cm">Consent Mode v2 aktiv</span></div></form>` + fuss('werbung');
+      $('#edWerbung').onsubmit = (e) => {
+        e.preventDefault();
+        const neu = {}; let falsch = null;
+        T.forEach(([k, t, ph, z, re]) => { const x = $(`[data-f="${k}"]`, e.target), v = x.value.trim().replace(/\s/g, '').toUpperCase(); x.value = v; neu[k] = v; if (v && !re.test(v) && !falsch) falsch = [x, `${t}: bitte im Format ${ph}`]; });
+        if (falsch) { falsch[0].closest('.ed-feld').classList.add('fehlt'); falsch[0].focus(); toast(falsch[1]); return; }
+        D.werbung = neu; sichern('werbung'); toast('Gespeichert'); zeige();
       };
     },
     dateien() {
@@ -397,6 +430,14 @@
   }
   function zeigeListe(liste) {
     const L = LISTEN[liste], idx = reihenfolge(liste);
+    if (L.karte) {
+      const kn = (i) => (L.sortiert ? knoepfe(i).replace(/<button type="button" data-a="hoch"[\s\S]*?<\/button>/, '') : knoepfe(i).replace('title="Nach oben"', 'title="Nach vorne"'));
+      const sch = (x, i) => schalter(x.sichtbar !== false, i).replace('<button ', `<button title="${x.sichtbar !== false ? 'Sichtbar, zum Verstecken klicken' : 'Versteckt, zum Zeigen klicken'}" `);
+      haupt.innerHTML = kopf(L.titel, L.zusatz(), L.neu, L.ziel) +
+        (idx.length ? `<div class="ed-karten ed-karten-${liste}">${idx.map((i) => { const x = D[liste][i]; return `<article class="ed-k${x.sichtbar === false ? ' aus' : ''}"><div class="ed-k-auf" role="button" tabindex="0" data-a="bearb" data-i="${i}" title="Bearbeiten">${L.karte(x, i)}</div><div class="ed-k-fuss">${L.fussText ? `<span class="ed-leise">${L.fussText(x)}</span>` : sch(x, i)}${kn(i)}</div></article>`; }).join('')}</div>`
+          : '<div class="ed-liste"><p class="ed-leer">Noch keine Einträge.</p></div>') + fuss(liste);
+      return;
+    }
     haupt.innerHTML = kopf(L.titel, L.zusatz(), L.neu, L.ziel) +
       `<div class="ed-liste" style="--sp:${L.spalten.replace(/^28px /, '')}"><div class="ed-z ed-zk">${L.kopf.slice(1).map((k) => `<span>${k}</span>`).join('')}</div>` +
       (idx.length ? idx.map((i) => `<div class="ed-z${D[liste][i].sichtbar === false ? ' aus' : ''}">${L.zeile(D[liste][i], i).replace(/^<span><\/span>/, '')}${L.sortiert ? knoepfe(i).replace(/<button type="button" data-a="hoch"[\s\S]*?<\/button>/, '') : knoepfe(i)}</div>`).join('')
@@ -525,6 +566,7 @@
     if (a === 'txreset') { const sn = decodeURIComponent(b.dataset.f.split('/').pop()).replace(/_v\d+\.html$/, ''); try { localStorage.removeItem('cloudvibe-texte-' + sn); } catch (x) {} toast('Texte der Seite zurückgesetzt'); zeige(); }
   });
   haupt.addEventListener('input', (e) => e.target.closest('.ed-feld')?.classList.remove('fehlt'));
+  haupt.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('ed-k-auf')) { e.preventDefault(); e.target.click(); } });
 
   /* ---- Navigation per Adresse (#team, #termine …) ---- */
   const route = () => { const h = location.hash.slice(1); ansicht = h === 'kontakt' || h === 'seiten' || LISTEN[h] || EXTRA[h] ? h : 'seiten'; form = null; seoForm = null; zeige(); scrollTo(0, 0); };

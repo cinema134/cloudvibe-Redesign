@@ -89,7 +89,7 @@
  <div class="cc-box" role="dialog" aria-modal="false" aria-labelledby="ccT">
   <div class="cc-start">
    <b class="cc-t" id="ccT">Cookies und Datenschutz</b>
-   <span class="cc-text">Wir nutzen notwendige Cookies, damit die Seite funktioniert. Mit deiner Zustimmung kommen Statistik und externe Medien wie Karten oder Videos dazu. Deine Wahl kannst du jederzeit im Footer unter „Cookie-Einstellungen“ ändern.</span>
+   <span class="cc-text">Wir nutzen notwendige Cookies, damit die Seite funktioniert. Mit deiner Zustimmung kommen Statistik, Marketing und externe Medien wie Karten oder Videos dazu. Deine Wahl kannst du jederzeit im Footer unter „Cookie-Einstellungen“ ändern.</span>
    <span class="cc-links"><a href="{{LINK:recht}}#datenschutz">Datenschutz</a><a href="{{LINK:recht}}#impressum">Impressum</a></span>
    <span class="cc-btns"><button type="button" class="cc-btn" data-cc="alle">Alle akzeptieren</button><button type="button" class="cc-btn" data-cc="noetig">Nur notwendige</button><button type="button" class="cc-btn" data-cc="einst">Einstellungen</button></span>
   </div>
@@ -97,6 +97,8 @@
    <b class="cc-t">Einstellungen</b>
    <label class="cc-z"><span><b>Notwendig</b><small>Damit die Seite und ihre Formulare funktionieren. Immer aktiv.</small></span><input type="checkbox" checked disabled aria-label="Notwendig, immer aktiv"></label>
    <label class="cc-z"><span><b>Statistik</b><small>Zählt Seitenaufrufe, damit wir sehen, welche Inhalte gelesen werden.</small></span><input type="checkbox" data-cc-k="statistik" aria-label="Statistik"></label>
+   <!-- Marketing (Leon 14.12.2026, Chat 26): Meta-Pixel und Google Ads, Consent Mode v2 (ad_storage, ad_user_data, ad_personalization). IDs pflegt der Editor unter „Werbung und Statistik“. -->
+   <label class="cc-z"><span><b>Marketing</b><small>Misst, ob unsere Anzeigen bei Google, Facebook und Instagram ankommen. Dabei gehen Daten an diese Anbieter.</small></span><input type="checkbox" data-cc-k="marketing" aria-label="Marketing"></label>
    <label class="cc-z"><span><b>Externe Medien</b><small>Lädt Inhalte wie YouTube-Videos oder Karten. Dabei gehen Daten an diese Anbieter.</small></span><input type="checkbox" data-cc-k="medien" aria-label="Externe Medien"></label>
    <span class="cc-btns"><button type="button" class="cc-btn" data-cc="auswahl">Auswahl speichern</button><button type="button" class="cc-btn" data-cc="alle">Alle akzeptieren</button></span>
   </div>

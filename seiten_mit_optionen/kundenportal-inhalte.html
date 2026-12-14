@@ -1179,7 +1179,9 @@ body.ccL .cc-text{font-size:14px;line-height:1.5;max-width:720px}
 body.ccL .cc-links{margin:4px 0 0}
 body.ccL .cc-btns{flex-direction:row;gap:8px}
 body.ccL .cc-btn{padding:11px 18px;font-size:14px;white-space:nowrap}
-body.ccL .cc-einst{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:24px}
+body.ccL .cc-einst{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:24px}
+@media(max-width:1180px){body.ccL .cc-einst{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:901px){body.ccL .cc-einst .cc-z{align-items:flex-start}body.ccL .cc-einst .cc-z input{margin-top:2px}}
 body.ccL .cc-einst[hidden]{display:none!important}
 body.ccL .cc-einst>.cc-t,body.ccL .cc-einst>.cc-btns{grid-column:1/-1}
 body.ccL .cc-einst .cc-btns{justify-content:flex-end}
@@ -1526,6 +1528,32 @@ body.dark .ed-google b{color:#8AB4F8}body.dark .ed-google small,body.dark .ed-go
 .ed-mono{font-family:ui-monospace,Consolas,monospace;font-size:13.5px}
 .ed-rot{color:#C0392B;font-style:normal;font-weight:700}
 @media(max-width:900px){.ed-bilder .ed-z{grid-template-columns:52px 1fr;gap:8px 12px}.ed-bilder .ed-z>b{grid-column:1/-1}.ed-bilder .ed-z input{grid-column:2}.ed-bilder .ed-z .ed-ampel{grid-column:2}}
+/* Werbung und Statistik */
+.ed-zust{font-weight:400;font-size:12px;margin-left:6px;padding:2px 8px;border-radius:100px;background:var(--bg2);color:var(--muted)}
+.ed-cm{margin-left:auto;justify-self:auto}
+/* Karten (Team, Schulungsarten, News, Stellen, Kundenstimmen) */
+.ed-karten{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.ed-karten-team{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+.ed-k{background:var(--bg);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;min-width:0;transition:border-color .15s,box-shadow .15s}
+.ed-k:hover{border-color:color-mix(in srgb,var(--blue) 40%,var(--line));box-shadow:0 10px 26px -18px rgba(20,23,28,.45)}
+.ed-k-auf{flex:1;display:flex;flex-direction:column;cursor:pointer;min-width:0}
+.ed-k-auf:focus-visible{outline:2px solid var(--blue);outline-offset:-2px;border-radius:16px 16px 0 0}
+.ed-k.aus .ed-k-auf{opacity:.5}
+.ed-k-bild{aspect-ratio:4/5;background:color-mix(in srgb,var(--blue) 10%,var(--bg2)) center/cover;display:grid;place-items:center;color:var(--blue);font:700 30px/1 'Mozilla Text',sans-serif}
+.ed-k-in{padding:16px 16px 12px;display:grid;gap:6px;align-content:start;min-width:0;overflow-wrap:anywhere;hyphens:auto}
+.ed-k-in b{font-size:16px;line-height:1.3}
+.ed-k-in p{margin:0;font-size:14px;line-height:1.45}
+.ed-k-in .ed-ic{margin-bottom:4px}
+.ed-k-meta{font-size:12.5px;font-weight:700;color:var(--blue);letter-spacing:.01em;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.ed-k-meta .ed-bsp{margin-left:0;white-space:nowrap}
+.ed-karten-team .ed-sch span{display:none}
+.ed-karten-team .ed-k-fuss{padding-left:12px}
+.ed-k-zitat{margin:2px 0 4px;font-size:15px;line-height:1.5;-webkit-line-clamp:4}
+.ed-k-ohne{font-style:normal;color:var(--muted)}
+.ed-fehlt{background:#FFF3D6;color:#8A5A00}
+.ed-k-fuss{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px 12px 16px;border-top:1px solid var(--line);min-height:56px}
+.ed-k-fuss .ed-leise{font-size:13.5px}
+@media(max-width:900px){.ed-karten{grid-template-columns:1fr}.ed-karten-team{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ed-karten-team .ed-k-fuss{flex-wrap:wrap;padding:8px 10px}.ed-karten-team .ed-sch span{display:none}.ed-karten-team .ed-akt{gap:4px}.ed-karten-team .ed-akt button{width:30px;height:30px}}
 .ed-toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#14171C;color:#fff;padding:11px 20px;border-radius:100px;font-size:14.5px;transition:.25s;z-index:50;box-shadow:0 18px 44px -18px rgba(0,0,0,.6)}
 .ed-toast.an{opacity:1;transform:translate(-50%,0)}
 @media(max-width:900px){
@@ -1666,6 +1694,7 @@ body.dark .ed-google b{color:#8AB4F8}body.dark .ed-google small,body.dark .ed-go
   <span class="ed-nav-t">Firma</span>
   <a href="#kontakt" data-v="kontakt"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Kontakt und Zeiten</a>
   <a href="#social" data-v="social"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 10.8l7.6-3.6M8.2 13.2l7.6 3.6"/></svg>Social Media</a>
+  <a href="#werbung" data-v="werbung"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Werbung und Statistik</a>
   <a href="#banner" data-v="banner"><svg viewBox="0 0 24 24"><path d="M4 10v4a1 1 0 0 0 1 1h2l5 4V5L7 9H5a1 1 0 0 0-1 1zM16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg>Hinweisbanner</a>
   <a href="#dateien" data-v="dateien"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Dateien</a>
   <a href="#recht" data-v="recht"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 21h14M6 7h12M4 14l2-7 2 7a2 2 0 0 1-4 0zM16 14l2-7 2 7a2 2 0 0 1-4 0z"/></svg>Rechtliches</a>
@@ -1767,7 +1796,7 @@ body.dark .ed-google b{color:#8AB4F8}body.dark .ed-google small,body.dark .ed-go
  <div class="cc-box" role="dialog" aria-modal="false" aria-labelledby="ccT">
   <div class="cc-start">
    <b class="cc-t" id="ccT">Cookies und Datenschutz</b>
-   <span class="cc-text">Wir nutzen notwendige Cookies, damit die Seite funktioniert. Mit deiner Zustimmung kommen Statistik und externe Medien wie Karten oder Videos dazu. Deine Wahl kannst du jederzeit im Footer unter „Cookie-Einstellungen“ ändern.</span>
+   <span class="cc-text">Wir nutzen notwendige Cookies, damit die Seite funktioniert. Mit deiner Zustimmung kommen Statistik, Marketing und externe Medien wie Karten oder Videos dazu. Deine Wahl kannst du jederzeit im Footer unter „Cookie-Einstellungen“ ändern.</span>
    <span class="cc-links"><a href="impressum.html#datenschutz">Datenschutz</a><a href="impressum.html#impressum">Impressum</a></span>
    <span class="cc-btns"><button type="button" class="cc-btn" data-cc="alle">Alle akzeptieren</button><button type="button" class="cc-btn" data-cc="noetig">Nur notwendige</button><button type="button" class="cc-btn" data-cc="einst">Einstellungen</button></span>
   </div>
@@ -1775,6 +1804,8 @@ body.dark .ed-google b{color:#8AB4F8}body.dark .ed-google small,body.dark .ed-go
    <b class="cc-t">Einstellungen</b>
    <label class="cc-z"><span><b>Notwendig</b><small>Damit die Seite und ihre Formulare funktionieren. Immer aktiv.</small></span><input type="checkbox" checked disabled aria-label="Notwendig, immer aktiv"></label>
    <label class="cc-z"><span><b>Statistik</b><small>Zählt Seitenaufrufe, damit wir sehen, welche Inhalte gelesen werden.</small></span><input type="checkbox" data-cc-k="statistik" aria-label="Statistik"></label>
+   <!-- Marketing (Leon 14.12.2026, Chat 26): Meta-Pixel und Google Ads, Consent Mode v2 (ad_storage, ad_user_data, ad_personalization). IDs pflegt der Editor unter „Werbung und Statistik“. -->
+   <label class="cc-z"><span><b>Marketing</b><small>Misst, ob unsere Anzeigen bei Google, Facebook und Instagram ankommen. Dabei gehen Daten an diese Anbieter.</small></span><input type="checkbox" data-cc-k="marketing" aria-label="Marketing"></label>
    <label class="cc-z"><span><b>Externe Medien</b><small>Lädt Inhalte wie YouTube-Videos oder Karten. Dabei gehen Daten an diese Anbieter.</small></span><input type="checkbox" data-cc-k="medien" aria-label="Externe Medien"></label>
    <span class="cc-btns"><button type="button" class="cc-btn" data-cc="auswahl">Auswahl speichern</button><button type="button" class="cc-btn" data-cc="alle">Alle akzeptieren</button></span>
   </div>
@@ -2539,8 +2570,16 @@ const CV = (function () {
     const cc = $('cc');
     if (!cc) return;
     const KEY = 'cloudvibe-cookie-wahl';
-    let wahl = { statistik: false, medien: false };
-    try { wahl = JSON.parse(sessionStorage.getItem(KEY)) || wahl; } catch (e) {}
+    let wahl = { statistik: false, marketing: false, medien: false };
+    try { wahl = Object.assign(wahl, JSON.parse(sessionStorage.getItem(KEY))); } catch (e) {}
+    /* Consent Mode v2 (Leon 14.12.2026, Chat 26): Google bekommt vorab „abgelehnt“, nach der Wahl die Zustimmung je Kategorie.
+       Statistik → analytics_storage; Marketing → ad_storage, ad_user_data, ad_personalization. Die Tags selbst lädt inhalte.js erst nach Zustimmung (Basis-Modus). */
+    window.dataLayer = window.dataLayer || [];
+    const gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+    window.gtag = gtag;
+    const signale = () => ({ analytics_storage: wahl.statistik ? 'granted' : 'denied', ad_storage: wahl.marketing ? 'granted' : 'denied', ad_user_data: wahl.marketing ? 'granted' : 'denied', ad_personalization: wahl.marketing ? 'granted' : 'denied' });
+    gtag('consent', 'default', Object.assign(signale(), { wait_for_update: 500 }));
+    window.CV_ZUSTIMMUNG = wahl;
     const auf = (einst) => {
       cc.querySelector('.cc-start').hidden = !!einst;
       cc.querySelector('.cc-einst').hidden = !einst;
@@ -2550,13 +2589,16 @@ const CV = (function () {
     const zu = () => {
       cc.hidden = true;
       try { sessionStorage.setItem(KEY, JSON.stringify(wahl)); } catch (e) {}
+      window.CV_ZUSTIMMUNG = wahl;
+      gtag('consent', 'update', signale());
+      dispatchEvent(new CustomEvent('cv-zustimmung', { detail: wahl }));
     };
     cc.addEventListener('click', (e) => {
       const w = e.target.closest('[data-cc]')?.dataset.cc;
       if (!w) return;
       if (w === 'einst') return auf(true);
-      if (w === 'alle') wahl = { statistik: true, medien: true };
-      if (w === 'noetig') wahl = { statistik: false, medien: false };
+      if (w === 'alle') wahl = { statistik: true, marketing: true, medien: true };
+      if (w === 'noetig') wahl = { statistik: false, marketing: false, medien: false };
       if (w === 'auswahl') cc.querySelectorAll('[data-cc-k]').forEach((s) => (wahl[s.dataset.ccK] = s.checked));
       zu();
     });
@@ -3627,6 +3669,24 @@ const CV_INHALT = (function () {
     }
   }
 
+  /* ---- Werbung und Statistik (Leon 14.12.2026, Chat 26): Tags erst nach Zustimmung (Cookie-Abfrage in basis.js, Consent Mode v2).
+     Google Analytics → Statistik, Google Ads und Meta-Pixel → Marketing, Tag Manager → Statistik oder Marketing.
+     Nur Mockup: statt der echten Skripte ein nicht ausgeführter Platzhalter <script type="text/plain" data-cv-tag>, damit nichts an Google oder Meta geht. ---- */
+  if (d.werbung && !document.body.classList.contains('edseite')) {
+    const w = d.werbung;
+    const laden = (z) => {
+      [['ga', w.ga, z.statistik], ['ads', w.ads, z.marketing], ['gtm', w.gtm, z.statistik || z.marketing], ['meta', w.meta, z.marketing]].forEach(([k, id, ok]) => {
+        if (!id || !ok || document.querySelector(`script[data-cv-tag="${k}"]`)) return;
+        const s = document.createElement('script');
+        s.type = 'text/plain'; s.dataset.cvTag = k; s.dataset.id = id;
+        s.textContent = `/* Mockup: live lädt hier ${{ ga: 'Google Analytics', ads: 'Google Ads', gtm: 'Google Tag Manager', meta: 'Meta-Pixel' }[k]} ${id} */`;
+        document.head.appendChild(s);
+      });
+    };
+    laden(window.CV_ZUSTIMMUNG || {});
+    addEventListener('cv-zustimmung', (e) => laden(e.detail || {}));
+  }
+
   leiste();
   return api;
 
@@ -3701,6 +3761,7 @@ const CV_INHALT = (function () {
     stimmen: (START.stimmen || []).map((s) => ({ sichtbar: true, ...s })),
     banner: [],
     social: { linkedin: '', facebook: '', instagram: '', youtube: '', xing: '' },
+    werbung: { ga: '', ads: '', gtm: '', meta: '' },
     dateien: { fw: { name: '', version: '', datum: '', url: '', daten: '' } },
     recht: { impressum: { stand: '', fassungen: [] }, datenschutz: { stand: '', fassungen: [] }, agb: { stand: '', fassungen: [] } },
     seo: {},
@@ -3802,6 +3863,17 @@ const CV_INHALT = (function () {
     },
   };
 
+  /* ---- Karten statt Zeilen (Leon 14.12.2026, Chat 26): Team, Schulungsarten, News, Stellen, Kundenstimmen ----
+     karte(eintrag) liefert den Inhalt, unten im Kartenfuß stehen Schalter bzw. Angabe und die Knöpfe */
+  const ohne = (t) => `<em class="ed-k-ohne">${t}</em>`;
+  LISTEN.team.karte = (p) => `<div class="ed-k-bild ed-k-person${p.foto ? ' mit' : ''}"${p.foto ? ` style="background-image:url(${p.foto})"` : ''}>${p.foto ? '' : `<span>${esc((p.name || '?').split(' ').map((w) => w[0]).slice(0, 2).join(''))}</span>`}</div><div class="ed-k-in"><b>${esc(p.name) || ohne('Ohne Namen')}</b><span class="ed-leise">${esc(p.rolle)}</span></div>`;
+  LISTEN.arten.karte = (a) => `<div class="ed-k-in"><span class="ed-ic gross">${I.svg(a.icon)}</span><b>${esc(a.titel) || ohne('Ohne Namen')}</b><p class="ed-leise ed-kurz">${esc(a.text)}</p><span class="ed-k-meta">${esc(a.dauer)}</span></div>`;
+  LISTEN.arten.fussText = (a) => { const n = D.termine.filter((t) => t.art === a.id && t.datum >= heuteIso).length; return n ? `${n} ${n === 1 ? 'Termin' : 'Termine'}` : 'keine Termine'; };
+  LISTEN.news.karte = (n) => `<div class="ed-k-in"><span class="ed-k-meta">${esc(n.rubrik)} · ${esc(I.datumLang(n.datum))}${n.beispiel ? ' <em class="ed-bsp">Beispiel</em>' : ''}</span><b class="ed-kurz">${esc(n.titel) || ohne('Ohne Titel')}</b><p class="ed-leise ed-kurz">${esc(n.text)}</p></div>`;
+  LISTEN.stellen.karte = (s) => `<div class="ed-k-in"><span class="ed-k-meta">${esc([s.ort, s.art].filter(Boolean).join(' · '))}${s.beispiel ? ' <em class="ed-bsp">Beispiel</em>' : ''}</span><b>${esc(s.titel) || ohne('Ohne Titel')}</b><p class="ed-leise ed-kurz">${esc(s.kurz)}</p></div>`;
+  LISTEN.stellen.fussText = () => '';
+  LISTEN.stimmen.karte = (s) => { const br = (BRANCHE.find((b) => b[0] === s.branche) || ['', ''])[1], un = (UNTER.find((b) => b[0] === s.unterbereich) || ['', ''])[1]; const fehlt = !s.rolle || !s.ort || (s.offen && !s.freigabe); return `<div class="ed-k-in"><span class="ed-k-meta">${esc([br, s.unterbereich ? un : ''].filter(Boolean).join(' · '))}${s.beispiel ? ' <em class="ed-bsp">Beispiel</em>' : ''}${fehlt && !s.beispiel ? ' <em class="ed-bsp ed-fehlt">Angaben fehlen</em>' : ''}</span><blockquote class="ed-kurz ed-k-zitat">„${esc(s.zitat)}“</blockquote><b>${esc(s.name) || ohne('Ohne Namen')}</b><span class="ed-leise">${esc([s.rolle, s.betrieb, s.ort].filter(Boolean).join(', '))}</span></div>`; };
+
   LISTEN.banner = {
     titel: 'Hinweisbanner', neu: 'Hinweis hinzufügen', ziel: Z.startseite, zusatz: () => { const h = new Date().toISOString().slice(0, 10); const a = D.banner.filter((b) => b.sichtbar !== false && (!b.von || b.von <= h) && (!b.bis || b.bis >= h)); return a.length ? '1 aktiv auf der Website' : 'keiner aktiv'; },
     kopf: ['', 'Hinweis', 'Zeitraum', 'Art', 'Website', ''], spalten: '28px 2fr 1.1fr 0.7fr 128px 116px',
@@ -3888,6 +3960,27 @@ const CV_INHALT = (function () {
         const falsch = Object.entries(neu).find(([, v]) => v && !/^https:\/\/[^\s.]+\.[^\s]+$/.test(v));
         if (falsch) { const x = $(`[data-f="${falsch[0]}"]`, e.target); x.closest('.ed-feld').classList.add('fehlt'); x.focus(); toast('Adresse bitte mit https:// beginnen'); return; }
         D.social = neu; sichern('social'); toast('Gespeichert'); zeige();
+      };
+    },
+    werbung() {
+      // Leon 14.12.2026 (Chat 26): Meta-Pixel, Google-Tag, GTM; neue Cookie-Kategorie Marketing; Consent Mode v2 (basis.js)
+      const w = D.werbung;
+      const T = [
+        ['ga', 'Google Analytics', 'G-XXXXXXXXXX', ['Statistik'], /^G-[A-Z0-9]{4,}$/],
+        ['ads', 'Google Ads', 'AW-XXXXXXXXX', ['Marketing'], /^AW-\d{6,}$/],
+        ['gtm', 'Google Tag Manager', 'GTM-XXXXXXX', ['Statistik', 'Marketing'], /^GTM-[A-Z0-9]{4,}$/],
+        ['meta', 'Meta-Pixel (Facebook, Instagram)', '15 bis 16 Ziffern', ['Marketing'], /^\d{15,16}$/],
+      ];
+      const aktiv = T.filter(([k]) => w[k]);
+      haupt.innerHTML = kopf('Werbung und Statistik', aktiv.length ? `${aktiv.length} eingebunden` : 'nichts eingebunden', '', Z.startseite) +
+        `<form class="ed-form ed-form-k" id="edWerbung" novalidate><div class="ed-felder">${T.map(([k, t, ph, z]) => `<div class="ed-feld voll"><label for="ed-w-${k}">${t} <span class="ed-zust" title="Lädt erst nach Zustimmung in der Cookie-Abfrage">nach Zustimmung zu ${z.join(' oder ')}</span></label><input id="ed-w-${k}" data-f="${k}" type="text" placeholder="${ph}" value="${esc(w[k])}" autocomplete="off" spellcheck="false"></div>`).join('')}</div>
+        <div class="ed-fb"><button class="btn" type="submit">Speichern</button><span class="ed-ampel gruen ed-cm">Consent Mode v2 aktiv</span></div></form>` + fuss('werbung');
+      $('#edWerbung').onsubmit = (e) => {
+        e.preventDefault();
+        const neu = {}; let falsch = null;
+        T.forEach(([k, t, ph, z, re]) => { const x = $(`[data-f="${k}"]`, e.target), v = x.value.trim().replace(/\s/g, '').toUpperCase(); x.value = v; neu[k] = v; if (v && !re.test(v) && !falsch) falsch = [x, `${t}: bitte im Format ${ph}`]; });
+        if (falsch) { falsch[0].closest('.ed-feld').classList.add('fehlt'); falsch[0].focus(); toast(falsch[1]); return; }
+        D.werbung = neu; sichern('werbung'); toast('Gespeichert'); zeige();
       };
     },
     dateien() {
@@ -4046,6 +4139,14 @@ const CV_INHALT = (function () {
   }
   function zeigeListe(liste) {
     const L = LISTEN[liste], idx = reihenfolge(liste);
+    if (L.karte) {
+      const kn = (i) => (L.sortiert ? knoepfe(i).replace(/<button type="button" data-a="hoch"[\s\S]*?<\/button>/, '') : knoepfe(i).replace('title="Nach oben"', 'title="Nach vorne"'));
+      const sch = (x, i) => schalter(x.sichtbar !== false, i).replace('<button ', `<button title="${x.sichtbar !== false ? 'Sichtbar, zum Verstecken klicken' : 'Versteckt, zum Zeigen klicken'}" `);
+      haupt.innerHTML = kopf(L.titel, L.zusatz(), L.neu, L.ziel) +
+        (idx.length ? `<div class="ed-karten ed-karten-${liste}">${idx.map((i) => { const x = D[liste][i]; return `<article class="ed-k${x.sichtbar === false ? ' aus' : ''}"><div class="ed-k-auf" role="button" tabindex="0" data-a="bearb" data-i="${i}" title="Bearbeiten">${L.karte(x, i)}</div><div class="ed-k-fuss">${L.fussText ? `<span class="ed-leise">${L.fussText(x)}</span>` : sch(x, i)}${kn(i)}</div></article>`; }).join('')}</div>`
+          : '<div class="ed-liste"><p class="ed-leer">Noch keine Einträge.</p></div>') + fuss(liste);
+      return;
+    }
     haupt.innerHTML = kopf(L.titel, L.zusatz(), L.neu, L.ziel) +
       `<div class="ed-liste" style="--sp:${L.spalten.replace(/^28px /, '')}"><div class="ed-z ed-zk">${L.kopf.slice(1).map((k) => `<span>${k}</span>`).join('')}</div>` +
       (idx.length ? idx.map((i) => `<div class="ed-z${D[liste][i].sichtbar === false ? ' aus' : ''}">${L.zeile(D[liste][i], i).replace(/^<span><\/span>/, '')}${L.sortiert ? knoepfe(i).replace(/<button type="button" data-a="hoch"[\s\S]*?<\/button>/, '') : knoepfe(i)}</div>`).join('')
@@ -4174,6 +4275,7 @@ const CV_INHALT = (function () {
     if (a === 'txreset') { const sn = decodeURIComponent(b.dataset.f.split('/').pop()).replace(/_v\d+\.html$/, ''); try { localStorage.removeItem('cloudvibe-texte-' + sn); } catch (x) {} toast('Texte der Seite zurückgesetzt'); zeige(); }
   });
   haupt.addEventListener('input', (e) => e.target.closest('.ed-feld')?.classList.remove('fehlt'));
+  haupt.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('ed-k-auf')) { e.preventDefault(); e.target.click(); } });
 
   /* ---- Navigation per Adresse (#team, #termine …) ---- */
   const route = () => { const h = location.hash.slice(1); ansicht = h === 'kontakt' || h === 'seiten' || LISTEN[h] || EXTRA[h] ? h : 'seiten'; form = null; seoForm = null; zeige(); scrollTo(0, 0); };

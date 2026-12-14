@@ -1179,7 +1179,9 @@ body.ccL .cc-text{font-size:14px;line-height:1.5;max-width:720px}
 body.ccL .cc-links{margin:4px 0 0}
 body.ccL .cc-btns{flex-direction:row;gap:8px}
 body.ccL .cc-btn{padding:11px 18px;font-size:14px;white-space:nowrap}
-body.ccL .cc-einst{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:24px}
+body.ccL .cc-einst{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:24px}
+@media(max-width:1180px){body.ccL .cc-einst{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:901px){body.ccL .cc-einst .cc-z{align-items:flex-start}body.ccL .cc-einst .cc-z input{margin-top:2px}}
 body.ccL .cc-einst[hidden]{display:none!important}
 body.ccL .cc-einst>.cc-t,body.ccL .cc-einst>.cc-btns{grid-column:1/-1}
 body.ccL .cc-einst .cc-btns{justify-content:flex-end}
@@ -1762,6 +1764,8 @@ body.dark .tk-fm{color:#FF8D76}
 .lg-zurueck{align-self:flex-start}
 .lg-neu{padding-top:18px;border-top:1px solid var(--edge);font-size:14.5px;line-height:1.55;color:var(--muted)}
 .lg-form .tk-haken{margin-bottom:2px}
+.lg-wahl{margin-top:0}
+.lg-wahl a:hover .sp-ic{background:var(--blue);color:#fff}
 
 /* Ohne Anmeldung */
 .lg-ohne{padding-top:clamp(0px,1vw,12px)}
@@ -1860,7 +1864,7 @@ body.dark .tk-fm{color:#FF8D76}
 </header>
 <main>
 <!-- ================= Login Kundenportal (Leon 24.11.2026). Live: Anmeldung im Odoo-Kundenportal (/my), Zugang richtet cloudvibe ein, keine Selbstregistrierung.
-     Leon 14.12.2026: hinter dem Kundenlogin soll später der Login zur Kundenplattform über das Unified Interface (Kundensicht) liegen. Ablauf und Verhältnis zum Odoo-Portal noch offen. ================= -->
+     Leon 14.12.2026: hinter dem Kundenlogin liegt später auch die Kundenplattform über das Unified Interface (Kundensicht). Entschieden (Chat 26): ein Login, danach Auswahl Kundenplattform oder Odoo-Portal. ================= -->
 <section class="uhero tk-hero lg-hero" id="top">
  <div class="wrap uhero-in">
   <nav class="krumen" aria-label="Pfad"><a href="index.html">Startseite</a><span>/</span><a href="support.html">Support</a><span>/</span>Kundenportal</nav>
@@ -1905,12 +1909,27 @@ body.dark .tk-fm{color:#FF8D76}
     <a class="lg-link lg-zurueck" href="#" data-zu="an">Zurück zur Anmeldung</a>
    </div>
 
-   <!-- Angemeldet (Mockup: Weiterleitung ins Portal) -->
+   <!-- Angemeldet: Auswahl (Leon 14.12.2026, Chat 26: ein Login, danach Kundenplattform über das Unified Interface oder Odoo-Portal).
+        Live: ein Konto für beides (Single Sign-on, Odoo als Anmeldestelle oder gemeinsamer Identitätsdienst); Odoo-Portal = /my. Hat ein Kunde nur eins von beiden, direkt dorthin ohne Auswahl. -->
    <div class="lg-form" data-lg="drin" hidden tabindex="-1">
-    <span class="tk-haken" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
     <h2 class="lg-t">Du bist <b>angemeldet</b>.</h2>
-    <p class="lg-text">Wir bringen dich zu deinen Tickets.</p>
+    <ul class="lg-wege lg-wahl">
+     <li><a href="#" data-zu="ui"><span class="sp-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12.5" rx="2.5"/><path d="M8.5 20h7M12 16.5V20M7 12.5l3-3 2.5 2 4.5-4.5"/></svg></span><span><b>Kundenplattform</b><small>Unified Interface</small></span></a></li>
+     <li><a href="#" data-zu="odoo"><span class="sp-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h11A2.5 2.5 0 0 1 20 7.5v2a2.5 2.5 0 0 0 0 5v2a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5v-2a2.5 2.5 0 0 0 0-5z"/><path d="M14 5v14" stroke-dasharray="2 2.5"/></svg></span><span><b>Tickets und Belege</b><small>Tickets, Angebote und Rechnungen</small></span></a></li>
+    </ul>
     <a class="lg-link lg-zurueck" href="#" data-zu="an">Abmelden</a>
+   </div>
+
+   <!-- Weiterleitung (Mockup: Ende des Ablaufs) -->
+   <div class="lg-form" data-lg="ui" hidden tabindex="-1">
+    <span class="tk-haken" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+    <h2 class="lg-t">Weiter zur <b>Kundenplattform</b>.</h2>
+    <a class="lg-link lg-zurueck" href="#" data-zu="drin">Zurück zur Auswahl</a>
+   </div>
+   <div class="lg-form" data-lg="odoo" hidden tabindex="-1">
+    <span class="tk-haken" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+    <h2 class="lg-t">Weiter zu deinen <b>Tickets</b>.</h2>
+    <a class="lg-link lg-zurueck" href="#" data-zu="drin">Zurück zur Auswahl</a>
    </div>
   </div>
 
@@ -2036,7 +2055,7 @@ body.dark .tk-fm{color:#FF8D76}
  <div class="cc-box" role="dialog" aria-modal="false" aria-labelledby="ccT">
   <div class="cc-start">
    <b class="cc-t" id="ccT">Cookies und Datenschutz</b>
-   <span class="cc-text">Wir nutzen notwendige Cookies, damit die Seite funktioniert. Mit deiner Zustimmung kommen Statistik und externe Medien wie Karten oder Videos dazu. Deine Wahl kannst du jederzeit im Footer unter „Cookie-Einstellungen“ ändern.</span>
+   <span class="cc-text">Wir nutzen notwendige Cookies, damit die Seite funktioniert. Mit deiner Zustimmung kommen Statistik, Marketing und externe Medien wie Karten oder Videos dazu. Deine Wahl kannst du jederzeit im Footer unter „Cookie-Einstellungen“ ändern.</span>
    <span class="cc-links"><a href="impressum.html#datenschutz">Datenschutz</a><a href="impressum.html#impressum">Impressum</a></span>
    <span class="cc-btns"><button type="button" class="cc-btn" data-cc="alle">Alle akzeptieren</button><button type="button" class="cc-btn" data-cc="noetig">Nur notwendige</button><button type="button" class="cc-btn" data-cc="einst">Einstellungen</button></span>
   </div>
@@ -2044,6 +2063,8 @@ body.dark .tk-fm{color:#FF8D76}
    <b class="cc-t">Einstellungen</b>
    <label class="cc-z"><span><b>Notwendig</b><small>Damit die Seite und ihre Formulare funktionieren. Immer aktiv.</small></span><input type="checkbox" checked disabled aria-label="Notwendig, immer aktiv"></label>
    <label class="cc-z"><span><b>Statistik</b><small>Zählt Seitenaufrufe, damit wir sehen, welche Inhalte gelesen werden.</small></span><input type="checkbox" data-cc-k="statistik" aria-label="Statistik"></label>
+   <!-- Marketing (Leon 14.12.2026, Chat 26): Meta-Pixel und Google Ads, Consent Mode v2 (ad_storage, ad_user_data, ad_personalization). IDs pflegt der Editor unter „Werbung und Statistik“. -->
+   <label class="cc-z"><span><b>Marketing</b><small>Misst, ob unsere Anzeigen bei Google, Facebook und Instagram ankommen. Dabei gehen Daten an diese Anbieter.</small></span><input type="checkbox" data-cc-k="marketing" aria-label="Marketing"></label>
    <label class="cc-z"><span><b>Externe Medien</b><small>Lädt Inhalte wie YouTube-Videos oder Karten. Dabei gehen Daten an diese Anbieter.</small></span><input type="checkbox" data-cc-k="medien" aria-label="Externe Medien"></label>
    <span class="cc-btns"><button type="button" class="cc-btn" data-cc="auswahl">Auswahl speichern</button><button type="button" class="cc-btn" data-cc="alle">Alle akzeptieren</button></span>
   </div>
@@ -2808,8 +2829,16 @@ const CV = (function () {
     const cc = $('cc');
     if (!cc) return;
     const KEY = 'cloudvibe-cookie-wahl';
-    let wahl = { statistik: false, medien: false };
-    try { wahl = JSON.parse(sessionStorage.getItem(KEY)) || wahl; } catch (e) {}
+    let wahl = { statistik: false, marketing: false, medien: false };
+    try { wahl = Object.assign(wahl, JSON.parse(sessionStorage.getItem(KEY))); } catch (e) {}
+    /* Consent Mode v2 (Leon 14.12.2026, Chat 26): Google bekommt vorab „abgelehnt“, nach der Wahl die Zustimmung je Kategorie.
+       Statistik → analytics_storage; Marketing → ad_storage, ad_user_data, ad_personalization. Die Tags selbst lädt inhalte.js erst nach Zustimmung (Basis-Modus). */
+    window.dataLayer = window.dataLayer || [];
+    const gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+    window.gtag = gtag;
+    const signale = () => ({ analytics_storage: wahl.statistik ? 'granted' : 'denied', ad_storage: wahl.marketing ? 'granted' : 'denied', ad_user_data: wahl.marketing ? 'granted' : 'denied', ad_personalization: wahl.marketing ? 'granted' : 'denied' });
+    gtag('consent', 'default', Object.assign(signale(), { wait_for_update: 500 }));
+    window.CV_ZUSTIMMUNG = wahl;
     const auf = (einst) => {
       cc.querySelector('.cc-start').hidden = !!einst;
       cc.querySelector('.cc-einst').hidden = !einst;
@@ -2819,13 +2848,16 @@ const CV = (function () {
     const zu = () => {
       cc.hidden = true;
       try { sessionStorage.setItem(KEY, JSON.stringify(wahl)); } catch (e) {}
+      window.CV_ZUSTIMMUNG = wahl;
+      gtag('consent', 'update', signale());
+      dispatchEvent(new CustomEvent('cv-zustimmung', { detail: wahl }));
     };
     cc.addEventListener('click', (e) => {
       const w = e.target.closest('[data-cc]')?.dataset.cc;
       if (!w) return;
       if (w === 'einst') return auf(true);
-      if (w === 'alle') wahl = { statistik: true, medien: true };
-      if (w === 'noetig') wahl = { statistik: false, medien: false };
+      if (w === 'alle') wahl = { statistik: true, marketing: true, medien: true };
+      if (w === 'noetig') wahl = { statistik: false, marketing: false, medien: false };
       if (w === 'auswahl') cc.querySelectorAll('[data-cc-k]').forEach((s) => (wahl[s.dataset.ccK] = s.checked));
       zu();
     });
@@ -3896,6 +3928,24 @@ const CV_INHALT = (function () {
     }
   }
 
+  /* ---- Werbung und Statistik (Leon 14.12.2026, Chat 26): Tags erst nach Zustimmung (Cookie-Abfrage in basis.js, Consent Mode v2).
+     Google Analytics → Statistik, Google Ads und Meta-Pixel → Marketing, Tag Manager → Statistik oder Marketing.
+     Nur Mockup: statt der echten Skripte ein nicht ausgeführter Platzhalter <script type="text/plain" data-cv-tag>, damit nichts an Google oder Meta geht. ---- */
+  if (d.werbung && !document.body.classList.contains('edseite')) {
+    const w = d.werbung;
+    const laden = (z) => {
+      [['ga', w.ga, z.statistik], ['ads', w.ads, z.marketing], ['gtm', w.gtm, z.statistik || z.marketing], ['meta', w.meta, z.marketing]].forEach(([k, id, ok]) => {
+        if (!id || !ok || document.querySelector(`script[data-cv-tag="${k}"]`)) return;
+        const s = document.createElement('script');
+        s.type = 'text/plain'; s.dataset.cvTag = k; s.dataset.id = id;
+        s.textContent = `/* Mockup: live lädt hier ${{ ga: 'Google Analytics', ads: 'Google Ads', gtm: 'Google Tag Manager', meta: 'Meta-Pixel' }[k]} ${id} */`;
+        document.head.appendChild(s);
+      });
+    };
+    laden(window.CV_ZUSTIMMUNG || {});
+    addEventListener('cv-zustimmung', (e) => laden(e.detail || {}));
+  }
+
   leiste();
   return api;
 
@@ -3966,7 +4016,7 @@ const CV_INHALT = (function () {
     zb.setAttribute('aria-label', an ? 'Passwort verbergen' : 'Passwort anzeigen');
   };
   const demo = CV.Q.get('demo');
-  if (['vergessen', 'gesendet', 'drin'].includes(demo)) zeige(demo);
+  if (['vergessen', 'gesendet', 'drin', 'ui', 'odoo'].includes(demo)) zeige(demo);
 })();
 </script>
 </body></html>

@@ -1164,7 +1164,9 @@ body.ccL .cc-text{font-size:14px;line-height:1.5;max-width:720px}
 body.ccL .cc-links{margin:4px 0 0}
 body.ccL .cc-btns{flex-direction:row;gap:8px}
 body.ccL .cc-btn{padding:11px 18px;font-size:14px;white-space:nowrap}
-body.ccL .cc-einst{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:24px}
+body.ccL .cc-einst{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:24px}
+@media(max-width:1180px){body.ccL .cc-einst{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:901px){body.ccL .cc-einst .cc-z{align-items:flex-start}body.ccL .cc-einst .cc-z input{margin-top:2px}}
 body.ccL .cc-einst[hidden]{display:none!important}
 body.ccL .cc-einst>.cc-t,body.ccL .cc-einst>.cc-btns{grid-column:1/-1}
 body.ccL .cc-einst .cc-btns{justify-content:flex-end}
