@@ -58,7 +58,7 @@
     seo: {},
     alt: {},
     // Alle Adressen der bisherigen cloudvibe.de (erfasst 14.12.2026, basis/weiterleitungen.json über START.weiter); anker = Abschnitt auf der Zielseite, z. B. ein Lexikon-Begriff
-    weiter: (START.weiter || []).map(([alt, ziel, anker, hinweis]) => ({ alt, ziel, anker: anker || '', hinweis: hinweis || '', sichtbar: true })),
+    weiter: (START.weiter || []).map(([alt, ziel, anker, hinweis, warum]) => ({ alt, ziel, anker: anker || '', hinweis: hinweis || '', warum: warum || '', sichtbar: true })),
     kontakt: { sales: I.START_TEL.sales, support: I.START_TEL.support, notfall: I.START_TEL.notfall, zeiten: I.START_ZEIT, adresse: I.START_ADR },
   };
   const SKEY = 'cloudvibe-karriere-stellen';
@@ -474,11 +474,12 @@
 
   /* ---- Weiterleitungen: alte Adresse → neue Seite (301 beim Livegang) ---- */
   LISTEN.weiter = {
-    titel: 'Weiterleitungen', neu: 'Weiterleitung hinzufügen', ziel: '', zusatz: () => `${D.weiter.filter((x) => x.sichtbar !== false).length} aktiv`,
-    kopf: ['', 'Alte Adresse', 'Neue Seite', 'Aktiv', ''], spalten: '28px 1.3fr 1.5fr 128px 116px',
-    zeile: (x, i) => { const S = SEITEN[x.ziel]; return `<span></span><b class="ed-kurz ed-mono">${esc(x.alt)}</b><span class="ed-kurz">${S ? `${esc(S.t)} <a class="ed-leise ed-mono" href="${esc((DATEI[x.ziel] || '#') + (x.anker ? '#' + x.anker : ''))}" target="_blank" rel="noopener">${esc(S.pfad + (x.anker ? '#' + x.anker : ''))}</a>` : '<em class="ed-rot">Zielseite fehlt</em>'}</span>${schalter(x.sichtbar !== false, i).replace(/>sichtbar<|>versteckt</, x.sichtbar !== false ? '>aktiv<' : '>aus<')}`; },
-    leer: () => ({ alt: '/', ziel: 'startseite', anker: '', hinweis: '', sichtbar: true }),
-    felder: [['alt', 'Alte Adresse (Pfad, z. B. /it-fuer-arztpraxen)', 'text', 'voll'], ['ziel', 'Neue Seite', 'seite', 'voll'], ['anker', 'Abschnitt auf der Seite (optional, z. B. lx-backup)', 'text', 'voll'], ['hinweis', 'Notiz (optional)', 'text', 'voll'], ['sichtbar', 'Aktiv', 'schalter']],
+    titel: 'Weiterleitungen', neu: 'Weiterleitung hinzufügen', ziel: '',
+    oben: () => (START.weiterWarum ? `<div class="ed-warum"><b>Warum nötig?</b><p>${esc(START.weiterWarum)}</p></div>` : ''), zusatz: () => `${D.weiter.filter((x) => x.sichtbar !== false).length} aktiv`,
+    kopf: ['', 'Alte Adresse und warum', 'Neue Seite', 'Aktiv', ''], spalten: '28px 1.6fr 1.3fr 128px 116px',
+    zeile: (x, i) => { const S = SEITEN[x.ziel]; return `<span></span><span class="ed-wl-alt"><b class="ed-kurz ed-mono">${esc(x.alt)}</b>${x.warum ? `<small class="ed-leise">${esc(x.warum)}</small>` : ''}</span><span class="ed-kurz">${S ? `${esc(S.t)} <a class="ed-leise ed-mono" href="${esc((DATEI[x.ziel] || '#') + (x.anker ? '#' + x.anker : ''))}" target="_blank" rel="noopener">${esc(S.pfad + (x.anker ? '#' + x.anker : ''))}</a>` : '<em class="ed-rot">Zielseite fehlt</em>'}</span>${schalter(x.sichtbar !== false, i).replace(/>sichtbar<|>versteckt</, x.sichtbar !== false ? '>aktiv<' : '>aus<')}`; },
+    leer: () => ({ alt: '/', ziel: 'startseite', anker: '', hinweis: '', warum: '', sichtbar: true }),
+    felder: [['alt', 'Alte Adresse (Pfad, z. B. /it-fuer-arztpraxen)', 'text', 'voll'], ['ziel', 'Neue Seite', 'seite', 'voll'], ['anker', 'Abschnitt auf der Seite (optional, z. B. lx-backup)', 'text', 'voll'], ['hinweis', 'Notiz (optional)', 'text', 'voll'], ['warum', 'Warum nötig (z. B. bei Google gefunden, in Angeboten verlinkt)', 'text', 'voll'], ['sichtbar', 'Aktiv', 'schalter']],
     pruefe: (w, i) => {
       const a = String(w.alt).trim().replace(/^https?:\/\/(www\.)?cloudvibe\.de/, '').replace(/\/+$/, '') || '/';
       w.alt = a;
@@ -564,7 +565,7 @@
           : '<div class="ed-liste"><p class="ed-leer">Noch keine Einträge.</p></div>') + fuss(liste);
       return;
     }
-    haupt.innerHTML = kopf(L.titel, L.zusatz(), L.neu, L.ziel) +
+    haupt.innerHTML = kopf(L.titel, L.zusatz(), L.neu, L.ziel) + (L.oben ? L.oben() : '') +
       `<div class="ed-liste" style="--sp:${L.spalten.replace(/^28px /, '')}"><div class="ed-z ed-zk">${L.kopf.slice(1).map((k) => `<span>${k}</span>`).join('')}</div>` +
       (idx.length ? idx.map((i) => `<div class="ed-z${D[liste][i].sichtbar === false ? ' aus' : ''}">${L.zeile(D[liste][i], i).replace(/^<span><\/span>/, '')}${L.sortiert ? knoepfe(i).replace(/<button type="button" data-a="hoch"[\s\S]*?<\/button>/, '') : knoepfe(i)}</div>`).join('')
         : '<p class="ed-leer">Noch keine Einträge.</p>') + '</div>' + fuss(liste);
