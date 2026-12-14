@@ -40,7 +40,7 @@
   "datum": "2026-12-14"
  },
  "/leistungen/selectline": {
-  "hash": "b43ffdfb7a94",
+  "hash": "47ab80ffe253",
   "datum": "2026-12-14"
  },
  "/managed-services": {
@@ -64,7 +64,7 @@
   "datum": "2026-12-14"
  },
  "/leistungen/microsoft-365-backup": {
-  "hash": "9691e8ed301e",
+  "hash": "b71b6e1eaea5",
   "datum": "2026-12-14"
  },
  "/leistungen/firewall-security": {
@@ -132,7 +132,7 @@
   "datum": "2026-12-14"
  },
  "/news/datensicherung-in-der-praxis": {
-  "hash": "a4de57e28870",
+  "hash": "557343ea563b",
   "datum": "2026-12-14"
  },
  "/impressum": {
@@ -140,7 +140,7 @@
   "datum": "2026-12-14"
  },
  "/lexikon": {
-  "hash": "9ec60bd64de7",
+  "hash": "95385a788e39",
   "datum": "2026-12-14"
  },
  "/aktuelle-stoerungen": {
@@ -156,7 +156,7 @@
   "datum": "2026-12-14"
  },
  "/support/ticket": {
-  "hash": "0b99f6341f39",
+  "hash": "e5840419ca90",
   "datum": "2026-12-14"
  }
 }

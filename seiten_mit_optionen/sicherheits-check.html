@@ -3813,6 +3813,20 @@ const CV_INHALT = (function () {
     });
   }
 
+  /* ---- Firmendaten im JSON-LD (Chat 29): Social-Adressen als sameAs, Gründungsjahr als foundingDate (aus der Ersteinrichtung) ---- */
+  if (d.social || (d.firma && d.firma.gruendung)) {
+    $$('script[type="application/ld+json"]').forEach((s) => {
+      let j; try { j = JSON.parse(s.textContent); } catch (e) { return; }
+      let geaendert = false;
+      const firmen = (j['@graph'] || [j]).filter((o) => o && typeof o['@id'] === 'string' && /#firma$/.test(o['@id']) && o.name);
+      firmen.forEach((f) => {
+        if (d.social) { const urls = Object.values(d.social).filter((u) => typeof u === 'string' && /^https?:\/\//.test(u)); if (urls.length) { f.sameAs = [...new Set(urls)]; geaendert = true; } }
+        if (d.firma && /^\d{4}$/.test(String(d.firma.gruendung || ''))) { f.foundingDate = String(d.firma.gruendung); geaendert = true; }
+      });
+      if (geaendert) s.textContent = JSON.stringify(j);
+    });
+  }
+
   /* ---- Fernwartung: eine Datei für alle Download-Links (Kopfleiste, Support, Kundenportal) ----
      Adresse fest (data-fw-pfad, /fernwartung/cloudvibe-quicksupport.exe, Leon 14.12.2026); der Editor ersetzt nur die Datei dahinter.
      Nur Mockup: eine hochgeladene Datei wirkt als data-URL, Dateiname wie die feste Adresse. Ein früher gespeichertes freies Adressfeld (fw.url) zählt nicht mehr. */
@@ -3983,9 +3997,9 @@ const CV_INHALT = (function () {
       t: 'Team schulen', e: 'Wer weiß, woran man Phishing erkennt, klickt seltener auf den falschen Link. Eine kurze Schulung im Jahr macht hier viel aus.' },
     // NIS2 (Leon 30.11.2026: „super wichtiges Thema, auch mit Blick auf den Selbsttest“). Schwellen laut KBV-PraxisInfo und BSI #nis2know; Ja = Betroffenheit geklärt.
     // Praxis: Hinweis auf die IT-Sicherheitsrichtlinie, die für alle Praxen gilt. Kanzleien sind als Branche nicht erfasst, daher ohne Frage.
-    { id: 'nis2', f: 'Wisst ihr, ob eure Praxis unter <b>NIS2</b> fällt?', s: 'Seit Dezember 2025 gelten neue Pflichten zur IT-Sicherheit, für Praxen und MVZ ab 50 Beschäftigten oder ab 10 Millionen Euro Jahresumsatz und Bilanzsumme.', when: (a, b) => b === 'praxis',
+    { id: 'nis2', f: 'Wisst ihr, ob eure Praxis unter <b>NIS2</b> fällt?', s: 'Seit Dezember 2025 gelten neue Pflichten zur IT-Sicherheit, für Praxen und MVZ ab 50 Beschäftigten oder mit mehr als 10 Millionen Euro Jahresumsatz und Bilanzsumme.', when: (a, b) => b === 'praxis',
       t: 'NIS2-Betroffenheit klären', e: 'Wer unter NIS2 fällt, muss sich beim BSI registrieren, Risiken systematisch angehen und Sicherheitsvorfälle melden. Kleinere Praxen sind meist nicht direkt betroffen, für alle Praxen gilt aber die IT-Sicherheitsrichtlinie. Im Sicherheits-Check zeigen wir dir, was davon für deine Praxis gilt und wo sie steht.' },
-    { id: 'nis2b', f: 'Wisst ihr, ob euer Betrieb unter <b>NIS2</b> fällt?', s: 'Seit Dezember 2025 gelten neue Pflichten zur IT-Sicherheit für Betriebe bestimmter Branchen, darunter das Gesundheitswesen, ab 50 Beschäftigten oder ab 10 Millionen Euro Jahresumsatz und Bilanzsumme.', when: (a, b) => b === 'apotheke' || b === 'pflege' || b === 'unternehmen' || b === 'sonst',
+    { id: 'nis2b', f: 'Wisst ihr, ob euer Betrieb unter <b>NIS2</b> fällt?', s: 'Seit Dezember 2025 gelten neue Pflichten zur IT-Sicherheit für Betriebe bestimmter Branchen, darunter das Gesundheitswesen, ab 50 Beschäftigten oder mit mehr als 10 Millionen Euro Jahresumsatz und Bilanzsumme.', when: (a, b) => b === 'apotheke' || b === 'pflege' || b === 'unternehmen' || b === 'sonst',
       t: 'NIS2-Betroffenheit klären', e: 'Wer unter NIS2 fällt, muss sich beim BSI registrieren, Risiken systematisch angehen und Sicherheitsvorfälle melden. Ob das für dich gilt, hängt von Branche und Größe ab. Wir klären das gemeinsam mit dir.' },
     { id: 'notfall', f: 'Gibt es einen <b>schriftlichen Plan</b> für den Fall, dass die IT ausfällt?', s: 'Wer tut was, wen ruft man an, wie läuft der Betrieb weiter.',
       t: 'Notfallplan festhalten', e: 'Wenn die IT ausfällt, hilft ein kurzer Plan: wer was tut, wen man anruft und wie der Betrieb weiterläuft. Er spart im Ernstfall die wichtigsten Stunden.' },

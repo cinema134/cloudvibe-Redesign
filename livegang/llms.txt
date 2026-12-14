@@ -21,7 +21,7 @@
 - [IT für Kanzleien und Steuerberatung, mit DATEV](https://cloudvibe.de/kanzleien): IT für Steuerberatung und Anwaltskanzleien: vertraulich, verfügbar, mit DATEV-Support. Fester Ansprechpartner aus Goch, Betreuung bundesweit.
 - [IT für den Mittelstand, DATEV & SelectLine](https://cloudvibe.de/unternehmen): IT-Betreuung für den Mittelstand: Betrieb, Backup, Security und Hardware, dazu Support für DATEV und SelectLine. Aus Goch, vor Ort am Niederrhein.
 - [DATEV-Support: Updates, Wartung und Betreuung](https://cloudvibe.de/leistungen/datev): DATEV-Support für Kanzleien und Unternehmen: Updates in abgestimmten Wartungsfenstern, Wartung, Datensicherung und Hilfe bei Fragen. Aus Goch.
-- [SelectLine Partner: Einführung, Schulung, Support](https://cloudvibe.de/leistungen/selectline): SelectLine Warenwirtschaft, Rechnungswesen und Produktion: Auswahl, Einführung, Schulung und Support, lokal oder in der Cloud. Partner aus Goch.
+- [SelectLine-Partner: Einführung, Schulung, Hilfe](https://cloudvibe.de/leistungen/selectline): SelectLine Warenwirtschaft, Rechnungswesen und Produktion: Auswahl, Einführung, Schulung und Support, lokal oder in der Cloud. Partner aus Goch.
 
 ## Leistungen
 - [Sicherheits-Check: IT-Selbsttest für Betriebe](https://cloudvibe.de/sicherheits-check): Wie sicher ist deine IT? Selbsttest in zwei Minuten für Praxen, Apotheken, Pflege, Kanzleien und Unternehmen, oder Prüfung durch cloudvibe aus Goch.
@@ -30,7 +30,7 @@
 - [Schulungen: Word, Excel und Cybersecurity](https://cloudvibe.de/leistungen/schulungen): IT-Schulungen für dein Team: Grundlagen in Word und Excel und Cybersecurity, damit Phishing erkannt wird. Vor Ort am Niederrhein oder online. Aus Goch.
 - [Websites für Praxen, Kanzleien und Unternehmen](https://cloudvibe.de/leistungen/websites): Websites neu entwickeln oder modernisieren, mit Online-Terminbuchung und Anbindung ans Praxisverwaltungssystem. Hosting und Betreuung aus Goch.
 - [Managed Backup: Datensicherung, die geprüft wird](https://cloudvibe.de/leistungen/managed-backup): Managed Backup für Server, NAS, virtuelle Maschinen und Microsoft 365: jeder Sicherungslauf kontrolliert, Wiederherstellung regelmäßig getestet. Aus Goch.
-- [Microsoft-365-Backup: E-Mails und Dateien sichern](https://cloudvibe.de/leistungen/microsoft-365-backup): Microsoft-365-Backup: E-Mails, Kalender und Dateien zusätzlich gesichert, überwacht und auf Wiederherstellung geprüft. Für Praxen, Kanzleien, Firmen.
+- [Microsoft-365-Backup: Mails und Dateien sichern](https://cloudvibe.de/leistungen/microsoft-365-backup): Microsoft-365-Backup: E-Mails, Kalender und Dateien zusätzlich gesichert, überwacht und auf Wiederherstellung geprüft. Für Praxen, Kanzleien, Firmen.
 - [Firewall und IT-Security für Betriebe](https://cloudvibe.de/leistungen/firewall-security): Firewall, E-Mail-Security, VPN, Zugriffsrechte und Schulung gegen Phishing: IT-Sicherheit für Praxen, Kanzleien und Unternehmen, betreut aus Goch.
 - [WLAN für Praxis, Pflege, Laden und Büro](https://cloudvibe.de/leistungen/wlan): WLAN für Praxen, Pflegeeinrichtungen, Geschäfte und Büros: eingerichtet, getrennt für Team und Gäste, überwacht und betreut. Vor Ort am Niederrhein.
 - [Cloud-Telefonie: Telefon und IT aus einer Hand](https://cloudvibe.de/leistungen/cloud-telefonie): Cloud-Telefonie für Praxen, Kanzleien und Unternehmen: im Büro, unterwegs und an allen Standorten, betreut zusammen mit deiner IT. Aus Goch.
@@ -48,7 +48,7 @@
 - [Aktuelle Störungen: TI, DATEV und Microsoft 365](https://cloudvibe.de/aktuelle-stoerungen): Läuft die TI gerade? E-Rezept, ePA, KIM, VSDM und TI-Anschluss im Überblick, dazu DATEV und Microsoft 365 und was du bei einer Störung tun kannst.
 - [Termin vereinbaren: Erstberatung und mehr](https://cloudvibe.de/termin): Buche deinen Termin bei cloudvibe aus Goch: Erstberatung, TI-Beratung, Sicherheits-Check, DATEV- oder SelectLine-Termin oder Rückruf. Online oder vor Ort.
 - [Support: Ticket eröffnen und schnelle Hilfe](https://cloudvibe.de/support): Schnelle Hilfe von cloudvibe: Ticket eröffnen, Fernwartung starten oder anrufen. Servicezeiten, Kurzanleitung fürs Team und Zugang zum Kundenportal.
-- [Ticket eröffnen: Störung melden oder Anfrage stellen](https://cloudvibe.de/support/ticket): Melde eine Störung oder stell eine Anfrage bei cloudvibe: geführt in wenigen Schritten, mit Hilfen zum Gerät. Steht der Betrieb still, ruf direkt an.
+- [Ticket: Störung melden oder Anfrage stellen](https://cloudvibe.de/support/ticket): Melde eine Störung oder stell eine Anfrage bei cloudvibe: geführt in wenigen Schritten, mit Hilfen zum Gerät. Steht der Betrieb still, ruf direkt an.
 
 ## Über cloudvibe
 - [Über uns: IT-Team aus Goch am Niederrhein](https://cloudvibe.de/ueber-uns): cloudvibe aus Goch: siebenköpfiges IT-Team für Praxen, Apotheken, Pflege, Kanzleien und Unternehmen. Vor Ort am Niederrhein, Kunden bundesweit.
@@ -58,7 +58,7 @@
 - [News: IT-Sicherheit, Backup, TI und DATEV](https://cloudvibe.de/news): Kurze Beiträge von cloudvibe zu IT-Sicherheit, Datensicherung, Telematikinfrastruktur und DATEV. Für Praxen, Kanzleien und Unternehmen, verständlich erklärt.
 - [Newsletter: IT-Sicherheit, TI und DATEV](https://cloudvibe.de/news/newsletter): Der cloudvibe-Newsletter: einmal im Monat Sicherheitshinweise und Neues aus deiner Branche, kurz erklärt. Themen frei wählbar, Abmelden mit einem Klick.
 - [Datensicherung in der Praxis: drei Fragen](https://cloudvibe.de/news/datensicherung-in-der-praxis): Ist deine Praxis-Datensicherung im Ernstfall wirklich hilfreich? Drei Fragen zu Umfang, getrennter Kopie und getesteter Wiederherstellung, kurz erklärt.
-- [IT-Lexikon: TI, Backup, Firewall und mehr erklärt](https://cloudvibe.de/lexikon): IT-Begriffe einfach erklärt: Telematikinfrastruktur, Konnektor, KIM, Managed Backup, Firewall, SLA, DATEV und mehr. Das Lexikon von cloudvibe aus Goch.
+- [IT-Lexikon: TI, Backup, Firewall einfach erklärt](https://cloudvibe.de/lexikon): IT-Begriffe einfach erklärt: Telematikinfrastruktur, Konnektor, KIM, Managed Backup, Firewall, SLA, DATEV und mehr. Das Lexikon von cloudvibe aus Goch.
 
 ## Weitere Seiten
 - [Impressum, Datenschutz und AGB](https://cloudvibe.de/impressum): Impressum der cloudvibe GmbH aus Goch mit Anbieterangaben, Handelsregister und Umsatzsteuer-ID, dazu Datenschutzerklärung und Allgemeine Geschäftsbedingungen.

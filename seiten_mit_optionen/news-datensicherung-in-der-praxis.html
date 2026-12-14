@@ -1789,7 +1789,7 @@ body.dark .artikel .artikel-nl{background:var(--bg2)}
 <!-- GEO (Auswertung 02.12.2026, Maßnahme 10): Beitrag als BlogPosting mit Veröffentlichungsdatum. Ergänzt den @graph aus bauen.mjs
      (gleiche @id für Firma und Seite). Autor vorerst die Firma; Person kommt später von Leon. dateModified = Veröffentlichung, bis es eine Überarbeitung gibt.
      Später erzeugt der Odoo-Blog diese Angaben je Beitrag selbst. -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://cloudvibe.de/news/datensicherung-in-der-praxis#beitrag","mainEntityOfPage":{"@id":"https://cloudvibe.de/news/datensicherung-in-der-praxis#seite"},"url":"https://cloudvibe.de/news/datensicherung-in-der-praxis","headline":"Datensicherung in der Praxis: drei Fragen, die du dir stellen solltest","description":"Eine Sicherung ist nur so gut wie die Wiederherstellung. Mit drei einfachen Fragen findest du heraus, ob deine Praxisdaten im Ernstfall wirklich zurückkommen.","datePublished":"2026-11-12","dateModified":"2026-11-12","inLanguage":"de-DE","articleSection":"Datensicherung","timeRequired":"PT4M","author":{"@type":"Organization","@id":"https://cloudvibe.de/#firma","name":"cloudvibe GmbH","url":"https://cloudvibe.de/"},"publisher":{"@id":"https://cloudvibe.de/#firma"},"isPartOf":{"@id":"https://cloudvibe.de/news#blog"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://cloudvibe.de/news/datensicherung-in-der-praxis#beitrag","image":"https://cloudvibe.de/og/og_b.jpg","mainEntityOfPage":{"@id":"https://cloudvibe.de/news/datensicherung-in-der-praxis#seite"},"url":"https://cloudvibe.de/news/datensicherung-in-der-praxis","headline":"Datensicherung in der Praxis: drei Fragen, die du dir stellen solltest","description":"Eine Sicherung ist nur so gut wie die Wiederherstellung. Mit drei einfachen Fragen findest du heraus, ob deine Praxisdaten im Ernstfall wirklich zurückkommen.","datePublished":"2026-11-12","dateModified":"2026-11-12","inLanguage":"de-DE","articleSection":"Datensicherung","timeRequired":"PT4M","author":{"@type":"Organization","@id":"https://cloudvibe.de/#firma","name":"cloudvibe GmbH","url":"https://cloudvibe.de/"},"publisher":{"@id":"https://cloudvibe.de/#firma"},"isPartOf":{"@id":"https://cloudvibe.de/news#blog"}}</script>
 <!-- ================= Zusatzmodule (anfangs aus) ================= -->
 <section class="ab mod-aus x-karriere" data-modul="x-karriere" data-extra data-name="Karriere">
  <div class="wrap ti-kurz-in">
@@ -4066,6 +4066,20 @@ const CV_INHALT = (function () {
       });
       const box = reihe.closest('.sozial') || reihe;
       box.style.display = sicht ? '' : 'none';
+    });
+  }
+
+  /* ---- Firmendaten im JSON-LD (Chat 29): Social-Adressen als sameAs, Gründungsjahr als foundingDate (aus der Ersteinrichtung) ---- */
+  if (d.social || (d.firma && d.firma.gruendung)) {
+    $$('script[type="application/ld+json"]').forEach((s) => {
+      let j; try { j = JSON.parse(s.textContent); } catch (e) { return; }
+      let geaendert = false;
+      const firmen = (j['@graph'] || [j]).filter((o) => o && typeof o['@id'] === 'string' && /#firma$/.test(o['@id']) && o.name);
+      firmen.forEach((f) => {
+        if (d.social) { const urls = Object.values(d.social).filter((u) => typeof u === 'string' && /^https?:\/\//.test(u)); if (urls.length) { f.sameAs = [...new Set(urls)]; geaendert = true; } }
+        if (d.firma && /^\d{4}$/.test(String(d.firma.gruendung || ''))) { f.foundingDate = String(d.firma.gruendung); geaendert = true; }
+      });
+      if (geaendert) s.textContent = JSON.stringify(j);
     });
   }
 

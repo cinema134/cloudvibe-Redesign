@@ -4026,6 +4026,20 @@ const CV_INHALT = (function () {
     });
   }
 
+  /* ---- Firmendaten im JSON-LD (Chat 29): Social-Adressen als sameAs, Gründungsjahr als foundingDate (aus der Ersteinrichtung) ---- */
+  if (d.social || (d.firma && d.firma.gruendung)) {
+    $$('script[type="application/ld+json"]').forEach((s) => {
+      let j; try { j = JSON.parse(s.textContent); } catch (e) { return; }
+      let geaendert = false;
+      const firmen = (j['@graph'] || [j]).filter((o) => o && typeof o['@id'] === 'string' && /#firma$/.test(o['@id']) && o.name);
+      firmen.forEach((f) => {
+        if (d.social) { const urls = Object.values(d.social).filter((u) => typeof u === 'string' && /^https?:\/\//.test(u)); if (urls.length) { f.sameAs = [...new Set(urls)]; geaendert = true; } }
+        if (d.firma && /^\d{4}$/.test(String(d.firma.gruendung || ''))) { f.foundingDate = String(d.firma.gruendung); geaendert = true; }
+      });
+      if (geaendert) s.textContent = JSON.stringify(j);
+    });
+  }
+
   /* ---- Fernwartung: eine Datei für alle Download-Links (Kopfleiste, Support, Kundenportal) ----
      Adresse fest (data-fw-pfad, /fernwartung/cloudvibe-quicksupport.exe, Leon 14.12.2026); der Editor ersetzt nur die Datei dahinter.
      Nur Mockup: eine hochgeladene Datei wirkt als data-URL, Dateiname wie die feste Adresse. Ein früher gespeichertes freies Adressfeld (fw.url) zählt nicht mehr. */
