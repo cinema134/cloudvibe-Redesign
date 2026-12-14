@@ -51,7 +51,7 @@
     ].map(([titel, datum, rubrik, kat, text]) => ({ titel, datum, rubrik, kat, text, beispiel: true, sichtbar: true })),
     stimmen: (START.stimmen || []).map((s) => ({ sichtbar: true, ...s })),
     banner: [],
-    social: { linkedin: '', facebook: '', instagram: '', youtube: '', xing: '' },
+    social: { linkedin: '', facebook: '', instagram: '', youtube: '' }, // Xing entfernt (Leon 14.12.2026)
     werbung: { ga: '', ads: '', gtm: '', meta: '' },
     dateien: { fw: { name: '', version: '', datum: '', url: '', daten: '' } },
     recht: { impressum: { stand: '', fassungen: [] }, datenschutz: { stand: '', fassungen: [] }, agb: { stand: '', fassungen: [] } },
@@ -349,7 +349,7 @@
       f.addEventListener('input', (e) => { const x = e.target.closest('input[data-k]'); if (!x) return; const st = x.nextElementSibling, z = zeilen[+x.dataset.k]; const v = x.value.trim(); st.className = 'ed-ampel ' + (v ? 'gruen' : z.auto ? 'gelb' : 'rot'); st.textContent = v ? 'beschrieben' : z.auto ? 'automatisch' : 'fehlt'; });
     },
     social() {
-      const s = D.social, N = [['linkedin', 'LinkedIn'], ['facebook', 'Facebook'], ['instagram', 'Instagram'], ['youtube', 'YouTube'], ['xing', 'Xing']];
+      const s = D.social, N = [['linkedin', 'LinkedIn'], ['facebook', 'Facebook'], ['instagram', 'Instagram'], ['youtube', 'YouTube']];
       haupt.innerHTML = kopf('Social Media', `${N.filter(([k]) => s[k]).length} verlinkt`, '', Z.startseite) +
         `<form class="ed-form ed-form-k" id="edSocial" novalidate><div class="ed-felder">${N.map(([k, t]) => `<div class="ed-feld voll"><label for="ed-${k}">${t}</label><input id="ed-${k}" data-f="${k}" type="url" placeholder="https://www.${k}.com/…" value="${esc(s[k])}"></div>`).join('')}</div><div class="ed-fb"><button class="btn" type="submit">Speichern</button></div></form>` + fuss('social');
       $('#edSocial').onsubmit = (e) => {
