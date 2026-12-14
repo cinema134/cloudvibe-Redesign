@@ -117,6 +117,40 @@ body.dark .ed-marke img{filter:brightness(1.45) saturate(1.15)}
 .ed-vk em{display:block;font-style:normal;font-size:13.5px;font-weight:700;color:var(--blue)}
 .ed-anf{display:block;margin-top:10px;font-size:14px;font-weight:700}
 .ed-form-k{max-width:760px}
+/* Bausteine, SEO, Dateien, Rechtliches */
+.ed-h3{font:700 13px/1.2 'Mozilla Text',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:22px 0 10px}
+.ed-h3-f{margin:0 0 4px;font-size:15px;letter-spacing:0;text-transform:none;color:var(--text)}
+.ed-werkzeug{display:flex;gap:12px;align-items:end;margin-bottom:4px}
+.ed-wahl-s{display:grid;gap:6px;min-width:300px}
+.ed-wahl-s select{font:inherit;font-size:15px;border:1px solid color-mix(in srgb,var(--text) 18%,transparent);border-radius:11px;padding:10px 12px;background:var(--bg);color:var(--text);min-height:44px}
+.ed-bs{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:24px;align-items:start}
+.ed-bs-l .ed-z{grid-template-columns:1fr auto;min-height:56px}
+.ed-bs-n{display:flex;align-items:center;gap:12px;min-width:0}
+.ed-bs-n i{width:28px;height:28px;border-radius:8px;background:color-mix(in srgb,var(--blue) 12%,var(--bg));color:var(--blue);display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:700;flex:none}
+.ed-bs-n i svg{width:15px;height:15px;stroke-width:2.4}
+.ed-bib{position:sticky;top:84px;gap:8px}
+.ed-bib-z{display:flex;justify-content:space-between;gap:10px;padding:9px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-size:14px}
+.ed-bib-z small{color:var(--muted);white-space:nowrap}
+.ed-ampel{font-size:12.5px;font-weight:700;padding:3px 9px;border-radius:100px;justify-self:start}
+.ed-ampel.gruen{background:color-mix(in srgb,var(--accent) 16%,var(--bg));color:color-mix(in srgb,var(--accent) 70%,var(--text))}
+.ed-ampel.gelb{background:#FFF3D6;color:#8A5A00}
+.ed-ampel.rot{background:#FBE3E0;color:#A23224}
+.ed-zahl{font-weight:400;margin-left:6px}
+.ed-zahl.zuviel{color:#C0392B;font-weight:700}
+.ed-google{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:4px;font-family:Arial,sans-serif}
+.ed-google small{color:#4D5156;font-size:12.5px}
+.ed-google b{color:#1A0DAB;font-weight:400;font-size:18px;line-height:1.3}
+.ed-google p{color:#4D5156;font-size:13.5px;line-height:1.5;margin:0}
+body.dark .ed-google b{color:#8AB4F8}body.dark .ed-google small,body.dark .ed-google p{color:#BDC1C6}
+.ed-foto.gross.ed-og{width:192px;height:101px;border-radius:12px}
+.ed-datei{display:grid;gap:3px;flex:1}
+.ed-datei small{color:var(--muted);font-size:13.5px}
+.ed-recht{display:grid;gap:16px;max-width:760px}
+.ed-rk{max-width:none;gap:16px}
+.ed-rk-k{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.ed-fass{display:grid;gap:6px;border-top:1px solid var(--line);padding-top:14px}
+.ed-fass div{display:flex;gap:12px;font-size:14.5px}
+@media(max-width:900px){.ed-bs{grid-template-columns:1fr}.ed-bib{position:static}.ed-wahl-s{min-width:0;width:100%}.ed-werkzeug{display:block}}
 .ed-toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#14171C;color:#fff;padding:11px 20px;border-radius:100px;font-size:14.5px;transition:.25s;z-index:50;box-shadow:0 18px 44px -18px rgba(0,0,0,.6)}
 .ed-toast.an{opacity:1;transform:translate(-50%,0)}
 @media(max-width:900px){

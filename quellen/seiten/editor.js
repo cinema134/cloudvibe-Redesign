@@ -50,6 +50,11 @@
       ['Copilot im Betrieb: erst aufräumen, dann einschalten', '2026-10-08', 'Microsoft 365', ['unternehmen', 'kanzlei'], 'Warum Freigaben und Berechtigungen vor dem Start wichtiger sind als jede Einstellung.'],
     ].map(([titel, datum, rubrik, kat, text]) => ({ titel, datum, rubrik, kat, text, beispiel: true, sichtbar: true })),
     stimmen: (START.stimmen || []).map((s) => ({ sichtbar: true, ...s })),
+    banner: [],
+    social: { linkedin: '', facebook: '', instagram: '', youtube: '', xing: '' },
+    dateien: { fw: { name: '', version: '', datum: '', url: '', daten: '' } },
+    recht: { impressum: { stand: '', fassungen: [] }, datenschutz: { stand: '', fassungen: [] }, agb: { stand: '', fassungen: [] } },
+    seo: {},
     kontakt: { sales: I.START_TEL.sales, support: I.START_TEL.support, notfall: I.START_TEL.notfall, zeiten: I.START_ZEIT, adresse: I.START_ADR },
   };
   const SKEY = 'cloudvibe-karriere-stellen';
@@ -144,6 +149,157 @@
     },
   };
 
+  LISTEN.banner = {
+    titel: 'Hinweisbanner', neu: 'Hinweis hinzufügen', ziel: Z.startseite, zusatz: () => { const h = new Date().toISOString().slice(0, 10); const a = D.banner.filter((b) => b.sichtbar !== false && (!b.von || b.von <= h) && (!b.bis || b.bis >= h)); return a.length ? '1 aktiv auf der Website' : 'keiner aktiv'; },
+    kopf: ['', 'Hinweis', 'Zeitraum', 'Art', 'Website', ''], spalten: '28px 2fr 1.1fr 0.7fr 128px 116px',
+    zeile: (b, i) => `<span></span><b class="ed-kurz">${esc(b.text) || '<em>Ohne Text</em>'}</b><span class="ed-leise">${b.von || b.bis ? `${b.von ? datKurz(b.von).slice(4) : 'ab sofort'} bis ${b.bis ? datKurz(b.bis).slice(4) : 'offen'}` : 'immer'}</span><span class="ed-leise">${esc(b.art)}</span>${schalter(b.sichtbar !== false, i)}`,
+    leer: () => ({ text: '', linktext: '', link: '', von: heuteIso, bis: '', art: 'Hinweis', sichtbar: true }),
+    felder: [['text', 'Text', 'textarea', 'voll'], ['von', 'Sichtbar ab', 'date'], ['bis', 'Sichtbar bis', 'date'], ['linktext', 'Linktext (optional)', 'text'], ['link', 'Link (optional)', 'text'], ['art', 'Art', 'seg:Hinweis|Wichtig'], ['sichtbar', 'Auf der Website zeigen', 'schalter']],
+  };
+
+  /* ---- Weitere Bereiche: Bausteine, SEO, Social Media, Dateien, Rechtliches ---- */
+  const SEITEN = START.seiten || {};
+  const DATEI = Object.fromEntries([['startseite', Z.startseite]].concat(CV_SEITEN.map((s) => [s.id, s.f])));
+  const schl = (id) => decodeURIComponent(String(DATEI[id] || '').split('/').pop()).replace(/_v\d+\.html$/, '');
+  const seitenWahl = (aktiv, gruppe) => `<label class="ed-wahl-s"><span class="ed-lab">Seite</span><select id="edSeite">${Object.entries(SEITEN).filter(([id, s]) => !gruppe || s.m.length > 1).map(([id, s]) => `<option value="${id}"${id === aktiv ? ' selected' : ''}>${esc(s.t)}</option>`).join('')}</select></label>`;
+  let bsSeite = 'startseite', seoForm = null;
+  const modStand = (id) => {
+    const S = SEITEN[id]; if (!S) return null;
+    const std = { o: S.m.map((m) => m.id), an: S.m.filter((m) => m.an).map((m) => m.id) };
+    let st = null; try { st = JSON.parse(localStorage.getItem('cloudvibe-module-' + schl(id))); } catch (e) {}
+    if (!st || !Array.isArray(st.o)) return { st: std, std, eigen: false };
+    st.o = st.o.filter((x) => std.o.includes(x)).concat(std.o.filter((x) => !st.o.includes(x)));
+    return { st, std, eigen: true };
+  };
+  const modSichern = (id, st) => { try { localStorage.setItem('cloudvibe-module-' + schl(id), JSON.stringify(st)); } catch (e) {} };
+
+  const EXTRA = {
+    bausteine() {
+      if (!SEITEN[bsSeite] || SEITEN[bsSeite].m.length < 2) bsSeite = Object.keys(SEITEN).find((k) => SEITEN[k].m.length > 1) || bsSeite;
+      const S = SEITEN[bsSeite], M = modStand(bsSeite);
+      if (!S || !M) { haupt.innerHTML = kopf('Bausteine je Seite', '', '', '') + '<p class="ed-leer">Keine Seiten gefunden.</p>'; return; }
+      const name = (id) => (S.m.find((m) => m.id === id) || {}).n || id;
+      const an = M.st.o.filter((x) => M.st.an.includes(x)), aus = M.st.o.filter((x) => !M.st.an.includes(x));
+      // Bibliothek: Bausteine, die auf mehreren Seiten vorkommen
+      const zaehl = {}; Object.values(SEITEN).forEach((s) => s.m.forEach((m) => { const n = m.n.replace(/\s*\((entfernt|bisher)\)$/, ''); (zaehl[n] = zaehl[n] || new Set()).add(s.t); }));
+      const bib = Object.entries(zaehl).filter(([, v]) => v.size > 1).sort((a, b) => b[1].size - a[1].size).slice(0, 12);
+      haupt.innerHTML = kopf('Bausteine je Seite', `${an.length} von ${S.m.length} sichtbar`, '', DATEI[bsSeite]) +
+        `<div class="ed-bs"><div><div class="ed-werkzeug">${seitenWahl(bsSeite, true)}</div>
+        <h3 class="ed-h3">Auf der Seite</h3><div class="ed-liste ed-bs-l">${an.map((id, i) => `<div class="ed-z"><span class="ed-bs-n"><i>${i + 1}</i><b>${esc(name(id))}</b></span><span class="ed-akt"><button type="button" data-a="bshoch" data-m="${esc(id)}" title="Nach oben"${i ? '' : ' disabled'}>${IC.hoch}</button><button type="button" data-a="bsrunter" data-m="${esc(id)}" title="Nach unten"${i < an.length - 1 ? '' : ' disabled'}>${IC.hoch.replace('M12 19V5M6 11l6-6 6 6', 'M12 5v14M6 13l6 6 6-6')}</button><button type="button" class="weg" data-a="bsaus" data-m="${esc(id)}" title="Von der Seite nehmen">${IC.weg}</button></span></div>`).join('') || '<p class="ed-leer">Keine Bausteine sichtbar.</p>'}</div>
+        <h3 class="ed-h3">Verfügbar für diese Seite</h3><div class="ed-liste ed-bs-l">${aus.map((id) => `<div class="ed-z"><span class="ed-bs-n"><i>${IC.plus}</i><b>${esc(name(id))}</b></span><button type="button" class="btn zw ed-bearb" data-a="bsan" data-m="${esc(id)}">Hinzufügen</button></div>`).join('') || '<p class="ed-leer">Alle Bausteine sind auf der Seite.</p>'}</div>
+        ${M.eigen ? '<p class="ed-fuss"><button type="button" class="ed-reset" data-a="bsreset">Ausgangsstand wiederherstellen</button></p>' : ''}</div>
+        <aside class="ed-vor ed-bib"><span class="ed-lab">Bibliothek: Bausteine auf mehreren Seiten</span>${bib.map(([n, v]) => `<div class="ed-bib-z"><b>${esc(n)}</b><small>${v.size} Seiten</small></div>`).join('')}</aside></div>`;
+      $('#edSeite').onchange = (e) => { bsSeite = e.target.value; zeige(); };
+    },
+    seo() {
+      if (seoForm) return seoFormular();
+      const l = Object.entries(SEITEN);
+      const wert = (id) => Object.assign({ seo: SEITEN[id].seo, b: SEITEN[id].b, ni: SEITEN[id].ni }, D.seo[id] || {});
+      const ampel = (n, max) => `<span class="ed-ampel ${n === 0 ? 'rot' : n > max ? 'gelb' : 'gruen'}">${n}/${max}</span>`;
+      haupt.innerHTML = kopf('SEO je Seite', `${l.length} Seiten`, '', '') +
+        `<div class="ed-suche"><input type="search" id="edSuche" placeholder="Seite suchen" aria-label="Seite suchen"></div>
+        <div class="ed-liste" style="--sp:1.2fr 2fr 90px 90px 110px 50px"><div class="ed-z ed-zk"><span>Seite</span><span>Titel in Google</span><span>Titel</span><span>Text</span><span>Suche</span><span></span></div>` +
+        l.map(([id, s]) => { const w = wert(id); return `<div class="ed-z" data-such="${esc(s.t.toLowerCase())}"><b>${esc(s.t)}</b><span class="ed-leise ed-kurz">${esc(w.seo || s.t)}</span>${ampel((w.seo || '').length, 60)}${ampel((w.b || '').length, 155)}<span class="ed-leise">${w.ni ? 'nicht in Google' : 'in Google'}</span><span class="ed-akt"><button type="button" data-a="seobearb" data-s="${id}" title="Bearbeiten">${IC.stift}</button></span></div>`; }).join('') + '</div>' + fuss('seo');
+      $('#edSuche').oninput = (e) => { const q = e.target.value.trim().toLowerCase(); $$('.ed-z[data-such]').forEach((z) => (z.hidden = q && !z.dataset.such.includes(q))); };
+    },
+    social() {
+      const s = D.social, N = [['linkedin', 'LinkedIn'], ['facebook', 'Facebook'], ['instagram', 'Instagram'], ['youtube', 'YouTube'], ['xing', 'Xing']];
+      haupt.innerHTML = kopf('Social Media', `${N.filter(([k]) => s[k]).length} verlinkt`, '', Z.startseite) +
+        `<form class="ed-form ed-form-k" id="edSocial" novalidate><div class="ed-felder">${N.map(([k, t]) => `<div class="ed-feld voll"><label for="ed-${k}">${t}</label><input id="ed-${k}" data-f="${k}" type="url" placeholder="https://www.${k}.com/…" value="${esc(s[k])}"></div>`).join('')}</div><div class="ed-fb"><button class="btn" type="submit">Speichern</button></div></form>` + fuss('social');
+      $('#edSocial').onsubmit = (e) => {
+        e.preventDefault();
+        const neu = Object.fromEntries($$('[data-f]', e.target).map((x) => [x.dataset.f, x.value.trim()]));
+        const falsch = Object.entries(neu).find(([, v]) => v && !/^https:\/\/[^\s.]+\.[^\s]+$/.test(v));
+        if (falsch) { const x = $(`[data-f="${falsch[0]}"]`, e.target); x.closest('.ed-feld').classList.add('fehlt'); x.focus(); toast('Adresse bitte mit https:// beginnen'); return; }
+        D.social = neu; sichern('social'); toast('Gespeichert'); zeige();
+      };
+    },
+    dateien() {
+      const f = D.dateien.fw;
+      haupt.innerHTML = kopf('Dateien', '', '', Z.support) +
+        `<form class="ed-form ed-form-k" id="edDatei" novalidate><h3 class="ed-h3 ed-h3-f">Fernwartung</h3><div class="ed-felder">
+        <div class="ed-feld voll ed-feld-foto"><span class="ed-datei">${f.name ? `<b>${esc(f.name)}</b><small>${f.daten ? Math.round(f.daten.length * 0.75 / 1024) + ' KB' : 'über Adresse'}${f.datum ? ' · ' + esc(datKurz(f.datum)) : ''}</small>` : '<b>Keine eigene Datei</b><small>Alle Download-Links nutzen die Adresse unten</small>'}</span><label class="btn zw">Datei ersetzen<input type="file" id="edFw" hidden></label></div>
+        ${feld('url', 'Adresse der Datei', 'url', f.url, 'voll')}${feld('version', 'Version', 'text', f.version)}${feld('datum', 'Stand', 'date', f.datum)}
+        </div><div class="ed-fb"><button class="btn" type="submit">Speichern</button><a class="ed-ansehen" href="${esc(f.daten || f.url || '#')}"${f.name ? ` download="${esc(f.name)}"` : ''}>Herunterladen testen${IC.raus}</a></div></form>` + fuss('dateien');
+      const frm = $('#edDatei');
+      $('#edFw').onchange = (e) => {
+        const d = e.target.files[0]; if (!d) return;
+        const lies2 = () => Object.fromEntries($$('[data-f]', frm).map((x) => [x.dataset.f, x.value.trim()]));
+        const neu = Object.assign({}, f, lies2(), { name: d.name, datum: heuteIso });
+        if (d.size > 1.5 * 1024 * 1024) { neu.daten = ''; D.dateien.fw = neu; sichern('dateien'); toast('Im Mockup nur bis 1,5 MB, bitte Adresse eintragen'); zeige(); return; }
+        const r = new FileReader(); r.onload = () => { neu.daten = r.result; D.dateien.fw = neu; sichern('dateien'); toast('Datei ersetzt'); zeige(); }; r.readAsDataURL(d);
+      };
+      frm.onsubmit = (e) => {
+        e.preventDefault();
+        const w = Object.fromEntries($$('[data-f]', frm).map((x) => [x.dataset.f, x.value.trim()]));
+        if (w.url && !/^https?:\/\//.test(w.url)) { $('[data-f="url"]', frm).closest('.ed-feld').classList.add('fehlt'); toast('Adresse bitte mit https:// beginnen'); return; }
+        D.dateien.fw = Object.assign({}, f, w); sichern('dateien'); toast('Gespeichert'); zeige();
+      };
+    },
+    recht() {
+      const T = [['impressum', 'Impressum'], ['datenschutz', 'Datenschutz'], ['agb', 'AGB']];
+      haupt.innerHTML = kopf('Rechtliches', '', '', Z.recht) + `<div class="ed-recht">${T.map(([k, t]) => { const r = D.recht[k]; return `<section class="ed-form ed-rk"><div class="ed-rk-k"><h3 class="ed-h3 ed-h3-f">${t}</h3><a class="btn zw ed-bearb" href="${esc(Z.recht)}?bearbeiten=1&amp;vom=editor#${k}">Text bearbeiten</a></div>
+        <div class="ed-felder"><div class="ed-feld"><label for="ed-st-${k}">Stand</label><input id="ed-st-${k}" type="date" data-k="${k}" value="${esc(r.stand)}"></div><div class="ed-feld"><label for="ed-no-${k}">Notiz zur Fassung</label><input id="ed-no-${k}" type="text" data-n="${k}" placeholder="z. B. Newsletter ergänzt"></div></div>
+        <div class="ed-fb"><button type="button" class="btn" data-a="rspeichern" data-k="${k}">Stand speichern</button><button type="button" class="btn zw" data-a="rfassung" data-k="${k}">Als neue Fassung festlegen</button></div>
+        ${r.fassungen.length ? `<div class="ed-fass"><span class="ed-lab">Frühere Fassungen</span>${r.fassungen.map((x) => `<div><b>${esc(datKurz(x.stand))}</b><span class="ed-leise">${esc(x.notiz || '')}</span></div>`).join('')}</div>` : ''}</section>`; }).join('')}</div>` + fuss('recht');
+    },
+  };
+  function seoFormular() {
+    const id = seoForm, S = SEITEN[id], w = Object.assign({ seo: S.seo, b: S.b, ni: S.ni, bild: '' }, D.seo[id] || {});
+    haupt.innerHTML = `<div class="ed-kopf"><h2><button type="button" class="ed-zur" data-a="seozur" aria-label="Zurück zur Liste">${IC.zur}</button>SEO: ${esc(S.t)}</h2></div>
+      <form class="ed-form mit-vorschau" id="edSeo" novalidate><div class="ed-felder">
+       <div class="ed-feld voll"><label for="ed-seo">Titel in Google <small class="ed-zahl" id="edZ1"></small></label><input id="ed-seo" data-f="seo" type="text" value="${esc(w.seo)}"></div>
+       <div class="ed-feld voll"><label for="ed-b">Beschreibung <small class="ed-zahl" id="edZ2"></small></label><textarea id="ed-b" data-f="b" rows="3">${esc(w.b)}</textarea></div>
+       <div class="ed-feld voll ed-feld-foto"><span class="ed-foto gross ed-og${w.bild ? ' mit' : ''}" id="edOgB"${w.bild ? ` style="background-image:url(${w.bild})"` : ''}></span><span class="ed-foto-k"><label class="btn zw">Vorschaubild wählen<input type="file" accept="image/*" id="edOg" hidden></label>${w.bild ? '<button type="button" class="ed-reset" id="edOgWeg">Bild entfernen</button>' : ''}</span></div>
+       <div class="ed-feld voll ed-feld-sch"><button type="button" class="ed-sch${w.ni ? '' : ' an'}" id="edNi" aria-pressed="${!w.ni}"><i></i></button><span>In Google auffindbar</span></div>
+      </div>
+      <aside class="ed-vor"><span class="ed-lab">So erscheint es in Google</span><div class="ed-google"><small>cloudvibe.de${esc(S.pfad === '/' ? '' : S.pfad)}</small><b id="edGT"></b><p id="edGB"></p></div></aside>
+      <div class="ed-fb"><button class="btn" type="submit">Speichern</button><button type="button" class="btn zw" data-a="seozur">Abbrechen</button></div></form>`;
+    const f = $('#edSeo');
+    const neu = () => { const t = $('#ed-seo').value, b = $('#ed-b').value; $('#edZ1').textContent = t.length + '/60'; $('#edZ2').textContent = b.length + '/155'; $('#edZ1').className = 'ed-zahl' + (t.length > 60 ? ' zuviel' : ''); $('#edZ2').className = 'ed-zahl' + (b.length > 155 ? ' zuviel' : ''); $('#edGT').textContent = t.length > 60 ? t.slice(0, 58) + ' …' : t || S.t; $('#edGB').textContent = b.length > 155 ? b.slice(0, 152) + ' …' : b; };
+    f.addEventListener('input', neu); neu();
+    $('#edNi').onclick = (e) => { const b = e.currentTarget; b.classList.toggle('an'); b.setAttribute('aria-pressed', b.classList.contains('an')); };
+    $('#edOg').onchange = (e) => {
+      const d = e.target.files[0]; if (!d) return;
+      const img = new Image(); img.onload = () => { const c = document.createElement('canvas'), W = 1200, H = 630, r = Math.max(W / img.width, H / img.height); c.width = W; c.height = H; c.getContext('2d').drawImage(img, (W - img.width * r) / 2, (H - img.height * r) / 2, img.width * r, img.height * r); w.bild = c.toDataURL('image/jpeg', 0.75); w.seo = $('#ed-seo').value; w.b = $('#ed-b').value; D.seo[id] = Object.assign({}, D.seo[id], { bild: w.bild }); sichern('seo'); seoFormular(); };
+      img.src = URL.createObjectURL(d);
+    };
+    const ow = $('#edOgWeg'); if (ow) ow.onclick = () => { D.seo[id] = Object.assign({}, D.seo[id], { bild: '' }); sichern('seo'); seoFormular(); };
+    f.onsubmit = (e) => {
+      e.preventDefault();
+      const t = $('#ed-seo').value.trim(), b = $('#ed-b').value.trim();
+      if (!t) { $('#ed-seo').closest('.ed-feld').classList.add('fehlt'); $('#ed-seo').focus(); return; }
+      D.seo[id] = { seo: t, b, ni: !$('#edNi').classList.contains('an'), bild: (D.seo[id] || {}).bild || '' };
+      sichern('seo'); seoForm = null; toast('Gespeichert'); zeige();
+    };
+  }
+
+  function bsKlick(a, b) {
+    const m = b.dataset.m;
+    if (a.startsWith('bs')) {
+      const M = modStand(bsSeite); if (!M) return true;
+      const st = M.st, an = st.o.filter((x) => st.an.includes(x));
+      if (a === 'bsreset') { try { localStorage.removeItem('cloudvibe-module-' + schl(bsSeite)); } catch (e) {} toast('Ausgangsstand wiederhergestellt'); zeige(); return true; }
+      if (a === 'bsaus') st.an = st.an.filter((x) => x !== m);
+      if (a === 'bsan') { st.an.push(m); const letzt = an[an.length - 1]; st.o = st.o.filter((x) => x !== m); st.o.splice(letzt ? st.o.indexOf(letzt) + 1 : st.o.length, 0, m); }
+      if (a === 'bshoch' || a === 'bsrunter') {
+        const j = an.indexOf(m), k = a === 'bshoch' ? j - 1 : j + 1; if (k < 0 || k >= an.length) return true;
+        const x = st.o.indexOf(m), y = st.o.indexOf(an[k]); st.o[x] = an[k]; st.o[y] = m;
+      }
+      modSichern(bsSeite, st); toast(a === 'bsan' ? 'Hinzugefügt' : a === 'bsaus' ? 'Von der Seite genommen' : 'Verschoben'); zeige(); return true;
+    }
+    if (a === 'seobearb') { seoForm = b.dataset.s; zeige(); scrollTo(0, 0); return true; }
+    if (a === 'seozur') { seoForm = null; zeige(); return true; }
+    if (a === 'rspeichern' || a === 'rfassung') {
+      const k = b.dataset.k, r = D.recht[k], neu = $(`[data-k="${k}"]`, haupt).value, notiz = $(`[data-n="${k}"]`, haupt).value.trim();
+      if (!neu) { toast('Bitte ein Datum wählen'); return true; }
+      if (a === 'rfassung' && r.stand && r.stand !== neu) r.fassungen.unshift({ stand: r.stand, notiz: r.notiz || '' });
+      r.stand = neu; if (notiz) r.notiz = notiz;
+      sichern('recht'); toast(a === 'rfassung' ? 'Neue Fassung festgelegt' : 'Gespeichert'); zeige(); return true;
+    }
+    return false;
+  }
+
   /* ---- Ansichten ---- */
   let ansicht = 'seiten', form = null; // form: { liste, i (−1 = neu), wert }
   function zeige() {
@@ -151,6 +307,7 @@
     if (form) return zeigeForm();
     if (ansicht === 'seiten') return zeigeSeiten();
     if (ansicht === 'kontakt') return zeigeKontakt();
+    if (EXTRA[ansicht]) return EXTRA[ansicht]();
     zeigeListe(ansicht);
   }
   function reihenfolge(liste) {
@@ -210,7 +367,7 @@
       if (typ.startsWith('select:')) { const o = typ.slice(7).split('|').map((x) => x.split('=')); return `<div class="ed-feld ${kl}"><label for="ed-${k}">${label}</label><select id="ed-${k}" data-f="${k}">${o.map(([v, t]) => `<option value="${esc(v)}"${(w[k] || '') === v ? ' selected' : ''}>${esc(t || v)}</option>`).join('')}</select></div>`; }
       return feld(k, label, typ, w[k], kl);
     }).join('');
-    const ttl = { team: ['Neue Person', 'Person bearbeiten'], termine: ['Neuer Schulungstermin', 'Termin bearbeiten'], arten: ['Neue Schulungsart', 'Schulungsart bearbeiten'], news: ['Neuer Beitrag', 'Beitrag bearbeiten'], stellen: ['Neue Stelle', 'Stelle bearbeiten'], stimmen: ['Neue Kundenstimme', 'Kundenstimme bearbeiten'] }[form.liste][neu ? 0 : 1];
+    const ttl = { team: ['Neue Person', 'Person bearbeiten'], termine: ['Neuer Schulungstermin', 'Termin bearbeiten'], arten: ['Neue Schulungsart', 'Schulungsart bearbeiten'], news: ['Neuer Beitrag', 'Beitrag bearbeiten'], stellen: ['Neue Stelle', 'Stelle bearbeiten'], stimmen: ['Neue Kundenstimme', 'Kundenstimme bearbeiten'], banner: ['Neuer Hinweis', 'Hinweis bearbeiten'] }[form.liste][neu ? 0 : 1];
     haupt.innerHTML = `<div class="ed-kopf"><h2><button type="button" class="ed-zur" data-a="abbr" aria-label="Zurück zur Liste">${IC.zur}</button>${ttl}</h2></div>
       <form class="ed-form${L.vorschau ? ' mit-vorschau' : ''}" id="edForm" novalidate><div class="ed-felder">${teile}</div>
       ${L.vorschau ? '<aside class="ed-vor"><span class="ed-lab">So steht es auf der Website</span><div id="edVor"></div></aside>' : ''}
@@ -258,7 +415,7 @@
     const fw = $('#edFotoWeg'); if (fw) fw.onclick = () => { lies(); w.foto = ''; zeigeForm(); };
     f.onsubmit = (e) => {
       e.preventDefault(); lies();
-      const pflicht = { team: 'name', termine: 'datum', arten: 'titel', news: 'titel', stellen: 'titel', stimmen: 'zitat' }[form.liste];
+      const pflicht = { team: 'name', termine: 'datum', arten: 'titel', news: 'titel', stellen: 'titel', stimmen: 'zitat', banner: 'text' }[form.liste];
       if (!String(w[pflicht] || '').trim()) { const x = $(`[data-f="${pflicht}"]`, f); if (x) { x.closest('.ed-feld').classList.add('fehlt'); x.focus(); } return; }
       if (form.liste === 'stimmen' && w.freigabe) w.beispiel = false;
       if (form.i < 0) D[form.liste].push(w); else D[form.liste][form.i] = w;
@@ -273,6 +430,7 @@
   haupt.addEventListener('click', (e) => {
     const b = e.target.closest('[data-a]'); if (!b) return;
     const a = b.dataset.a, i = +b.dataset.i, liste = form ? form.liste : ansicht, L = LISTEN[liste];
+    if (bsKlick(a, b)) return;
     if (a === 'neu') { form = { liste, i: -1, wert: L.leer() }; zeige(); return; }
     if (a === 'bearb') { form = { liste, i, wert: kopie(D[liste][i]) }; zeige(); return; }
     if (a === 'abbr') { form = null; zeige(); return; }
@@ -289,7 +447,7 @@
   haupt.addEventListener('input', (e) => e.target.closest('.ed-feld')?.classList.remove('fehlt'));
 
   /* ---- Navigation per Adresse (#team, #termine …) ---- */
-  const route = () => { const h = location.hash.slice(1); ansicht = h === 'kontakt' || h === 'seiten' || LISTEN[h] ? h : 'seiten'; form = null; zeige(); scrollTo(0, 0); };
+  const route = () => { const h = location.hash.slice(1); ansicht = h === 'kontakt' || h === 'seiten' || LISTEN[h] || EXTRA[h] ? h : 'seiten'; form = null; seoForm = null; zeige(); scrollTo(0, 0); };
   addEventListener('hashchange', route);
   route();
   const demo = new URLSearchParams(location.search).get('form'); // Prüfhilfe: ?demo=drin&form=termine

@@ -1476,6 +1476,40 @@ body.dark .ed-marke img{filter:brightness(1.45) saturate(1.15)}
 .ed-vk em{display:block;font-style:normal;font-size:13.5px;font-weight:700;color:var(--blue)}
 .ed-anf{display:block;margin-top:10px;font-size:14px;font-weight:700}
 .ed-form-k{max-width:760px}
+/* Bausteine, SEO, Dateien, Rechtliches */
+.ed-h3{font:700 13px/1.2 'Mozilla Text',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:22px 0 10px}
+.ed-h3-f{margin:0 0 4px;font-size:15px;letter-spacing:0;text-transform:none;color:var(--text)}
+.ed-werkzeug{display:flex;gap:12px;align-items:end;margin-bottom:4px}
+.ed-wahl-s{display:grid;gap:6px;min-width:300px}
+.ed-wahl-s select{font:inherit;font-size:15px;border:1px solid color-mix(in srgb,var(--text) 18%,transparent);border-radius:11px;padding:10px 12px;background:var(--bg);color:var(--text);min-height:44px}
+.ed-bs{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:24px;align-items:start}
+.ed-bs-l .ed-z{grid-template-columns:1fr auto;min-height:56px}
+.ed-bs-n{display:flex;align-items:center;gap:12px;min-width:0}
+.ed-bs-n i{width:28px;height:28px;border-radius:8px;background:color-mix(in srgb,var(--blue) 12%,var(--bg));color:var(--blue);display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:700;flex:none}
+.ed-bs-n i svg{width:15px;height:15px;stroke-width:2.4}
+.ed-bib{position:sticky;top:84px;gap:8px}
+.ed-bib-z{display:flex;justify-content:space-between;gap:10px;padding:9px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-size:14px}
+.ed-bib-z small{color:var(--muted);white-space:nowrap}
+.ed-ampel{font-size:12.5px;font-weight:700;padding:3px 9px;border-radius:100px;justify-self:start}
+.ed-ampel.gruen{background:color-mix(in srgb,var(--accent) 16%,var(--bg));color:color-mix(in srgb,var(--accent) 70%,var(--text))}
+.ed-ampel.gelb{background:#FFF3D6;color:#8A5A00}
+.ed-ampel.rot{background:#FBE3E0;color:#A23224}
+.ed-zahl{font-weight:400;margin-left:6px}
+.ed-zahl.zuviel{color:#C0392B;font-weight:700}
+.ed-google{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:4px;font-family:Arial,sans-serif}
+.ed-google small{color:#4D5156;font-size:12.5px}
+.ed-google b{color:#1A0DAB;font-weight:400;font-size:18px;line-height:1.3}
+.ed-google p{color:#4D5156;font-size:13.5px;line-height:1.5;margin:0}
+body.dark .ed-google b{color:#8AB4F8}body.dark .ed-google small,body.dark .ed-google p{color:#BDC1C6}
+.ed-foto.gross.ed-og{width:192px;height:101px;border-radius:12px}
+.ed-datei{display:grid;gap:3px;flex:1}
+.ed-datei small{color:var(--muted);font-size:13.5px}
+.ed-recht{display:grid;gap:16px;max-width:760px}
+.ed-rk{max-width:none;gap:16px}
+.ed-rk-k{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.ed-fass{display:grid;gap:6px;border-top:1px solid var(--line);padding-top:14px}
+.ed-fass div{display:flex;gap:12px;font-size:14.5px}
+@media(max-width:900px){.ed-bs{grid-template-columns:1fr}.ed-bib{position:static}.ed-wahl-s{min-width:0;width:100%}.ed-werkzeug{display:block}}
 .ed-toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#14171C;color:#fff;padding:11px 20px;border-radius:100px;font-size:14.5px;transition:.25s;z-index:50;box-shadow:0 18px 44px -18px rgba(0,0,0,.6)}
 .ed-toast.an{opacity:1;transform:translate(-50%,0)}
 @media(max-width:900px){
@@ -1600,7 +1634,10 @@ body.dark .ed-marke img{filter:brightness(1.45) saturate(1.15)}
   </div>
  </header>
  <nav class="ed-nav" id="edNav" aria-label="Inhalte">
+  <span class="ed-nav-t">Seiten</span>
   <a href="#seiten" data-v="seiten"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Seiten und Texte</a>
+  <a href="#bausteine" data-v="bausteine"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><path d="M17 14v6M14 17h6"/></svg>Bausteine je Seite</a>
+  <a href="#seo" data-v="seo"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>SEO je Seite</a>
   <span class="ed-nav-t">Listen</span>
   <a href="#team" data-v="team"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14.6c2.7.2 4.5 2.2 4.5 5"/></svg>Team</a>
   <a href="#termine" data-v="termine"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Schulungstermine</a>
@@ -1610,12 +1647,16 @@ body.dark .ed-marke img{filter:brightness(1.45) saturate(1.15)}
   <a href="#stimmen" data-v="stimmen"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Kundenstimmen</a>
   <span class="ed-nav-t">Firma</span>
   <a href="#kontakt" data-v="kontakt"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Kontakt und Zeiten</a>
+  <a href="#social" data-v="social"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 10.8l7.6-3.6M8.2 13.2l7.6 3.6"/></svg>Social Media</a>
+  <a href="#banner" data-v="banner"><svg viewBox="0 0 24 24"><path d="M4 10v4a1 1 0 0 0 1 1h2l5 4V5L7 9H5a1 1 0 0 0-1 1zM16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg>Hinweisbanner</a>
+  <a href="#dateien" data-v="dateien"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Dateien</a>
+  <a href="#recht" data-v="recht"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 21h14M6 7h12M4 14l2-7 2 7a2 2 0 0 1-4 0zM16 14l2-7 2 7a2 2 0 0 1-4 0z"/></svg>Rechtliches</a>
  </nav>
  <div class="ed-haupt" id="edHaupt" aria-live="polite"></div>
 </div>
 <!-- Seitenziele für „Auf der Website ansehen“ -->
-<span hidden id="edZiele" data-team="ueber-uns-team.html" data-termin="termin.html" data-schulungen="leistungen-schulungen.html" data-news="news.html" data-karriere="ueber-uns-karriere.html" data-referenzen="ueber-uns-referenzen.html" data-startseite="index.html" data-support="support.html" data-login="login.html"></span>
-<script type="application/json" id="ed-start">{"stimmen":[{"branche":"gesundheit","unterbereich":"arztpraxis","beispiel":true,"zitat":"Die Umstellung auf die neue TI lief an einem Nachmittag. Die Sprechstunde mussten wir dafür nicht unterbrechen.","name":"Dr. Miriam Kessler","rolle":"Inhaberin","betrieb":"Zahnarztpraxis Dr. Kessler","ort":"Niederrhein"},{"branche":"gesundheit","unterbereich":"apotheke","beispiel":true,"zitat":"Wenn etwas hakt, ist sofort jemand per Fernwartung drauf, der unsere Apotheke kennt. Wir müssen nichts zweimal erklären.","name":"Jonas Brandt","rolle":"Filialleitung","betrieb":"Rosen-Apotheke","ort":"Niederrhein"},{"branche":"gesundheit","unterbereich":"pflege","beispiel":true,"zitat":"Für uns zählt, dass die Technik einfach funktioniert. Seit cloudvibe dabei ist, ist IT bei uns kein Thema mehr.","name":"Sabine Wellmann","rolle":"Einrichtungsleitung","betrieb":"Haus am Lindenhof","ort":"Niederrhein"},{"branche":"kanzlei","unterbereich":"datev","beispiel":true,"zitat":"DATEV läuft, die Datensicherung läuft, und wir wissen genau, wen wir anrufen.","name":"Thomas Reuter","rolle":"Steuerberater","betrieb":"Reuter & Partner Steuerberatung","ort":"Niederrhein"},{"branche":"kanzlei","beispiel":true,"zitat":"Vertraulichkeit ist für uns nicht verhandelbar. Bei cloudvibe mussten wir das nie erklären.","name":"Katrin Vogel","rolle":"Rechtsanwältin","betrieb":"Kanzlei Vogel","ort":"Niederrhein"},{"branche":"unternehmen","beispiel":true,"zitat":"Wir sind kräftig gewachsen, und die IT ist einfach mitgewachsen. Neue Arbeitsplätze standen immer pünktlich bereit.","name":"Markus Lenz","rolle":"Geschäftsführer","betrieb":"Lenz Handelsgesellschaft","ort":"Niederrhein"},{"branche":"unternehmen","unterbereich":"selectline","beispiel":true,"zitat":"Endlich ein Ansprechpartner für alles, von SelectLine bis zur Firewall.","name":"Petra Albers","rolle":"Prokuristin","betrieb":"Albers Großhandel","ort":"Niederrhein"}],"stellen":[{"titel":"IT-Systemadministrator/in (m/w/d)","ort":"Goch","art":"Vollzeit","beispiel":true,"kurz":"Du betreust Server, Netzwerke und Arbeitsplätze unserer Kundinnen und Kunden, per Fernwartung und vor Ort am Niederrhein.","aufgaben":"Server, Netzwerke und Microsoft 365 einrichten und betreuen\nDatensicherung und Updates im Blick behalten\nAnfragen aus dem Ticketsystem lösen\nKundinnen und Kunden verständlich beraten","profil":"Abgeschlossene Ausbildung in der IT oder vergleichbare Erfahrung\nErfahrung mit Windows Server und Netzwerken\nFreude daran, Technik einfach zu erklären\nFührerschein Klasse B"},{"titel":"IT-Support vor Ort am Niederrhein (m/w/d)","ort":"Goch","art":"Vollzeit","beispiel":true,"kurz":"Du bist das Gesicht von cloudvibe in Praxen, Kanzleien und Unternehmen und hilfst dort, wo Technik vor Ort gebraucht wird.","aufgaben":"Arbeitsplätze, Drucker und Netzwerktechnik einrichten\nStörungen vor Ort beheben\nNeue Geräte beim Kunden in Betrieb nehmen","profil":"Erfahrung im IT-Support\nSorgfältige und freundliche Art\nFührerschein Klasse B"},{"titel":"Ausbildung Fachinformatiker/in für Systemintegration (m/w/d)","ort":"Goch","art":"Ausbildung","beispiel":true,"kurz":"Du lernst Netzwerke, Server, Arbeitsplätze und IT-Sicherheit in echten Praxen, Kanzleien und Unternehmen kennen.","aufgaben":"Arbeitsplätze und Netzwerke mit dem Team einrichten\nIm Support mitarbeiten und dazulernen\nKundentermine begleiten","profil":"Guter Schulabschluss\nInteresse an Technik und Menschen\nLust, Dinge auszuprobieren"},{"titel":"Praktikum IT-Betreuung (m/w/d)","ort":"Goch","art":"Praktikum nach Absprache","beispiel":true,"kurz":"Für Schülerinnen, Schüler und Studierende, die IT im Alltag eines Dienstleisters kennenlernen wollen.","aufgaben":"Das Team im Alltag begleiten\nKleine Aufgaben im Support übernehmen","profil":"Interesse an IT\nZeitraum nach Absprache"}]}</script>
+<span hidden id="edZiele" data-team="ueber-uns-team.html" data-termin="termin.html" data-schulungen="leistungen-schulungen.html" data-news="news.html" data-karriere="ueber-uns-karriere.html" data-referenzen="ueber-uns-referenzen.html" data-startseite="index.html" data-support="support.html" data-login="login.html" data-recht="impressum.html"></span>
+<script type="application/json" id="ed-start">{"stimmen":[{"branche":"gesundheit","unterbereich":"arztpraxis","zitat":"Gerade in einer vollen Hausarztpraxis darf die IT nicht ausfallen. Mit cloudvibe haben wir einen Ansprechpartner, der unsere Abläufe kennt und schnell reagiert. Kleine Störungen sind meist erledigt, bevor sie den Praxisalltag beeinträchtigen.","name":"Hausarztpraxis","rolle":"","betrieb":"","ort":"","offen":"Name, Praxisinhaber/in, Hausarztpraxis [Name], Ort"},{"branche":"gesundheit","unterbereich":"arztpraxis","zitat":"Von der Praxis-EDV bis zu den Arbeitsplätzen läuft bei uns alles zuverlässig. Wir schätzen, dass cloudvibe die Besonderheiten einer Zahnarztpraxis versteht und Änderungen so plant, dass der Behandlungsbetrieb nicht gestört wird.","name":"Zahnarztpraxis","rolle":"","betrieb":"","ort":"","offen":"Name, Zahnarzt/Zahnärztin, Praxis, Ort"},{"branche":"gesundheit","unterbereich":"arztpraxis","zitat":"Uns war wichtig, dass die IT sicher und wartungsarm läuft, ohne dass wir uns selbst darum kümmern müssen. Genau das leistet cloudvibe: transparent, verlässlich und mit festem Ansprechpartner statt wechselnder Hotline-Gesichter.","name":"Zahnarztpraxis","rolle":"","betrieb":"","ort":"","offen":"Name, Funktion, Praxis, Ort"},{"branche":"gesundheit","unterbereich":"pflege","zitat":"In der Palliativversorgung arbeiten viele Beteiligte an verschiedenen Orten zusammen. cloudvibe hat uns eine IT aufgebaut, die diese Zusammenarbeit unterstützt und dabei Datenschutz und Datensicherheit ernst nimmt. Wir fühlen uns fachlich und menschlich gut begleitet.","name":"Palliativ-Netzwerk","rolle":"","betrieb":"","ort":"","offen":"Name, Funktion, Netzwerk, Ort"},{"branche":"gesundheit","zitat":"Für unsere Studienarbeit brauchen wir eine IT, die sicher, nachvollziehbar und jederzeit verfügbar ist. cloudvibe liefert das, mit klarer Dokumentation und kurzen Wegen, wenn wir etwas brauchen. Das erleichtert uns die Arbeit spürbar.","name":"Institut für medizinische Studien","rolle":"","betrieb":"","ort":"","offen":"Name, Funktion, Institut, Ort"}],"stellen":[{"titel":"IT-Systemadministrator/in (m/w/d)","ort":"Goch","art":"Vollzeit","beispiel":true,"kurz":"Du betreust Server, Netzwerke und Arbeitsplätze unserer Kundinnen und Kunden, per Fernwartung und vor Ort am Niederrhein.","aufgaben":"Server, Netzwerke und Microsoft 365 einrichten und betreuen\nDatensicherung und Updates im Blick behalten\nAnfragen aus dem Ticketsystem lösen\nKundinnen und Kunden verständlich beraten","profil":"Abgeschlossene Ausbildung in der IT oder vergleichbare Erfahrung\nErfahrung mit Windows Server und Netzwerken\nFreude daran, Technik einfach zu erklären\nFührerschein Klasse B"},{"titel":"IT-Support vor Ort am Niederrhein (m/w/d)","ort":"Goch","art":"Vollzeit","beispiel":true,"kurz":"Du bist das Gesicht von cloudvibe in Praxen, Kanzleien und Unternehmen und hilfst dort, wo Technik vor Ort gebraucht wird.","aufgaben":"Arbeitsplätze, Drucker und Netzwerktechnik einrichten\nStörungen vor Ort beheben\nNeue Geräte beim Kunden in Betrieb nehmen","profil":"Erfahrung im IT-Support\nSorgfältige und freundliche Art\nFührerschein Klasse B"},{"titel":"Ausbildung Fachinformatiker/in für Systemintegration (m/w/d)","ort":"Goch","art":"Ausbildung","beispiel":true,"kurz":"Du lernst Netzwerke, Server, Arbeitsplätze und IT-Sicherheit in echten Praxen, Kanzleien und Unternehmen kennen.","aufgaben":"Arbeitsplätze und Netzwerke mit dem Team einrichten\nIm Support mitarbeiten und dazulernen\nKundentermine begleiten","profil":"Guter Schulabschluss\nInteresse an Technik und Menschen\nLust, Dinge auszuprobieren"},{"titel":"Praktikum IT-Betreuung (m/w/d)","ort":"Goch","art":"Praktikum nach Absprache","beispiel":true,"kurz":"Für Schülerinnen, Schüler und Studierende, die IT im Alltag eines Dienstleisters kennenlernen wollen.","aufgaben":"Das Team im Alltag begleiten\nKleine Aufgaben im Support übernehmen","profil":"Interesse an IT\nZeitraum nach Absprache"}],"seiten":{"startseite":{"t":"Startseite","seo":"IT für Praxen, Kanzleien & Mittelstand aus Goch | cloudvibe","b":"IT-Betreuung aus Goch für Gesundheitswesen, Kanzleien und Unternehmen: Betrieb, Backup und Sicherheit. Vor Ort am Niederrhein, Kunden bundesweit.","ni":false,"pfad":"/","m":[]},"gesundheitswesen":{"t":"Gesundheitswesen","seo":"IT für Praxen, Apotheken & Pflege mit TI | cloudvibe","b":"IT für Arztpraxen, Apotheken und Pflege inklusive TI-Anbindung mit Telekonnekt. Betreuung in ganz Deutschland, vor Ort am Niederrhein.","ni":false,"pfad":"/gesundheitswesen","m":[]},"arztpraxen":{"t":"Arztpraxen und MVZ","seo":"IT für Arztpraxen und MVZ: Betreuung und TI | cloudvibe","b":"IT für Arzt- und Zahnarztpraxen, Gemeinschaftspraxen und MVZ: Arbeitsplätze, Server, Datensicherung und TI-Anbindung, auch über mehrere Standorte. Aus Goch.","ni":false,"pfad":"/gesundheitswesen/arztpraxen","m":[]},"apotheken":{"t":"Apotheken","seo":"IT für Apotheken mit TI-Anbindung und E-Rezept | cloudvibe","b":"IT für Apotheken: Arbeitsplätze, Netzwerk, Drucker, Filialen und TI-Anbindung für das E-Rezept. Aus Goch, vor Ort am Niederrhein, Betreuung bundesweit.","ni":false,"pfad":"/gesundheitswesen/apotheken","m":[]},"pflege":{"t":"Pflege und SAPV","seo":"IT für Pflegeeinrichtungen und SAPV-Teams | cloudvibe","b":"IT für Pflegeeinrichtungen und SAPV-Teams: WLAN und Tablets im Haus, sicherer Zugriff und Rufbereitschaft unterwegs, TI-Anbindung. Aus Goch.","ni":false,"pfad":"/gesundheitswesen/pflegeeinrichtungen","m":[]},"ti":{"t":"Telematikinfrastruktur","seo":"TI-Anbindung mit Konnektor oder TI-Gateway | cloudvibe","b":"TI-Anbindung für Praxen, Apotheken und Pflege mit Telekonnekt: Konnektor oder TI-Gateway, KIM und Kartenterminals, eingerichtet und betreut aus Goch.","ni":false,"pfad":"/gesundheitswesen/telematikinfrastruktur","m":[]},"sicherheitscheck":{"t":"Sicherheits-Check","seo":"Sicherheits-Check: IT-Selbsttest für Betriebe | cloudvibe","b":"Wie sicher ist deine IT? Selbsttest in zwei Minuten für Praxen, Apotheken, Pflege, Kanzleien und Unternehmen, oder Prüfung durch cloudvibe aus Goch.","ni":false,"pfad":"/sicherheits-check","m":[]},"kanzleien":{"t":"Kanzleien","seo":"IT für Kanzleien und Steuerberatung, mit DATEV | cloudvibe","b":"IT für Steuerberatung und Anwaltskanzleien: vertraulich, verfügbar, mit DATEV-Support. Fester Ansprechpartner aus Goch, Betreuung bundesweit.","ni":false,"pfad":"/kanzleien","m":[]},"unternehmen":{"t":"Unternehmen","seo":"IT für den Mittelstand, DATEV & SelectLine | cloudvibe","b":"IT-Betreuung für den Mittelstand: Betrieb, Backup, Security und Hardware, dazu Support für DATEV und SelectLine. Aus Goch, vor Ort am Niederrhein.","ni":false,"pfad":"/unternehmen","m":[]},"datev":{"t":"DATEV","seo":"DATEV-Support: Updates, Wartung und Betreuung | cloudvibe","b":"DATEV-Support für Kanzleien und Unternehmen: Updates in abgestimmten Wartungsfenstern, Wartung, Datensicherung und Hilfe bei Fragen. Aus Goch.","ni":false,"pfad":"/leistungen/datev","m":[]},"selectline":{"t":"SelectLine","seo":"SelectLine Partner: Einführung, Schulung, Support | cloudvibe","b":"SelectLine Warenwirtschaft, Rechnungswesen und Produktion: Auswahl, Einführung, Schulung und Support, lokal oder in der Cloud. Partner aus Goch.","ni":false,"pfad":"/leistungen/selectline","m":[]},"managed":{"t":"Managed Services","seo":"Managed Services: Backup, Betrieb, Security | cloudvibe","b":"Managed Services aus Goch: Backup, Infrastruktur, Hardware und Security dauerhaft betreut, mit SLA. Betreuung bundesweit, vor Ort am Niederrhein.","ni":false,"pfad":"/managed-services","m":[]},"ki":{"t":"KI sicher nutzen","seo":"KI sicher nutzen: Richtlinie, Schulung, Copilot | cloudvibe","b":"KI im Betrieb sicher nutzen: KI-Richtlinie, Schulung fürs Team, Microsoft 365 Copilot mit geprüften Berechtigungen und Datenschutz. Aus Goch.","ni":false,"pfad":"/ki-sicher-nutzen","m":[]},"schulungen":{"t":"Schulungen","seo":"Schulungen: Word, Excel und Cybersecurity | cloudvibe","b":"IT-Schulungen für dein Team: Grundlagen in Word und Excel und Cybersecurity, damit Phishing erkannt wird. Vor Ort am Niederrhein oder online. Aus Goch.","ni":false,"pfad":"/leistungen/schulungen","m":[]},"websites":{"t":"Websites","seo":"Websites für Praxen, Kanzleien und Unternehmen | cloudvibe","b":"Websites neu entwickeln oder modernisieren, mit Online-Terminbuchung und Anbindung ans Praxisverwaltungssystem. Hosting und Betreuung aus Goch.","ni":false,"pfad":"/leistungen/websites","m":[]},"backup":{"t":"Managed Backup","seo":"Managed Backup: Datensicherung, die geprüft wird | cloudvibe","b":"Managed Backup für Server, NAS, virtuelle Maschinen und Microsoft 365: jeder Sicherungslauf kontrolliert, Wiederherstellung regelmäßig getestet. Aus Goch.","ni":false,"pfad":"/leistungen/managed-backup","m":[]},"microsoft_backup":{"t":"Microsoft-365-Backup","seo":"Microsoft-365-Backup: E-Mails und Dateien sichern | cloudvibe","b":"Microsoft-365-Backup: E-Mails, Kalender und Dateien zusätzlich gesichert, überwacht und auf Wiederherstellung geprüft. Für Praxen, Kanzleien, Firmen.","ni":false,"pfad":"/leistungen/microsoft-365-backup","m":[]},"firewall":{"t":"Firewall und Security","seo":"Firewall und IT-Security für Betriebe | cloudvibe","b":"Firewall, E-Mail-Security, VPN, Zugriffsrechte und Schulung gegen Phishing: IT-Sicherheit für Praxen, Kanzleien und Unternehmen, betreut aus Goch.","ni":false,"pfad":"/leistungen/firewall-security","m":[]},"wlan":{"t":"WLAN","seo":"WLAN für Praxis, Pflege, Laden und Büro | cloudvibe","b":"WLAN für Praxen, Pflegeeinrichtungen, Geschäfte und Büros: eingerichtet, getrennt für Team und Gäste, überwacht und betreut. Vor Ort am Niederrhein.","ni":false,"pfad":"/leistungen/wlan","m":[]},"telefonie":{"t":"Cloud-Telefonie","seo":"Cloud-Telefonie: Telefon und IT aus einer Hand | cloudvibe","b":"Cloud-Telefonie für Praxen, Kanzleien und Unternehmen: im Büro, unterwegs und an allen Standorten, betreut zusammen mit deiner IT. Aus Goch.","ni":false,"pfad":"/leistungen/cloud-telefonie","m":[]},"ueber":{"t":"Über uns","seo":"Über uns: IT-Team aus Goch am Niederrhein | cloudvibe","b":"cloudvibe aus Goch: siebenköpfiges IT-Team für Praxen, Apotheken, Pflege, Kanzleien und Unternehmen. Vor Ort am Niederrhein, Kunden bundesweit.","ni":false,"pfad":"/ueber-uns","m":[]},"team":{"t":"Team","seo":"Team: Die Menschen hinter cloudvibe in Goch | cloudvibe","b":"Lerne das Team von cloudvibe kennen: sieben Menschen in Goch, die deine IT betreuen. Fester Ansprechpartner, Betreuung bundesweit, vor Ort am Niederrhein.","ni":false,"pfad":"/ueber-uns/team","m":[]},"referenzen":{"t":"Referenzen","seo":"Referenzen: Was Kunden über cloudvibe sagen | cloudvibe","b":"Kundenstimmen aus Praxen, Apotheken, Pflegeeinrichtungen, Kanzleien und Unternehmen über die IT-Betreuung von cloudvibe aus Goch am Niederrhein.","ni":false,"pfad":"/ueber-uns/referenzen","m":[]},"karriere":{"t":"Karriere","seo":"Karriere: Jobs und Ausbildung in der IT in Goch | cloudvibe","b":"Jobs, Ausbildung zur Fachinformatikerin oder zum Fachinformatiker und Praktikum bei cloudvibe in Goch. Bewirb dich einfach per Mail an hire@cloudvibe.de.","ni":false,"pfad":"/ueber-uns/karriere","m":[]},"niederrhein":{"t":"Niederrhein","seo":"IT-Service am Niederrhein | cloudvibe","b":"IT-Betreuung für Praxen, Kanzleien und Unternehmen am Niederrhein: Team in Goch, schnell vor Ort in Kleve, Emmerich, Geldern, Wesel, Krefeld und Umgebung.","ni":false,"pfad":"/it-service-niederrhein","m":[]},"kleve":{"t":"Kleve","seo":"IT-Service in Kleve: Praxen, Kanzleien, Firmen | cloudvibe","b":"IT-Betreuung in Kleve: Praxis-IT mit TI, Kanzlei-IT mit DATEV und Netzwerk für Unternehmen. Team aus Goch, schnell vor Ort in Kleve und Materborn.","ni":false,"pfad":"/it-service-kleve","m":[]},"emmerich":{"t":"Emmerich am Rhein","seo":"IT-Service in Emmerich am Rhein | Systemhaus cloudvibe","b":"IT-Betreuung in Emmerich am Rhein für Industrie, Logistik, Praxen und Kanzleien: Netzwerk, Server, Datensicherung. Vor Ort bis Elten und Praest.","ni":false,"pfad":"/it-service-emmerich","m":[]},"kalkar":{"t":"Kalkar","seo":"IT-Service in Kalkar für Betriebe & Praxen | cloudvibe","b":"IT-Betreuung in Kalkar: Arbeitsplätze, Server und Datensicherung für kleine Betriebe, Praxen und Kanzleien. Vor Ort in allen Stadtteilen.","ni":false,"pfad":"/it-service-kalkar","m":[]},"goch":{"t":"Goch","seo":"IT-Service in Goch: Systemhaus vor Ort | cloudvibe","b":"IT-Systemhaus mit Büro in Goch: IT-Betreuung für Praxen, Kanzleien und Unternehmen, auch im Gewerbepark Weeze-Goch, in Pfalzdorf, Kessel und Asperden.","ni":false,"pfad":"/it-service-goch","m":[]},"kevelaer":{"t":"Kevelaer","seo":"IT-Service in Kevelaer für Handel & Praxen | cloudvibe","b":"IT-Betreuung in Kevelaer für Geschäfte, Gastgewerbe, Praxen und Apotheken: Kasse, Netzwerk, WLAN und TI. Vor Ort auch in Winnekendonk und Wetten.","ni":false,"pfad":"/it-service-kevelaer","m":[]},"geldern":{"t":"Geldern","seo":"IT-Service in Geldern: Praxen, Pflege, Firmen | cloudvibe","b":"IT-Betreuung in Geldern für Praxen, Pflege, Kanzleien und Gewerbe: Arbeitsplätze, Server, Datensicherung und TI. Vor Ort auch in Veert und Walbeck.","ni":false,"pfad":"/it-service-geldern","m":[]},"news":{"t":"News","seo":"News: IT-Sicherheit, Backup, TI und DATEV | cloudvibe","b":"Kurze Beiträge von cloudvibe zu IT-Sicherheit, Datensicherung, Telematikinfrastruktur und DATEV. Für Praxen, Kanzleien und Unternehmen, verständlich erklärt.","ni":false,"pfad":"/news","m":[]},"newsletter":{"t":"Newsletter","seo":"Newsletter: IT-Sicherheit, TI und DATEV | cloudvibe","b":"Der cloudvibe-Newsletter: einmal im Monat Sicherheitshinweise und Neues aus deiner Branche, kurz erklärt. Themen frei wählbar, Abmelden mit einem Klick.","ni":false,"pfad":"/news/newsletter","m":[]},"newsbeitrag":{"t":"Datensicherung in der Praxis","seo":"Datensicherung in der Praxis: drei Fragen | cloudvibe","b":"Ist deine Praxis-Datensicherung im Ernstfall wirklich hilfreich? Drei Fragen zu Umfang, getrennter Kopie und getesteter Wiederherstellung, kurz erklärt.","ni":false,"pfad":"/news/datensicherung-in-der-praxis","m":[]},"recht":{"t":"Impressum, Datenschutz, AGB","seo":"Impressum, Datenschutz und AGB | cloudvibe GmbH","b":"Impressum der cloudvibe GmbH aus Goch mit Anbieterangaben, Handelsregister und Umsatzsteuer-ID, dazu Datenschutzerklärung und Allgemeine Geschäftsbedingungen.","ni":false,"pfad":"/impressum","m":[]},"lexikon":{"t":"Lexikon","seo":"IT-Lexikon: TI, Backup, Firewall und mehr erklärt | cloudvibe","b":"IT-Begriffe einfach erklärt: Telematikinfrastruktur, Konnektor, KIM, Managed Backup, Firewall, SLA, DATEV und mehr. Das Lexikon von cloudvibe aus Goch.","ni":false,"pfad":"/lexikon","m":[]},"stoerungen":{"t":"Aktuelle Störungen","seo":"Aktuelle Störungen: TI, DATEV und Microsoft 365 | cloudvibe","b":"Läuft die TI gerade? E-Rezept, ePA, KIM, VSDM und TI-Anschluss im Überblick, dazu DATEV und Microsoft 365 und was du bei einer Störung tun kannst.","ni":false,"pfad":"/aktuelle-stoerungen","m":[]},"termin":{"t":"Termin vereinbaren","seo":"Termin vereinbaren: Erstberatung und mehr | cloudvibe","b":"Buche deinen Termin bei cloudvibe aus Goch: Erstberatung, TI-Beratung, Sicherheits-Check, DATEV- oder SelectLine-Termin oder Rückruf. Online oder vor Ort.","ni":false,"pfad":"/termin","m":[]},"support":{"t":"Support","seo":"Support: Ticket eröffnen und schnelle Hilfe | cloudvibe","b":"Schnelle Hilfe von cloudvibe: Ticket eröffnen, Fernwartung starten oder anrufen. Servicezeiten, Kurzanleitung fürs Team und Zugang zum Kundenportal.","ni":false,"pfad":"/support","m":[]},"ticket":{"t":"Ticket eröffnen","seo":"Ticket eröffnen: Störung melden oder Anfrage stellen | cloudvibe","b":"Melde eine Störung oder stell eine Anfrage bei cloudvibe: geführt in wenigen Schritten, mit Hilfen zum Gerät. Steht der Betrieb still, ruf direkt an.","ni":false,"pfad":"/support/ticket","m":[]}}}</script>
 </main>
 <footer class="fuss fv fv-a">
  <div class="wrap fuss-in">
@@ -3467,7 +3508,7 @@ const CV_INHALT = (function () {
     const S = d.stimmen.filter((s) => s.sichtbar !== false);
     const BR = { gesundheit: BEGRIFF_START, kanzlei: 'Kanzleien', unternehmen: 'Unternehmen' };
     const Q = '<svg class="st-q" viewBox="0 0 32 24" aria-hidden="true"><path d="M0 24V13.6C0 5.9 4.3 1.2 12 0l1.3 3.4C8.6 4.6 6.6 7.3 6.4 11H12v13H0zm19 0V13.6C19 5.9 23.3 1.2 31 0l1 3.4c-4.7 1.2-6.7 3.9-6.9 7.6H31v13H19z"/></svg>';
-    const st = (s, br) => `<figure class="st"${br === 'data' ? ` data-b="${esc(s.branche)}"` : ''}>${br === true ? `<span class="st-br">${BR[s.branche]}</span>` : ''}${Q}<blockquote>„${esc(s.zitat)}“</blockquote><figcaption><b>${esc(s.name)}</b><span>${esc([s.rolle, s.betrieb, s.ort].filter(Boolean).join(', '))}</span>${s.beispiel ? '<em class="st-bsp">Beispiel</em>' : ''}</figcaption></figure>`;
+    const st = (s, br) => `<figure class="st"${br === 'data' ? ` data-b="${esc(s.branche)}"` : ''}>${br === true ? `<span class="st-br">${BR[s.branche]}</span>` : ''}${Q}<blockquote>„${esc(s.zitat)}“</blockquote><figcaption><b>${esc(s.name)}</b>${[s.rolle, s.betrieb, s.ort].some(Boolean) ? `<span>${esc([s.rolle, s.betrieb, s.ort].filter(Boolean).join(', '))}</span>` : ''}${s.beispiel ? '<em class="st-bsp">Beispiel</em>' : ''}</figcaption></figure>`;
     $$('section[data-st]').forEach((sec) => {
       const was = sec.dataset.st;
       let l, box;
@@ -3496,6 +3537,69 @@ const CV_INHALT = (function () {
         paare.forEach(([a, b]) => { if (neu.includes(a)) neu = neu.split(a).join(b); });
         if (neu !== v) t.nodeValue = neu;
       }
+    }
+  }
+
+  /* ---- SEO je Seite: Titel, Beschreibung, noindex, Vorschaubild ---- */
+  const seo = d.seo && typeof CV_SEITE_ID !== 'undefined' && d.seo[CV_SEITE_ID];
+  if (seo) {
+    const meta = (sel, attr, wert) => { let m = document.head.querySelector(sel); if (!m) { m = document.createElement('meta'); const [k, v] = attr; m.setAttribute(k, v); document.head.appendChild(m); } m.setAttribute('content', wert); };
+    if (seo.seo) { document.title = seo.seo; meta('meta[property="og:title"]', ['property', 'og:title'], seo.seo); }
+    if (seo.b) { meta('meta[name="description"]', ['name', 'description'], seo.b); meta('meta[property="og:description"]', ['property', 'og:description'], seo.b); }
+    if (typeof seo.ni === 'boolean') meta('meta[name="robots"]', ['name', 'robots'], seo.ni ? 'noindex,nofollow' : 'index,follow,max-image-preview:large');
+    if (seo.bild) meta('meta[property="og:image"]', ['property', 'og:image'], seo.bild);
+  }
+
+  /* ---- Social Media: Adressen der Symbole in der Fußzeile; leer = Symbol ausgeblendet ---- */
+  if (d.social) {
+    const XING = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.2 6.5h3.3l1.9 3.4-2.6 4.6H5.5l2.6-4.6zM15.6 3h3.4l-5.6 9.9 3.6 6.6h-3.4l-3.6-6.6z"/></svg>';
+    $$('.fuss .sozial-r, [data-sozial], .sozial-hero').forEach((reihe) => {
+      if (!reihe.querySelector('a[aria-label="Xing"]')) { const x = document.createElement('a'); x.setAttribute('aria-label', 'Xing'); x.title = 'Xing'; x.innerHTML = XING; reihe.appendChild(x); }
+      let sicht = 0;
+      $$('a[aria-label]', reihe).forEach((a) => {
+        const url = d.social[a.getAttribute('aria-label').toLowerCase()];
+        a.hidden = !url; a.style.display = url ? '' : 'none';
+        if (url) { a.href = url; a.target = '_blank'; a.rel = 'noopener'; sicht++; }
+      });
+      const box = reihe.closest('.sozial') || reihe;
+      box.style.display = sicht ? '' : 'none';
+    });
+  }
+
+  /* ---- Fernwartung: eine Datei für alle Download-Links (Kopfleiste, Support, Kundenportal) ---- */
+  if (d.dateien && d.dateien.fw) {
+    const fw = d.dateien.fw, ziel = fw.daten || fw.url;
+    if (ziel) $$('a[data-fw]').forEach((a) => { a.href = ziel; if (fw.name) a.setAttribute('download', fw.name); else a.setAttribute('download', ''); });
+  }
+
+  /* ---- Rechtliches: Stand je Rechtstext unter der Überschrift ---- */
+  if (d.recht) {
+    ['impressum', 'datenschutz', 'agb'].forEach((k) => {
+      const r = d.recht[k], sec = document.getElementById(k);
+      if (!r || !r.stand || !sec || !sec.classList.contains('recht')) return;
+      const h = sec.querySelector('h2'); if (!h) return;
+      let p = sec.querySelector('.recht-stand');
+      if (!p) { p = document.createElement('p'); p.className = 'leise recht-stand'; h.after(p); }
+      p.textContent = 'Stand: ' + datumLang(r.stand);
+    });
+  }
+
+  /* ---- Hinweisbanner: der erste sichtbare im Zeitraum, oben über der Kopfleiste, schließbar je Sitzung ---- */
+  if (d.banner && !document.body.classList.contains('edseite')) {
+    const heute = new Date().toISOString().slice(0, 10);
+    const b = d.banner.find((x) => x.sichtbar !== false && x.text && (!x.von || x.von <= heute) && (!x.bis || x.bis >= heute));
+    let zu = false; try { zu = sessionStorage.getItem('cloudvibe-banner-zu') === b?.text; } catch (e) {}
+    if (b && !zu) {
+      const el = document.createElement('div');
+      el.className = 'cv-hinweis' + (b.art === 'Wichtig' ? ' wichtig' : '');
+      el.setAttribute('role', 'status');
+      el.innerHTML = `<span>${esc(b.text)}${b.link ? ` <a href="${esc(b.link)}">${esc(b.linktext || 'Mehr')}</a>` : ''}</span><button type="button" aria-label="Hinweis schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`;
+      el.querySelector('button').onclick = () => { el.remove(); document.body.classList.remove('mit-hinweis'); try { sessionStorage.setItem('cloudvibe-banner-zu', b.text); } catch (e) {} };
+      const css = document.createElement('style');
+      css.textContent = '.cv-hinweis{position:fixed;top:0;left:0;right:0;z-index:60;min-height:40px;display:flex;align-items:center;justify-content:center;gap:14px;padding:8px 52px;background:#2D6CDF;color:#fff;font-size:14.5px;line-height:1.35;text-align:center}.cv-hinweis.wichtig{background:#C0392B}.cv-hinweis a{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:3px}.cv-hinweis button{position:absolute;right:12px;top:50%;transform:translateY(-50%);width:30px;height:30px;border:0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;cursor:pointer;display:grid;place-items:center}.cv-hinweis svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}body.mit-hinweis{padding-top:40px}body.mit-hinweis .kopf{top:64px}@media(max-width:700px){.cv-hinweis{font-size:13.5px;padding:8px 46px 8px 14px;text-align:left;justify-content:flex-start}}';
+      document.head.appendChild(css);
+      document.body.prepend(el);
+      document.body.classList.add('mit-hinweis');
     }
   }
 
@@ -3571,6 +3675,11 @@ const CV_INHALT = (function () {
       ['Copilot im Betrieb: erst aufräumen, dann einschalten', '2026-10-08', 'Microsoft 365', ['unternehmen', 'kanzlei'], 'Warum Freigaben und Berechtigungen vor dem Start wichtiger sind als jede Einstellung.'],
     ].map(([titel, datum, rubrik, kat, text]) => ({ titel, datum, rubrik, kat, text, beispiel: true, sichtbar: true })),
     stimmen: (START.stimmen || []).map((s) => ({ sichtbar: true, ...s })),
+    banner: [],
+    social: { linkedin: '', facebook: '', instagram: '', youtube: '', xing: '' },
+    dateien: { fw: { name: '', version: '', datum: '', url: '', daten: '' } },
+    recht: { impressum: { stand: '', fassungen: [] }, datenschutz: { stand: '', fassungen: [] }, agb: { stand: '', fassungen: [] } },
+    seo: {},
     kontakt: { sales: I.START_TEL.sales, support: I.START_TEL.support, notfall: I.START_TEL.notfall, zeiten: I.START_ZEIT, adresse: I.START_ADR },
   };
   const SKEY = 'cloudvibe-karriere-stellen';
@@ -3665,6 +3774,157 @@ const CV_INHALT = (function () {
     },
   };
 
+  LISTEN.banner = {
+    titel: 'Hinweisbanner', neu: 'Hinweis hinzufügen', ziel: Z.startseite, zusatz: () => { const h = new Date().toISOString().slice(0, 10); const a = D.banner.filter((b) => b.sichtbar !== false && (!b.von || b.von <= h) && (!b.bis || b.bis >= h)); return a.length ? '1 aktiv auf der Website' : 'keiner aktiv'; },
+    kopf: ['', 'Hinweis', 'Zeitraum', 'Art', 'Website', ''], spalten: '28px 2fr 1.1fr 0.7fr 128px 116px',
+    zeile: (b, i) => `<span></span><b class="ed-kurz">${esc(b.text) || '<em>Ohne Text</em>'}</b><span class="ed-leise">${b.von || b.bis ? `${b.von ? datKurz(b.von).slice(4) : 'ab sofort'} bis ${b.bis ? datKurz(b.bis).slice(4) : 'offen'}` : 'immer'}</span><span class="ed-leise">${esc(b.art)}</span>${schalter(b.sichtbar !== false, i)}`,
+    leer: () => ({ text: '', linktext: '', link: '', von: heuteIso, bis: '', art: 'Hinweis', sichtbar: true }),
+    felder: [['text', 'Text', 'textarea', 'voll'], ['von', 'Sichtbar ab', 'date'], ['bis', 'Sichtbar bis', 'date'], ['linktext', 'Linktext (optional)', 'text'], ['link', 'Link (optional)', 'text'], ['art', 'Art', 'seg:Hinweis|Wichtig'], ['sichtbar', 'Auf der Website zeigen', 'schalter']],
+  };
+
+  /* ---- Weitere Bereiche: Bausteine, SEO, Social Media, Dateien, Rechtliches ---- */
+  const SEITEN = START.seiten || {};
+  const DATEI = Object.fromEntries([['startseite', Z.startseite]].concat(CV_SEITEN.map((s) => [s.id, s.f])));
+  const schl = (id) => decodeURIComponent(String(DATEI[id] || '').split('/').pop()).replace(/_v\d+\.html$/, '');
+  const seitenWahl = (aktiv, gruppe) => `<label class="ed-wahl-s"><span class="ed-lab">Seite</span><select id="edSeite">${Object.entries(SEITEN).filter(([id, s]) => !gruppe || s.m.length > 1).map(([id, s]) => `<option value="${id}"${id === aktiv ? ' selected' : ''}>${esc(s.t)}</option>`).join('')}</select></label>`;
+  let bsSeite = 'startseite', seoForm = null;
+  const modStand = (id) => {
+    const S = SEITEN[id]; if (!S) return null;
+    const std = { o: S.m.map((m) => m.id), an: S.m.filter((m) => m.an).map((m) => m.id) };
+    let st = null; try { st = JSON.parse(localStorage.getItem('cloudvibe-module-' + schl(id))); } catch (e) {}
+    if (!st || !Array.isArray(st.o)) return { st: std, std, eigen: false };
+    st.o = st.o.filter((x) => std.o.includes(x)).concat(std.o.filter((x) => !st.o.includes(x)));
+    return { st, std, eigen: true };
+  };
+  const modSichern = (id, st) => { try { localStorage.setItem('cloudvibe-module-' + schl(id), JSON.stringify(st)); } catch (e) {} };
+
+  const EXTRA = {
+    bausteine() {
+      if (!SEITEN[bsSeite] || SEITEN[bsSeite].m.length < 2) bsSeite = Object.keys(SEITEN).find((k) => SEITEN[k].m.length > 1) || bsSeite;
+      const S = SEITEN[bsSeite], M = modStand(bsSeite);
+      if (!S || !M) { haupt.innerHTML = kopf('Bausteine je Seite', '', '', '') + '<p class="ed-leer">Keine Seiten gefunden.</p>'; return; }
+      const name = (id) => (S.m.find((m) => m.id === id) || {}).n || id;
+      const an = M.st.o.filter((x) => M.st.an.includes(x)), aus = M.st.o.filter((x) => !M.st.an.includes(x));
+      // Bibliothek: Bausteine, die auf mehreren Seiten vorkommen
+      const zaehl = {}; Object.values(SEITEN).forEach((s) => s.m.forEach((m) => { const n = m.n.replace(/\s*\((entfernt|bisher)\)$/, ''); (zaehl[n] = zaehl[n] || new Set()).add(s.t); }));
+      const bib = Object.entries(zaehl).filter(([, v]) => v.size > 1).sort((a, b) => b[1].size - a[1].size).slice(0, 12);
+      haupt.innerHTML = kopf('Bausteine je Seite', `${an.length} von ${S.m.length} sichtbar`, '', DATEI[bsSeite]) +
+        `<div class="ed-bs"><div><div class="ed-werkzeug">${seitenWahl(bsSeite, true)}</div>
+        <h3 class="ed-h3">Auf der Seite</h3><div class="ed-liste ed-bs-l">${an.map((id, i) => `<div class="ed-z"><span class="ed-bs-n"><i>${i + 1}</i><b>${esc(name(id))}</b></span><span class="ed-akt"><button type="button" data-a="bshoch" data-m="${esc(id)}" title="Nach oben"${i ? '' : ' disabled'}>${IC.hoch}</button><button type="button" data-a="bsrunter" data-m="${esc(id)}" title="Nach unten"${i < an.length - 1 ? '' : ' disabled'}>${IC.hoch.replace('M12 19V5M6 11l6-6 6 6', 'M12 5v14M6 13l6 6 6-6')}</button><button type="button" class="weg" data-a="bsaus" data-m="${esc(id)}" title="Von der Seite nehmen">${IC.weg}</button></span></div>`).join('') || '<p class="ed-leer">Keine Bausteine sichtbar.</p>'}</div>
+        <h3 class="ed-h3">Verfügbar für diese Seite</h3><div class="ed-liste ed-bs-l">${aus.map((id) => `<div class="ed-z"><span class="ed-bs-n"><i>${IC.plus}</i><b>${esc(name(id))}</b></span><button type="button" class="btn zw ed-bearb" data-a="bsan" data-m="${esc(id)}">Hinzufügen</button></div>`).join('') || '<p class="ed-leer">Alle Bausteine sind auf der Seite.</p>'}</div>
+        ${M.eigen ? '<p class="ed-fuss"><button type="button" class="ed-reset" data-a="bsreset">Ausgangsstand wiederherstellen</button></p>' : ''}</div>
+        <aside class="ed-vor ed-bib"><span class="ed-lab">Bibliothek: Bausteine auf mehreren Seiten</span>${bib.map(([n, v]) => `<div class="ed-bib-z"><b>${esc(n)}</b><small>${v.size} Seiten</small></div>`).join('')}</aside></div>`;
+      $('#edSeite').onchange = (e) => { bsSeite = e.target.value; zeige(); };
+    },
+    seo() {
+      if (seoForm) return seoFormular();
+      const l = Object.entries(SEITEN);
+      const wert = (id) => Object.assign({ seo: SEITEN[id].seo, b: SEITEN[id].b, ni: SEITEN[id].ni }, D.seo[id] || {});
+      const ampel = (n, max) => `<span class="ed-ampel ${n === 0 ? 'rot' : n > max ? 'gelb' : 'gruen'}">${n}/${max}</span>`;
+      haupt.innerHTML = kopf('SEO je Seite', `${l.length} Seiten`, '', '') +
+        `<div class="ed-suche"><input type="search" id="edSuche" placeholder="Seite suchen" aria-label="Seite suchen"></div>
+        <div class="ed-liste" style="--sp:1.2fr 2fr 90px 90px 110px 50px"><div class="ed-z ed-zk"><span>Seite</span><span>Titel in Google</span><span>Titel</span><span>Text</span><span>Suche</span><span></span></div>` +
+        l.map(([id, s]) => { const w = wert(id); return `<div class="ed-z" data-such="${esc(s.t.toLowerCase())}"><b>${esc(s.t)}</b><span class="ed-leise ed-kurz">${esc(w.seo || s.t)}</span>${ampel((w.seo || '').length, 60)}${ampel((w.b || '').length, 155)}<span class="ed-leise">${w.ni ? 'nicht in Google' : 'in Google'}</span><span class="ed-akt"><button type="button" data-a="seobearb" data-s="${id}" title="Bearbeiten">${IC.stift}</button></span></div>`; }).join('') + '</div>' + fuss('seo');
+      $('#edSuche').oninput = (e) => { const q = e.target.value.trim().toLowerCase(); $$('.ed-z[data-such]').forEach((z) => (z.hidden = q && !z.dataset.such.includes(q))); };
+    },
+    social() {
+      const s = D.social, N = [['linkedin', 'LinkedIn'], ['facebook', 'Facebook'], ['instagram', 'Instagram'], ['youtube', 'YouTube'], ['xing', 'Xing']];
+      haupt.innerHTML = kopf('Social Media', `${N.filter(([k]) => s[k]).length} verlinkt`, '', Z.startseite) +
+        `<form class="ed-form ed-form-k" id="edSocial" novalidate><div class="ed-felder">${N.map(([k, t]) => `<div class="ed-feld voll"><label for="ed-${k}">${t}</label><input id="ed-${k}" data-f="${k}" type="url" placeholder="https://www.${k}.com/…" value="${esc(s[k])}"></div>`).join('')}</div><div class="ed-fb"><button class="btn" type="submit">Speichern</button></div></form>` + fuss('social');
+      $('#edSocial').onsubmit = (e) => {
+        e.preventDefault();
+        const neu = Object.fromEntries($$('[data-f]', e.target).map((x) => [x.dataset.f, x.value.trim()]));
+        const falsch = Object.entries(neu).find(([, v]) => v && !/^https:\/\/[^\s.]+\.[^\s]+$/.test(v));
+        if (falsch) { const x = $(`[data-f="${falsch[0]}"]`, e.target); x.closest('.ed-feld').classList.add('fehlt'); x.focus(); toast('Adresse bitte mit https:// beginnen'); return; }
+        D.social = neu; sichern('social'); toast('Gespeichert'); zeige();
+      };
+    },
+    dateien() {
+      const f = D.dateien.fw;
+      haupt.innerHTML = kopf('Dateien', '', '', Z.support) +
+        `<form class="ed-form ed-form-k" id="edDatei" novalidate><h3 class="ed-h3 ed-h3-f">Fernwartung</h3><div class="ed-felder">
+        <div class="ed-feld voll ed-feld-foto"><span class="ed-datei">${f.name ? `<b>${esc(f.name)}</b><small>${f.daten ? Math.round(f.daten.length * 0.75 / 1024) + ' KB' : 'über Adresse'}${f.datum ? ' · ' + esc(datKurz(f.datum)) : ''}</small>` : '<b>Keine eigene Datei</b><small>Alle Download-Links nutzen die Adresse unten</small>'}</span><label class="btn zw">Datei ersetzen<input type="file" id="edFw" hidden></label></div>
+        ${feld('url', 'Adresse der Datei', 'url', f.url, 'voll')}${feld('version', 'Version', 'text', f.version)}${feld('datum', 'Stand', 'date', f.datum)}
+        </div><div class="ed-fb"><button class="btn" type="submit">Speichern</button><a class="ed-ansehen" href="${esc(f.daten || f.url || '#')}"${f.name ? ` download="${esc(f.name)}"` : ''}>Herunterladen testen${IC.raus}</a></div></form>` + fuss('dateien');
+      const frm = $('#edDatei');
+      $('#edFw').onchange = (e) => {
+        const d = e.target.files[0]; if (!d) return;
+        const lies2 = () => Object.fromEntries($$('[data-f]', frm).map((x) => [x.dataset.f, x.value.trim()]));
+        const neu = Object.assign({}, f, lies2(), { name: d.name, datum: heuteIso });
+        if (d.size > 1.5 * 1024 * 1024) { neu.daten = ''; D.dateien.fw = neu; sichern('dateien'); toast('Im Mockup nur bis 1,5 MB, bitte Adresse eintragen'); zeige(); return; }
+        const r = new FileReader(); r.onload = () => { neu.daten = r.result; D.dateien.fw = neu; sichern('dateien'); toast('Datei ersetzt'); zeige(); }; r.readAsDataURL(d);
+      };
+      frm.onsubmit = (e) => {
+        e.preventDefault();
+        const w = Object.fromEntries($$('[data-f]', frm).map((x) => [x.dataset.f, x.value.trim()]));
+        if (w.url && !/^https?:\/\//.test(w.url)) { $('[data-f="url"]', frm).closest('.ed-feld').classList.add('fehlt'); toast('Adresse bitte mit https:// beginnen'); return; }
+        D.dateien.fw = Object.assign({}, f, w); sichern('dateien'); toast('Gespeichert'); zeige();
+      };
+    },
+    recht() {
+      const T = [['impressum', 'Impressum'], ['datenschutz', 'Datenschutz'], ['agb', 'AGB']];
+      haupt.innerHTML = kopf('Rechtliches', '', '', Z.recht) + `<div class="ed-recht">${T.map(([k, t]) => { const r = D.recht[k]; return `<section class="ed-form ed-rk"><div class="ed-rk-k"><h3 class="ed-h3 ed-h3-f">${t}</h3><a class="btn zw ed-bearb" href="${esc(Z.recht)}?bearbeiten=1&amp;vom=editor#${k}">Text bearbeiten</a></div>
+        <div class="ed-felder"><div class="ed-feld"><label for="ed-st-${k}">Stand</label><input id="ed-st-${k}" type="date" data-k="${k}" value="${esc(r.stand)}"></div><div class="ed-feld"><label for="ed-no-${k}">Notiz zur Fassung</label><input id="ed-no-${k}" type="text" data-n="${k}" placeholder="z. B. Newsletter ergänzt"></div></div>
+        <div class="ed-fb"><button type="button" class="btn" data-a="rspeichern" data-k="${k}">Stand speichern</button><button type="button" class="btn zw" data-a="rfassung" data-k="${k}">Als neue Fassung festlegen</button></div>
+        ${r.fassungen.length ? `<div class="ed-fass"><span class="ed-lab">Frühere Fassungen</span>${r.fassungen.map((x) => `<div><b>${esc(datKurz(x.stand))}</b><span class="ed-leise">${esc(x.notiz || '')}</span></div>`).join('')}</div>` : ''}</section>`; }).join('')}</div>` + fuss('recht');
+    },
+  };
+  function seoFormular() {
+    const id = seoForm, S = SEITEN[id], w = Object.assign({ seo: S.seo, b: S.b, ni: S.ni, bild: '' }, D.seo[id] || {});
+    haupt.innerHTML = `<div class="ed-kopf"><h2><button type="button" class="ed-zur" data-a="seozur" aria-label="Zurück zur Liste">${IC.zur}</button>SEO: ${esc(S.t)}</h2></div>
+      <form class="ed-form mit-vorschau" id="edSeo" novalidate><div class="ed-felder">
+       <div class="ed-feld voll"><label for="ed-seo">Titel in Google <small class="ed-zahl" id="edZ1"></small></label><input id="ed-seo" data-f="seo" type="text" value="${esc(w.seo)}"></div>
+       <div class="ed-feld voll"><label for="ed-b">Beschreibung <small class="ed-zahl" id="edZ2"></small></label><textarea id="ed-b" data-f="b" rows="3">${esc(w.b)}</textarea></div>
+       <div class="ed-feld voll ed-feld-foto"><span class="ed-foto gross ed-og${w.bild ? ' mit' : ''}" id="edOgB"${w.bild ? ` style="background-image:url(${w.bild})"` : ''}></span><span class="ed-foto-k"><label class="btn zw">Vorschaubild wählen<input type="file" accept="image/*" id="edOg" hidden></label>${w.bild ? '<button type="button" class="ed-reset" id="edOgWeg">Bild entfernen</button>' : ''}</span></div>
+       <div class="ed-feld voll ed-feld-sch"><button type="button" class="ed-sch${w.ni ? '' : ' an'}" id="edNi" aria-pressed="${!w.ni}"><i></i></button><span>In Google auffindbar</span></div>
+      </div>
+      <aside class="ed-vor"><span class="ed-lab">So erscheint es in Google</span><div class="ed-google"><small>cloudvibe.de${esc(S.pfad === '/' ? '' : S.pfad)}</small><b id="edGT"></b><p id="edGB"></p></div></aside>
+      <div class="ed-fb"><button class="btn" type="submit">Speichern</button><button type="button" class="btn zw" data-a="seozur">Abbrechen</button></div></form>`;
+    const f = $('#edSeo');
+    const neu = () => { const t = $('#ed-seo').value, b = $('#ed-b').value; $('#edZ1').textContent = t.length + '/60'; $('#edZ2').textContent = b.length + '/155'; $('#edZ1').className = 'ed-zahl' + (t.length > 60 ? ' zuviel' : ''); $('#edZ2').className = 'ed-zahl' + (b.length > 155 ? ' zuviel' : ''); $('#edGT').textContent = t.length > 60 ? t.slice(0, 58) + ' …' : t || S.t; $('#edGB').textContent = b.length > 155 ? b.slice(0, 152) + ' …' : b; };
+    f.addEventListener('input', neu); neu();
+    $('#edNi').onclick = (e) => { const b = e.currentTarget; b.classList.toggle('an'); b.setAttribute('aria-pressed', b.classList.contains('an')); };
+    $('#edOg').onchange = (e) => {
+      const d = e.target.files[0]; if (!d) return;
+      const img = new Image(); img.onload = () => { const c = document.createElement('canvas'), W = 1200, H = 630, r = Math.max(W / img.width, H / img.height); c.width = W; c.height = H; c.getContext('2d').drawImage(img, (W - img.width * r) / 2, (H - img.height * r) / 2, img.width * r, img.height * r); w.bild = c.toDataURL('image/jpeg', 0.75); w.seo = $('#ed-seo').value; w.b = $('#ed-b').value; D.seo[id] = Object.assign({}, D.seo[id], { bild: w.bild }); sichern('seo'); seoFormular(); };
+      img.src = URL.createObjectURL(d);
+    };
+    const ow = $('#edOgWeg'); if (ow) ow.onclick = () => { D.seo[id] = Object.assign({}, D.seo[id], { bild: '' }); sichern('seo'); seoFormular(); };
+    f.onsubmit = (e) => {
+      e.preventDefault();
+      const t = $('#ed-seo').value.trim(), b = $('#ed-b').value.trim();
+      if (!t) { $('#ed-seo').closest('.ed-feld').classList.add('fehlt'); $('#ed-seo').focus(); return; }
+      D.seo[id] = { seo: t, b, ni: !$('#edNi').classList.contains('an'), bild: (D.seo[id] || {}).bild || '' };
+      sichern('seo'); seoForm = null; toast('Gespeichert'); zeige();
+    };
+  }
+
+  function bsKlick(a, b) {
+    const m = b.dataset.m;
+    if (a.startsWith('bs')) {
+      const M = modStand(bsSeite); if (!M) return true;
+      const st = M.st, an = st.o.filter((x) => st.an.includes(x));
+      if (a === 'bsreset') { try { localStorage.removeItem('cloudvibe-module-' + schl(bsSeite)); } catch (e) {} toast('Ausgangsstand wiederhergestellt'); zeige(); return true; }
+      if (a === 'bsaus') st.an = st.an.filter((x) => x !== m);
+      if (a === 'bsan') { st.an.push(m); const letzt = an[an.length - 1]; st.o = st.o.filter((x) => x !== m); st.o.splice(letzt ? st.o.indexOf(letzt) + 1 : st.o.length, 0, m); }
+      if (a === 'bshoch' || a === 'bsrunter') {
+        const j = an.indexOf(m), k = a === 'bshoch' ? j - 1 : j + 1; if (k < 0 || k >= an.length) return true;
+        const x = st.o.indexOf(m), y = st.o.indexOf(an[k]); st.o[x] = an[k]; st.o[y] = m;
+      }
+      modSichern(bsSeite, st); toast(a === 'bsan' ? 'Hinzugefügt' : a === 'bsaus' ? 'Von der Seite genommen' : 'Verschoben'); zeige(); return true;
+    }
+    if (a === 'seobearb') { seoForm = b.dataset.s; zeige(); scrollTo(0, 0); return true; }
+    if (a === 'seozur') { seoForm = null; zeige(); return true; }
+    if (a === 'rspeichern' || a === 'rfassung') {
+      const k = b.dataset.k, r = D.recht[k], neu = $(`[data-k="${k}"]`, haupt).value, notiz = $(`[data-n="${k}"]`, haupt).value.trim();
+      if (!neu) { toast('Bitte ein Datum wählen'); return true; }
+      if (a === 'rfassung' && r.stand && r.stand !== neu) r.fassungen.unshift({ stand: r.stand, notiz: r.notiz || '' });
+      r.stand = neu; if (notiz) r.notiz = notiz;
+      sichern('recht'); toast(a === 'rfassung' ? 'Neue Fassung festgelegt' : 'Gespeichert'); zeige(); return true;
+    }
+    return false;
+  }
+
   /* ---- Ansichten ---- */
   let ansicht = 'seiten', form = null; // form: { liste, i (−1 = neu), wert }
   function zeige() {
@@ -3672,6 +3932,7 @@ const CV_INHALT = (function () {
     if (form) return zeigeForm();
     if (ansicht === 'seiten') return zeigeSeiten();
     if (ansicht === 'kontakt') return zeigeKontakt();
+    if (EXTRA[ansicht]) return EXTRA[ansicht]();
     zeigeListe(ansicht);
   }
   function reihenfolge(liste) {
@@ -3731,7 +3992,7 @@ const CV_INHALT = (function () {
       if (typ.startsWith('select:')) { const o = typ.slice(7).split('|').map((x) => x.split('=')); return `<div class="ed-feld ${kl}"><label for="ed-${k}">${label}</label><select id="ed-${k}" data-f="${k}">${o.map(([v, t]) => `<option value="${esc(v)}"${(w[k] || '') === v ? ' selected' : ''}>${esc(t || v)}</option>`).join('')}</select></div>`; }
       return feld(k, label, typ, w[k], kl);
     }).join('');
-    const ttl = { team: ['Neue Person', 'Person bearbeiten'], termine: ['Neuer Schulungstermin', 'Termin bearbeiten'], arten: ['Neue Schulungsart', 'Schulungsart bearbeiten'], news: ['Neuer Beitrag', 'Beitrag bearbeiten'], stellen: ['Neue Stelle', 'Stelle bearbeiten'], stimmen: ['Neue Kundenstimme', 'Kundenstimme bearbeiten'] }[form.liste][neu ? 0 : 1];
+    const ttl = { team: ['Neue Person', 'Person bearbeiten'], termine: ['Neuer Schulungstermin', 'Termin bearbeiten'], arten: ['Neue Schulungsart', 'Schulungsart bearbeiten'], news: ['Neuer Beitrag', 'Beitrag bearbeiten'], stellen: ['Neue Stelle', 'Stelle bearbeiten'], stimmen: ['Neue Kundenstimme', 'Kundenstimme bearbeiten'], banner: ['Neuer Hinweis', 'Hinweis bearbeiten'] }[form.liste][neu ? 0 : 1];
     haupt.innerHTML = `<div class="ed-kopf"><h2><button type="button" class="ed-zur" data-a="abbr" aria-label="Zurück zur Liste">${IC.zur}</button>${ttl}</h2></div>
       <form class="ed-form${L.vorschau ? ' mit-vorschau' : ''}" id="edForm" novalidate><div class="ed-felder">${teile}</div>
       ${L.vorschau ? '<aside class="ed-vor"><span class="ed-lab">So steht es auf der Website</span><div id="edVor"></div></aside>' : ''}
@@ -3779,7 +4040,7 @@ const CV_INHALT = (function () {
     const fw = $('#edFotoWeg'); if (fw) fw.onclick = () => { lies(); w.foto = ''; zeigeForm(); };
     f.onsubmit = (e) => {
       e.preventDefault(); lies();
-      const pflicht = { team: 'name', termine: 'datum', arten: 'titel', news: 'titel', stellen: 'titel', stimmen: 'zitat' }[form.liste];
+      const pflicht = { team: 'name', termine: 'datum', arten: 'titel', news: 'titel', stellen: 'titel', stimmen: 'zitat', banner: 'text' }[form.liste];
       if (!String(w[pflicht] || '').trim()) { const x = $(`[data-f="${pflicht}"]`, f); if (x) { x.closest('.ed-feld').classList.add('fehlt'); x.focus(); } return; }
       if (form.liste === 'stimmen' && w.freigabe) w.beispiel = false;
       if (form.i < 0) D[form.liste].push(w); else D[form.liste][form.i] = w;
@@ -3794,6 +4055,7 @@ const CV_INHALT = (function () {
   haupt.addEventListener('click', (e) => {
     const b = e.target.closest('[data-a]'); if (!b) return;
     const a = b.dataset.a, i = +b.dataset.i, liste = form ? form.liste : ansicht, L = LISTEN[liste];
+    if (bsKlick(a, b)) return;
     if (a === 'neu') { form = { liste, i: -1, wert: L.leer() }; zeige(); return; }
     if (a === 'bearb') { form = { liste, i, wert: kopie(D[liste][i]) }; zeige(); return; }
     if (a === 'abbr') { form = null; zeige(); return; }
@@ -3810,7 +4072,7 @@ const CV_INHALT = (function () {
   haupt.addEventListener('input', (e) => e.target.closest('.ed-feld')?.classList.remove('fehlt'));
 
   /* ---- Navigation per Adresse (#team, #termine …) ---- */
-  const route = () => { const h = location.hash.slice(1); ansicht = h === 'kontakt' || h === 'seiten' || LISTEN[h] ? h : 'seiten'; form = null; zeige(); scrollTo(0, 0); };
+  const route = () => { const h = location.hash.slice(1); ansicht = h === 'kontakt' || h === 'seiten' || LISTEN[h] || EXTRA[h] ? h : 'seiten'; form = null; seoForm = null; zeige(); scrollTo(0, 0); };
   addEventListener('hashchange', route);
   route();
   const demo = new URLSearchParams(location.search).get('form'); // Prüfhilfe: ?demo=drin&form=termine

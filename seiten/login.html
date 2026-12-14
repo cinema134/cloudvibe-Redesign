@@ -3758,7 +3758,7 @@ const CV_INHALT = (function () {
     const S = d.stimmen.filter((s) => s.sichtbar !== false);
     const BR = { gesundheit: BEGRIFF_START, kanzlei: 'Kanzleien', unternehmen: 'Unternehmen' };
     const Q = '<svg class="st-q" viewBox="0 0 32 24" aria-hidden="true"><path d="M0 24V13.6C0 5.9 4.3 1.2 12 0l1.3 3.4C8.6 4.6 6.6 7.3 6.4 11H12v13H0zm19 0V13.6C19 5.9 23.3 1.2 31 0l1 3.4c-4.7 1.2-6.7 3.9-6.9 7.6H31v13H19z"/></svg>';
-    const st = (s, br) => `<figure class="st"${br === 'data' ? ` data-b="${esc(s.branche)}"` : ''}>${br === true ? `<span class="st-br">${BR[s.branche]}</span>` : ''}${Q}<blockquote>„${esc(s.zitat)}“</blockquote><figcaption><b>${esc(s.name)}</b><span>${esc([s.rolle, s.betrieb, s.ort].filter(Boolean).join(', '))}</span>${s.beispiel ? '<em class="st-bsp">Beispiel</em>' : ''}</figcaption></figure>`;
+    const st = (s, br) => `<figure class="st"${br === 'data' ? ` data-b="${esc(s.branche)}"` : ''}>${br === true ? `<span class="st-br">${BR[s.branche]}</span>` : ''}${Q}<blockquote>„${esc(s.zitat)}“</blockquote><figcaption><b>${esc(s.name)}</b>${[s.rolle, s.betrieb, s.ort].some(Boolean) ? `<span>${esc([s.rolle, s.betrieb, s.ort].filter(Boolean).join(', '))}</span>` : ''}${s.beispiel ? '<em class="st-bsp">Beispiel</em>' : ''}</figcaption></figure>`;
     $$('section[data-st]').forEach((sec) => {
       const was = sec.dataset.st;
       let l, box;
@@ -3787,6 +3787,69 @@ const CV_INHALT = (function () {
         paare.forEach(([a, b]) => { if (neu.includes(a)) neu = neu.split(a).join(b); });
         if (neu !== v) t.nodeValue = neu;
       }
+    }
+  }
+
+  /* ---- SEO je Seite: Titel, Beschreibung, noindex, Vorschaubild ---- */
+  const seo = d.seo && typeof CV_SEITE_ID !== 'undefined' && d.seo[CV_SEITE_ID];
+  if (seo) {
+    const meta = (sel, attr, wert) => { let m = document.head.querySelector(sel); if (!m) { m = document.createElement('meta'); const [k, v] = attr; m.setAttribute(k, v); document.head.appendChild(m); } m.setAttribute('content', wert); };
+    if (seo.seo) { document.title = seo.seo; meta('meta[property="og:title"]', ['property', 'og:title'], seo.seo); }
+    if (seo.b) { meta('meta[name="description"]', ['name', 'description'], seo.b); meta('meta[property="og:description"]', ['property', 'og:description'], seo.b); }
+    if (typeof seo.ni === 'boolean') meta('meta[name="robots"]', ['name', 'robots'], seo.ni ? 'noindex,nofollow' : 'index,follow,max-image-preview:large');
+    if (seo.bild) meta('meta[property="og:image"]', ['property', 'og:image'], seo.bild);
+  }
+
+  /* ---- Social Media: Adressen der Symbole in der Fußzeile; leer = Symbol ausgeblendet ---- */
+  if (d.social) {
+    const XING = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.2 6.5h3.3l1.9 3.4-2.6 4.6H5.5l2.6-4.6zM15.6 3h3.4l-5.6 9.9 3.6 6.6h-3.4l-3.6-6.6z"/></svg>';
+    $$('.fuss .sozial-r, [data-sozial], .sozial-hero').forEach((reihe) => {
+      if (!reihe.querySelector('a[aria-label="Xing"]')) { const x = document.createElement('a'); x.setAttribute('aria-label', 'Xing'); x.title = 'Xing'; x.innerHTML = XING; reihe.appendChild(x); }
+      let sicht = 0;
+      $$('a[aria-label]', reihe).forEach((a) => {
+        const url = d.social[a.getAttribute('aria-label').toLowerCase()];
+        a.hidden = !url; a.style.display = url ? '' : 'none';
+        if (url) { a.href = url; a.target = '_blank'; a.rel = 'noopener'; sicht++; }
+      });
+      const box = reihe.closest('.sozial') || reihe;
+      box.style.display = sicht ? '' : 'none';
+    });
+  }
+
+  /* ---- Fernwartung: eine Datei für alle Download-Links (Kopfleiste, Support, Kundenportal) ---- */
+  if (d.dateien && d.dateien.fw) {
+    const fw = d.dateien.fw, ziel = fw.daten || fw.url;
+    if (ziel) $$('a[data-fw]').forEach((a) => { a.href = ziel; if (fw.name) a.setAttribute('download', fw.name); else a.setAttribute('download', ''); });
+  }
+
+  /* ---- Rechtliches: Stand je Rechtstext unter der Überschrift ---- */
+  if (d.recht) {
+    ['impressum', 'datenschutz', 'agb'].forEach((k) => {
+      const r = d.recht[k], sec = document.getElementById(k);
+      if (!r || !r.stand || !sec || !sec.classList.contains('recht')) return;
+      const h = sec.querySelector('h2'); if (!h) return;
+      let p = sec.querySelector('.recht-stand');
+      if (!p) { p = document.createElement('p'); p.className = 'leise recht-stand'; h.after(p); }
+      p.textContent = 'Stand: ' + datumLang(r.stand);
+    });
+  }
+
+  /* ---- Hinweisbanner: der erste sichtbare im Zeitraum, oben über der Kopfleiste, schließbar je Sitzung ---- */
+  if (d.banner && !document.body.classList.contains('edseite')) {
+    const heute = new Date().toISOString().slice(0, 10);
+    const b = d.banner.find((x) => x.sichtbar !== false && x.text && (!x.von || x.von <= heute) && (!x.bis || x.bis >= heute));
+    let zu = false; try { zu = sessionStorage.getItem('cloudvibe-banner-zu') === b?.text; } catch (e) {}
+    if (b && !zu) {
+      const el = document.createElement('div');
+      el.className = 'cv-hinweis' + (b.art === 'Wichtig' ? ' wichtig' : '');
+      el.setAttribute('role', 'status');
+      el.innerHTML = `<span>${esc(b.text)}${b.link ? ` <a href="${esc(b.link)}">${esc(b.linktext || 'Mehr')}</a>` : ''}</span><button type="button" aria-label="Hinweis schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`;
+      el.querySelector('button').onclick = () => { el.remove(); document.body.classList.remove('mit-hinweis'); try { sessionStorage.setItem('cloudvibe-banner-zu', b.text); } catch (e) {} };
+      const css = document.createElement('style');
+      css.textContent = '.cv-hinweis{position:fixed;top:0;left:0;right:0;z-index:60;min-height:40px;display:flex;align-items:center;justify-content:center;gap:14px;padding:8px 52px;background:#2D6CDF;color:#fff;font-size:14.5px;line-height:1.35;text-align:center}.cv-hinweis.wichtig{background:#C0392B}.cv-hinweis a{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:3px}.cv-hinweis button{position:absolute;right:12px;top:50%;transform:translateY(-50%);width:30px;height:30px;border:0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;cursor:pointer;display:grid;place-items:center}.cv-hinweis svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}body.mit-hinweis{padding-top:40px}body.mit-hinweis .kopf{top:64px}@media(max-width:700px){.cv-hinweis{font-size:13.5px;padding:8px 46px 8px 14px;text-align:left;justify-content:flex-start}}';
+      document.head.appendChild(css);
+      document.body.prepend(el);
+      document.body.classList.add('mit-hinweis');
     }
   }
 

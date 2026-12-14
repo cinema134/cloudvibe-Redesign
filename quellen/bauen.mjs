@@ -119,7 +119,7 @@ const ZITAT_IC = '<svg class="st-q" viewBox="0 0 32 24" aria-hidden="true"><path
 const BRANCHE = { gesundheit: '{{HC}}', kanzlei: 'Kanzleien', unternehmen: 'Unternehmen' };
 function stimme(s, mitBranche) {
   const wer = [s.rolle, s.betrieb, s.ort].filter(Boolean).join(', ');
-  return `<figure class="st">${mitBranche ? `<span class="st-br">${BRANCHE[s.branche]}</span>` : ''}${ZITAT_IC}<blockquote>„${s.zitat}“</blockquote><figcaption><b>${s.name}</b><span>${wer}</span>${s.beispiel ? '<em class="st-bsp" title="Erfundene Beispielstimme, wird durch eine freigegebene Kundenstimme ersetzt">Beispiel</em>' : ''}</figcaption></figure>\n`;
+  return `<figure class="st">${mitBranche ? `<span class="st-br">${BRANCHE[s.branche]}</span>` : ''}${ZITAT_IC}<blockquote>„${s.zitat}“</blockquote><figcaption><b>${s.name}</b>${wer ? `<span>${wer}</span>` : ''}${s.beispiel ? '<em class="st-bsp" title="Erfundene Beispielstimme, wird durch eine freigegebene Kundenstimme ersetzt">Beispiel</em>' : ''}</figcaption></figure>\n`;
 }
 // <!--@stimmen:alle-->  Referenzseite: alle Stimmen, je Branche ein Abschnitt mit eigener Überschrift (Abschnitte abwechselnd hell/Fläche)
 const ALLE_KOPF = { gesundheit: ['{{HC}}', 'Aus Praxen, Apotheken <b>und Pflege</b>.'], kanzlei: ['Kanzleien', 'Aus Steuerberatung <b>und Anwaltskanzleien</b>.'], unternehmen: ['Unternehmen', 'Aus dem <b>Mittelstand</b>.'] };
@@ -130,7 +130,7 @@ function stimmenFilter() {
   return `<section class="ab stimmen-alle" id="stimmen-filter" data-name="Kundenstimmen" data-st="alle">
  <div class="wrap">
   <div class="kopfzeile">
-   <div><div class="eb">Kundenstimmen</div><h2>Aus Praxen, Kanzleien <b>und Unternehmen</b>.</h2></div>
+   <div><div class="eb">Kundenstimmen</div><h2>${da.length === 1 && da[0] === 'gesundheit' ? 'Aus Praxen, Palliativversorgung <b>und Forschung</b>.' : 'Aus Praxen, Kanzleien <b>und Unternehmen</b>.'}</h2></div>
   </div>
   <!-- Leon 11.12.2026: „Referenzen, da müssen die Unterteilungen raus“: keine Filterknöpfe, keine Bereichszeile auf den Karten -->
   <div class="st-raster">
@@ -458,6 +458,38 @@ function vonSeite(html) {
     return `<!-- übernommen aus seiten/${quelle}.html#${sid} -->\n` + s;
   });
 }
+// Konzept 51 Editor (Mockup): je Seite SEO-Felder und Bausteine (Module) für „Bausteine je Seite“ und „SEO je Seite“.
+// Die Module liest es aus der zuletzt gebauten Datei in Mockup/ (der Editor steht in seiten.json hinten, die übrigen Seiten sind dann schon gebaut).
+// Gleiche Regeln wie basis.js → „Module je Seite“: direkte <section> in <main> ohne Hero, id = data-modul | id | m<Index>, an = ohne mod-aus.
+function editorSeiten() {
+  const text = (s) => s.replace(/<[^>]+>/g, ' ').replace(/&shy;/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+  const aus = {};
+  for (const [id, s] of Object.entries(cfg.seiten)) {
+    if (!s.pfad || ['editor', 'login', 'konzepte', 'wellen'].includes(id)) continue;
+    const e = { t: s.titel, seo: s.seoTitel || '', b: s.beschreibung || '', ni: !!s.noindex, pfad: s.pfad, m: [] };
+    const f = path.join(ZIEL, dateiVon(id));
+    if (fs.existsSync(f)) {
+      const h = fs.readFileSync(f, 'utf8');
+      const a = h.indexOf('<main'), z = h.lastIndexOf('</main>');
+      const main = a < 0 ? '' : h.slice(h.indexOf('>', a) + 1, z);
+      const re = /<(\/?)section\b([^>]*)>/g; let tiefe = 0, start = -1, kopf = '', m, i = 0;
+      while ((m = re.exec(main))) {
+        if (!m[1]) { if (tiefe === 0) { start = m.index; kopf = m[2]; } tiefe++; continue; }
+        tiefe--;
+        if (tiefe !== 0) continue;
+        const inhalt = main.slice(start, m.index);
+        const att = (n) => (kopf.match(new RegExp('\\b' + n + '="([^"]*)"')) || [])[1];
+        const kl = ' ' + (att('class') || '') + ' ';
+        if (/ (uhero|hero) /.test(kl) || att('id') === 'top') continue;
+        const name = att('data-name') || text((inhalt.match(/class="eb[^"]*"[^>]*>([\s\S]*?)<\/(div|p|span)>/) || [])[1] || '') || text((inhalt.match(/<(h2|p class="h2-gleich")[^>]*>([\s\S]*?)<\/(h2|p)>/) || [])[2] || '') || att('id') || 'Abschnitt';
+        e.m.push({ id: att('data-modul') || att('id') || 'm' + i, n: name.slice(0, 48), an: !/ mod-aus /.test(kl) });
+        i++;
+      }
+    }
+    aus[id] = e;
+  }
+  return aus;
+}
 function baue(id, seite) {
   if (UEB && !uebName(id)) return;
   const vv = 'v' + String(seite.version).padStart(2, '0');
@@ -478,7 +510,7 @@ function baue(id, seite) {
       .replace('<!--@abschluss:aus-->', () => (seitenTyp(id, seite) ? '' : lies('basis', 'abschluss.html').replace('<section class="ab abs-ab"', '<section class="ab abs-ab mod-aus"')))
       .replace('<!--@lexikon-->', () => lexikonHtml())
       // Konzept 51 Editor (Mockup): Startdaten, die nicht fest im Editor stehen (Kundenstimmen, Stellen, Telefonnummern)
-      .replace('<!--@editordaten-->', () => '<script type="application/json" id="ed-start">' + JSON.stringify({ stimmen: STIMMEN, stellen: JSON.parse((lies('seiten', 'karriere.html').match(/id="stellen-daten"[^>]*>([\s\S]*?)<\/script>/) || [, '[]'])[1]) }).replace(/</g, '\\u003c') + '</script>')
+      .replace('<!--@editordaten-->', () => '<script type="application/json" id="ed-start">' + JSON.stringify({ stimmen: STIMMEN, stellen: JSON.parse((lies('seiten', 'karriere.html').match(/id="stellen-daten"[^>]*>([\s\S]*?)<\/script>/) || [, '[]'])[1]), seiten: editorSeiten() }).replace(/</g, '\\u003c') + '</script>')
       // Regionskarte als Inline-SVG (erzeugt von assets/karten/karten.mjs), z. B. <!--@karte:niederrhein--> (30.11.2026)
       .replace(/<!--@karte:([\w-]+)-->/g, (_, n) => lies('assets', 'karten', n + '.svg'))
       // Newsletter-Anmeldung: <!--@newsletter--> (Karte mit Themenwahl) oder <!--@newsletter:zeile--> (schmale Zeile); {{NLB}} macht IDs eindeutig
