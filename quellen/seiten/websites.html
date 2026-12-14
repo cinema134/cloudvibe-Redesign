@@ -5,8 +5,11 @@
  <div class="wrap uhero-in hk hk-solo">
   <div class="hk-karte glas" data-sz-w="k2" style="--sz-r:44px">
   <nav class="krumen" aria-label="Pfad"><a href="{{LINK:startseite}}">Startseite</a><span>/</span>Websites</nav>
-  <h1>Websites, die <b>für dich mitarbeiten</b>.</h1>
-  <p class="lead">Wir entwickeln deine neue Website oder bringen die bestehende auf den aktuellen Stand. Auf Wunsch mit Online-Terminbuchung und Anbindung an dein <span class="lx" data-lx="pvs">Praxisverwaltungssystem</span>, damit Termine dort landen, wo dein Team ohnehin plant.</p>
+  <!-- Konzept 52 (14.12.2026): Websites-Seite „Website als Teil deiner IT“ (Panel „Websites-Seite (Konzept 52)“ bzw. ?web52=neu|bisher, Standard neu = Empfehlung).
+       Teile nur einer Fassung tragen .k52-n (neu) bzw. .k52-b (bisher). Recherche: Recherche_Websites_Seite_2026-12-14.md im Projektordner. -->
+  <h1><span class="k52-b">Websites, die <b>für dich mitarbeiten</b>.</span><span class="k52-n">Deine Website, <b>betreut wie der Rest deiner IT</b>.</span></h1>
+  <p class="lead k52-b">Wir entwickeln deine neue Website oder bringen die bestehende auf den aktuellen Stand. Auf Wunsch mit Online-Terminbuchung und Anbindung an dein <span class="lx" data-lx="pvs">Praxisverwaltungssystem</span>, damit Termine dort landen, wo dein Team ohnehin plant.</p>
+  <p class="lead k52-n">Wir bauen deine Website neu oder modernisieren die bestehende. Danach kümmern wir uns um Technik und Anbindung an deine Software, bei denselben Ansprechpersonen wie für deine übrige IT.</p>
   <div class="btns nur-alt">
    <a class="btn termin" href="{{LINK:termin}}?art=website">Termin vereinbaren</a>
   </div>
@@ -26,7 +29,8 @@
   </div>
   <div class="ti-kurz-text">
    <p class="lead">Wer eine Praxis, eine Kanzlei oder einen Betrieb sucht, schaut zuerst online. Dort entscheidet sich, ob jemand anruft, schreibt oder einen Termin bucht.</p>
-   <p class="leise">Viele Websites sind über Jahre gewachsen: am Handy schwer zu lesen, Sprechzeiten an drei Stellen, Termine nur per Telefon. Wir bauen neu oder modernisieren, was da ist, und verbinden die Website mit den Abläufen in deinem Betrieb.</p>
+   <p class="leise k52-b">Viele Websites sind über Jahre gewachsen: am Handy schwer zu lesen, Sprechzeiten an drei Stellen, Termine nur per Telefon. Wir bauen neu oder modernisieren, was da ist, und verbinden die Website mit den Abläufen in deinem Betrieb.</p>
+   <p class="leise k52-n">Oft ist sie über Jahre gewachsen, und niemand fühlt sich mehr zuständig. Bei uns gehört die Website zur IT, die wir ohnehin für dich betreuen.</p>
   </div>
  </div>
 </section>
@@ -103,13 +107,21 @@
   <div class="wsb-v" data-wb="b">
    <div class="kopfzeile">
     <div>
-     <div class="eb">So läuft ein Online-Termin</div>
-     <h2>Von der Website <b>direkt in deinen Kalender</b>.</h2>
+     <div class="eb"><span class="k52-b">So läuft ein Online-Termin</span><span class="k52-n">Wo deine Website anschließt</span></div>
+     <h2><span class="k52-b">Von der Website <b>direkt in deinen Kalender</b>.</span><span class="k52-n">Von der Website <b>direkt in deine Abläufe</b>.</span></h2>
     </div>
     <div class="rechts">
-     <p class="leise">Wähl eine Uhrzeit und sieh, wo der Termin ankommt. Welche Anbindung möglich ist, hängt von deinem <span class="lx" data-lx="pvs">PVS</span> ab. Wir prüfen das und richten sie ein.</p>
+     <p class="leise k52-b">Wähl eine Uhrzeit und sieh, wo der Termin ankommt. Welche Anbindung möglich ist, hängt von deinem <span class="lx" data-lx="pvs">PVS</span> ab. Wir prüfen das und richten sie ein.</p>
+     <p class="leise k52-n">Wähl deinen Betrieb und probier es aus. Was über die Website hereinkommt, landet in der Software, die wir ohnehin für dich betreuen.</p>
     </div>
    </div>
+   <!-- Konzept 52: Umschalter Praxis | Kanzlei | Unternehmen (nur Fassung neu); ?k52fall=praxis|kanzlei|unternehmen für Bilder -->
+   <div class="k52-reiter k52-n" role="group" aria-label="Betrieb wählen">
+    <button type="button" data-fall="praxis" class="on">Praxis</button>
+    <button type="button" data-fall="kanzlei">Kanzlei</button>
+    <button type="button" data-fall="unternehmen">Unternehmen</button>
+   </div>
+   <div class="k52-fall" data-fall="praxis">
    <div class="wsb-weg">
     <div class="ww-site glas">
      <div class="wsb-fl" aria-hidden="true"><i></i><i></i><i></i><span><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Deine Praxis</span></div>
@@ -156,6 +168,80 @@
     <p><b>Auf der Website</b> wählen Patientinnen und Patienten Anliegen und Uhrzeit, rund um die Uhr.</p>
     <p><b>Über die Anbindung</b> sieht die Buchung nur Zeiten, die du freigibst, und meldet den Termin sicher weiter.</p>
     <p><b>Im Praxiskalender</b> steht der Termin wie jeder andere. Niemand muss ihn abtippen.</p>
+   </div>
+   </div>
+
+   <!-- Konzept 52: Kanzlei, Link zu DATEV Unternehmen online (keine technische Anbindung, nur ein fester Knopf) -->
+   <div class="k52-fall k52-n" data-fall="kanzlei" hidden>
+    <div class="wsb-weg k52-weg">
+     <div class="ww-site glas">
+      <div class="wsb-fl" aria-hidden="true"><i></i><i></i><i></i><span><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Deine Kanzlei</span></div>
+      <div class="ww-in">
+       <div class="ww-t">Für Mandanten</div>
+       <p class="k52-txt">Belege und Unterlagen bitte nicht per Mail, sondern sicher über DATEV.</p>
+       <button type="button" class="k52-go">Belege hochladen</button>
+       <div class="ww-ok" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>Angemeldet. Der Beleg ist bei der Kanzlei.</span></div>
+      </div>
+     </div>
+     <div class="ww-bahn" aria-hidden="true">
+      <span class="ww-linie"></span><span class="ww-punkt"></span>
+      <span class="ww-schild"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></svg>Direkter Link</span>
+     </div>
+     <div class="ww-kal glas">
+      <div class="ww-kk"><b>DATEV Unternehmen online</b><span>Belege</span></div>
+      <ol class="ww-tag">
+       <li><time>02.12.</time><span class="bel">Rechnung Büromaterial</span></li>
+       <li><time>05.12.</time><span class="bel">Tankbeleg</span></li>
+       <li><time>09.12.</time><span class="bel">Kontoauszug November</span></li>
+       <li class="k52-z" hidden><time>Heute</time><span class="neu">Neuer Beleg vom Mandanten</span></li>
+      </ol>
+      <button type="button" class="ww-neu link" hidden>Noch einmal ausprobieren</button>
+     </div>
+    </div>
+    <div class="ww-legende">
+     <p><b>Auf der Website</b> finden Mandanten einen festen Knopf für ihre Belege.</p>
+     <p><b>Über den Link</b> geht es direkt zur Anmeldung bei <span class="lx" data-lx="datev">DATEV</span> Unternehmen online, statt Belege per Mail zu schicken.</p>
+     <p><b>In der Kanzlei</b> liegen die Belege dort, wo die Buchhaltung sie braucht.</p>
+    </div>
+   </div>
+
+   <!-- Konzept 52: Unternehmen, Kontaktformular ins gemeinsame Postfach in Microsoft 365 -->
+   <div class="k52-fall k52-n" data-fall="unternehmen" hidden>
+    <div class="wsb-weg k52-weg">
+     <div class="ww-site glas">
+      <div class="wsb-fl" aria-hidden="true"><i></i><i></i><i></i><span><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Dein Betrieb</span></div>
+      <div class="ww-in">
+       <div class="ww-t">Kontakt</div>
+       <div class="ww-l">Worum geht es?</div>
+       <div class="ww-arten" role="group" aria-label="Anliegen">
+        <button type="button" class="on" data-art="Angebot">Angebot</button>
+        <button type="button" data-art="Rückruf">Rückruf</button>
+        <button type="button" data-art="Bewerbung">Bewerbung</button>
+       </div>
+       <button type="button" class="k52-go">Anfrage senden</button>
+       <div class="ww-ok" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>Gesendet. Wir melden uns bei dir.</span></div>
+      </div>
+     </div>
+     <div class="ww-bahn" aria-hidden="true">
+      <span class="ww-linie"></span><span class="ww-punkt"></span>
+      <span class="ww-schild"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/></svg>Verschlüsselt</span>
+     </div>
+     <div class="ww-kal glas">
+      <div class="ww-kk"><b>Gemeinsames Postfach</b><span>Microsoft 365</span></div>
+      <ol class="ww-tag">
+       <li><time>08:12</time><span class="bel">Rückfrage zur Lieferung</span></li>
+       <li><time>09:40</time><span class="bel">Rechnung vom Lieferanten</span></li>
+       <li><time>11:05</time><span class="bel">Terminbestätigung</span></li>
+       <li class="k52-z" hidden><time>Jetzt</time><span class="neu">Anfrage über die Website</span></li>
+      </ol>
+      <button type="button" class="ww-neu link" hidden>Noch einmal ausprobieren</button>
+     </div>
+    </div>
+    <div class="ww-legende">
+     <p><b>Auf der Website</b> wählen Besucher ihr Anliegen und senden es ab.</p>
+     <p><b>Bei der Übertragung</b> bleibt die Anfrage verschlüsselt und geht nicht über ein privates Postfach.</p>
+     <p><b>Im gemeinsamen Postfach</b> in <span class="lx" data-lx="m365">Microsoft 365</span> sieht dein Team die Anfrage und kann antworten.</p>
+    </div>
    </div>
   </div>
 
@@ -214,11 +300,34 @@
     <div class="ld-a"><div><h4>Ausgangslage</h4><p>Die Website ist über Jahre gewachsen, wirkt am Handy unübersichtlich oder die Technik ist nicht mehr auf dem aktuellen Stand.</p></div><div><h4>Was wir tun</h4><p>Wir sehen uns Inhalte, Technik und Aufbau an, übernehmen, was funktioniert, und bringen Gestaltung, Struktur und Technik auf den aktuellen Stand.</p></div><div><h4>Was du davon hast</h4><p><b>Ein frischer Auftritt</b>, ohne bei null anzufangen.</p></div></div></details>
    <details name="ld"><summary><h3>Online-Terminbuchung</h3><span class="ld-k">Termine buchen, auch wenn das Telefon gerade besetzt ist.</span></summary>
     <div class="ld-a"><div><h4>Ausgangslage</h4><p>Termine laufen fast nur übers Telefon. In den Stoßzeiten ist die Leitung dauerhaft belegt.</p></div><div><h4>Was wir tun</h4><p>Wir binden eine Terminbuchung in deine Website ein. Du legst fest, welche Terminarten und Zeiten online buchbar sind.</p></div><div><h4>Was du davon hast</h4><p><b>Weniger Anrufe für Standardtermine</b> und mehr Ruhe am Empfang.</p></div></div></details>
-   <details name="ld"><summary><h3>Anbindung an dein PVS</h3><span class="ld-k">Damit Online-Termine im Kalender der Praxis ankommen.</span></summary>
-    <div class="ld-a"><div><h4>Ausgangslage</h4><p>Online gebuchte Termine müssen von Hand in das <span class="lx" data-lx="pvs">Praxisverwaltungssystem</span> übertragen werden. Das kostet Zeit und führt zu Doppelbuchungen.</p></div><div><h4>Was wir tun</h4><p>Wir prüfen, welche Anbindung dein PVS bietet, und richten sie ein. Gibt es keine direkte Verbindung, suchen wir mit dir den nächstbesten Weg.</p></div><div><h4>Was du davon hast</h4><p><b>Ein Kalender statt zwei</b>, in dem alle Termine stehen.</p></div></div></details>
+   <details name="ld"><summary><h3><span class="k52-b">Anbindung an dein PVS</span><span class="k52-n">Anbindung an deine Software</span></h3><span class="ld-k"><span class="k52-b">Damit Online-Termine im Kalender der Praxis ankommen.</span><span class="k52-n">Damit ankommt, was über die Website hereinkommt.</span></span></summary>
+    <div class="ld-a"><div><h4>Ausgangslage</h4><p><span class="k52-b">Online gebuchte Termine müssen von Hand in das <span class="lx" data-lx="pvs">Praxisverwaltungssystem</span> übertragen werden. Das kostet Zeit und führt zu Doppelbuchungen.</span><span class="k52-n">Termine, Anfragen und Unterlagen von der Website werden von Hand übertragen: ins <span class="lx" data-lx="pvs">PVS</span>, ins Postfach oder in die Kanzleisoftware. Das kostet Zeit und führt zu Fehlern.</span></p></div><div><h4>Was wir tun</h4><p><span class="k52-b">Wir prüfen, welche Anbindung dein PVS bietet, und richten sie ein.</span><span class="k52-n">Wir prüfen, welche Anbindung deine Software bietet, und richten sie ein.</span> Gibt es keine direkte Verbindung, suchen wir mit dir den nächstbesten Weg.</p></div><div><h4>Was du davon hast</h4><p><span class="k52-b"><b>Ein Kalender statt zwei</b>, in dem alle Termine stehen.</span><span class="k52-n"><b>Nichts wird abgetippt</b>, alles landet dort, wo dein Team arbeitet.</span></p></div></div></details>
    <details name="ld"><summary><h3>Hosting, Datenschutz und Betreuung</h3><span class="ld-k">Auch nach dem Start bleibt jemand zuständig.</span></summary>
     <div class="ld-a"><div><h4>Ausgangslage</h4><p>Nach dem Start kümmert sich oft niemand mehr um Updates, Sicherheit und Inhalte.</p></div><div><h4>Was wir tun</h4><p>Wir sorgen für sicheres Hosting, eine verschlüsselte Verbindung, Updates und Datensicherung. Mit uns schließt du einen <span class="lx" data-lx="avv">Auftragsverarbeitungsvertrag (AVV)</span> nach Art.&nbsp;28 <span class="lx" data-lx="dsgvo">DSGVO</span>. Neue Inhalte pflegen wir auf Wunsch für dich ein.</p></div><div><h4>Was du davon hast</h4><p><b>Eine Website, die aktuell bleibt</b>, und eine feste Ansprechperson dafür.</p></div></div></details>
   </div>
+ </div>
+</section>
+
+<!-- ================= Konzept 52: Was jede Website mitbringt (nur Fassung neu). Keine Zusagen zu Google-Platzierungen. ================= -->
+<section class="ab alt k52-n k52-mit" id="mitbringt" data-name="Was jede Website mitbringt">
+ <div class="wrap">
+  <div class="kopfzeile">
+   <div>
+    <div class="eb">Was jede Website mitbringt</div>
+    <h2>Das Wichtige ist <b>immer dabei</b>.</h2>
+   </div>
+   <div class="rechts">
+    <p class="leise">Egal ob neu gebaut oder modernisiert: Diese Punkte gehören bei uns zu jeder Website.</p>
+   </div>
+  </div>
+  <ul class="wsb-punkte k52-punkte">
+   <li><b>Am Handy gut lesbar</b>, weil sich die Seite jedem Bildschirm anpasst.</li>
+   <li><b>Datenschutz und Cookie-Abfrage</b> so eingerichtet, dass nur geladen wird, was erlaubt ist.</li>
+   <li><b>Fester Platz für Pflichtangaben</b> wie Impressum und Datenschutz, bei Kanzleien auch die Berufsangaben.</li>
+   <li><b>Barrierearm gebaut</b>, mit guten Kontrasten, lesbarer Schrift und Bedienung per Tastatur.</li>
+   <li><b>Updates und Datensicherung</b>, damit die Technik aktuell bleibt.</li>
+   <li><b>Verschlüsselte Verbindung</b> für alles, was über die Website hereinkommt.</li>
+  </ul>
  </div>
 </section>
 
@@ -237,15 +346,15 @@
   <div class="liegt-raster glas">
    <a class="lp" href="{{LINK:gesundheitswesen}}">
     <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/><path d="M9 12h6M12 9v6"/></svg>
-    <div><h3>{{HC}}</h3><p>Online-Termine, Rezeptwünsche und die Anbindung an das PVS deiner Praxis.</p></div>
+    <div><h3>{{HC}}</h3><p><span class="k52-b">Online-Termine, Rezeptwünsche und die Anbindung an das PVS deiner Praxis.</span><span class="k52-n">Online-Termine, die im Kalender deiner Praxis ankommen, betreut von denen, die auch deine Praxis-IT kennen.</span></p></div>
    </a>
    <a class="lp" href="{{LINK:kanzleien}}">
     <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 7h14M7 7l-3 7a3 3 0 0 0 6 0zM17 7l-3 7a3 3 0 0 0 6 0zM8 21h8"/></svg>
-    <div><h3>Kanzleien</h3><p>Erstberatung online anfragen, Unterlagen sicher übermitteln, klare Ansprechpersonen.</p></div>
+    <div><h3>Kanzleien</h3><p><span class="k52-b">Erstberatung online anfragen, Unterlagen sicher übermitteln, klare Ansprechpersonen.</span><span class="k52-n">Ein direkter Weg zu DATEV Unternehmen online und ein fester Platz für die Berufsangaben.</span></p></div>
    </a>
    <a class="lp" href="{{LINK:unternehmen}}">
     <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/></svg>
-    <div><h3>Unternehmen</h3><p>Leistungen klar zeigen, Anfragen geordnet empfangen, Stellen ausschreiben.</p></div>
+    <div><h3>Unternehmen</h3><p><span class="k52-b">Leistungen klar zeigen, Anfragen geordnet empfangen, Stellen ausschreiben.</span><span class="k52-n">Domain, E-Mail und Microsoft 365 aus einer Hand. Anfragen landen im gemeinsamen Postfach.</span></p></div>
    </a>
   </div>
  </div>
@@ -274,11 +383,13 @@
    <div class="eb">Häufige Fragen</div>
    <h2>Was Kunden <b>uns fragen</b>.</h2>
    <p class="lead">Deine Frage ist nicht dabei? Dann klären wir sie in einer kurzen Website-Beratung.</p>
-   <a class="link" href="{{LINK:termin}}?art=website">Termin vereinbaren{{PFEIL}}</a>
+   <a class="link k52-b" href="{{LINK:termin}}?art=website">Termin vereinbaren{{PFEIL}}</a>
   </div>
   <div class="faq-liste">
    <details name="faq"><summary>Könnt ihr unsere bestehende Website übernehmen?</summary><div class="faq-a"><p>Ja. Wir sehen uns Inhalte und Technik an und sagen dir, ob sich eine Modernisierung lohnt oder ein Neuaufbau sinnvoller ist. Gute Inhalte übernehmen wir in jedem Fall.</p></div></details>
    <details name="faq"><summary>Funktioniert die Online-Terminbuchung mit unserem Praxisverwaltungssystem?</summary><div class="faq-a"><p>Das hängt vom <span class="lx" data-lx="pvs">PVS</span> ab. Wir prüfen, welche Anbindung dein PVS bietet, und richten sie ein. Gibt es keine direkte Verbindung, zeigen wir dir, wie Online-Termine trotzdem ohne Abtippen ankommen.</p></div></details>
+   <!-- Konzept 52: zusätzliche Frage nur in Fassung neu (steht im FAQ-JSON-LD beider Fassungen, bis Leon entschieden hat) -->
+   <details name="faq" class="k52-n"><summary>Muss unsere Website barrierefrei sein?</summary><div class="faq-a"><p>Das hängt davon ab, was deine Website anbietet und wie groß dein Betrieb ist. Wir bauen jede Website barrierearm, mit guten Kontrasten, lesbarer Schrift und Bedienung per Tastatur. Ob für dich eine Pflicht nach dem Barrierefreiheitsstärkungsgesetz gilt, klärst du am besten mit deiner Rechtsberatung oder deiner Kammer.</p></div></details>
    <details name="faq"><summary>Können wir Inhalte selbst ändern?</summary><div class="faq-a"><p>Ja, wenn du möchtest. Wir richten die Website so ein, dass du Texte, Sprechzeiten oder Neuigkeiten selbst anpassen kannst. Du kannst uns die Pflege aber auch komplett überlassen.</p></div></details>
    <details name="faq"><summary>Wo liegt unsere Website, und was ist mit dem Datenschutz?</summary><div class="faq-a"><p>Wir betreuen Hosting, Updates und die verschlüsselte Verbindung. Für die Daten, die über die Website hereinkommen, schließen wir mit dir einen <span class="lx" data-lx="avv">Auftragsverarbeitungsvertrag (AVV)</span> nach Art.&nbsp;28 <span class="lx" data-lx="dsgvo">DSGVO</span>. Die Texte zu Impressum und Datenschutz klärst du am besten mit deiner Rechtsberatung oder deinem Datenschutzbeauftragten.</p></div></details>
   </div>

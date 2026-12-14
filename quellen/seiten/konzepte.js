@@ -284,6 +284,7 @@
     stoerung: { _: ['stoerungen', '?lage=demo'] }, // Konzept 49 Aktuelle Störungen, eigene Seite (11.12.2026), ausgebaut 14.12.2026, Varianten entfallen
     newsstatus: { A: ['startseite', '?lage=demo#news'] }, // Konzept 50 Status bei den News: A fest (Leon 14.12.2026), Umschalter entfernt
     editor: {}, // Konzept 51 Editor für die ganze Website (Odoo), nur Bilder, kein Original-Link
+    web52: { _: ['websites', '?web52=neu#vorschau'] }, // Konzept 52 Websites-Seite
   };
   // Konzepte ohne Varianten-Umschalter: Varianten von Hand, sonst nur „So umsetzen“
   const OPT = { kontaktformular: ['A', 'B'], cookies: ['A', 'B', 'C'], kopfleiste: ['A', 'B', 'C'] };

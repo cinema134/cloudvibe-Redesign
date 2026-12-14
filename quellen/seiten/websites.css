@@ -143,6 +143,19 @@ body.wbA .wsb-v[data-wb="a"],body.wbB .wsb-v[data-wb="b"],body.wbC .wsb-v[data-w
 .wb-site.mit-gross .wn-h1{font-size:clamp(26px,2.7vw,38px)}
 .wb-site.mit-gross .wn-nav{font-size:15px}
 
+/* ---------- Konzept 52: Websites-Seite „Website als Teil deiner IT“ (?web52=neu|bisher, body.w52n = neu) ---------- */
+body.w52n .k52-b,body:not(.w52n) .k52-n{display:none!important}
+.k52-reiter{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;margin-bottom:clamp(20px,2.4vw,30px);border-radius:100px;border:1px solid var(--edge);background:var(--bg)}
+.k52-reiter button{font:700 14.5px 'Mozilla Text',sans-serif;padding:9px 20px;border-radius:100px;border:0;background:none;color:var(--muted);cursor:pointer;transition:background .2s,color .2s}
+.k52-reiter button:hover{color:var(--blau-t)}
+.k52-reiter button.on{background:var(--blue);color:#fff}
+.k52-txt{margin:0 0 18px;font-size:14.5px;color:var(--muted)}
+.k52-weg .ww-arten{margin-bottom:18px}
+.k52-go{font:700 14px 'Mozilla Text',sans-serif;padding:11px 20px;border-radius:100px;border:0;background:var(--blue);color:#fff;cursor:pointer}
+.k52-go:disabled{opacity:.55;cursor:default}
+.k52-weg .ww-tag li{grid-template-columns:58px minmax(0,1fr)}
+.k52-punkte{margin-top:0}
+
 /* ---------- schmal ---------- */
 @media(max-width:1000px){
  .wsb-weg{grid-template-columns:1fr;gap:0}
