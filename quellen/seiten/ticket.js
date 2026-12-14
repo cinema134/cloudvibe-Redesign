@@ -296,6 +296,42 @@
     const sym = gewaehlt('tk-sym');
     $('.tk-sym-tipp').hidden = !/^Fehlermeldung/.test(sym);
     $('.tk-alarm-sich').hidden = sym !== 'Verdächtige Mail geöffnet oder Link angeklickt';
+    if (!$('.tk-alarm-sich').hidden) s53Zeit();
+  }
+
+  /* ---- Konzept 53 „Sicherheitshinweis im Ticket“ (14.12.2026): Panel „Sicherheitshinweis (Konzept 53)“ bzw. ?sich53=a|b|c|bisher, Option sich53, Standard a.
+     A: ein Knopf. Mo bis Fr 8 bis 17 Uhr (Zeit in Deutschland) Support -00, sonst Notfall -99 mit „Mehrkosten möglich“. Prüfen: ?sich53zeit=tag|nacht.
+     Prüfhilfe ?sich53demo=1: Störung > E-Mail > verdächtige Mail, Hinweis sichtbar. ---- */
+  function servicezeit() {
+    const z = Q.get('sich53zeit');
+    if (z === 'tag' || z === 'nacht') return z === 'tag';
+    try {
+      const t = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Berlin', weekday: 'short', hour: 'numeric', hourCycle: 'h23' }).formatToParts(new Date()).map((p) => [p.type, p.value]));
+      return !['Sat', 'Sun'].includes(t.weekday) && +t.hour >= 8 && +t.hour < 17;
+    } catch (e) { const d = new Date(); return d.getDay() > 0 && d.getDay() < 6 && d.getHours() >= 8 && d.getHours() < 17; }
+  }
+  function s53Zeit() {
+    const tag = servicezeit();
+    $$('.s53-ruf').forEach((a) => (a.hidden = (a.dataset.zeit === 'tag') !== tag));
+  }
+  function setSich53(v, merken) {
+    v = ['a', 'b', 'c', 'bisher'].includes(v) ? v : 'a';
+    B.classList.remove('s53a', 's53b', 's53c', 's53bisher');
+    B.classList.add('s53' + v);
+    $$('[data-sich53]').forEach((x) => x.classList.toggle('on', x.dataset.sich53 === v));
+    if (merken && typeof CV !== 'undefined') CV.merke('sich53', v);
+    s53Zeit();
+  }
+  if (typeof CV !== 'undefined' && CV.panelZeile) {
+    const z = document.createElement('div');
+    z.className = 'stg-z'; z.dataset.ziel = '#ticket';
+    z.innerHTML = '<span>Sicherheitshinweis (Konzept 53)</span><div class="seg"><button type="button" data-sich53="a" class="on">A Ein Knopf</button><button type="button" data-sich53="b">B Zeile</button><button type="button" data-sich53="c">C Zwei Schritte</button><button type="button" data-sich53="bisher">Bisher</button></div>';
+    CV.panelZeile(z);
+    z.querySelectorAll('[data-sich53]').forEach((x) => (x.onclick = () => setSich53(x.dataset.sich53, true)));
+  }
+  {
+    const s = ['a', 'b', 'c', 'bisher'].includes(Q.get('sich53')) ? Q.get('sich53') : null;
+    setSich53(typeof CV !== 'undefined' ? CV.wert('sich53', s, 'a') : (s || 'a'), false);
   }
   $$('input[name="tk-kat"]').forEach((r) => r.addEventListener('change', () => { aufReset(); bereich(r.value); }));
   $$('input[name="tk-sym"]').forEach((r) => r.addEventListener('change', textPflicht));
@@ -568,5 +604,11 @@
     }
     zeigeSchritt(ziel === '2' ? 2 : 3);
     if (ziel === 'fertig') { $('#tk-ds').checked = true; form.requestSubmit(); }
+  } else if (Q.get('sich53demo') === '1') {
+    // Konzept 53: Störung > E-Mail > „Verdächtige Mail geöffnet oder Link angeklickt“, Hinweis sichtbar
+    $('input[name="tk-art"][value="stoerung"]').checked = true; anliegen();
+    $('input[name="tk-kat"][value="E-Mail"]').checked = true; aufReset(); bereich('E-Mail');
+    $('input[name="tk-sym"][value="Verdächtige Mail geöffnet oder Link angeklickt"]:not([disabled])').checked = true; textPflicht();
+    zeigeAnsicht('det');
   }
 })();

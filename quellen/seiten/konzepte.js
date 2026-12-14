@@ -271,7 +271,7 @@
     // Konzept 36 Termin Schritt für Schritt (Leon 01.12.2026)
     terminfuehrung: { A: ['termin', '?tmf=gefuehrt&tmftag=kalender&tmfweg=angaben'], B: ['termin', ''], C: ['termin', '?tmf=gefuehrt&tmfweg=eigen'], D: ['termin', '?tmf=gefuehrt&tmfweg=zeit'] },
     // Konzept 37 Websites für Kunden, neuer Baustein „Website-Vorschau“ (Leon 01.12.2026)
-    webvorschau: { A: ['websites', '?webform=a#vorschau'], B: ['websites', '?webform=b#vorschau'], C: ['websites', '?webform=c#vorschau'] },
+    webvorschau: { B: ['websites', '#vorschau'] }, // Konzept 37: B fest, mit Konzept 52 erweitert (Leon 14.12.2026), A und C entfernt
     osterdeko: { B: ['ueber', '?saison=ostern'] }, // Konzept 38 B fest (Leon 02.12.2026)
     seitenabschluss: { A: ['arztpraxen', '?abschluss39=a#kontakt'], B: ['arztpraxen', '?abschluss39=b#kontakt'], C: ['arztpraxen', '?abschluss39=bisher#kontakt'] }, // Konzept 39 Seitenabschluss je Seitentyp (Auswertung 02.12.2026)
     branchenseiten: { A: ['apotheken', '?branche40=a#tag'], B: ['apotheken', '?branche40=b'], C: ['apotheken', '?branche40=bisher'] }, // Konzept 40 Branchenseiten (Auswertung 02.12.2026)
@@ -284,7 +284,8 @@
     stoerung: { _: ['stoerungen', '?lage=demo'] }, // Konzept 49 Aktuelle Störungen, eigene Seite (11.12.2026), ausgebaut 14.12.2026, Varianten entfallen
     newsstatus: { A: ['startseite', '?lage=demo#news'] }, // Konzept 50 Status bei den News: A fest (Leon 14.12.2026), Umschalter entfernt
     editor: {}, // Konzept 51 Editor für die ganze Website (Odoo), nur Bilder, kein Original-Link
-    web52: { _: ['websites', '?web52=neu#vorschau'] }, // Konzept 52 Websites-Seite
+    web52: { _: ['websites', '#vorschau'] }, // Konzept 52 Websites-Seite „Website als Teil deiner IT“: entschieden (Leon 14.12.2026), Umschalter entfernt
+    sich53: { A: ['ticket', '?sich53=a&sich53demo=1#ticket'], B: ['ticket', '?sich53=b&sich53demo=1#ticket'], C: ['ticket', '?sich53=c&sich53demo=1#ticket'] }, // Konzept 53 Sicherheitshinweis im Ticket (14.12.2026)
   };
   // Konzepte ohne Varianten-Umschalter: Varianten von Hand, sonst nur „So umsetzen“
   const OPT = { kontaktformular: ['A', 'B'], cookies: ['A', 'B', 'C'], kopfleiste: ['A', 'B', 'C'] };

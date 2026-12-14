@@ -1,0 +1,46 @@
+<!-- ================= 53 Sicherheitshinweis im Ticket (14.12.2026): Bei Störung > E-Mail > „Verdächtige Mail geöffnet oder Link angeklickt“
+     erschien ein Kasten mit langem Satz und zwei Knöpfen (Support -00, Notfall -99). Leon: gefällt optisch nicht.
+     Umschalter auf der Ticket-Seite: Panel „Sicherheitshinweis (Konzept 53)“ bzw. ?sich53=a|b|c|bisher, Option sich53, Standard a.
+     Prüfhilfe ?sich53demo=1 (Hinweis sichtbar), A zusätzlich ?sich53zeit=tag|nacht. Code: seiten/ticket.* Block „Konzept 53“ (.s53-*, body.s53a|b|c|bisher).
+     Feste Regeln: Mo bis Fr 8 bis 17 Uhr immer -00, sonst -99 mit möglichen Mehrkosten, Feiertage nicht nennen. ================= -->
+<section class="ab alt ko" id="sich53">
+ <div class="wrap">
+  <div class="ko-kopf">
+   <div><div class="eb">Konzept 53 · Ticket</div><h2>Sicherheitshinweis, <b>klar statt laut</b>.</h2></div>
+   <div class="ko-worum">
+    <h3>Worum es geht</h3>
+    <p>Wählt jemand im Ticket „Verdächtige Mail geöffnet oder Link angeklickt“, soll er sofort anrufen und am Gerät nicht weiterarbeiten. Bisher stand dort ein langer Satz mit zwei gleich großen Knöpfen für Support und Notfall. Man muss erst lesen, welche Nummer gerade gilt, und der Kasten wirkt schwerer als der Rest des Tickets. Drei Varianten machen den Hinweis ruhiger. Die Regel bleibt: Mo bis Fr 8 bis 17 Uhr die Durchwahl -00, sonst -99 mit möglichen Mehrkosten.</p>
+   </div>
+  </div>
+
+  <div class="ko-wahl" role="group" aria-label="Variante Sicherheitshinweis" data-wahl="sich53">
+   <button type="button" data-v="A" class="on">A Ein Knopf nach Uhrzeit</button>
+   <button type="button" data-v="B">B Ruhige Zeile</button>
+   <button type="button" data-v="C">C Zwei Schritte</button>
+  </div>
+
+  <div class="ko-var" data-teil="sich53" data-v="A">
+   <div class="ko-fenster"><div class="ko-fl" aria-hidden="true"><i></i><i></i><i></i><span>cloudvibe.de/support/ticket</span></div>
+    <img class="ko-bild" src="{{BILD:konzepte/k53_a.jpg}}" alt="Ticket mit Hinweiskasten: Bitte ruf uns sofort an, daneben ein blauer Knopf mit der Support-Nummer"></div>
+   <div class="ko-erkl"><h3>A: Ein Knopf, die Nummer nach Uhrzeit</h3><p>Ein kurzer Satz und ein einziger blauer Knopf. Mo bis Fr zwischen 8 und 17 Uhr zeigt er die Durchwahl -00, sonst die -99 mit dem kleinen Zusatz „Mehrkosten möglich“. Das Bild zeigt die Servicezeit.</p>
+    <div class="ko-pk">Spricht dafür</div><ul><li>Keine Wahl, keine Regel zum Lesen: wer in Sorge ist, sieht genau einen Weg.</li><li>Die Nummer steht groß im Knopf, auch zum Abtippen am Handy, wenn der PC gerade nicht genutzt werden soll.</li><li>Am kürzesten, am Handy nur ein Kasten mit einem Knopf.</li></ul>
+    <div class="ko-pk">Spricht dagegen</div><ul class="minus"><li>Die Uhrzeit kommt vom Gerät, das das Ticket öffnet, und geht nach Wochentag und Uhrzeit.</li><li>Wer die andere Nummer sucht, findet sie hier nicht.</li></ul></div>
+  </div>
+  <div class="ko-var" data-teil="sich53" data-v="B" hidden>
+   <div class="ko-fenster"><div class="ko-fl" aria-hidden="true"><i></i><i></i><i></i><span>cloudvibe.de/support/ticket</span></div>
+    <img class="ko-bild" src="{{BILD:konzepte/k53_b.jpg}}" alt="Ticket mit einer Zeile ohne Kasten: Symbol, fetter Satz und darunter beide Nummern als Links"></div>
+   <div class="ko-erkl"><h3>B: Ruhige Zeile mit beiden Nummern</h3><p>Kein Kasten und keine Knöpfe. Ein kleines Symbol, ein fetter Satz und darunter beide Nummern als Links, jeweils mit ihrer Zeit.</p>
+    <div class="ko-pk">Spricht dafür</div><ul><li>Fügt sich am leisesten in das Ticket ein.</li><li>Beide Nummern sichtbar, nichts hängt an der Uhrzeit des Geräts.</li></ul>
+    <div class="ko-pk">Spricht dagegen</div><ul class="minus"><li>Für einen Sicherheitsfall fast zu leise, die Zeile kann man überlesen.</li><li>Man muss selbst entscheiden, welche Nummer gerade gilt.</li></ul></div>
+  </div>
+  <div class="ko-var" data-teil="sich53" data-v="C" hidden>
+   <div class="ko-fenster"><div class="ko-fl" aria-hidden="true"><i></i><i></i><i></i><span>cloudvibe.de/support/ticket</span></div>
+    <img class="ko-bild" src="{{BILD:konzepte/k53_c.jpg}}" alt="Ticket mit kompaktem Kasten Jetzt zuerst und zwei nummerierten Schritten: Gerät vom Netz nehmen, uns anrufen"></div>
+   <div class="ko-erkl"><h3>C: Zwei Schritte</h3><p>Ein kompakter Kasten „Jetzt zuerst“ mit zwei nummerierten Schritten: Gerät vom Netz nehmen und anrufen. Beim Anruf stehen beide Nummern als Links, wie in B.</p>
+    <div class="ko-pk">Spricht dafür</div><ul><li>Sagt auch, was mit dem Gerät zu tun ist, nicht nur „nicht weiterarbeiten“.</li><li>Klare Reihenfolge, wirkt geordnet statt alarmierend.</li></ul>
+    <div class="ko-pk">Spricht dagegen</div><ul class="minus"><li>Am meisten Text der drei Varianten.</li><li>„Vom Netz nehmen“ muss zu eurem Vorgehen passen, sonst lieber nur „nicht weiterarbeiten“.</li></ul></div>
+  </div>
+
+  <div class="ko-empf"><b>Empfehlung</b><p>Variante A. Im Ernstfall hilft ein einziger, klarer Knopf mehr als eine Regel, die man erst lesen muss, und der Hinweis wird ruhiger als bisher. Soll zusätzlich klar sein, was mit dem Gerät zu tun ist, ist C die bessere Wahl.</p></div>
+ </div>
+</section>

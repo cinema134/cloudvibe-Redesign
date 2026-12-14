@@ -1516,10 +1516,8 @@ body.dark .btr-p{background:color-mix(in srgb,var(--bg) 60%,var(--bg2));box-shad
 #fuer-wen .lp:hover{background:color-mix(in srgb,var(--blue) 4%,transparent)}
 #fuer-wen .lp:hover h3{color:var(--blau-t)}
 
-/* ================= Konzept 37: neuer Baustein „Website-Vorschau“ (?webform=a|b|c) ================= */
-.wsb-v{display:none}
+/* ================= Wo deine Website anschließt (Konzept 37 B mit Konzept 52, entschieden 14.12.2026) ================= */
 .wsb [hidden]{display:none!important}
-body.wbA .wsb-v[data-wb="a"],body.wbB .wsb-v[data-wb="b"],body.wbC .wsb-v[data-wb="c"]{display:block}
 .wsb .kopfzeile{margin-bottom:clamp(32px,3.6vw,52px)}
 
 /* Fensterleiste wie auf der Konzepte-Seite, ohne Domain */
@@ -1528,60 +1526,11 @@ body.wbA .wsb-v[data-wb="a"],body.wbB .wsb-v[data-wb="b"],body.wbC .wsb-v[data-w
 .wsb-fl span{display:inline-flex;align-items:center;gap:6px;margin-left:12px;padding:4px 14px;border-radius:100px;background:color-mix(in srgb,var(--text) 5%,transparent);font-size:12.5px;color:var(--muted)}
 .wsb-fl svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2}
 
-/* gemeinsame Mini-Website (neu) */
-.wn-kopf{display:flex;align-items:center;gap:18px;padding:16px 26px;border-bottom:1px solid var(--edge)}
-.wn-kopf>b{font:700 15px Comfortaa,sans-serif;color:var(--text)}
-.wn-nav{display:flex;gap:16px;margin-left:auto;font-size:13px;color:var(--muted)}
-.wn-btn{display:inline-flex;align-items:center;padding:7px 14px;border-radius:100px;background:var(--blue);color:#fff;font:700 12.5px 'Mozilla Text',sans-serif;white-space:nowrap}
-.wn-btn.gross{padding:11px 20px;font-size:14px}
-.wn-btn.zw{background:transparent;color:var(--text);box-shadow:inset 0 0 0 1px var(--edge)}
-.wn-h1{font:300 clamp(22px,2.3vw,32px)/1.12 Comfortaa,sans-serif;letter-spacing:-.02em;color:var(--text)}
-.wn-h1 b{font-weight:700;color:var(--blau-t)}
-
-/* ---------- A: Vorher/Nachher ---------- */
-.wsb-vn{overflow:hidden;padding:0}
-.wsb-vn-buehne{position:relative;height:clamp(380px,34vw,460px);overflow:hidden}
-.wsb-alt,.wsb-neu{position:absolute;inset:0}
-.wsb-alt{background:#EDEBE4;color:#333;font:13px/1.4 Georgia,'Times New Roman',serif}
-.wa-kopf{padding:14px 20px;background:#6B7F99;color:#fff;font-size:18px}
-.wa-leiste{display:flex;flex-wrap:wrap;gap:2px;background:#C9CFD8;padding:4px}
-.wa-leiste span{padding:4px 10px;background:#DDE2E8;font:12px Verdana,sans-serif;color:#1F3A93;text-decoration:underline}
-.wa-rumpf{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;padding:18px 20px}
-.wa-links{display:grid;gap:8px;align-content:start}
-.wa-links i{height:12px;background:#C9CFD8}
-.wa-text{display:grid;gap:8px;align-content:start;max-width:520px}
-.wa-text i{height:8px;background:#CFCBC0}
-.wa-text i.k{width:70%}
-.wa-text p{font-size:12.5px}
-.wa-text table{border-collapse:collapse;font:11px Verdana,sans-serif;width:180px}
-.wa-text td{border:1px solid #AAA;padding:3px 6px;background:#F7F5EF}
-.wsb-neu{background:var(--bg);clip-path:inset(0 0 0 var(--pos));display:flex;flex-direction:column}
-.wn-hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center;padding:clamp(26px,3vw,40px) 26px 24px;background:var(--bg2)}
-.wn-buch{display:grid;gap:10px;justify-items:start;padding:18px 20px;border-radius:18px;border:1px solid var(--edge);background:var(--bg);box-shadow:var(--sh2)}
-.wn-buch>b{font-size:14px}
-.wn-slot{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
-.wn-slot em{font-style:normal;font-size:12.5px;color:var(--muted);width:72px}
-.wn-slot i{font-style:normal;font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:9px;border:1px solid var(--edge);color:var(--blau-t)}
-.wn-hero p{margin:12px 0 18px;font-size:14px;color:var(--muted);max-width:420px}
-.wn-btns{display:flex;flex-wrap:wrap;gap:10px}
-.wn-karten{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:18px 26px 26px}
-.wn-karten div{display:grid;gap:8px;padding:16px;border-radius:16px;border:1px solid var(--edge);background:var(--bg)}
-.wn-karten b{font-size:13.5px}
-.wn-karten i,.wb-k i.z{height:7px;border-radius:4px;background:color-mix(in srgb,var(--text) 10%,transparent)}
-.wn-karten i.k,.wb-k i.z.k{width:60%}
-.wsb-griff{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;background:var(--blue);pointer-events:none;z-index:2}
-.wsb-griff svg{position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;padding:11px;border-radius:50%;background:var(--blue);fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;box-shadow:0 8px 20px -8px rgba(20,40,90,.6)}
-.wsb-mk{position:absolute;bottom:14px;z-index:2;padding:5px 12px;border-radius:100px;font:700 12.5px 'Mozilla Text',sans-serif;pointer-events:none}
-.wsb-mk-l{left:14px;background:rgba(0,0,0,.55);color:#fff}
-.wsb-mk-r{right:14px;background:var(--blue);color:#fff}
-.wsb-regler{position:absolute;inset:0;z-index:3;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;-webkit-appearance:none;appearance:none}
-.wsb-regler:focus-visible{opacity:.001}
-.wsb-vn-buehne:has(.wsb-regler:focus-visible) .wsb-griff svg{outline:3px solid color-mix(in srgb,var(--blue) 40%,transparent);outline-offset:3px}
 .wsb-punkte{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px clamp(24px,3vw,44px);margin:26px 0 0;padding:0}
 .wsb-punkte li{font-size:15px;color:var(--muted);padding-top:16px;border-top:1px solid var(--edge)}
 .wsb-punkte b{color:var(--text)}
 
-/* ---------- B: Weg eines Online-Termins ---------- */
+/* ---------- Praxis: Weg eines Online-Termins ---------- */
 .wsb-weg{display:grid;grid-template-columns:minmax(0,1fr) clamp(90px,9vw,140px) minmax(0,1fr);align-items:center}
 .ww-site,.ww-kal{overflow:hidden;padding:0}
 .ww-in{padding:22px 26px 26px}
@@ -1621,41 +1570,7 @@ body.wbA .wsb-v[data-wb="a"],body.wbB .wsb-v[data-wb="b"],body.wbC .wsb-v[data-w
 .ww-legende p{font-size:15px;color:var(--muted);padding-top:16px;border-top:1px solid var(--edge)}
 .ww-legende b{display:block;color:var(--text);margin-bottom:4px}
 
-/* ---------- C: Bausteine zuschalten ---------- */
-.wsb-bau{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:clamp(22px,3vw,40px);align-items:start}
-.wb-schalter{padding:8px 24px}
-.wb-z{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--edge);cursor:pointer}
-.wb-z:last-child{border-bottom:0}
-.wb-z span{display:grid;gap:2px}
-.wb-z b{font-size:15.5px}
-.wb-z small{font-size:13.5px;color:var(--muted)}
-.wb-z input{-webkit-appearance:none;appearance:none;flex:none;position:relative;width:46px;height:26px;border-radius:100px;background:color-mix(in srgb,var(--text) 16%,transparent);cursor:pointer;transition:background .2s;margin:0}
-.wb-z input::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
-.wb-z input:checked{background:var(--blue)}
-.wb-z input:checked::after{transform:translateX(20px)}
-.wb-z input:disabled{opacity:.4;cursor:default}
-.wb-z input:focus-visible{outline:3px solid color-mix(in srgb,var(--blue) 40%,transparent);outline-offset:2px}
-.wb-site{overflow:hidden;padding:0}
-.wb-in{--wbs:1}
-.wb-hero{padding:26px 26px 6px}
-.wb-hero p{margin-top:10px;font-size:calc(14px * var(--wbs));color:var(--muted)}
-.wb-raster{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:18px 26px 26px}
-.wb-k{display:grid;gap:8px;align-content:start;padding:16px;border-radius:16px;border:1px solid var(--edge);background:var(--bg);animation:wwRein .35s ease-out}
-.wb-k b{font-size:calc(13.5px * var(--wbs))}
-.wb-k i.f{height:24px;border-radius:8px;border:1px solid var(--edge)}
-.wb-k .wn-btn{justify-self:start}
-.wb-slots{display:flex;gap:6px;flex-wrap:wrap}
-.wb-slots i{font-style:normal;font-size:calc(12.5px * var(--wbs));font-weight:700;padding:5px 10px;border-radius:9px;border:1px solid var(--edge);color:var(--blau-t)}
-.wb-pvs{display:none;align-items:center;gap:6px;font-style:normal;font-size:calc(12.5px * var(--wbs));font-weight:700;color:var(--gt)}
-.wb-pvs svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.wb-site:not(.mit-termin) .wb-termin,.wb-site:not(.mit-form) .wb-form{display:none}
-.wb-site.mit-pvs .wb-pvs{display:inline-flex}
-.wb-site.mit-gross .wb-in{--wbs:1.2}
-.wb-site.mit-gross .wn-h1{font-size:clamp(26px,2.7vw,38px)}
-.wb-site.mit-gross .wn-nav{font-size:15px}
-
-/* ---------- Konzept 52: Websites-Seite „Website als Teil deiner IT“ (?web52=neu|bisher, body.w52n = neu) ---------- */
-body.w52n .k52-b,body:not(.w52n) .k52-n{display:none!important}
+/* ---------- Konzept 52: Umschalter Praxis | Kanzlei | Unternehmen, Kanzlei und Unternehmen ---------- */
 .k52-reiter{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;margin-bottom:clamp(20px,2.4vw,30px);border-radius:100px;border:1px solid var(--edge);background:var(--bg)}
 .k52-reiter button{font:700 14.5px 'Mozilla Text',sans-serif;padding:9px 20px;border-radius:100px;border:0;background:none;color:var(--muted);cursor:pointer;transition:background .2s,color .2s}
 .k52-reiter button:hover{color:var(--blau-t)}
@@ -1675,25 +1590,10 @@ body.w52n .k52-b,body:not(.w52n) .k52-n{display:none!important}
  .ww-punkt{left:50%;top:8px;margin:0 0 0 -7px}
  @keyframes wwLauf{0%{top:8px;opacity:1}90%{opacity:1}100%{top:calc(100% - 22px);opacity:0}}
  .ww-schild{margin-top:0}
- .wsb-bau{grid-template-columns:1fr}
 }
 @media(max-width:700px){
  .wsb-punkte,.ww-legende{grid-template-columns:1fr}
- .wsb-vn-buehne{height:440px}
- .wa-rumpf{grid-template-columns:1fr}
- .wa-links{display:none}
- .wn-nav{display:none}
- .wn-hero{grid-template-columns:1fr;gap:16px}
- .wn-hero p{margin:8px 0 12px}
- .wn-buch{padding:12px 14px}
- .wn-slot em{width:auto}
- .wn-karten{grid-template-columns:1fr;gap:8px;padding:14px 18px 18px}
- .wn-karten div{padding:10px 14px}
- .wn-karten i{display:none}
- .wn-hero,.wn-kopf{padding-left:18px;padding-right:18px}
  .ww-in{padding:18px}
- .wb-raster{grid-template-columns:1fr;padding:14px 18px 18px}
- .wb-hero{padding:20px 18px 4px}
 }
 </style><script src="../einstellungen.js"></script>
 </head>
@@ -1782,11 +1682,9 @@ body.w52n .k52-b,body:not(.w52n) .k52-n{display:none!important}
  <div class="wrap uhero-in hk hk-solo">
   <div class="hk-karte glas" data-sz-w="k2" style="--sz-r:44px">
   <nav class="krumen" aria-label="Pfad"><a href="index.html">Startseite</a><span>/</span>Websites</nav>
-  <!-- Konzept 52 (14.12.2026): Websites-Seite „Website als Teil deiner IT“ (Panel „Websites-Seite (Konzept 52)“ bzw. ?web52=neu|bisher, Standard neu = Empfehlung).
-       Teile nur einer Fassung tragen .k52-n (neu) bzw. .k52-b (bisher). Recherche: Recherche_Websites_Seite_2026-12-14.md im Projektordner. -->
-  <h1><span class="k52-b">Websites, die <b>für dich mitarbeiten</b>.</span><span class="k52-n">Deine Website, <b>betreut wie der Rest deiner IT</b>.</span></h1>
-  <p class="lead k52-b">Wir entwickeln deine neue Website oder bringen die bestehende auf den aktuellen Stand. Auf Wunsch mit Online-Terminbuchung und Anbindung an dein <span class="lx" data-lx="pvs">Praxisverwaltungssystem</span>, damit Termine dort landen, wo dein Team ohnehin plant.</p>
-  <p class="lead k52-n">Wir bauen deine Website neu oder modernisieren die bestehende. Danach kümmern wir uns um Technik und Anbindung an deine Software, bei denselben Ansprechpersonen wie für deine übrige IT.</p>
+  <!-- Konzept 52 entschieden (Leon 14.12.2026: „Konzept 52 passt“): Website als Teil der IT. Recherche: Recherche_Websites_Seite_2026-12-14.md im Projektordner. -->
+  <h1>Deine Website, <b>betreut wie der Rest deiner IT</b>.</h1>
+  <p class="lead">Wir bauen deine Website neu oder modernisieren die bestehende. Danach kümmern wir uns um Technik und Anbindung an deine Software, bei denselben Ansprechpersonen wie für deine übrige IT.</p>
   <div class="btns nur-alt">
    <a class="btn termin" href="termin.html?art=website">Termin vereinbaren</a>
   </div>
@@ -1806,94 +1704,27 @@ body.w52n .k52-b,body:not(.w52n) .k52-n{display:none!important}
   </div>
   <div class="ti-kurz-text">
    <p class="lead">Wer eine Praxis, eine Kanzlei oder einen Betrieb sucht, schaut zuerst online. Dort entscheidet sich, ob jemand anruft, schreibt oder einen Termin bucht.</p>
-   <p class="leise k52-b">Viele Websites sind über Jahre gewachsen: am Handy schwer zu lesen, Sprechzeiten an drei Stellen, Termine nur per Telefon. Wir bauen neu oder modernisieren, was da ist, und verbinden die Website mit den Abläufen in deinem Betrieb.</p>
-   <p class="leise k52-n">Oft ist sie über Jahre gewachsen, und niemand fühlt sich mehr zuständig. Bei uns gehört die Website zur IT, die wir ohnehin für dich betreuen.</p>
+   <p class="leise">Oft ist sie über Jahre gewachsen, und niemand fühlt sich mehr zuständig. Bei uns gehört die Website zur IT, die wir ohnehin für dich betreuen.</p>
   </div>
  </div>
 </section>
 
-<!-- ================= Neuer Baustein (Konzept 37): Umschalter „Website-Baustein (Konzept)“ bzw. ?webform=a|b|c, Standard b.
-     A Vorher/Nachher als Schieberegler, B Weg eines Online-Termins bis in den Praxiskalender, C Bausteine zuschalten.
+<!-- ================= Wo deine Website anschließt (Konzept 37 B, mit Konzept 52 erweitert und entschieden 14.12.2026; A und C entfallen).
+     Umschalter Praxis | Kanzlei | Unternehmen, für Bilder ?k52fall=praxis|kanzlei|unternehmen&webdemo=gebucht.
      Inhalte im Fenster sind neutrale Füllwerte (keine Praxis, keine Domain, keine Hersteller). ================= -->
 <section class="ab alt wsb" id="vorschau" data-name="Website-Vorschau">
  <div class="wrap">
-
-  <!-- ---------- A: Vorher/Nachher ---------- -->
-  <div class="wsb-v" data-wb="a">
+  <div class="wsb-b">
    <div class="kopfzeile">
     <div>
-     <div class="eb">Vorher und nachher</div>
-     <h2>Gleiche Praxis, <b>neuer Auftritt</b>.</h2>
+     <div class="eb">Wo deine Website anschließt</div>
+     <h2>Von der Website <b>direkt in deine Abläufe</b>.</h2>
     </div>
     <div class="rechts">
-     <p class="leise">Zieh den Regler zur Seite: links eine Website, wie viele sie heute noch haben, rechts dieselben Inhalte modernisiert, mit Terminbuchung direkt auf der ersten Seite.</p>
+     <p class="leise">Wähl deinen Betrieb und probier es aus. Was über die Website hereinkommt, landet in der Software, die wir ohnehin für dich betreuen.</p>
     </div>
    </div>
-   <div class="wsb-vn glas">
-    <div class="wsb-fl" aria-hidden="true"><i></i><i></i><i></i><span><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Deine Praxis</span></div>
-    <div class="wsb-vn-buehne" style="--pos:50%">
-     <!-- alt -->
-     <div class="wsb-alt" aria-hidden="true">
-      <div class="wa-kopf"><b>Herzlich willkommen auf unserer Homepage</b></div>
-      <div class="wa-leiste"><span>Startseite</span><span>Team</span><span>Leistungen</span><span>Sprechzeiten</span><span>Anfahrt</span><span>Impressum</span></div>
-      <div class="wa-rumpf">
-       <div class="wa-links"><i></i><i></i><i></i><i></i><i></i></div>
-       <div class="wa-text">
-        <p><b>Aktuelles:</b> Bitte beachten Sie unsere geänderten Sprechzeiten.</p>
-        <i></i><i class="k"></i><i></i><i class="k"></i>
-        <p>Termine nur telefonisch während der Sprechzeiten.</p>
-        <table><tr><td>Mo</td><td>8 bis 12</td></tr><tr><td>Di</td><td>8 bis 12</td></tr><tr><td>Mi</td><td>8 bis 12</td></tr></table>
-       </div>
-      </div>
-     </div>
-     <!-- neu -->
-     <div class="wsb-neu" aria-hidden="true">
-      <div class="wn-kopf"><b>Deine Praxis</b><span class="wn-nav"><span>Team</span><span>Leistungen</span><span>Kontakt</span></span><span class="wn-btn">Termin buchen</span></div>
-      <div class="wn-hero">
-       <div>
-        <div class="wn-h1">Gut versorgt, <b>ohne Warteschleife</b>.</div>
-        <p>Termin online buchen, Sprechzeiten und Anfahrt auf einen Blick.</p>
-        <div class="wn-btns"><span class="wn-btn gross">Termin online buchen</span><span class="wn-btn zw">Anrufen</span></div>
-       </div>
-       <div class="wn-buch">
-        <b>Nächste freie Termine</b>
-        <span class="wn-slot"><em>Dienstag</em><i>08:30</i><i>10:45</i><i>14:00</i></span>
-        <span class="wn-slot"><em>Mittwoch</em><i>09:15</i><i>11:30</i></span>
-        <span class="wn-btn">Termin wählen</span>
-       </div>
-      </div>
-      <div class="wn-karten">
-       <div><b>Sprechzeiten</b><i></i><i class="k"></i></div>
-       <div><b>Anfahrt</b><i></i><i class="k"></i></div>
-       <div><b>Rezept und Überweisung</b><i></i><i class="k"></i></div>
-      </div>
-     </div>
-     <span class="wsb-griff" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
-     <span class="wsb-mk wsb-mk-l">Bisher</span><span class="wsb-mk wsb-mk-r">Modernisiert</span>
-     <input type="range" class="wsb-regler" min="0" max="100" value="50" aria-label="Vorher und nachher vergleichen">
-    </div>
-   </div>
-   <ul class="wsb-punkte">
-    <li><b>Am Handy gut lesbar</b>, weil sich die Seite jedem Bildschirm anpasst.</li>
-    <li><b>Das Wichtige zuerst:</b> Termin, Sprechzeiten, Anfahrt.</li>
-    <li><b>Aktuell und sicher</b>, mit verschlüsselter Verbindung und gepflegter Technik.</li>
-   </ul>
-  </div>
-
-  <!-- ---------- B: Weg eines Online-Termins ---------- -->
-  <div class="wsb-v" data-wb="b">
-   <div class="kopfzeile">
-    <div>
-     <div class="eb"><span class="k52-b">So läuft ein Online-Termin</span><span class="k52-n">Wo deine Website anschließt</span></div>
-     <h2><span class="k52-b">Von der Website <b>direkt in deinen Kalender</b>.</span><span class="k52-n">Von der Website <b>direkt in deine Abläufe</b>.</span></h2>
-    </div>
-    <div class="rechts">
-     <p class="leise k52-b">Wähl eine Uhrzeit und sieh, wo der Termin ankommt. Welche Anbindung möglich ist, hängt von deinem <span class="lx" data-lx="pvs">PVS</span> ab. Wir prüfen das und richten sie ein.</p>
-     <p class="leise k52-n">Wähl deinen Betrieb und probier es aus. Was über die Website hereinkommt, landet in der Software, die wir ohnehin für dich betreuen.</p>
-    </div>
-   </div>
-   <!-- Konzept 52: Umschalter Praxis | Kanzlei | Unternehmen (nur Fassung neu); ?k52fall=praxis|kanzlei|unternehmen für Bilder -->
-   <div class="k52-reiter k52-n" role="group" aria-label="Betrieb wählen">
+   <div class="k52-reiter" role="group" aria-label="Betrieb wählen">
     <button type="button" data-fall="praxis" class="on">Praxis</button>
     <button type="button" data-fall="kanzlei">Kanzlei</button>
     <button type="button" data-fall="unternehmen">Unternehmen</button>
@@ -1949,7 +1780,7 @@ body.w52n .k52-b,body:not(.w52n) .k52-n{display:none!important}
    </div>
 
    <!-- Konzept 52: Kanzlei, Link zu DATEV Unternehmen online (keine technische Anbindung, nur ein fester Knopf) -->
-   <div class="k52-fall k52-n" data-fall="kanzlei" hidden>
+   <div class="k52-fall" data-fall="kanzlei" hidden>
     <div class="wsb-weg k52-weg">
      <div class="ww-site glas">
       <div class="wsb-fl" aria-hidden="true"><i></i><i></i><i></i><span><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Deine Kanzlei</span></div>
@@ -1983,7 +1814,7 @@ body.w52n .k52-b,body:not(.w52n) .k52-n{display:none!important}
    </div>
 
    <!-- Konzept 52: Unternehmen, Kontaktformular ins gemeinsame Postfach in Microsoft 365 -->
-   <div class="k52-fall k52-n" data-fall="unternehmen" hidden>
+   <div class="k52-fall" data-fall="unternehmen" hidden>
     <div class="wsb-weg k52-weg">
      <div class="ww-site glas">
       <div class="wsb-fl" aria-hidden="true"><i></i><i></i><i></i><span><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Dein Betrieb</span></div>
@@ -2021,44 +1852,6 @@ body.w52n .k52-b,body:not(.w52n) .k52-n{display:none!important}
     </div>
    </div>
   </div>
-
-  <!-- ---------- C: Bausteine zuschalten ---------- -->
-  <div class="wsb-v" data-wb="c">
-   <div class="kopfzeile">
-    <div>
-     <div class="eb">Deine Website, Stück für Stück</div>
-     <h2>Schalte zu, <b>was du brauchst</b>.</h2>
-    </div>
-    <div class="rechts">
-     <p class="leise">Jede Website bekommt nur die Bausteine, die zu deinem Betrieb passen. Probier aus, wie sich die Seite verändert.</p>
-    </div>
-   </div>
-   <div class="wsb-bau">
-    <div class="wb-schalter glas">
-     <label class="wb-z"><span><b>Online-Terminbuchung</b><small>Termine rund um die Uhr</small></span><input type="checkbox" role="switch" data-bs="termin" checked></label>
-     <label class="wb-z"><span><b>Anbindung ans PVS</b><small>Termine landen im Praxiskalender</small></span><input type="checkbox" role="switch" data-bs="pvs"></label>
-     <label class="wb-z"><span><b>Kontaktformular</b><small>Anfragen geordnet im Postfach</small></span><input type="checkbox" role="switch" data-bs="form"></label>
-     <label class="wb-z"><span><b>Größere Schrift</b><small>Leichter lesbar für alle</small></span><input type="checkbox" role="switch" data-bs="gross"></label>
-    </div>
-    <div class="wb-site glas" data-bs-termin>
-     <div class="wsb-fl" aria-hidden="true"><i></i><i></i><i></i><span><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Deine Praxis</span></div>
-     <div class="wb-in" aria-hidden="true">
-      <div class="wn-kopf"><b>Deine Praxis</b><span class="wn-nav"><span>Team</span><span>Leistungen</span><span>Kontakt</span></span></div>
-      <div class="wb-hero">
-       <div class="wn-h1">Gut versorgt, <b>ganz in deiner Nähe</b>.</div>
-       <p>Sprechzeiten, Anfahrt und alles Wichtige auf einen Blick.</p>
-      </div>
-      <div class="wb-raster">
-       <div class="wb-k wb-termin"><b>Termin buchen</b><span class="wb-slots"><i>08:30</i><i>10:45</i><i>14:00</i></span><em class="wb-pvs"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>landet direkt im Praxiskalender</em></div>
-       <div class="wb-k"><b>Sprechzeiten</b><i class="z"></i><i class="z k"></i><i class="z"></i></div>
-       <div class="wb-k wb-form"><b>Nachricht an die Praxis</b><i class="f"></i><i class="f"></i><span class="wn-btn">Senden</span></div>
-       <div class="wb-k"><b>Anfahrt</b><i class="z"></i><i class="z k"></i></div>
-      </div>
-     </div>
-    </div>
-   </div>
-  </div>
-
  </div>
 </section>
 
@@ -2077,16 +1870,16 @@ body.w52n .k52-b,body:not(.w52n) .k52-n{display:none!important}
     <div class="ld-a"><div><h4>Ausgangslage</h4><p>Die Website ist über Jahre gewachsen, wirkt am Handy unübersichtlich oder die Technik ist nicht mehr auf dem aktuellen Stand.</p></div><div><h4>Was wir tun</h4><p>Wir sehen uns Inhalte, Technik und Aufbau an, übernehmen, was funktioniert, und bringen Gestaltung, Struktur und Technik auf den aktuellen Stand.</p></div><div><h4>Was du davon hast</h4><p><b>Ein frischer Auftritt</b>, ohne bei null anzufangen.</p></div></div></details>
    <details name="ld"><summary><h3>Online-Terminbuchung</h3><span class="ld-k">Termine buchen, auch wenn das Telefon gerade besetzt ist.</span></summary>
     <div class="ld-a"><div><h4>Ausgangslage</h4><p>Termine laufen fast nur übers Telefon. In den Stoßzeiten ist die Leitung dauerhaft belegt.</p></div><div><h4>Was wir tun</h4><p>Wir binden eine Terminbuchung in deine Website ein. Du legst fest, welche Terminarten und Zeiten online buchbar sind.</p></div><div><h4>Was du davon hast</h4><p><b>Weniger Anrufe für Standardtermine</b> und mehr Ruhe am Empfang.</p></div></div></details>
-   <details name="ld"><summary><h3><span class="k52-b">Anbindung an dein PVS</span><span class="k52-n">Anbindung an deine Software</span></h3><span class="ld-k"><span class="k52-b">Damit Online-Termine im Kalender der Praxis ankommen.</span><span class="k52-n">Damit ankommt, was über die Website hereinkommt.</span></span></summary>
-    <div class="ld-a"><div><h4>Ausgangslage</h4><p><span class="k52-b">Online gebuchte Termine müssen von Hand in das <span class="lx" data-lx="pvs">Praxisverwaltungssystem</span> übertragen werden. Das kostet Zeit und führt zu Doppelbuchungen.</span><span class="k52-n">Termine, Anfragen und Unterlagen von der Website werden von Hand übertragen: ins <span class="lx" data-lx="pvs">PVS</span>, ins Postfach oder in die Kanzleisoftware. Das kostet Zeit und führt zu Fehlern.</span></p></div><div><h4>Was wir tun</h4><p><span class="k52-b">Wir prüfen, welche Anbindung dein PVS bietet, und richten sie ein.</span><span class="k52-n">Wir prüfen, welche Anbindung deine Software bietet, und richten sie ein.</span> Gibt es keine direkte Verbindung, suchen wir mit dir den nächstbesten Weg.</p></div><div><h4>Was du davon hast</h4><p><span class="k52-b"><b>Ein Kalender statt zwei</b>, in dem alle Termine stehen.</span><span class="k52-n"><b>Nichts wird abgetippt</b>, alles landet dort, wo dein Team arbeitet.</span></p></div></div></details>
+   <details name="ld"><summary><h3>Anbindung an deine Software</h3><span class="ld-k">Damit ankommt, was über die Website hereinkommt.</span></summary>
+    <div class="ld-a"><div><h4>Ausgangslage</h4><p>Termine, Anfragen und Unterlagen von der Website werden von Hand übertragen: ins <span class="lx" data-lx="pvs">PVS</span>, ins Postfach oder in die Kanzleisoftware. Das kostet Zeit und führt zu Fehlern.</p></div><div><h4>Was wir tun</h4><p>Wir prüfen, welche Anbindung deine Software bietet, und richten sie ein. Gibt es keine direkte Verbindung, suchen wir mit dir den nächstbesten Weg.</p></div><div><h4>Was du davon hast</h4><p><b>Nichts wird abgetippt</b>, alles landet dort, wo dein Team arbeitet.</p></div></div></details>
    <details name="ld"><summary><h3>Hosting, Datenschutz und Betreuung</h3><span class="ld-k">Auch nach dem Start bleibt jemand zuständig.</span></summary>
     <div class="ld-a"><div><h4>Ausgangslage</h4><p>Nach dem Start kümmert sich oft niemand mehr um Updates, Sicherheit und Inhalte.</p></div><div><h4>Was wir tun</h4><p>Wir sorgen für sicheres Hosting, eine verschlüsselte Verbindung, Updates und Datensicherung. Mit uns schließt du einen <span class="lx" data-lx="avv">Auftragsverarbeitungsvertrag (AVV)</span> nach Art.&nbsp;28 <span class="lx" data-lx="dsgvo">DSGVO</span>. Neue Inhalte pflegen wir auf Wunsch für dich ein.</p></div><div><h4>Was du davon hast</h4><p><b>Eine Website, die aktuell bleibt</b>, und eine feste Ansprechperson dafür.</p></div></div></details>
   </div>
  </div>
 </section>
 
-<!-- ================= Konzept 52: Was jede Website mitbringt (nur Fassung neu). Keine Zusagen zu Google-Platzierungen. ================= -->
-<section class="ab alt k52-n k52-mit" id="mitbringt" data-name="Was jede Website mitbringt">
+<!-- ================= Was jede Website mitbringt (Konzept 52). Keine Zusagen zu Google-Platzierungen. ================= -->
+<section class="ab alt k52-mit" id="mitbringt" data-name="Was jede Website mitbringt">
  <div class="wrap">
   <div class="kopfzeile">
    <div>
@@ -2109,7 +1902,7 @@ body.w52n .k52-b,body:not(.w52n) .k52-n{display:none!important}
 </section>
 
 <!-- ================= Für wen ================= -->
-<section class="ab alt liegt" id="fuer-wen">
+<section class="ab liegt" id="fuer-wen">
  <div class="wrap">
   <div class="kopfzeile">
    <div>
@@ -2123,22 +1916,22 @@ body.w52n .k52-b,body:not(.w52n) .k52-n{display:none!important}
   <div class="liegt-raster glas">
    <a class="lp" href="gesundheitswesen.html">
     <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/><path d="M9 12h6M12 9v6"/></svg>
-    <div><h3><span class="hc">Gesundheitswesen</span></h3><p><span class="k52-b">Online-Termine, Rezeptwünsche und die Anbindung an das PVS deiner Praxis.</span><span class="k52-n">Online-Termine, die im Kalender deiner Praxis ankommen, betreut von denen, die auch deine Praxis-IT kennen.</span></p></div>
+    <div><h3><span class="hc">Gesundheitswesen</span></h3><p>Online-Termine, die im Kalender deiner Praxis ankommen, betreut von denen, die auch deine Praxis-IT kennen.</p></div>
    </a>
    <a class="lp" href="kanzleien.html">
     <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 7h14M7 7l-3 7a3 3 0 0 0 6 0zM17 7l-3 7a3 3 0 0 0 6 0zM8 21h8"/></svg>
-    <div><h3>Kanzleien</h3><p><span class="k52-b">Erstberatung online anfragen, Unterlagen sicher übermitteln, klare Ansprechpersonen.</span><span class="k52-n">Ein direkter Weg zu DATEV Unternehmen online und ein fester Platz für die Berufsangaben.</span></p></div>
+    <div><h3>Kanzleien</h3><p>Ein direkter Weg zu DATEV Unternehmen online und ein fester Platz für die Berufsangaben.</p></div>
    </a>
    <a class="lp" href="unternehmen.html">
     <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/></svg>
-    <div><h3>Unternehmen</h3><p><span class="k52-b">Leistungen klar zeigen, Anfragen geordnet empfangen, Stellen ausschreiben.</span><span class="k52-n">Domain, E-Mail und Microsoft 365 aus einer Hand. Anfragen landen im gemeinsamen Postfach.</span></p></div>
+    <div><h3>Unternehmen</h3><p>Domain, E-Mail und Microsoft 365 aus einer Hand. Anfragen landen im gemeinsamen Postfach.</p></div>
    </a>
   </div>
  </div>
 </section>
 
 <!-- ================= So starten wir ================= -->
-<section class="ab start" id="start">
+<section class="ab alt start" id="start">
  <div class="wrap">
   <div class="st-kopf">
    <div class="eb">So starten wir</div>
@@ -2154,19 +1947,17 @@ body.w52n .k52-b,body:not(.w52n) .k52-n{display:none!important}
 </section>
 
 <!-- ================= FAQ ================= -->
-<section class="ab alt faq" id="faq">
+<section class="ab faq" id="faq">
  <div class="wrap faq-in">
   <div class="faq-kopf">
    <div class="eb">Häufige Fragen</div>
    <h2>Was Kunden <b>uns fragen</b>.</h2>
    <p class="lead">Deine Frage ist nicht dabei? Dann klären wir sie in einer kurzen Website-Beratung.</p>
-   <a class="link k52-b" href="termin.html?art=website">Termin vereinbaren<svg class="pf" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </div>
   <div class="faq-liste">
    <details name="faq"><summary>Könnt ihr unsere bestehende Website übernehmen?</summary><div class="faq-a"><p>Ja. Wir sehen uns Inhalte und Technik an und sagen dir, ob sich eine Modernisierung lohnt oder ein Neuaufbau sinnvoller ist. Gute Inhalte übernehmen wir in jedem Fall.</p></div></details>
    <details name="faq"><summary>Funktioniert die Online-Terminbuchung mit unserem Praxisverwaltungssystem?</summary><div class="faq-a"><p>Das hängt vom <span class="lx" data-lx="pvs">PVS</span> ab. Wir prüfen, welche Anbindung dein PVS bietet, und richten sie ein. Gibt es keine direkte Verbindung, zeigen wir dir, wie Online-Termine trotzdem ohne Abtippen ankommen.</p></div></details>
-   <!-- Konzept 52: zusätzliche Frage nur in Fassung neu (steht im FAQ-JSON-LD beider Fassungen, bis Leon entschieden hat) -->
-   <details name="faq" class="k52-n"><summary>Muss unsere Website barrierefrei sein?</summary><div class="faq-a"><p>Das hängt davon ab, was deine Website anbietet und wie groß dein Betrieb ist. Wir bauen jede Website barrierearm, mit guten Kontrasten, lesbarer Schrift und Bedienung per Tastatur. Ob für dich eine Pflicht nach dem Barrierefreiheitsstärkungsgesetz gilt, klärst du am besten mit deiner Rechtsberatung oder deiner Kammer.</p></div></details>
+   <details name="faq"><summary>Muss unsere Website barrierefrei sein?</summary><div class="faq-a"><p>Das hängt davon ab, was deine Website anbietet und wie groß dein Betrieb ist. Wir bauen jede Website barrierearm, mit guten Kontrasten, lesbarer Schrift und Bedienung per Tastatur. Ob für dich eine Pflicht nach dem Barrierefreiheitsstärkungsgesetz gilt, klärst du am besten mit deiner Rechtsberatung oder deiner Kammer.</p></div></details>
    <details name="faq"><summary>Können wir Inhalte selbst ändern?</summary><div class="faq-a"><p>Ja, wenn du möchtest. Wir richten die Website so ein, dass du Texte, Sprechzeiten oder Neuigkeiten selbst anpassen kannst. Du kannst uns die Pflege aber auch komplett überlassen.</p></div></details>
    <details name="faq"><summary>Wo liegt unsere Website, und was ist mit dem Datenschutz?</summary><div class="faq-a"><p>Wir betreuen Hosting, Updates und die verschlüsselte Verbindung. Für die Daten, die über die Website hereinkommen, schließen wir mit dir einen <span class="lx" data-lx="avv">Auftragsverarbeitungsvertrag (AVV)</span> nach Art.&nbsp;28 <span class="lx" data-lx="dsgvo">DSGVO</span>. Die Texte zu Impressum und Datenschutz klärst du am besten mit deiner Rechtsberatung oder deinem Datenschutzbeauftragten.</p></div></details>
   </div>
@@ -2174,7 +1965,7 @@ body.w52n .k52-b,body:not(.w52n) .k52-n{display:none!important}
 </section>
 
 <!-- Leon 11.12.2026: Kontaktblock mit E-Mail-Formular komplett raus, stattdessen eigene Terminart „Website-Beratung“ (termin.html, art=website) -->
-<section class="ab ti-kurz" id="termin">
+<section class="ab alt ti-kurz" id="termin">
  <div class="wrap ti-kurz-in">
   <div>
    <div class="eb">Dein nächster Schritt</div>
@@ -4248,85 +4039,24 @@ const CV_INHALT = (function () {
   }
 })();
 
-/* Konzept 52 (14.12.2026): Panel „Websites-Seite (Konzept 52)“ bzw. ?web52=neu|bisher (Standard neu), Bilder ?k52fall=praxis|kanzlei|unternehmen.
-   Websites für Kunden: Konzept 37 „Website-Vorschau“ (Leon 01.12.2026: „etwas Neues als die Standard-Module“).
-   Umschalter im Panel „Website-Vorschau (Konzept)“ bzw. ?webform=a|b|c (A Vorher/Nachher, B Weg eines Online-Termins, C Bausteine zuschalten), Standard b. */
+/* Websites für Kunden: „Wo deine Website anschließt“ (Konzept 37 B, mit Konzept 52 erweitert und entschieden, Leon 14.12.2026).
+   Umschalter Praxis | Kanzlei | Unternehmen; für Bilder ?k52fall=praxis|kanzlei|unternehmen und ?webdemo=gebucht (fertiger Zustand). */
 (function () {
-  const B = document.body;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const hatCV = typeof CV !== 'undefined';
   const Q = new URLSearchParams(location.search);
 
-  function setForm(v, merken) {
-    v = ['a', 'b', 'c'].includes(v) ? v : 'b';
-    B.classList.remove('wbA', 'wbB', 'wbC');
-    B.classList.add('wb' + v.toUpperCase());
-    $$('[data-webform]').forEach((x) => x.classList.toggle('on', x.dataset.webform === v));
-    if (merken && hatCV) { CV.merke('webform', v); if (CV.geaendert) CV.geaendert(); }
-  }
-  const formGemerkt = () => (hatCV ? CV.wert('webform', Q.get('webform'), 'b') : (Q.get('webform') || 'b'));
-  let zForm = null;
-  if (hatCV && CV.panelZeile) {
-    // Konzept 52 (14.12.2026): ganze Seite neu („Website als Teil deiner IT“) oder bisher
-    const z52 = document.createElement('div');
-    z52.className = 'stg-z'; z52.dataset.ziel = '#top';
-    z52.innerHTML = '<span>Websites-Seite (Konzept 52)</span><div class="seg"><button type="button" data-web52="neu" class="on">Neu</button><button type="button" data-web52="bisher">Bisher</button></div>';
-    CV.panelZeile(z52);
-    z52.querySelectorAll('[data-web52]').forEach((x) => (x.onclick = () => setWeb52(x.dataset.web52, true)));
-    zForm = document.createElement('div');
-    zForm.className = 'stg-z'; zForm.dataset.ziel = '#vorschau';
-    zForm.innerHTML = '<span>Website-Vorschau (Konzept 37)</span><div class="seg"><button type="button" data-webform="a">A Vorher/Nachher</button><button type="button" data-webform="b" class="on">B Terminweg</button><button type="button" data-webform="c">C Bausteine</button></div>';
-    CV.panelZeile(zForm);
-    zForm.querySelectorAll('[data-webform]').forEach((x) => (x.onclick = () => setForm(x.dataset.webform, true)));
-  }
-
-  /* ---- Konzept 52: Fassung neu (body.w52n) oder bisher; neu zeigt nur Variante B mit Umschalter Praxis | Kanzlei | Unternehmen ---- */
+  /* ---- Umschalter Praxis | Kanzlei | Unternehmen ---- */
   const FAELLE = ['praxis', 'kanzlei', 'unternehmen'];
-  let fall = FAELLE.includes(Q.get('k52fall')) ? Q.get('k52fall') : 'praxis';
   function zeigFall(f) {
-    fall = f;
     $$('.k52-reiter [data-fall]').forEach((b) => b.classList.toggle('on', b.dataset.fall === f));
     $$('.k52-fall').forEach((p) => (p.hidden = p.dataset.fall !== f));
   }
   $$('.k52-reiter [data-fall]').forEach((b) => b.addEventListener('click', () => zeigFall(b.dataset.fall)));
-  // Wechsel hell/Fläche für die sichtbare Fassung neu rechnen (gleiche Regel wie basis.js, Abschnitte nur einer Fassung zählen nicht)
-  function wechsel() {
-    const main = $('main');
-    if (!main) return;
-    const EIGEN = '.kontakt,.einstiege,.tk,.abs-ab,.stimmen-start,.k39';
-    const secs = [...main.children].filter((e) => e.tagName === 'SECTION' && !e.matches('.uhero,.hero,#top'))
-      .map((el, i) => ({ el, o: +el.style.order || i + 1 })).sort((a, b) => a.o - b.o).map((x) => x.el);
-    let k = 0;
-    secs.forEach((el) => {
-      if (el.classList.contains('mod-aus') || getComputedStyle(el).display === 'none') return;
-      if (el.matches(EIGEN)) { k = 0; return; }
-      const fl = el.classList.contains('modbg-f') ? true : el.classList.contains('modbg-h') ? false : k % 2 === 1;
-      el.classList.toggle('alt', fl); k = fl ? 0 : 1;
-    });
-  }
-  function setWeb52(v, merken) {
-    v = v === 'bisher' ? 'bisher' : 'neu';
-    B.classList.toggle('w52n', v === 'neu');
-    $$('[data-web52]').forEach((x) => x.classList.toggle('on', x.dataset.web52 === v));
-    if (zForm) zForm.style.display = v === 'neu' ? 'none' : '';
-    if (v === 'neu') { setForm('b', false); zeigFall(fall); }
-    else { setForm(formGemerkt(), false); $$('.k52-fall').forEach((p) => (p.hidden = p.dataset.fall !== 'praxis')); }
-    if (merken && hatCV) { CV.merke('web52', v); if (CV.geaendert) CV.geaendert(); }
-    wechsel();
-  }
-  setWeb52(hatCV ? CV.wert('web52', Q.get('web52'), 'neu') : (Q.get('web52') || 'neu'), false);
+  zeigFall(FAELLE.includes(Q.get('k52fall')) ? Q.get('k52fall') : 'praxis');
 
-  /* ---- A: Vorher/Nachher-Regler ---- */
-  const bue = $('.wsb-vn-buehne'), reg = $('.wsb-regler');
-  if (bue && reg) {
-    const setz = () => bue.style.setProperty('--pos', reg.value + '%');
-    reg.addEventListener('input', setz);
-    setz();
-  }
-
-  /* ---- B: Weg eines Online-Termins ---- */
-  const weg = $('.wsb-weg');
+  /* ---- Praxis: Weg eines Online-Termins ---- */
+  const weg = $('.wsb-weg:not(.k52-weg)');
   if (weg) {
     let art = 'Sprechstunde';
     const zeiten = $$('.ww-zeiten button', weg), ok = $('.ww-ok', weg), neu = $('.ww-neu', weg);
@@ -4350,14 +4080,10 @@ const CV_INHALT = (function () {
       $$('.ww-tag span.neu', weg).forEach((s) => { s.className = 'frei'; s.textContent = 'frei'; });
       ok.hidden = true; neu.hidden = true;
     });
-    // Für Bilder und Vorführung: ?webdemo=gebucht zeigt den fertigen Zustand
-    if (Q.get('webdemo') === 'gebucht') {
-      const b = zeiten[2];
-      if (b) { b.click(); }
-    }
+    if (Q.get('webdemo') === 'gebucht' && zeiten[2]) zeiten[2].click();
   }
 
-  /* ---- Konzept 52: Kanzlei (Link zu DATEV Unternehmen online) und Unternehmen (Formular ins gemeinsame Postfach) ---- */
+  /* ---- Kanzlei (Link zu DATEV Unternehmen online) und Unternehmen (Formular ins gemeinsame Postfach) ---- */
   $$('.k52-weg').forEach((w) => {
     const go = $('.k52-go', w), ok = $('.ww-ok', w), neu = $('.ww-neu', w), z = $('.k52-z', w);
     const zs = z && $('span', z), grund = zs ? zs.textContent : '';
@@ -4385,21 +4111,6 @@ const CV_INHALT = (function () {
     });
     if (Q.get('webdemo') === 'gebucht') go.click();
   });
-
-  /* ---- C: Bausteine zuschalten ---- */
-  const site = $('.wb-site');
-  if (site) {
-    const sw = $$('[data-bs]');
-    const pvs = $('[data-bs="pvs"]');
-    const lauf = () => {
-      sw.forEach((s) => site.classList.toggle('mit-' + s.dataset.bs, s.checked));
-      const t = $('[data-bs="termin"]').checked;
-      pvs.disabled = !t; if (!t) { pvs.checked = false; site.classList.remove('mit-pvs'); }
-    };
-    sw.forEach((s) => s.addEventListener('change', lauf));
-    if (Q.get('webdemo') === 'alle') sw.forEach((s) => { s.checked = true; });
-    lauf();
-  }
 })();
 </script>
 </body></html>

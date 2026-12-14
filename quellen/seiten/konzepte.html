@@ -61,6 +61,7 @@
     <li><a href="#newsstatus"><span>50</span>Status bei den News</a></li>
     <li><a href="#editor"><span>51</span>Editor für die Website</a></li>
     <li><a href="#web52"><span>52</span>Websites-Seite neu</a></li>
+    <li><a href="#sich53"><span>53</span>Sicherheitshinweis im Ticket</a></li>
    </ol>
   </nav>
  </div>
@@ -2110,7 +2111,7 @@
     <div class="ko-pk">Spricht dagegen</div><ul class="minus"><li>Am Handy stehen Schalter und Website untereinander, die Änderung sieht man erst nach dem Scrollen.</li><li>Wirkt eher wie ein Baukasten als wie eine Beratung.</li></ul></div>
   </div>
 
-  <div class="ko-empf"><b>Empfehlung</b><p>Variante B. Der Weg vom Klick auf der Website bis in den Praxiskalender ist genau das „Neue“ statt der Standard-Module und zeigt den Vorteil eines IT-Systemhauses gegenüber einer reinen Webagentur. A passt gut als Ergänzung weiter unten, falls Modernisieren stärker betont werden soll.</p></div>
+  <div class="ko-empf"><b>Entschieden</b><p>Variante B, mit Konzept 52 erweitert um den Umschalter Praxis, Kanzlei und Unternehmen (Leon 14.12.2026). A und C sind von der Seite entfernt.</p></div>
  </div>
 </section>
 
@@ -2674,7 +2675,7 @@
 
 <!-- ================= 52 Websites-Seite „Website als Teil deiner IT“ (14.12.2026). Leon zu Konzept 37: „eine Prüfung einleiten, wie Seiten, die sich auf Webdesign
      spezialisiert haben, das anbieten, und das dann etwas abflachen, da wir keine großen Designer sind, und dann die logische Anknüpfung bieten für TI, Kanzleien und KMU“.
-     Recherche: Recherche_Websites_Seite_2026-12-14.md (Projektordner). Umschalter auf der Seite: Panel „Websites-Seite (Konzept 52)“ bzw. ?web52=neu|bisher, Standard neu.
+     Recherche: Recherche_Websites_Seite_2026-12-14.md (Projektordner). Entschieden 14.12.2026 („Konzept 52 passt“), Umschalter ?web52 entfernt.
      Bilder: ?k52fall=kanzlei|unternehmen&webdemo=gebucht. ================= -->
 <section class="ab ko" id="web52">
  <div class="wrap">
@@ -2718,7 +2719,54 @@
     <div class="ko-pk">Spricht dagegen</div><ul class="minus"><li>Barrierefreiheit steht als Bauweise da, nicht als rechtliche Zusage. Ob eine Pflicht gilt, klärt der Kunde selbst.</li></ul></div>
   </div>
 
-  <div class="ko-empf"><b>Empfehlung</b><p>Die neue Fassung übernehmen. Damit ist auch Konzept 37 entschieden: B bleibt, erweitert um den Umschalter, A und C entfallen. In den Leistungen heißt „Anbindung an dein PVS“ dann „Anbindung an deine Software“. Offen für dich: Gibt es echte Kunden-Websites mit Freigabe als Referenz, wo hosten wir, und laufen Website-Störungen über den normalen Support? Bis das geklärt ist, steht dazu nichts auf der Seite.</p></div>
+  <div class="ko-empf"><b>Entschieden</b><p>So umsetzen (Leon 14.12.2026: „Konzept 52 passt“). Die neue Fassung ist jetzt die Seite, die bisherige und die Varianten A und C aus Konzept 37 sind entfernt. Offen für dich: Gibt es echte Kunden-Websites mit Freigabe als Referenz, wo hosten wir, und laufen Website-Störungen über den normalen Support? Bis das geklärt ist, steht dazu nichts auf der Seite.</p></div>
+ </div>
+</section>
+
+<!-- ================= 53 Sicherheitshinweis im Ticket (14.12.2026): Bei Störung > E-Mail > „Verdächtige Mail geöffnet oder Link angeklickt“
+     erschien ein Kasten mit langem Satz und zwei Knöpfen (Support -00, Notfall -99). Leon: gefällt optisch nicht.
+     Umschalter auf der Ticket-Seite: Panel „Sicherheitshinweis (Konzept 53)“ bzw. ?sich53=a|b|c|bisher, Option sich53, Standard a.
+     Prüfhilfe ?sich53demo=1 (Hinweis sichtbar), A zusätzlich ?sich53zeit=tag|nacht. Code: seiten/ticket.* Block „Konzept 53“ (.s53-*, body.s53a|b|c|bisher).
+     Feste Regeln: Mo bis Fr 8 bis 17 Uhr immer -00, sonst -99 mit möglichen Mehrkosten, Feiertage nicht nennen. ================= -->
+<section class="ab alt ko" id="sich53">
+ <div class="wrap">
+  <div class="ko-kopf">
+   <div><div class="eb">Konzept 53 · Ticket</div><h2>Sicherheitshinweis, <b>klar statt laut</b>.</h2></div>
+   <div class="ko-worum">
+    <h3>Worum es geht</h3>
+    <p>Wählt jemand im Ticket „Verdächtige Mail geöffnet oder Link angeklickt“, soll er sofort anrufen und am Gerät nicht weiterarbeiten. Bisher stand dort ein langer Satz mit zwei gleich großen Knöpfen für Support und Notfall. Man muss erst lesen, welche Nummer gerade gilt, und der Kasten wirkt schwerer als der Rest des Tickets. Drei Varianten machen den Hinweis ruhiger. Die Regel bleibt: Mo bis Fr 8 bis 17 Uhr die Durchwahl -00, sonst -99 mit möglichen Mehrkosten.</p>
+   </div>
+  </div>
+
+  <div class="ko-wahl" role="group" aria-label="Variante Sicherheitshinweis" data-wahl="sich53">
+   <button type="button" data-v="A" class="on">A Ein Knopf nach Uhrzeit</button>
+   <button type="button" data-v="B">B Ruhige Zeile</button>
+   <button type="button" data-v="C">C Zwei Schritte</button>
+  </div>
+
+  <div class="ko-var" data-teil="sich53" data-v="A">
+   <div class="ko-fenster"><div class="ko-fl" aria-hidden="true"><i></i><i></i><i></i><span>cloudvibe.de/support/ticket</span></div>
+    <img class="ko-bild" src="{{BILD:konzepte/k53_a.jpg}}" alt="Ticket mit Hinweiskasten: Bitte ruf uns sofort an, daneben ein blauer Knopf mit der Support-Nummer"></div>
+   <div class="ko-erkl"><h3>A: Ein Knopf, die Nummer nach Uhrzeit</h3><p>Ein kurzer Satz und ein einziger blauer Knopf. Mo bis Fr zwischen 8 und 17 Uhr zeigt er die Durchwahl -00, sonst die -99 mit dem kleinen Zusatz „Mehrkosten möglich“. Das Bild zeigt die Servicezeit.</p>
+    <div class="ko-pk">Spricht dafür</div><ul><li>Keine Wahl, keine Regel zum Lesen: wer in Sorge ist, sieht genau einen Weg.</li><li>Die Nummer steht groß im Knopf, auch zum Abtippen am Handy, wenn der PC gerade nicht genutzt werden soll.</li><li>Am kürzesten, am Handy nur ein Kasten mit einem Knopf.</li></ul>
+    <div class="ko-pk">Spricht dagegen</div><ul class="minus"><li>Die Uhrzeit kommt vom Gerät, das das Ticket öffnet, und geht nach Wochentag und Uhrzeit.</li><li>Wer die andere Nummer sucht, findet sie hier nicht.</li></ul></div>
+  </div>
+  <div class="ko-var" data-teil="sich53" data-v="B" hidden>
+   <div class="ko-fenster"><div class="ko-fl" aria-hidden="true"><i></i><i></i><i></i><span>cloudvibe.de/support/ticket</span></div>
+    <img class="ko-bild" src="{{BILD:konzepte/k53_b.jpg}}" alt="Ticket mit einer Zeile ohne Kasten: Symbol, fetter Satz und darunter beide Nummern als Links"></div>
+   <div class="ko-erkl"><h3>B: Ruhige Zeile mit beiden Nummern</h3><p>Kein Kasten und keine Knöpfe. Ein kleines Symbol, ein fetter Satz und darunter beide Nummern als Links, jeweils mit ihrer Zeit.</p>
+    <div class="ko-pk">Spricht dafür</div><ul><li>Fügt sich am leisesten in das Ticket ein.</li><li>Beide Nummern sichtbar, nichts hängt an der Uhrzeit des Geräts.</li></ul>
+    <div class="ko-pk">Spricht dagegen</div><ul class="minus"><li>Für einen Sicherheitsfall fast zu leise, die Zeile kann man überlesen.</li><li>Man muss selbst entscheiden, welche Nummer gerade gilt.</li></ul></div>
+  </div>
+  <div class="ko-var" data-teil="sich53" data-v="C" hidden>
+   <div class="ko-fenster"><div class="ko-fl" aria-hidden="true"><i></i><i></i><i></i><span>cloudvibe.de/support/ticket</span></div>
+    <img class="ko-bild" src="{{BILD:konzepte/k53_c.jpg}}" alt="Ticket mit kompaktem Kasten Jetzt zuerst und zwei nummerierten Schritten: Gerät vom Netz nehmen, uns anrufen"></div>
+   <div class="ko-erkl"><h3>C: Zwei Schritte</h3><p>Ein kompakter Kasten „Jetzt zuerst“ mit zwei nummerierten Schritten: Gerät vom Netz nehmen und anrufen. Beim Anruf stehen beide Nummern als Links, wie in B.</p>
+    <div class="ko-pk">Spricht dafür</div><ul><li>Sagt auch, was mit dem Gerät zu tun ist, nicht nur „nicht weiterarbeiten“.</li><li>Klare Reihenfolge, wirkt geordnet statt alarmierend.</li></ul>
+    <div class="ko-pk">Spricht dagegen</div><ul class="minus"><li>Am meisten Text der drei Varianten.</li><li>„Vom Netz nehmen“ muss zu eurem Vorgehen passen, sonst lieber nur „nicht weiterarbeiten“.</li></ul></div>
+  </div>
+
+  <div class="ko-empf"><b>Empfehlung</b><p>Variante A. Im Ernstfall hilft ein einziger, klarer Knopf mehr als eine Regel, die man erst lesen muss, und der Hinweis wird ruhiger als bisher. Soll zusätzlich klar sein, was mit dem Gerät zu tun ist, ist C die bessere Wahl.</p></div>
  </div>
 </section>
 
@@ -2733,7 +2781,8 @@
 
 
 
-<script type="application/json" id="ko-entscheidungen">{"ticket":"B","kontaktformular":"A","cookies":"A","kopfleiste":"C","dunkelblau":"B","terminauswahl":"A","vorwahl":"B","herobuttons":"B","footer":"A","welle":"B","newsletter":"A","karriere":"ja","supportmail":"A","hauptbutton":"B","heroaufbau":"A","einstiege":"A","kurzkoepfe":"A","ablaeufe":"A","menschen":"A","telefonie":"A","datevfaq":"B","begriff":"A","stimmen":"C","fusskonzept":"A","ticketfuehrung":"A","ldform":"A","refsform":"A","kachelreihen":"A","ortblock":"A","ticketkarte":"B","terminfuehrung":"B","osterdeko":"B","seitenabschluss":"A","branchenseiten":"C","tkaufnahme":"B","herosatz":"F","herobtn44":"C","ogbild":"B","linkstil":"C","wasserzeichen":"A","stoerung":"ja","newsstatus":"A"}</script>
+
+<script type="application/json" id="ko-entscheidungen">{"ticket":"B","kontaktformular":"A","cookies":"A","kopfleiste":"C","dunkelblau":"B","terminauswahl":"A","vorwahl":"B","herobuttons":"B","footer":"A","welle":"B","newsletter":"A","karriere":"ja","supportmail":"A","hauptbutton":"B","heroaufbau":"A","einstiege":"A","kurzkoepfe":"A","ablaeufe":"A","menschen":"A","telefonie":"A","datevfaq":"B","begriff":"A","stimmen":"C","fusskonzept":"A","ticketfuehrung":"A","ldform":"A","refsform":"A","kachelreihen":"A","ortblock":"A","ticketkarte":"B","terminfuehrung":"B","osterdeko":"B","seitenabschluss":"A","branchenseiten":"C","tkaufnahme":"B","herosatz":"F","herobtn44":"C","ogbild":"B","linkstil":"C","wasserzeichen":"A","stoerung":"ja","newsstatus":"A","webvorschau":"B","web52":"ja"}</script>
 <div id="ko-links" hidden data-startseite="{{LINK:startseite}}" data-gesundheitswesen="{{LINK:gesundheitswesen}}" data-arztpraxen="{{LINK:arztpraxen}}" data-kanzleien="{{LINK:kanzleien}}" data-unternehmen="{{LINK:unternehmen}}" data-datev="{{LINK:datev}}" data-ki="{{LINK:ki}}" data-karriere="{{LINK:karriere}}" data-newsletter="{{LINK:newsletter}}" data-newsbeitrag="{{LINK:newsbeitrag}}" data-termin="{{LINK:termin}}" data-support="{{LINK:support}}" data-ticket="{{LINK:ticket}}" data-wellen="{{LINK:wellen}}" data-websites="{{LINK:websites}}" data-stoerungen="{{LINK:stoerungen}}"></div>
 </main>
 
