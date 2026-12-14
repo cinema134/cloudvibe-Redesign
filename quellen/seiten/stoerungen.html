@@ -1,0 +1,57 @@
+<main>
+<!-- ================= Aktuelle Störungen: eigene öffentliche Infoseite (Konzept 49, Leon 11.12.2026: nicht im Support-Bereich, sondern für Kunden und Interessierte).
+     Grundlage Recherche_Status_und_News_2026-12-11.md Abschnitt 1. Hero kompakt wie Rechtliches. ================= -->
+<section class="uhero" id="top">
+ <div class="wrap uhero-in">
+  <nav class="krumen" aria-label="Pfad"><a href="{{LINK:startseite}}">Startseite</a><span>/</span>Aktuelle Störungen</nav>
+  <h1>Aktuelle Störungen bei <b>TI, DATEV und Microsoft&nbsp;365</b>.</h1>
+  <p class="lead">Fällt das <span class="lx" data-lx="erezept">E-Rezept</span> aus oder hängt DATEV, liegt die Ursache oft nicht bei dir, sondern beim Anbieter.</p>
+ </div>
+</section>
+
+<!-- ================= Status je Anbieter (Konzept 49)
+     B (Standard, Empfehlung): TI-Ampel je Dienst (E-Rezept, ePA, KIM, VSDM) aus der gematik TI-Lage-API, im Browser abgefragt (CORS offen, ohne Gewähr),
+     DATEV und Microsoft 365 nur verlinkt. C: dieselbe Kachel nur mit Links, keine Abfrage bei Dritten. Umschalter ?stoer49=b|c, Option stoer49.
+     Ohne Daten (Fehler, kein JS) bleibt bei TI nur der Link stehen. DATEV-Status-API nicht nutzen, bis DATEV sie freigibt. ================= -->
+<section class="ab st49-ab" id="lage" data-name="Status je Anbieter">
+ <div class="wrap">
+  <div class="st49 glas">
+   <div class="st49-sp st49-sp-ti">
+    <h2>Telematik&shy;infrastruktur</h2>
+    <span class="st49-was">E&#8209;Rezept, ePA, KIM und Versichertendaten</span>
+    <div class="st49-ampel" data-ti49="lang"></div>
+    <a class="link" href="https://fachportal.gematik.de/ti-status" target="_blank" rel="noopener"><span class="st49-lt">TI-Status bei gematik</span>{{PFEIL}}</a>
+   </div>
+   <div class="st49-sp">
+    <h2>DATEV</h2>
+    <span class="st49-was">Rechenzentrum, DATEV&#8209;Cloud und Online&#8209;Anwendungen</span>
+    <a class="link" href="https://www.datev-status.de" target="_blank" rel="noopener">DATEV-Status{{PFEIL}}</a>
+   </div>
+   <div class="st49-sp">
+    <h2>Microsoft&nbsp;365</h2>
+    <span class="st49-was">Outlook, Teams, OneDrive, SharePoint und Exchange</span>
+    <a class="link" href="https://status.cloud.microsoft/" target="_blank" rel="noopener">Microsoft-Status{{PFEIL}}</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ================= Bei einer Störung: selbst prüfen, dann anrufen (Seitenabschluss wie Lexikon: kurzer Abschnitt auf Fläche, keine Zusatzmodule).
+     Nummern und Zeiten wie Support-Seite: Support Mo bis Fr 8 bis 17 Uhr, sonst Notfallnummer, Mehrkosten möglich. Feiertage bewusst nicht genannt. ================= -->
+<section class="ab alt st49-tun" id="was-tun" data-name="Bei einer Störung">
+ <div class="wrap">
+  <div class="kopfzeile">
+   <div>
+    <div class="eb">Bei einer Störung</div>
+    <h2>Erst nachsehen, <b>dann&nbsp;anrufen</b>.</h2>
+   </div>
+  </div>
+  <div class="st-reihe">
+   <div class="st-p"><h3>Status prüfen</h3><p>Meldet der Anbieter eine Störung, liegt die Lösung bei ihm. Dann hilft meist nur Warten, bis der Dienst wieder läuft.</p></div>
+   <div class="st-p"><h3>Eingrenzen</h3><p>Ist ein Arbeitsplatz betroffen, mehrere oder der ganze Betrieb? Und seit wann? Das hilft uns, die Ursache schnell zu finden.</p></div>
+   <div class="st-p"><h3>Uns anrufen</h3><p>Ist nichts gemeldet und steht dein Betrieb still, ruf an: Mo bis Fr 8 bis 17 Uhr unter <a class="link-t" href="tel:{{SUPPORT_TEL}}">{{SUPPORT}}</a>, sonst unter <a class="link-t" href="tel:{{NOTFALL_TEL}}">{{NOTFALL}}</a>, Mehrkosten möglich.</p></div>
+  </div>
+  <a class="link st49-weiter" href="{{LINK:support}}">Alle Wege zum Support{{PFEIL}}</a>
+ </div>
+</section>
+</main>

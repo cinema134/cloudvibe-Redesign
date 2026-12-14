@@ -276,7 +276,7 @@ function seoKopf(id, seite, html) {
 const WELT = { gesundheitswesen: 'gesundheit', arztpraxen: 'arztpraxis', apotheken: 'apotheke', pflege: 'pflege', ti: 'gesundheit',
   kanzleien: 'kanzlei', unternehmen: 'unternehmen', selectline: 'unternehmen', datev: 'kanzlei' };
 const GESUNDHEIT = ['gesundheit', 'arztpraxis', 'apotheke', 'pflege'];
-const OHNE_MODULE = ['startseite', 'konzepte', 'welten', 'wellen', 'ticket', 'termin', 'recht', 'lexikon', 'login', 'sicherheitscheck']; // Werkzeug-, Formular- und Rechtsseiten
+const OHNE_MODULE = ['startseite', 'konzepte', 'welten', 'wellen', 'ticket', 'termin', 'recht', 'lexikon', 'login', 'sicherheitscheck', 'stoerungen']; // Werkzeug-, Formular- und Rechtsseiten; Aktuelle Störungen (Konzept 49) wie Lexikon ohne Zusatzmodule
 function mitZusatz(id, seite, html) {
   if (OHNE_MODULE.includes(id) || seite.noindex) return html;
   const welt = WELT[id] || 'allgemein', gesund = GESUNDHEIT.includes(welt);
@@ -466,7 +466,7 @@ function baue(id, seite) {
   const q = seite.quelle || id; // mehrere Probeseiten können eine Quelle teilen
   // "stil" in seiten.json: CSS von Vorlagenseiten mitnehmen, mehrere mit Komma (z. B. "arztpraxen" oder "arztpraxen,unternehmen")
   const vorlagen = (seite.stil || '').split(',').map((s) => s.trim()).filter(Boolean).map((s) => teil(s + '.css')).join('');
-  const css = lies('assets', 'schriften.css') + lies('basis', 'basis.css') + lies('basis', 'k47_linkstil.css') + lies('basis', 'k48_hz.css') + (q === 'support' ? lies('basis', 'k49_stoerung.css') : '') + vorlagen + teil(q + '.css');
+  const css = lies('assets', 'schriften.css') + lies('basis', 'basis.css') + lies('basis', 'k47_linkstil.css') + lies('basis', 'k48_hz.css') + vorlagen + teil(q + '.css');
   const body =
     lies('basis', 'kopf.html') +
     mitZusatz(id, seite, vonSeite(teil(q + '.html')))

@@ -20,7 +20,9 @@
     };
     $$('button', g).forEach((b) => b.addEventListener('click', () => setze(b.dataset.v)));
     const q = (Q.get(name) || '').toUpperCase();
-    setze($$('button', g).some((b) => b.dataset.v === q) ? q : 'A');
+    // Start A; gibt es kein A (z. B. Konzept 49 nur B und C), die erste Variante
+    const std = $$('button', g).some((b) => b.dataset.v === 'A') ? 'A' : ($('button', g) || { dataset: {} }).dataset.v;
+    setze($$('button', g).some((b) => b.dataset.v === q) ? q : std);
   });
 
   /* ---- Pflichtfelder prüfen ---- */
@@ -279,7 +281,7 @@
     ogbild: {}, // Konzept 45 Vorschaubild beim Teilen (og:image): wirkt nur im Seitenkopf, kein Original-Link
     linkstil: {}, // Konzept 47 (entschieden: C, kein Original-Link) Links im Fließtext
     wasserzeichen: { A: ['arztpraxen', ''] }, // Konzept 48 Branchen-Zeichen: A fest (Leon 11.12.2026), Umschalter entfernt
-    stoerung: { A: ['support', '?stoer49=a#hilfe'], B: ['support', '?stoer49=b#stoerung'], C: ['support', '?stoer49=c#stoerung'], F: ['support', '?stoer49=bisher#hilfe'] }, // Konzept 49 Aktuelle Störungen (11.12.2026)
+    stoerung: { B: ['stoerungen', '?stoer49=b'], C: ['stoerungen', '?stoer49=c'] }, // Konzept 49 Aktuelle Störungen, eigene Seite (11.12.2026)
   };
   // Konzepte ohne Varianten-Umschalter: Varianten von Hand, sonst nur „So umsetzen“
   const OPT = { kontaktformular: ['A', 'B'], cookies: ['A', 'B', 'C'], kopfleiste: ['A', 'B', 'C'] };

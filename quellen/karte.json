@@ -172,6 +172,10 @@
       "t": "Lexikon"
     },
     {
+      "id": "stoerungen",
+      "t": "Aktuelle Störungen"
+    },
+    {
       "id": "recht",
       "t": "Impressum, Datenschutz, AGB"
     }

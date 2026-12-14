@@ -1357,81 +1357,6 @@ body.dark.hz48-a .uhero>svg.hz:has(.f) .hz-glanz{stroke:rgba(255,255,255,.30)}
 /* Frei rechts neben der Kachel, auf Höhe ihrer Mitte, Schatten wie die Kachel */
 body.hz48-a .uhero>svg.hz{opacity:1;width:clamp(230px,19vw,300px);filter:drop-shadow(0 30px 26px rgba(20,30,60,.13)) drop-shadow(0 4px 5px rgba(20,30,60,.07))}
 body.dark.hz48-a .uhero>svg.hz{filter:drop-shadow(0 30px 30px rgba(0,0,0,.55)) drop-shadow(0 0 22px rgba(45,108,223,.16))}
-/* ---------- Konzept 49 Aktuelle Störungen auf der Support-Seite (11.12.2026) ----------
-   Umschalter ?stoer49=a|b|c|bisher (Body-Klassen st49-*), Option stoer49, Standard b (Empfehlung).
-   A schmale Zeile unter dem Hilfe-Feld · B eigene Kachel mit TI-Ampel · C dieselbe Kachel nur mit Links · bisher ohne.
-   Ampel (E-Rezept, ePA, KIM, VSDM) füllt support.js aus der gematik TI-Lage-API; ohne Daten bleibt nur der Link.
-   Bei Wahl: Variante fest, Klassen der übrigen Varianten und den Umschalter entfernen. */
-body{--st49-ok:var(--gt);--st49-teil:#9A6412;--st49-aus:#B8402A}
-body.dark{--st49-teil:#F2B84B;--st49-aus:#FF8D76}
-
-/* Sichtbarkeit je Variante */
-.st49-zeile{display:none}
-body.st49-a .st49-zeile{display:flex}
-body:is(.st49-a,.st49-bisher) #stoerung{display:none!important}
-body.st49-c .st49-ampel{display:none}
-
-/* Punkt der Ampel, Farbe über data-s, Text steht immer daneben (nicht nur Farbe) */
-.st49-d{width:9px;height:9px;border-radius:50%;flex:none;background:var(--st49-ok);box-shadow:0 0 0 3px color-mix(in srgb,var(--st49-ok) 16%,transparent)}
-[data-s="teil"]>.st49-d{background:var(--st49-teil);box-shadow:0 0 0 3px color-mix(in srgb,var(--st49-teil) 18%,transparent)}
-[data-s="aus"]>.st49-d{background:var(--st49-aus);box-shadow:0 0 0 3px color-mix(in srgb,var(--st49-aus) 18%,transparent)}
-
-/* ===== A: Zeile unter dem Hilfe-Feld ===== */
-.st49-zeile{align-items:baseline;gap:10px 28px;margin-top:18px;padding:0 clamp(28px,3vw,40px);font-size:15px;color:var(--muted)}
-.st49-zt{flex:none;font:700 14px Comfortaa,sans-serif;color:var(--text)}
-.st49-ti:empty{display:none}
-.st49-ti{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}
-.st49-k{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
-.st49-k[data-s="teil"],.st49-k[data-s="aus"]{color:var(--text);font-weight:700}
-.st49-q{flex-basis:100%;font-size:13px}
-.st49-links{flex:none;display:inline-flex;flex-wrap:wrap;gap:6px 20px;margin-left:auto}
-.st49-links a{font-weight:700;color:var(--text);white-space:nowrap;transition:color .2s}
-.st49-links a:after{content:"\2197";margin-left:4px;font-weight:400;color:var(--muted)}
-.st49-links a:hover{color:var(--blau-t)}
-
-/* ===== B und C: eigene Kachel, drei Spalten wie das Hilfe-Feld ===== */
-.ab.st49-ab{padding-top:0}
-body.st49-b #hilfe,body.st49-c #hilfe{padding-bottom:clamp(56px,6vw,80px)}
-/* B: TI links über die volle Höhe, DATEV und Microsoft rechts übereinander. C: drei gleiche Spalten */
-.st49{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:hidden}
-.st49-sp-ti{grid-row:span 2;border-right:1px solid var(--edge)}
-.st49-sp+.st49-sp+.st49-sp{border-top:1px solid var(--edge)}
-/* C, und B ohne Daten (Fehler, kein JS): drei gleiche Spalten */
-:is(body.st49-c .st49,.st49:has(.st49-ampel:empty)){grid-template-columns:repeat(3,minmax(0,1fr))}
-:is(body.st49-c,.st49:has(.st49-ampel:empty)) .st49-sp-ti{grid-row:auto}
-:is(body.st49-c,.st49:has(.st49-ampel:empty)) .st49-sp+.st49-sp+.st49-sp{border-top:0;border-left:1px solid var(--edge)}
-.st49-sp{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:clamp(26px,2.6vw,34px) clamp(26px,3vw,40px)}
-.st49-sp h3{font-size:clamp(19px,1.5vw,21px)}
-.st49-was{font-size:15px;line-height:1.55;color:var(--muted);flex:1}
-.st49-sp .link{margin-top:auto;padding-top:6px}
-.st49-sp-ti:has(.st49-ampel:not(:empty)) .st49-was{display:none} /* mit Ampel überflüssig, ohne Daten (C, Fehler) steht die Zeile */
-.st49-ampel:empty{display:none}
-.st49-ampel{align-self:stretch;flex:1;display:grid;grid-template-columns:minmax(0,1fr);gap:0 26px;margin:2px 0 4px;border-top:1px solid var(--edge)}
-.st49-z{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--edge);font-size:15px;min-width:0}
-.st49-z b{font-weight:700;color:var(--text);white-space:nowrap}
-.st49-z span:last-child{margin-left:auto;color:var(--muted);font-size:14px;white-space:nowrap}
-.st49-z[data-s="teil"] span:last-child{color:var(--st49-teil);font-weight:700}
-.st49-z[data-s="aus"] span:last-child{color:var(--st49-aus);font-weight:700}
-.st49-stand{grid-column:1/-1;padding-top:12px;font-size:13.5px;line-height:1.5;color:var(--muted)}
-.st49-stand b,.st49-q b{color:var(--gt);font-weight:700}
-
-/* ---------- Breiten ---------- */
-@media(max-width:1100px){
- :is(.st49,body.st49-c .st49,.st49:has(.st49-ampel:empty)){grid-template-columns:minmax(0,1fr)}
- .st49-sp-ti{grid-row:auto;border-right:0}
- .st49-sp+.st49-sp,:is(body.st49-c,.st49:has(.st49-ampel:empty)) .st49-sp+.st49-sp+.st49-sp{border-left:0;border-top:1px solid var(--edge)}
- .st49-sp{padding:22px clamp(22px,3vw,36px)}
- .st49-ampel{grid-template-columns:repeat(2,minmax(0,1fr));border-top:0}
- .st49-z:nth-child(-n+2){border-top:1px solid var(--edge)}
- .st49-zeile{padding:0 4px}
- .st49-links{margin-left:0}
-}
-@media(max-width:560px){
- .st49-sp{padding:20px 18px}
- .st49-ampel{grid-template-columns:minmax(0,1fr);border-top:1px solid var(--edge)}
- .st49-z:nth-child(-n+2){border-top:0}
- .st49-zeile{flex-direction:column;align-items:flex-start;gap:10px}
-}
 
 /* ================= Support (/support) ================= */
 main [hidden]{display:none!important}
@@ -1792,52 +1717,6 @@ body.dark .tk-fm{color:#FF8D76}
     <span class="sp-mail">Es eilt nicht? Schreib an <a href="mailto:support@cloudvibe.de">support@cloudvibe.de</a></span>
    </div>
   </div>
-
-  <!-- Konzept 49 A (11.12.2026): Störungen als schmale Zeile unter dem Hilfe-Feld. Ampel füllt support.js aus der gematik TI-Lage-API,
-       ohne Daten (Fehler, kein JS) bleiben nur die Links. Nur sichtbar bei body.st49-a -->
-  <div class="st49-zeile" aria-label="Aktuelle Störungen">
-   <span class="st49-zt">Aktuelle Störungen</span>
-   <span class="st49-ti" data-ti49="kurz"></span>
-   <span class="st49-links">
-    <a href="https://fachportal.gematik.de/ti-status" target="_blank" rel="noopener">TI-Status</a>
-    <a href="https://www.datev-status.de" target="_blank" rel="noopener">DATEV-Status</a>
-    <a href="https://status.cloud.microsoft/" target="_blank" rel="noopener">Microsoft 365</a>
-   </span>
-  </div>
- </div>
-</section>
-
-<!-- ================= Konzept 49 Aktuelle Störungen (11.12.2026, Recherche_Status_und_News_2026-12-11.md Abschnitt 1) =================
-     B: eigene Kachel mit TI-Ampel je Dienst (E-Rezept, ePA, KIM, VSDM) aus der gematik TI-Lage-API (im Browser, CORS offen, ohne Gewähr),
-     DATEV und Microsoft 365 nur verlinkt. C: dieselbe Kachel nur mit Links (keine Abfrage bei Dritten). Umschalter ?stoer49=a|b|c|bisher.
-     Ohne Daten bleibt bei TI nur der Link stehen. DATEV-Status-API nicht nutzen, bis DATEV sie freigibt. -->
-<section class="ab st49-ab" id="stoerung" data-name="Aktuelle Störungen">
- <div class="wrap">
-  <div class="kopfzeile">
-   <div>
-    <div class="eb">Aktuelle Störungen</div>
-    <h2>Liegt es <b>am Anbieter</b>?</h2>
-   </div>
-  </div>
-
-  <div class="st49 glas">
-   <div class="st49-sp st49-sp-ti">
-    <h3>Telematik&shy;infrastruktur</h3>
-    <span class="st49-was">E&#8209;Rezept, ePA, KIM und Versichertendaten</span>
-    <div class="st49-ampel" data-ti49="lang"></div>
-    <a class="link" href="https://fachportal.gematik.de/ti-status" target="_blank" rel="noopener"><span class="st49-lt">TI-Status bei gematik</span><svg class="pf" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-   </div>
-   <div class="st49-sp">
-    <h3>DATEV</h3>
-    <span class="st49-was">Rechenzentrum, DATEV&#8209;Cloud und Online&#8209;Anwendungen</span>
-    <a class="link" href="https://www.datev-status.de" target="_blank" rel="noopener">DATEV-Status<svg class="pf" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-   </div>
-   <div class="st49-sp">
-    <h3>Microsoft 365</h3>
-    <span class="st49-was">Outlook, Teams, OneDrive, SharePoint und Exchange</span>
-    <a class="link" href="https://status.cloud.microsoft/" target="_blank" rel="noopener">Microsoft-Status<svg class="pf" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-   </div>
-  </div>
  </div>
 </section>
 
@@ -2064,7 +1943,7 @@ body.dark .tk-fm{color:#FF8D76}
   <!-- Spalte "cloudvibe" wiederholt nur das Hauptmenü (Leon 24.11.2026: Footer zu voll). Schlank (Standard): Spalte aus, wichtige Ziele als eine Linkzeile unten; Bisher: ?fuss=bisher -->
   <div class="f-nav">
    <h4>cloudvibe</h4>
-   <ul><li><a href="gesundheitswesen.html"><span class="hc">Gesundheitswesen</span></a></li><li><a href="kanzleien.html">Kanzleien</a></li><li><a href="unternehmen.html">Unternehmen</a></li><li><a href="managed-services.html">Managed Services</a></li><li><a href="news.html">News</a></li><li><a href="news-newsletter.html">Newsletter</a></li><li><a href="ueber-uns.html">Über uns</a></li><li><a href="ueber-uns-karriere.html">Karriere</a></li><li><a href="it-service-niederrhein.html">Niederrhein</a></li><li><a href="termin.html">Termin vereinbaren</a></li><li><a href="lexikon.html">Lexikon</a></li></ul>
+   <ul><li><a href="gesundheitswesen.html"><span class="hc">Gesundheitswesen</span></a></li><li><a href="kanzleien.html">Kanzleien</a></li><li><a href="unternehmen.html">Unternehmen</a></li><li><a href="managed-services.html">Managed Services</a></li><li><a href="news.html">News</a></li><li><a href="news-newsletter.html">Newsletter</a></li><li><a href="ueber-uns.html">Über uns</a></li><li><a href="ueber-uns-karriere.html">Karriere</a></li><li><a href="it-service-niederrhein.html">Niederrhein</a></li><li><a href="termin.html">Termin vereinbaren</a></li><li><a href="lexikon.html">Lexikon</a></li><li><a href="stoerungen.html">Aktuelle Störungen</a></li></ul>
   </div>
   <div>
    <h4>Kontakt</h4>
@@ -2090,7 +1969,7 @@ body.dark .tk-fm{color:#FF8D76}
    </div>
   </div>
  </div>
- <nav class="wrap f-links" aria-label="Wichtige Seiten"><a href="termin.html">Termin vereinbaren</a><a href="ueber-uns-karriere.html">Karriere</a><a href="news-newsletter.html">Newsletter</a><a href="lexikon.html">Lexikon</a><a href="it-service-niederrhein.html">Niederrhein</a></nav>
+ <nav class="wrap f-links" aria-label="Wichtige Seiten"><a href="termin.html">Termin vereinbaren</a><a href="ueber-uns-karriere.html">Karriere</a><a href="news-newsletter.html">Newsletter</a><a href="lexikon.html">Lexikon</a><a href="stoerungen.html">Aktuelle Störungen</a><a href="it-service-niederrhein.html">Niederrhein</a></nav>
  <div class="wrap f-unten">
   <span>© 2026 cloudvibe GmbH · <b>Your IT. Our business.</b></span>
   <nav aria-label="Service"><a href="login.html">Login</a><a href="impressum.html#impressum">Impressum</a><a href="impressum.html#datenschutz">Datenschutz</a><a href="impressum.html#agb">AGB</a><a href="#" data-cc-auf>Cookie-Einstellungen</a><span class="fk-modus" role="group" aria-label="Darstellung"><button type="button" data-modus="hell" class="on" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Hell</button><button type="button" data-modus="dunkel" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>Dunkel</button></span></nav><!-- Dunkler Modus als Schalter in der Fußzeile (Leon 26.11.2026) -->
@@ -2122,7 +2001,7 @@ body.dark .tk-fm{color:#FF8D76}
   </div>
   <div class="fk-sp">
    <h4>Mehr</h4>
-   <ul class="fk-nav"><li><a href="termin.html">Termin vereinbaren</a></li><li><a href="ueber-uns-karriere.html">Karriere</a></li><li><a href="news-newsletter.html">Newsletter</a></li><li><a href="lexikon.html">Lexikon</a></li><li><a href="it-service-niederrhein.html">IT am Niederrhein</a></li></ul>
+   <ul class="fk-nav"><li><a href="termin.html">Termin vereinbaren</a></li><li><a href="ueber-uns-karriere.html">Karriere</a></li><li><a href="news-newsletter.html">Newsletter</a></li><li><a href="lexikon.html">Lexikon</a></li><li><a href="stoerungen.html">Aktuelle Störungen</a></li><li><a href="it-service-niederrhein.html">IT am Niederrhein</a></li></ul>
   </div>
  </div>
  <div class="wrap fk-unten">
@@ -2185,7 +2064,7 @@ body.dark .tk-fm{color:#FF8D76}
  </div>
 </div>
 
-<script>const BEGRIFF_START="Gesundheitswesen";const CV_SEITE_ID="support";const CV_SEITEN=[{"id":"gesundheitswesen","t":"Gesundheitswesen","e":"","f":"gesundheitswesen.html"},{"id":"arztpraxen","t":"Arztpraxen und MVZ","e":"gesundheitswesen","f":"gesundheitswesen-arztpraxen.html"},{"id":"apotheken","t":"Apotheken","e":"gesundheitswesen","f":"gesundheitswesen-apotheken.html"},{"id":"pflege","t":"Pflege und SAPV","e":"gesundheitswesen","f":"gesundheitswesen-pflegeeinrichtungen.html"},{"id":"ti","t":"Telematikinfrastruktur","e":"gesundheitswesen","f":"gesundheitswesen-telematikinfrastruktur.html"},{"id":"sicherheitscheck","t":"Sicherheits-Check","e":"","f":"sicherheits-check.html"},{"id":"kanzleien","t":"Kanzleien","e":"","f":"kanzleien.html"},{"id":"unternehmen","t":"Unternehmen","e":"","f":"unternehmen.html"},{"id":"datev","t":"DATEV","e":"managed","f":"leistungen-datev.html"},{"id":"selectline","t":"SelectLine","e":"managed","f":"leistungen-selectline.html"},{"id":"managed","t":"Managed Services","e":"","f":"managed-services.html"},{"id":"ki","t":"KI sicher nutzen","e":"","f":"ki-sicher-nutzen.html"},{"id":"schulungen","t":"Schulungen","e":"managed","f":"leistungen-schulungen.html"},{"id":"websites","t":"Websites","e":"managed","f":"leistungen-websites.html"},{"id":"backup","t":"Managed Backup","e":"managed","f":"leistungen-managed-backup.html"},{"id":"microsoft_backup","t":"Microsoft-365-Backup","e":"managed","f":"leistungen-microsoft-365-backup.html"},{"id":"firewall","t":"Firewall und Security","e":"managed","f":"leistungen-firewall-security.html"},{"id":"wlan","t":"WLAN","e":"managed","f":"leistungen-wlan.html"},{"id":"telefonie","t":"Cloud-Telefonie","e":"managed","f":"leistungen-cloud-telefonie.html"},{"id":"ueber","t":"Über uns","e":"","f":"ueber-uns.html"},{"id":"team","t":"Team","e":"ueber","f":"ueber-uns-team.html"},{"id":"referenzen","t":"Referenzen","e":"ueber","f":"ueber-uns-referenzen.html"},{"id":"karriere","t":"Karriere","e":"ueber","f":"ueber-uns-karriere.html"},{"id":"niederrhein","t":"Niederrhein","e":"","f":"it-service-niederrhein.html"},{"id":"kleve","t":"Kleve","e":"niederrhein","f":"it-service-kleve.html"},{"id":"emmerich","t":"Emmerich am Rhein","e":"niederrhein","f":"it-service-emmerich.html"},{"id":"kalkar","t":"Kalkar","e":"niederrhein","f":"it-service-kalkar.html"},{"id":"goch","t":"Goch","e":"niederrhein","f":"it-service-goch.html"},{"id":"kevelaer","t":"Kevelaer","e":"niederrhein","f":"it-service-kevelaer.html"},{"id":"geldern","t":"Geldern","e":"niederrhein","f":"it-service-geldern.html"},{"id":"news","t":"News","e":"","f":"news.html"},{"id":"newsletter","t":"Newsletter","e":"news","f":"news-newsletter.html"},{"id":"newsbeitrag","t":"Datensicherung in der Praxis","e":"news","f":"news-datensicherung-in-der-praxis.html"},{"id":"recht","t":"Impressum, Datenschutz, AGB","e":"","f":"impressum.html"},{"id":"lexikon","t":"Lexikon","e":"","f":"lexikon.html"},{"id":"termin","t":"Termin vereinbaren","e":"","f":"termin.html"},{"id":"support","t":"Support","e":"","f":"support.html"},{"id":"ticket","t":"Ticket eröffnen","e":"support","f":"support-ticket.html"},{"id":"login","t":"Kundenportal","e":"support","f":"login.html"}];</script>
+<script>const BEGRIFF_START="Gesundheitswesen";const CV_SEITE_ID="support";const CV_SEITEN=[{"id":"gesundheitswesen","t":"Gesundheitswesen","e":"","f":"gesundheitswesen.html"},{"id":"arztpraxen","t":"Arztpraxen und MVZ","e":"gesundheitswesen","f":"gesundheitswesen-arztpraxen.html"},{"id":"apotheken","t":"Apotheken","e":"gesundheitswesen","f":"gesundheitswesen-apotheken.html"},{"id":"pflege","t":"Pflege und SAPV","e":"gesundheitswesen","f":"gesundheitswesen-pflegeeinrichtungen.html"},{"id":"ti","t":"Telematikinfrastruktur","e":"gesundheitswesen","f":"gesundheitswesen-telematikinfrastruktur.html"},{"id":"sicherheitscheck","t":"Sicherheits-Check","e":"","f":"sicherheits-check.html"},{"id":"kanzleien","t":"Kanzleien","e":"","f":"kanzleien.html"},{"id":"unternehmen","t":"Unternehmen","e":"","f":"unternehmen.html"},{"id":"datev","t":"DATEV","e":"managed","f":"leistungen-datev.html"},{"id":"selectline","t":"SelectLine","e":"managed","f":"leistungen-selectline.html"},{"id":"managed","t":"Managed Services","e":"","f":"managed-services.html"},{"id":"ki","t":"KI sicher nutzen","e":"","f":"ki-sicher-nutzen.html"},{"id":"schulungen","t":"Schulungen","e":"managed","f":"leistungen-schulungen.html"},{"id":"websites","t":"Websites","e":"managed","f":"leistungen-websites.html"},{"id":"backup","t":"Managed Backup","e":"managed","f":"leistungen-managed-backup.html"},{"id":"microsoft_backup","t":"Microsoft-365-Backup","e":"managed","f":"leistungen-microsoft-365-backup.html"},{"id":"firewall","t":"Firewall und Security","e":"managed","f":"leistungen-firewall-security.html"},{"id":"wlan","t":"WLAN","e":"managed","f":"leistungen-wlan.html"},{"id":"telefonie","t":"Cloud-Telefonie","e":"managed","f":"leistungen-cloud-telefonie.html"},{"id":"ueber","t":"Über uns","e":"","f":"ueber-uns.html"},{"id":"team","t":"Team","e":"ueber","f":"ueber-uns-team.html"},{"id":"referenzen","t":"Referenzen","e":"ueber","f":"ueber-uns-referenzen.html"},{"id":"karriere","t":"Karriere","e":"ueber","f":"ueber-uns-karriere.html"},{"id":"niederrhein","t":"Niederrhein","e":"","f":"it-service-niederrhein.html"},{"id":"kleve","t":"Kleve","e":"niederrhein","f":"it-service-kleve.html"},{"id":"emmerich","t":"Emmerich am Rhein","e":"niederrhein","f":"it-service-emmerich.html"},{"id":"kalkar","t":"Kalkar","e":"niederrhein","f":"it-service-kalkar.html"},{"id":"goch","t":"Goch","e":"niederrhein","f":"it-service-goch.html"},{"id":"kevelaer","t":"Kevelaer","e":"niederrhein","f":"it-service-kevelaer.html"},{"id":"geldern","t":"Geldern","e":"niederrhein","f":"it-service-geldern.html"},{"id":"news","t":"News","e":"","f":"news.html"},{"id":"newsletter","t":"Newsletter","e":"news","f":"news-newsletter.html"},{"id":"newsbeitrag","t":"Datensicherung in der Praxis","e":"news","f":"news-datensicherung-in-der-praxis.html"},{"id":"recht","t":"Impressum, Datenschutz, AGB","e":"","f":"impressum.html"},{"id":"lexikon","t":"Lexikon","e":"","f":"lexikon.html"},{"id":"stoerungen","t":"Aktuelle Störungen","e":"","f":"stoerungen.html"},{"id":"termin","t":"Termin vereinbaren","e":"","f":"termin.html"},{"id":"support","t":"Support","e":"","f":"support.html"},{"id":"ticket","t":"Ticket eröffnen","e":"support","f":"support-ticket.html"},{"id":"login","t":"Kundenportal","e":"support","f":"login.html"}];</script>
 <script>/* ================= Lexikon: Begriffe für die Erklärungen im Text =================
    Im Text: <span class="lx" data-lx="ti">Telematikinfrastruktur</span>
    Später speist dieselbe Liste die Lexikon-Seite. Keine Fristen oder Zahlen ohne Quelle. */
@@ -3826,102 +3705,6 @@ const CV = (function () {
   document.addEventListener('toggle', spaeter, true);
   if (document.fonts) document.fonts.ready.then(pruefe);
   pruefe();
-})();
-
-/* Konzept 49 Aktuelle Störungen (11.12.2026), ?stoer49=a|b|c|bisher, Option stoer49, Standard b (Empfehlung). CSS in basis/k49_stoerung.css.
-   TI-Ampel je Dienst aus der gematik TI-Lage-API (https://github.com/gematik/api-tilage, ohne Gewähr, CORS offen), direkt im Browser:
-   offener Vorfall (ohne closedAt) mit status 1 = Ausfall, 4 = teilweise gestört; laufender Ausfall-Zeitraum aus /outage = mindestens teilweise.
-   Fehler oder Zeitüberschreitung: Ampel bleibt leer, nur die Links stehen. Alle 5 Minuten neu, solange die Seite offen ist.
-   Beim Speichern (Bearbeiten) wird der Live-Stand nicht in die Datei geschrieben. Prüfhilfe: ?ti49=demo (E-Rezept teilweise gestört, KIM Ausfall). */
-(function () {
-  const ziele = document.querySelectorAll('[data-ti49]');
-  if (!ziele.length) return;
-  const B = document.body, Q = new URLSearchParams(location.search), hatCV = typeof CV !== 'undefined';
-  const API = 'https://ti-lage.prod.ccs.gematik.solutions/lageapi/v1/tistatus/';
-  const DIENSTE = [['E-Rezept', /e-?rezept|erp\b/i], ['ePA', /\bepa\b|aktensystem/i], ['KIM', /\bkim\b/i], ['VSDM', /vsdm/i]];
-  const TEXT = { ok: 'Keine Störung', teil: 'Teilweise gestört', aus: 'Ausfall' };
-  const RANG = { ok: 0, teil: 1, aus: 2 };
-  let aktiv = false, uhr = null;
-
-  const el = (tag, kl, txt) => { const e = document.createElement(tag); if (kl) e.className = kl; if (txt != null) e.textContent = txt; return e; };
-  function leeren() { ziele.forEach((z) => z.replaceChildren()); }
-  function zeichnen(stand, zeit) {
-    const hhmm = zeit.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
-    const ruhig = DIENSTE.every(([n]) => stand[n] === 'ok');
-    ziele.forEach((z) => {
-      z.replaceChildren();
-      const lang = z.dataset.ti49 === 'lang';
-      DIENSTE.forEach(([n]) => {
-        const s = stand[n];
-        const k = el('span', lang ? 'st49-z' : 'st49-k'); k.dataset.s = s; k.title = n + ': ' + TEXT[s];
-        k.append(el('i', 'st49-d'));
-        // Statustext nur bei Störung, sonst steht „Keine Störung gemeldet“ einmal in der Stand-Zeile
-        if (lang) { k.append(el('b', '', n)); if (s !== 'ok') k.append(el('span', '', TEXT[s])); }
-        else k.append(el('span', '', s === 'ok' ? n : s === 'aus' ? n + ': Ausfall' : n + ' teilweise gestört'));
-        z.append(k);
-      });
-      const st = el('span', lang ? 'st49-stand' : 'st49-q');
-      if (ruhig) st.append(el('b', '', 'Keine Störung gemeldet'), ' · ');
-      st.append(`Stand ${hhmm} Uhr · Quelle: gematik, ohne Gewähr`);
-      z.append(st);
-    });
-  }
-  async function hole(pfad) {
-    const ab = new AbortController(), t = setTimeout(() => ab.abort(), 8000);
-    try {
-      const r = await fetch(API + pfad, { signal: ab.signal, cache: 'no-store' });
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      const j = await r.json();
-      if (!j || !Array.isArray(j.data)) throw new Error('Format');
-      return j.data;
-    } finally { clearTimeout(t); }
-  }
-  async function laden() {
-    const stand = Object.fromEntries(DIENSTE.map(([n]) => [n, 'ok']));
-    const hoch = (n, s) => { if (RANG[s] > RANG[stand[n]]) stand[n] = s; };
-    if (Q.get('ti49') === 'demo') { hoch('E-Rezept', 'teil'); hoch('KIM', 'aus'); zeichnen(stand, new Date()); return; }
-    try {
-      const [vorf, ausf] = await Promise.all([hole('incident'), hole('outage').catch(() => [])]);
-      vorf.filter((v) => !v.closedAt).forEach((v) => {
-        const s = v.status === 1 ? 'aus' : v.status === 4 ? 'teil' : null;
-        if (!s) return;
-        DIENSTE.forEach(([n, re]) => { if ((v.app || []).some((a) => re.test(a))) hoch(n, s); });
-      });
-      const jetzt = Date.now();
-      ausf.forEach((a) => (a.slots || []).forEach((sl) => {
-        if (!(Date.parse(sl.startTimestamp) <= jetzt && jetzt <= Date.parse(sl.endTimestamp))) return;
-        const txt = [a.service, a.component, sl.function].filter(Boolean).join(' ');
-        DIENSTE.forEach(([n, re]) => { if (re.test(txt)) hoch(n, 'teil'); });
-      }));
-      zeichnen(stand, new Date());
-    } catch (e) {
-      leeren(); // nur die Links bleiben stehen
-    }
-  }
-  function start() {
-    if (aktiv) return; aktiv = true;
-    laden();
-    uhr = setInterval(() => { if (!document.hidden) laden(); }, 5 * 60 * 1000);
-  }
-  function stopp() { aktiv = false; clearInterval(uhr); leeren(); }
-
-  const V = ['a', 'b', 'c', 'bisher'];
-  function setStoer(v) {
-    if (!V.includes(v)) v = 'b';
-    V.forEach((k) => B.classList.toggle('st49-' + k, k === v));
-    document.querySelectorAll('[data-stoer49]').forEach((b) => b.classList.toggle('on', b.dataset.stoer49 === v));
-    if (hatCV) CV.merke('stoer49', v);
-    if (v === 'a' || v === 'b') start(); else stopp(); // C und bisher: keine Abfrage bei Dritten
-  }
-  if (hatCV) {
-    const z = document.createElement('div');
-    z.className = 'stg-z'; z.dataset.ziel = '#hilfe';
-    z.innerHTML = '<span>Aktuelle Störungen (K49)</span><div class="seg"><button type="button" data-stoer49="a">A</button><button type="button" data-stoer49="b">B</button><button type="button" data-stoer49="c">C</button><button type="button" data-stoer49="bisher">Bisher</button></div>';
-    CV.panelZeile(z);
-    z.querySelectorAll('[data-stoer49]').forEach((b) => (b.onclick = () => setStoer(b.dataset.stoer49)));
-    CV.beimSpeichern((d) => d.querySelectorAll('[data-ti49]').forEach((x) => x.replaceChildren()));
-  }
-  setStoer(hatCV ? CV.wert('stoer49', Q.get('stoer49'), 'b') : Q.get('stoer49') || 'b');
 })();
 
 /* Support: geführtes Ticket in drei Schritten (aus Konzepte übernommen, alles simuliert, nichts wird gesendet).
