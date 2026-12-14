@@ -4,6 +4,8 @@ Stand 24.11.2026 (nach Prüfdokument). Einige Gestaltungsfragen entscheidet clou
 
 **Ansehen:** Die Seiten in `seiten_mit_optionen/` haben unten rechts **„Einstellungen“** (Panel mit allen Umschaltern, auf jeder Seite). Jede Option lässt sich auch über die Adresse setzen, z. B. `seiten_mit_optionen/index.html?welle=original&fuss=d`. Die Seiten in `seiten/` zeigen nur den Standard. („Bearbeiten“ und „Speichern“ in der Leiste sind Mockup-Werkzeuge zum Texten und werden nicht umgesetzt.)
 
+**Konzepte-Seite (14.12.2026):** `konzepte.html` zeigt nur noch die offenen Konzepte 2, 6, 19, 27 und 51. Alle entschiedenen Konzepte sind dort samt Code entfernt; was entschieden wurde, steht in den Tabellen unten.
+
 ## Speichern (online, z. B. GitHub Pages)
 
 - **In diesem Browser, automatisch:** Jede Auswahl im Panel (Welle, Footer, Kopfleiste, Begriff, Aufzählung, Kundenstimmen, Hero-Buttons, Dunkelmodus, Körnung, Logo) gilt sofort **auf allen Seiten**, auch nach dem Neuladen. Module je Seite und **Textänderungen** („Bearbeiten“, nur die bearbeiteten Stellen) werden je Seite gemerkt. Technisch: `localStorage` (`cloudvibe-optionen`, `cloudvibe-module-<datei>`, `cloudvibe-texte-<datei>`).
