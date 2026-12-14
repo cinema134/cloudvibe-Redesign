@@ -218,3 +218,47 @@
 /* Konzept 44 Hero-Buttons entschieden (Leon 02.12.2026): C. Termin (blau) + Anrufen fest in startseite.html,
    Selbsttest als Leiste #selbsttest-kurz unter Managed Services. Umschalter ?herobtn44 entfernt.
    Verworfen: D (erklärte Selbsttest-Zeile im Hero), bisher, A „So arbeiten wir“, B nur Termin + Zeile. */
+
+/* ---- Konzept 50 Status bei den News (14.12.2026), ?lage50=a|b, Option lage50, Standard a (Empfehlung) ----
+   A schmaler Streifen zwischen News-Überschrift und Kacheln · B kleine Kachel rechts unter „Alle Beiträge“.
+   Daten aus seiten/status_lage.js (CV_LAGE, alle 5 Minuten). Ohne Daten bleibt der Link „Aktuelle Störungen“ ohne Punkt.
+   Gilt auch für Niederrhein und Ortsseiten (News kommt dort per @von, Skript per "skript"). Prüfhilfe ?lage=demo | ?lage=aus. */
+(function () {
+  const ziele = document.querySelectorAll('.lg50');
+  if (!ziele.length || typeof CV_LAGE === 'undefined') return;
+  const B = document.body, Q = new URLSearchParams(location.search), hatCV = typeof CV !== 'undefined';
+  const roh = [...ziele].map((z) => z.querySelector('.lg50-t').innerHTML);
+  const rohZ = [...ziele].map((z) => (z.querySelector('.lg50-z') || {}).innerHTML);
+  function zeichnen(d) {
+    ziele.forEach((z, i) => {
+      const t = z.querySelector('.lg50-t'), zz = z.querySelector('.lg50-z');
+      if (!d) { delete z.dataset.s; t.innerHTML = roh[i]; if (zz) zz.innerHTML = rohZ[i]; return; }
+      const g = CV_LAGE.gesamt(d), stand = 'Stand ' + CV_LAGE.uhrzeit(d.stand) + ' Uhr';
+      z.dataset.s = g.s;
+      t.replaceChildren();
+      const b = document.createElement('b'); b.textContent = g.titel + (g.s === 'ok' ? '.' : ':');
+      if (zz) { t.append(b); zz.textContent = (g.s === 'ok' ? '' : g.zusatz + ' · ') + stand; }
+      else t.append(b, ' ' + g.zusatz + ' · ' + stand);
+    });
+  }
+  CV_LAGE.beobachten(zeichnen);
+  const V = ['a', 'b'];
+  function setLage50(v) {
+    if (!V.includes(v)) v = 'a';
+    V.forEach((k) => B.classList.toggle('lg50-' + k + '-an', k === v));
+    document.querySelectorAll('[data-lage50]').forEach((x) => x.classList.toggle('on', x.dataset.lage50 === v));
+    if (hatCV) CV.merke('lage50', v);
+  }
+  if (hatCV && CV.panelZeile) {
+    const z = document.createElement('div');
+    z.className = 'stg-z'; z.dataset.ziel = '#news';
+    z.innerHTML = '<span>Status bei den News (K50)</span><div class="seg"><button type="button" data-lage50="a">A</button><button type="button" data-lage50="b">B</button></div>';
+    CV.panelZeile(z);
+    z.querySelectorAll('[data-lage50]').forEach((x) => (x.onclick = () => setLage50(x.dataset.lage50)));
+    CV.beimSpeichern && CV.beimSpeichern((doc) => doc.querySelectorAll('.lg50').forEach((x, i) => {
+      x.removeAttribute('data-s'); x.querySelector('.lg50-t').innerHTML = roh[i];
+      if (x.querySelector('.lg50-z')) x.querySelector('.lg50-z').innerHTML = rohZ[i];
+    }));
+  }
+  setLage50(String(hatCV ? CV.wert('lage50', Q.get('lage50'), 'a') : Q.get('lage50') || 'a').toLowerCase());
+})();

@@ -20,7 +20,7 @@
     };
     $$('button', g).forEach((b) => b.addEventListener('click', () => setze(b.dataset.v)));
     const q = (Q.get(name) || '').toUpperCase();
-    // Start A; gibt es kein A (z. B. Konzept 49 nur B und C), die erste Variante
+    // Start A; gibt es kein A, die erste Variante
     const std = $$('button', g).some((b) => b.dataset.v === 'A') ? 'A' : ($('button', g) || { dataset: {} }).dataset.v;
     setze($$('button', g).some((b) => b.dataset.v === q) ? q : std);
   });
@@ -281,7 +281,8 @@
     ogbild: {}, // Konzept 45 Vorschaubild beim Teilen (og:image): wirkt nur im Seitenkopf, kein Original-Link
     linkstil: {}, // Konzept 47 (entschieden: C, kein Original-Link) Links im Fließtext
     wasserzeichen: { A: ['arztpraxen', ''] }, // Konzept 48 Branchen-Zeichen: A fest (Leon 11.12.2026), Umschalter entfernt
-    stoerung: { B: ['stoerungen', '?stoer49=b'], C: ['stoerungen', '?stoer49=c'] }, // Konzept 49 Aktuelle Störungen, eigene Seite (11.12.2026)
+    stoerung: { _: ['stoerungen', '?lage=demo'] }, // Konzept 49 Aktuelle Störungen, eigene Seite (11.12.2026), ausgebaut 14.12.2026, Varianten entfallen
+    newsstatus: { A: ['startseite', '?lage=demo&lage50=a#news'], B: ['startseite', '?lage=demo&lage50=b#news'] }, // Konzept 50 Status bei den News (14.12.2026)
   };
   // Konzepte ohne Varianten-Umschalter: Varianten von Hand, sonst nur „So umsetzen“
   const OPT = { kontaktformular: ['A', 'B'], cookies: ['A', 'B', 'C'], kopfleiste: ['A', 'B', 'C'] };

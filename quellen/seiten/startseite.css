@@ -240,3 +240,38 @@ body.dark .lr-echt .logo-maske{background:#fff}
 
 /* Leon 24.11.2026: Ticket steht oben in der Leiste, die Zeile 'Schon Kunde und etwas klemmt?' im Hero ist dann doppelt (bei Haupt-Button Termin bleibt sie) */
 body.kTicket .tile .ticket{display:none}
+
+/* ---------- Konzept 50 Status bei den News (14.12.2026): A Streifen (Standard), B kleine Kachel unter „Alle Beiträge“ ----------
+   Statusfarbe über data-s (setzt startseite.js), Text steht immer daneben. Ohne Daten kein Punkt, nur der Link. */
+.lg50{--lg50-f:var(--gt);text-decoration:none;color:var(--text)}
+.lg50[data-s="wartung"]{--lg50-f:var(--blau-t)}
+.lg50[data-s="teil"]{--lg50-f:#9A6412}
+.lg50[data-s="aus"]{--lg50-f:#B8402A}
+body.dark .lg50[data-s="teil"]{--lg50-f:#F2B84B}
+body.dark .lg50[data-s="aus"]{--lg50-f:#FF8D76}
+.lg50-d{width:10px;height:10px;border-radius:50%;flex:none;background:var(--lg50-f);box-shadow:0 0 0 4px color-mix(in srgb,var(--lg50-f) 16%,transparent)}
+.lg50:not([data-s]) .lg50-d{display:none}
+.lg50-t b{font-weight:700}
+.lg50:is([data-s="teil"],[data-s="aus"]) .lg50-t b{color:var(--lg50-f)}
+.lg50-b{display:none}
+body.lg50-b-an .lg50-a{display:none}
+/* A: ganze Breite, eine Zeile */
+.lg50-a{display:flex;align-items:center;gap:14px;margin:calc(-1 * clamp(14px,2vw,30px)) 0 clamp(26px,2.8vw,38px);padding:14px 26px;border:1px solid var(--edge);border-radius:100px;background:color-mix(in srgb,var(--bg) 60%,transparent);font-size:15.5px;transition:border-color .2s}
+.lg50-a:hover{border-color:color-mix(in srgb,var(--blue) 45%,transparent)}
+.lg50-a:is([data-s="teil"],[data-s="aus"]){border-color:color-mix(in srgb,var(--lg50-f) 45%,transparent);background:color-mix(in srgb,var(--lg50-f) 6%,var(--bg))}
+.lg50-a .lg50-t{flex:1;min-width:0;color:var(--muted)}
+.lg50-a .lg50-t b{color:var(--text)}
+.lg50-l{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--blau-t);white-space:nowrap}
+/* B: kleine Kachel, Punkt links, zwei Zeilen */
+body.lg50-b-an .lg50-b{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:2px 12px;margin-top:6px;padding:14px 22px 14px 18px;border-radius:20px;min-width:260px}
+.lg50-b .lg50-d{grid-row:1/3}
+.lg50-b:not([data-s]) .lg50-t,.lg50-b:not([data-s]) .lg50-z{grid-column:1/-1}
+.lg50-b .lg50-t{font-size:15.5px}
+.lg50-b .lg50-z{font-size:13.5px;color:var(--muted)}
+.lg50-b:hover{border-color:color-mix(in srgb,var(--blue) 45%,transparent)}
+@media(max-width:700px){
+ .lg50-a{flex-wrap:wrap;border-radius:22px;padding:14px 20px;gap:8px 12px}
+ .lg50-a .lg50-t{flex-basis:calc(100% - 30px)}
+ .lg50-a .lg50-l{margin-left:24px}
+ .lg50-a:not([data-s]) .lg50-l{margin-left:0}
+}

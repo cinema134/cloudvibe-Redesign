@@ -615,7 +615,7 @@ ${gruppe(['ueber', 'team', 'referenzen', 'lexikon', 'news'])}
   // Quellen für die KI: Bausteine, Seitenteile, Assets, Konfiguration und Bauskript
   const QZ = path.join(UZ, 'quellen');
   fs.rmSync(QZ, { recursive: true, force: true });
-  for (const x of ['basis', 'seiten', 'assets', 'seiten.json', 'karte.json', 'bauen.mjs', 'sitemap.mjs', 'sitemap.css']) fs.cpSync(path.join(Q, x), path.join(QZ, x), { recursive: true });
+  for (const x of ['basis', 'seiten', 'assets', 'status', 'seiten.json', 'karte.json', 'bauen.mjs', 'sitemap.mjs', 'sitemap.css']) fs.cpSync(path.join(Q, x), path.join(QZ, x), { recursive: true });
   // Konzept 45 B (Leon 07.12.2026): Teilen-Bild nach og/ der Übergabe
   fs.mkdirSync(path.join(UZ, 'og'), { recursive: true });
   fs.copyFileSync(path.join(Q, 'assets', 'og', 'og_b.jpg'), path.join(UZ, 'og', 'og_b.jpg'));

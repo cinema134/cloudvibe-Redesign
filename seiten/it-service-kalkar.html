@@ -1600,6 +1600,40 @@ body.dark .lr-echt .logo-maske{background:#fff}
 /* Leon 24.11.2026: Ticket steht oben in der Leiste, die Zeile 'Schon Kunde und etwas klemmt?' im Hero ist dann doppelt (bei Haupt-Button Termin bleibt sie) */
 body.kTicket .tile .ticket{display:none}
 
+/* ---------- Konzept 50 Status bei den News (14.12.2026): A Streifen (Standard), B kleine Kachel unter „Alle Beiträge“ ----------
+   Statusfarbe über data-s (setzt startseite.js), Text steht immer daneben. Ohne Daten kein Punkt, nur der Link. */
+.lg50{--lg50-f:var(--gt);text-decoration:none;color:var(--text)}
+.lg50[data-s="wartung"]{--lg50-f:var(--blau-t)}
+.lg50[data-s="teil"]{--lg50-f:#9A6412}
+.lg50[data-s="aus"]{--lg50-f:#B8402A}
+body.dark .lg50[data-s="teil"]{--lg50-f:#F2B84B}
+body.dark .lg50[data-s="aus"]{--lg50-f:#FF8D76}
+.lg50-d{width:10px;height:10px;border-radius:50%;flex:none;background:var(--lg50-f);box-shadow:0 0 0 4px color-mix(in srgb,var(--lg50-f) 16%,transparent)}
+.lg50:not([data-s]) .lg50-d{display:none}
+.lg50-t b{font-weight:700}
+.lg50:is([data-s="teil"],[data-s="aus"]) .lg50-t b{color:var(--lg50-f)}
+.lg50-b{display:none}
+body.lg50-b-an .lg50-a{display:none}
+/* A: ganze Breite, eine Zeile */
+.lg50-a{display:flex;align-items:center;gap:14px;margin:calc(-1 * clamp(14px,2vw,30px)) 0 clamp(26px,2.8vw,38px);padding:14px 26px;border:1px solid var(--edge);border-radius:100px;background:color-mix(in srgb,var(--bg) 60%,transparent);font-size:15.5px;transition:border-color .2s}
+.lg50-a:hover{border-color:color-mix(in srgb,var(--blue) 45%,transparent)}
+.lg50-a:is([data-s="teil"],[data-s="aus"]){border-color:color-mix(in srgb,var(--lg50-f) 45%,transparent);background:color-mix(in srgb,var(--lg50-f) 6%,var(--bg))}
+.lg50-a .lg50-t{flex:1;min-width:0;color:var(--muted)}
+.lg50-a .lg50-t b{color:var(--text)}
+.lg50-l{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--blau-t);white-space:nowrap}
+/* B: kleine Kachel, Punkt links, zwei Zeilen */
+body.lg50-b-an .lg50-b{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:2px 12px;margin-top:6px;padding:14px 22px 14px 18px;border-radius:20px;min-width:260px}
+.lg50-b .lg50-d{grid-row:1/3}
+.lg50-b:not([data-s]) .lg50-t,.lg50-b:not([data-s]) .lg50-z{grid-column:1/-1}
+.lg50-b .lg50-t{font-size:15.5px}
+.lg50-b .lg50-z{font-size:13.5px;color:var(--muted)}
+.lg50-b:hover{border-color:color-mix(in srgb,var(--blue) 45%,transparent)}
+@media(max-width:700px){
+ .lg50-a{flex-wrap:wrap;border-radius:22px;padding:14px 20px;gap:8px 12px}
+ .lg50-a .lg50-t{flex-basis:calc(100% - 30px)}
+ .lg50-a .lg50-l{margin-left:24px}
+ .lg50-a:not([data-s]) .lg50-l{margin-left:0}
+}
 /* ================= Arztpraxen (Vorlage für Apotheken, Pflege, TI, Praxis-Check) ================= */
 .uhero h1{max-width:860px}
 
@@ -2114,8 +2148,12 @@ body.dark .btr-p{background:color-mix(in srgb,var(--bg) 60%,var(--bg2));box-shad
    <div class="rechts">
     <p class="leise">Kurze Beiträge zu Sicherheit, Datensicherung, Telematikinfrastruktur und DATEV, verständlich geschrieben.</p>
     <a class="link" href="news.html">Alle Beiträge<svg class="pf" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <!-- Konzept 50 B: kleine Statuskachel unter „Alle Beiträge“ (füllt startseite.js aus seiten/status_lage.js) -->
+    <a class="lg50 lg50-b glas" href="stoerungen.html"><i class="lg50-d"></i><span class="lg50-t"><b>Aktuelle Störungen</b></span><span class="lg50-z">TI, DATEV und Microsoft&nbsp;365</span></a>
    </div>
   </div>
+  <!-- Konzept 50 A (Empfehlung): schmaler Statusstreifen zwischen Überschrift und Kacheln. Ohne Daten nur der Link zur Seite -->
+  <a class="lg50 lg50-a" href="stoerungen.html"><i class="lg50-d"></i><span class="lg50-t"><b>Aktuelle Störungen</b> bei TI, DATEV und Microsoft&nbsp;365</span><span class="lg50-l">Zum Status<svg class="pf" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
   <!-- Beispielbeiträge (fiktiv, nur für das Mockup) -->
   <div class="news-reihe">
    <a class="nk" href="news-datensicherung-in-der-praxis.html"><div class="nk-bild"></div><div class="nk-txt"><div class="nk-meta"><span><span class="hc">Gesundheitswesen</span></span><span>12. November 2026</span></div><h3>Datensicherung in der Praxis: drei Fragen, die du dir stellen solltest</h3><p>Wann hast du zuletzt geprüft, ob sich deine Sicherung auch wirklich zurückspielen lässt?</p></div></a>
@@ -3969,6 +4007,187 @@ const CV = (function () {
   pruefe();
 })();
 
+/* ================= Statuslage (Aktuelle Störungen, Startseite Konzept 50), 14.12.2026 =================
+   Gemeinsam für seiten/stoerungen.js und seiten/startseite.js (über "skript" in seiten.json) und für den Abrufdienst status/abruf.mjs.
+
+   Datenweg im Betrieb (Leon 14.12.2026, Empfehlung „TI echt, DATEV nur Link“):
+   1. Ein Abrufdienst bei uns (status/abruf.mjs, Cronjob oder Serverless-Funktion alle 5 Minuten) holt die gematik-Daten
+      und schreibt sie im eigenen Format nach /status/lage.json. Besucher fragen nie direkt bei der gematik an.
+   2. Die Seiten lesen nur diese Datei (LAGE_QUELLE). Ist sie älter als 30 Minuten oder unlesbar, gilt: keine Daten,
+      die Kacheln zeigen nur die Links. Lieber kein Status als ein falsches „läuft“.
+   3. DATEV: keine offizielle Schnittstelle, deshalb nur Link, bis DATEV schriftlich zustimmt. Microsoft 365: nur Link.
+   Mockup (Hosting offen, kein Server): LAGE_QUELLE ist leer, dann fragt der Browser ersatzweise direkt die gematik ab,
+   mit demselben Umwandler. Beim Livegang LAGE_QUELLE auf '/status/lage.json' setzen.
+
+   Eigenes Format (Version 1):
+   { v:1, stand:ISO, quelle:'gematik',
+     ti:{ dienste:[{ id, name, s:'ok'|'teil'|'aus'|'wartung' }] },
+     verlauf:[{ start:ISO, ende:ISO|null, dienste:[name], s:'teil'|'aus' }]   (neueste zuerst, 7 Tage)
+     wartungen:[{ titel, text, am:ISO|null }] }                                (nur kommende)
+   Prüfhilfe: ?lage=demo (E-Rezept teilweise gestört, KIM Ausfall, Wartung) · ?lage=aus (keine Daten). */
+var LAGE_QUELLE = '';
+var CV_LAGE = (function () {
+  var API = 'https://ti-lage.prod.ccs.gematik.solutions/lageapi/';
+  var MAX_ALTER = 30 * 60 * 1000;
+  // Reihenfolge und Namen wie im gematik-Fachportal, nur was Praxen, Apotheken und Pflege betrifft (ÖGD und WANDA weggelassen)
+  var DIENSTE = [
+    ['erezept', 'E-Rezept', 'E-Rezept'],
+    ['epa', 'ePA', 'ePA'],
+    ['kim', 'KIM', 'KIM'],
+    ['vsdm', 'VSDM', 'VSDM'],
+    ['tianschluss', 'TI-Anschluss', 'TI-Anschluss']
+  ];
+  var TEXT = { ok: 'Läuft', teil: 'Teilweise gestört', aus: 'Ausfall', wartung: 'Wartung' };
+  var RANG = { ok: 0, wartung: 1, teil: 2, aus: 3 };
+  var hoeher = function (a, b) { return RANG[b] > RANG[a] ? b : a; };
+
+  function ausOutage(w) {
+    if (!w || w === 'none') return 'ok';
+    if (/full|total|major|complete|outage|aus/i.test(w)) return 'aus';
+    return 'teil'; // weitere Werte sind undokumentiert, im Zweifel „teilweise“
+  }
+  function stufe(code) { return code === 1 ? 'aus' : code === 4 ? 'teil' : null; }
+  function textOhneHtml(h) {
+    return String(h || '').replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&')
+      .replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\s+/g, ' ').trim();
+  }
+  // letztes Datum TT.MM.JJJJ im Text, damit vorbei gemeldete Wartungen nicht als „geplant“ erscheinen
+  function letztesDatum(t) {
+    var m = String(t).match(/\b(\d{1,2})\.(\d{1,2})\.(\d{4})\b/g);
+    if (!m) return null;
+    var p = m[m.length - 1].split('.');
+    return new Date(+p[2], +p[1] - 1, +p[0], 23, 59).getTime();
+  }
+
+  /* gematik-Antworten → eigenes Format. tilage = v2/tilage, vorfaelle = v1/tistatus/incident (data), wartungen = v1/tistatus/maintenance (data) */
+  function umwandeln(tilage, vorfaelle, wartungen, jetzt) {
+    jetzt = jetzt || Date.now();
+    var app = (tilage && tilage.appStatus) || null;
+    if (!app) throw new Error('Format');
+    var name2id = {};
+    DIENSTE.forEach(function (d) { name2id[d[2]] = d[0]; });
+    var stand = {};
+    DIENSTE.forEach(function (d) {
+      var a = app[d[0]] || {};
+      var s = ausOutage(a.outage);
+      if (s === 'ok' && a.hasMaintenance) s = 'wartung';
+      stand[d[0]] = s;
+    });
+    // offene Vorfälle heben den Stand an (letzter Schritt 1 = Ausfall, 4 = teilweise, 2 = erholt sich → teilweise)
+    (vorfaelle || []).forEach(function (v) {
+      if (v.closedAt) return;
+      var letzter = (v.steps || [])[0];
+      var s = stufe(letzter && letzter.status) || stufe(v.status) || 'teil';
+      (v.app || []).forEach(function (n) { var id = name2id[n]; if (id) stand[id] = hoeher(stand[id], s); });
+    });
+    // Verlauf: 7 Tage, nur angezeigte Dienste; gleichzeitige Vorfälle (Beginn innerhalb 3 Minuten) zu einem Eintrag zusammen
+    var grenze = jetzt - 7 * 864e5, roh = [];
+    (vorfaelle || []).forEach(function (v) {
+      var start = Date.parse(v.createdAt);
+      if (!(start >= grenze)) return;
+      var namen = (v.app || []).filter(function (n) { return name2id[n]; });
+      if (!namen.length) return;
+      var s = 'teil';
+      (v.steps || []).forEach(function (st) { var x = stufe(st.status); if (x) s = hoeher(s, x); });
+      if (stufe(v.status)) s = hoeher(s, stufe(v.status));
+      roh.push({ start: start, ende: v.closedAt ? Date.parse(v.closedAt) : null, dienste: namen, s: s });
+    });
+    roh.sort(function (a, b) { return b.start - a.start; });
+    var verlauf = [];
+    roh.forEach(function (e) {
+      var g = verlauf[verlauf.length - 1];
+      if (g && Math.abs(g.start - e.start) < 3 * 60 * 1000 && (g.ende === null) === (e.ende === null)) {
+        e.dienste.forEach(function (n) { if (g.dienste.indexOf(n) < 0) g.dienste.push(n); });
+        g.s = hoeher(g.s, e.s);
+        if (g.ende !== null) g.ende = Math.max(g.ende, e.ende);
+        g.start = Math.min(g.start, e.start);
+      } else verlauf.push({ start: e.start, ende: e.ende, dienste: e.dienste.slice(), s: e.s });
+    });
+    var reihe = DIENSTE.map(function (d) { return d[2]; });
+    verlauf.forEach(function (g) { g.dienste.sort(function (a, b) { return reihe.indexOf(a) - reihe.indexOf(b); }); });
+    var w = [];
+    (wartungen || []).forEach(function (m) {
+      var text = textOhneHtml(m.description), titel = textOhneHtml(m.title).replace(/[:\s]+$/, '');
+      var bis = letztesDatum(titel + ' ' + text);
+      if (bis !== null && bis < jetzt) return; // schon vorbei
+      if (bis === null && Date.parse(m.publishAt) < jetzt - 14 * 864e5) return;
+      w.push({ titel: titel, text: text, am: bis !== null ? new Date(bis).toISOString() : null });
+    });
+    return {
+      v: 1, stand: new Date(jetzt).toISOString(), quelle: 'gematik',
+      ti: { dienste: DIENSTE.map(function (d) { return { id: d[0], name: d[1], s: stand[d[0]] }; }) },
+      verlauf: verlauf.slice(0, 12).map(function (g) { return { start: new Date(g.start).toISOString(), ende: g.ende === null ? null : new Date(g.ende).toISOString(), dienste: g.dienste, s: g.s }; }),
+      wartungen: w
+    };
+  }
+
+  function hole(pfad, ms) {
+    var ab = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    var t = setTimeout(function () { if (ab) ab.abort(); }, ms || 8000);
+    return fetch(pfad, { signal: ab && ab.signal, cache: 'no-store' }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).finally(function () { clearTimeout(t); });
+  }
+  function direkt() {
+    return Promise.all([
+      hole(API + 'v2/tilage'),
+      hole(API + 'v1/tistatus/incident').then(function (j) { return j.data; }),
+      hole(API + 'v1/tistatus/maintenance').then(function (j) { return j.data; }).catch(function () { return []; })
+    ]).then(function (r) { return umwandeln(r[0], r[1], r[2]); });
+  }
+  function demo() {
+    var n = Date.now(), m = 60000, iso = function (t) { return new Date(t).toISOString(); };
+    return {
+      v: 1, stand: iso(n), quelle: 'gematik',
+      ti: { dienste: [{ id: 'erezept', name: 'E-Rezept', s: 'teil' }, { id: 'epa', name: 'ePA', s: 'ok' }, { id: 'kim', name: 'KIM', s: 'aus' }, { id: 'vsdm', name: 'VSDM', s: 'ok' }, { id: 'tianschluss', name: 'TI-Anschluss', s: 'ok' }] },
+      verlauf: [
+        { start: iso(n - 40 * m), ende: null, dienste: ['KIM'], s: 'aus' },
+        { start: iso(n - 55 * m), ende: null, dienste: ['E-Rezept'], s: 'teil' },
+        { start: iso(n - 26 * 60 * m), ende: iso(n - 25.8 * 60 * m), dienste: ['E-Rezept', 'ePA'], s: 'teil' },
+        { start: iso(n - 50 * 60 * m), ende: iso(n - 49 * 60 * m), dienste: ['TI-Anschluss'], s: 'teil' },
+        { start: iso(n - 74 * 60 * m), ende: iso(n - 73.75 * 60 * m), dienste: ['E-Rezept', 'ePA', 'VSDM'], s: 'teil' },
+        { start: iso(n - 120 * 60 * m), ende: iso(n - 115 * 60 * m), dienste: ['ePA'], s: 'aus' }
+      ],
+      wartungen: [{ titel: 'Wartungsarbeiten am VSDM-Fachdienst', text: 'In der Nacht kann das Einlösen von E-Rezepten mit der Gesundheitskarte kurz gestört sein. Alternativ funktionieren die E-Rezept-App und der Papierausdruck.', am: iso(n + 2 * 864e5) }]
+    };
+  }
+  // Liefert das eigene Format oder null (keine Daten, zu alt, Fehler)
+  function laden() {
+    var q = typeof location !== 'undefined' ? new URLSearchParams(location.search).get('lage') : null;
+    if (q === 'demo') return Promise.resolve(demo());
+    if (q === 'aus') return Promise.resolve(null);
+    var weg = LAGE_QUELLE ? hole(LAGE_QUELLE, 6000) : direkt();
+    return weg.then(function (d) {
+      if (!d || d.v !== 1 || !d.ti || !Array.isArray(d.ti.dienste)) return null;
+      if (!(Date.now() - Date.parse(d.stand) < MAX_ALTER)) return null;
+      return d;
+    }).catch(function () { return null; });
+  }
+  // Gestörte Dienste (Wartung zählt nicht als Störung)
+  function gestoert(d) { return d ? d.ti.dienste.filter(function (x) { return x.s === 'teil' || x.s === 'aus'; }) : []; }
+  function wartend(d) { return d ? d.ti.dienste.filter(function (x) { return x.s === 'wartung'; }) : []; }
+  function uhrzeit(iso) { return new Date(iso).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }); }
+  // Kopfzeile des Gesamtstatus: { s, titel, zusatz }
+  function gesamt(d) {
+    var g = gestoert(d), w = wartend(d);
+    if (g.length) return { s: g.some(function (x) { return x.s === 'aus'; }) ? 'aus' : 'teil', titel: (g.length === 1 ? '1 Störung' : g.length + ' Störungen') + ' bei der TI', zusatz: g.map(function (x) { return x.name; }).join(', ') };
+    if (w.length) return { s: 'wartung', titel: 'Wartung bei der TI', zusatz: w.map(function (x) { return x.name; }).join(', ') };
+    return { s: 'ok', titel: 'Die TI läuft', zusatz: 'Keine Störung gemeldet' };
+  }
+  // Alle 5 Minuten neu, solange die Seite sichtbar ist; fn(d) bekommt das Format oder null
+  function beobachten(fn) {
+    var lauf = 0, zuletzt = 0;
+    var neu = function () { var nr = ++lauf; zuletzt = Date.now(); laden().then(function (d) { if (nr === lauf) fn(d); }); };
+    neu();
+    setInterval(function () { if (!document.hidden) neu(); }, 5 * 60 * 1000);
+    // zurück auf dem Tab: neu laden, wenn der letzte Stand älter als eine Minute ist
+    document.addEventListener('visibilitychange', function () { if (!document.hidden && Date.now() - zuletzt > 60000) neu(); });
+  }
+  return { DIENSTE: DIENSTE, TEXT: TEXT, umwandeln: umwandeln, laden: laden, gestoert: gestoert, gesamt: gesamt, uhrzeit: uhrzeit, beobachten: beobachten };
+})();
+if (typeof module !== 'undefined' && module.exports) module.exports = CV_LAGE;
+
 /* ================= Startseite: Hero-Welle, Regler, Varianten ================= */
 (function () {
   const { $, Q } = CV;
@@ -4190,5 +4409,48 @@ const CV = (function () {
    Selbsttest als Leiste #selbsttest-kurz unter Managed Services. Umschalter ?herobtn44 entfernt.
    Verworfen: D (erklärte Selbsttest-Zeile im Hero), bisher, A „So arbeiten wir“, B nur Termin + Zeile. */
 
+/* ---- Konzept 50 Status bei den News (14.12.2026), ?lage50=a|b, Option lage50, Standard a (Empfehlung) ----
+   A schmaler Streifen zwischen News-Überschrift und Kacheln · B kleine Kachel rechts unter „Alle Beiträge“.
+   Daten aus seiten/status_lage.js (CV_LAGE, alle 5 Minuten). Ohne Daten bleibt der Link „Aktuelle Störungen“ ohne Punkt.
+   Gilt auch für Niederrhein und Ortsseiten (News kommt dort per @von, Skript per "skript"). Prüfhilfe ?lage=demo | ?lage=aus. */
+(function () {
+  const ziele = document.querySelectorAll('.lg50');
+  if (!ziele.length || typeof CV_LAGE === 'undefined') return;
+  const B = document.body, Q = new URLSearchParams(location.search), hatCV = typeof CV !== 'undefined';
+  const roh = [...ziele].map((z) => z.querySelector('.lg50-t').innerHTML);
+  const rohZ = [...ziele].map((z) => (z.querySelector('.lg50-z') || {}).innerHTML);
+  function zeichnen(d) {
+    ziele.forEach((z, i) => {
+      const t = z.querySelector('.lg50-t'), zz = z.querySelector('.lg50-z');
+      if (!d) { delete z.dataset.s; t.innerHTML = roh[i]; if (zz) zz.innerHTML = rohZ[i]; return; }
+      const g = CV_LAGE.gesamt(d), stand = 'Stand ' + CV_LAGE.uhrzeit(d.stand) + ' Uhr';
+      z.dataset.s = g.s;
+      t.replaceChildren();
+      const b = document.createElement('b'); b.textContent = g.titel + (g.s === 'ok' ? '.' : ':');
+      if (zz) { t.append(b); zz.textContent = (g.s === 'ok' ? '' : g.zusatz + ' · ') + stand; }
+      else t.append(b, ' ' + g.zusatz + ' · ' + stand);
+    });
+  }
+  CV_LAGE.beobachten(zeichnen);
+  const V = ['a', 'b'];
+  function setLage50(v) {
+    if (!V.includes(v)) v = 'a';
+    V.forEach((k) => B.classList.toggle('lg50-' + k + '-an', k === v));
+    document.querySelectorAll('[data-lage50]').forEach((x) => x.classList.toggle('on', x.dataset.lage50 === v));
+    if (hatCV) CV.merke('lage50', v);
+  }
+  if (hatCV && CV.panelZeile) {
+    const z = document.createElement('div');
+    z.className = 'stg-z'; z.dataset.ziel = '#news';
+    z.innerHTML = '<span>Status bei den News (K50)</span><div class="seg"><button type="button" data-lage50="a">A</button><button type="button" data-lage50="b">B</button></div>';
+    CV.panelZeile(z);
+    z.querySelectorAll('[data-lage50]').forEach((x) => (x.onclick = () => setLage50(x.dataset.lage50)));
+    CV.beimSpeichern && CV.beimSpeichern((doc) => doc.querySelectorAll('.lg50').forEach((x, i) => {
+      x.removeAttribute('data-s'); x.querySelector('.lg50-t').innerHTML = roh[i];
+      if (x.querySelector('.lg50-z')) x.querySelector('.lg50-z').innerHTML = rohZ[i];
+    }));
+  }
+  setLage50(String(hatCV ? CV.wert('lage50', Q.get('lage50'), 'a') : Q.get('lage50') || 'a').toLowerCase());
+})();
 </script>
 </body></html>

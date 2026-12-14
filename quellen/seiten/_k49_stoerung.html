@@ -1,42 +1,27 @@
-<!-- ================= 49 Aktuelle Störungen als eigene Seite (11.12.2026, neu gefasst: Leon will das nicht im Support-Bereich, sondern als
-     öffentliche Infoseite für Kunden und Interessierte). Grundlage Recherche_Status_und_News_2026-12-11.md Abschnitt 1.
-     Seite „stoerungen“ (/stoerungen), verlinkt im Footer und mit je einem Satz auf TI, DATEV, Gesundheitswesen und Kanzleien. Support-Seite wieder ohne Abschnitt.
-     Links zu gematik TI-Status, DATEV-Status, Microsoft-365-Status; für die TI in B zusätzlich eine Ampel je Dienst (E-Rezept, ePA, KIM, VSDM)
-     aus der gematik TI-Lage-API, direkt im Browser abgefragt (CORS offen, ohne Gewähr, kann ohne Ankündigung wegfallen). DATEV nur verlinkt.
-     Umschalter: Panel „Diese Seite“ → „Aktuelle Störungen (K49)“ bzw. ?stoer49=b|c, Option stoer49, Standard b (Empfehlung).
-     CSS in seiten/stoerungen.css, Abfrage und Umschalter in seiten/stoerungen.js. Prüfhilfe ?ti49=demo (E-Rezept teilweise gestört, KIM Ausfall).
-     Bilder: links hell, rechts dunkel, B mit ?ti49=demo. Bei Wahl: Variante fest, andere Variante und Umschalter entfernen.
-     Später (Recherche Empfehlung 4): Abruf über eigenen Server alle 5 Minuten, dann gehen keine Besucher-IPs an gematik. ================= -->
+<!-- ================= 49 Aktuelle Störungen als eigene Seite (11.12.2026, Leon: öffentliche Infoseite für Kunden und Interessierte, nicht Support).
+     Ausbau 14.12.2026 (Leon: „zu flach“, dann „baue erstmal deine Empfehlung“): Gesamtstatus im Kopf, TI als Symbol je Dienst mit Statuspunkt,
+     DATEV und Microsoft 365 nur verlinkt, Verlauf 7 Tage und geplante Wartungen der TI, „Erst nachsehen, dann anrufen“.
+     Daten: seiten/status_lage.js (eigenes Format), im Betrieb vom Abrufdienst status/abruf.mjs als /status/lage.json, im Mockup direkt bei der gematik.
+     Älter als 30 Minuten oder Fehler: nur Links. Prüfhilfe ?lage=demo | ?lage=aus. Die bisherigen Varianten B/C und ?stoer49 entfallen.
+     Bild: #lage mit ?lage=demo. ================= -->
 <section class="ab alt ko" id="stoerung">
  <div class="wrap">
   <div class="ko-kopf">
    <div><div class="eb">Konzept 49 · Eigene Seite</div><h2>Aktuelle Störungen, <b>auf einen Blick</b>.</h2></div>
    <div class="ko-worum">
     <h3>Worum es geht</h3>
-    <p>Fällt das E-Rezept aus oder hängt DATEV, liegt es oft nicht an der Praxis oder Kanzlei, sondern am Anbieter. Dafür gibt es eine eigene, öffentliche Seite „Aktuelle Störungen“ für Kunden und Interessierte, erreichbar über den Footer und die Seiten zu TI und DATEV. Sie verlinkt die offiziellen Statusseiten von gematik, DATEV und Microsoft 365 und sagt kurz, was du bei einer Störung selbst tun kannst und wann du uns anrufst. Die Support-Seite bleibt, wie sie war.</p>
+    <p>Die Seite „Aktuelle Störungen“ zeigt jetzt oben groß, ob die TI läuft, mit Uhrzeit der letzten Abfrage. Darunter steht jeder TI-Dienst als Symbol mit Statuspunkt, dazu ein Verlauf der letzten 7 Tage und geplante Wartungen. DATEV und Microsoft 365 bleiben Links, weil es dafür keine freigegebene Schnittstelle gibt. Fehlen die Daten, zeigt die Seite nur die drei Links.</p>
    </div>
   </div>
 
-  <div class="ko-wahl" role="group" aria-label="Variante Aktuelle Störungen" data-wahl="stoerung">
-   <button type="button" data-v="B" class="on">B Kachel mit Ampel</button>
-   <button type="button" data-v="C">C Kachel nur mit Links</button>
+  <div class="ko-var">
+   <div class="ko-fenster"><div class="ko-fl" aria-hidden="true"><i></i><i></i><i></i><span>cloudvibe.de/stoerungen</span></div>
+    <img class="ko-bild" src="{{BILD:konzepte/k49_lage.jpg}}" alt="Kachel Telematikinfrastruktur mit fünf Symbolen: E-Rezept teilweise gestört, ePA läuft, KIM Ausfall, VSDM und TI-Anschluss laufen; darunter DATEV und Microsoft 365 mit Link zur Statusseite"></div>
+   <div class="ko-erkl"><h3>So ist es gebaut</h3><p>Ein kleiner Abrufdienst bei uns holt alle 5 Minuten die TI-Lage der gematik und legt sie als eigene Datei ab. Die Seite liest nur diese Datei. Ist sie älter als 30 Minuten, zeigt die Seite keinen Status, sondern nur die Links. Im Mockup fragt der Browser ersatzweise direkt bei der gematik.</p>
+    <div class="ko-pk">Spricht dafür</div><ul><li>Eine TI-Störung ist auf einen Blick zu sehen, mit Verlauf und Wartungen.</li><li>Besucher fragen nicht selbst bei der gematik an, und ein veralteter Stand erscheint nie als „läuft“.</li></ul>
+    <div class="ko-pk">Spricht dagegen</div><ul class="minus"><li>Braucht beim Hosting einen Zeitplan für den Abruf (Cronjob oder Serverless-Funktion).</li><li>Die gematik gibt keine Gewähr und kann die Schnittstelle jederzeit ändern.</li></ul></div>
   </div>
 
-  <div class="ko-var" data-teil="stoerung" data-v="B">
-   <div class="ko-fenster"><div class="ko-fl" aria-hidden="true"><i></i><i></i><i></i><span>cloudvibe.de/stoerungen</span></div>
-    <img class="ko-bild" src="{{BILD:konzepte/k49_b.jpg}}" alt="Seite Aktuelle Störungen: links hell die Telematikinfrastruktur mit Ampel, E-Rezept teilweise gestört und KIM Ausfall als Beispiel, rechts dunkel DATEV und Microsoft 365 mit Link zur Statusseite"></div>
-   <div class="ko-erkl"><h3>B: Kachel mit Ampel</h3><p>Links die Telematikinfrastruktur mit einer Zeile je Dienst, abgefragt bei der gematik, mit Stand und Quelle. Rechts DATEV und Microsoft 365 übereinander, jeweils mit Link zur Statusseite. Läuft alles, steht einmal „Keine Störung gemeldet“, bei einer Störung steht sie farbig neben dem Dienst. Ist die Abfrage nicht möglich, wird daraus die Kachel aus C.</p>
-    <div class="ko-pk">Spricht dafür</div><ul><li>Eine TI-Störung ist sofort zu sehen, ohne auf eine andere Seite zu wechseln.</li><li>Fällt die Abfrage aus, bleibt eine saubere Kachel mit Links.</li></ul>
-    <div class="ko-pk">Spricht dagegen</div><ul class="minus"><li>Jeder Aufruf fragt bei der gematik ab, die Adresse der Besucher geht dorthin.</li><li>Die Daten kommen ohne Gewähr und können ohne Ankündigung wegfallen.</li></ul></div>
-  </div>
-  <div class="ko-var" data-teil="stoerung" data-v="C" hidden>
-   <div class="ko-fenster"><div class="ko-fl" aria-hidden="true"><i></i><i></i><i></i><span>cloudvibe.de/stoerungen</span></div>
-    <img class="ko-bild" src="{{BILD:konzepte/k49_c.jpg}}" alt="Seite Aktuelle Störungen mit drei gleichen Spalten für Telematikinfrastruktur, DATEV und Microsoft 365, je mit kurzer Zeile und Link zur Statusseite, links hell, rechts dunkel"></div>
-   <div class="ko-erkl"><h3>C: Kachel nur mit Links</h3><p>Dieselbe Seite ohne Ampel: drei gleiche Spalten mit kurzer Zeile, was dazugehört, und dem Link zur Statusseite. Die Seite fragt nichts bei Dritten ab.</p>
-    <div class="ko-pk">Spricht dafür</div><ul><li>Am einfachsten, nichts kann ausfallen oder falsch anzeigen.</li><li>Keine Abfrage bei der gematik, also keine Besucherdaten an Dritte.</li></ul>
-    <div class="ko-pk">Spricht dagegen</div><ul class="minus"><li>Wer wissen will, ob etwas gestört ist, muss erst auf eine andere Seite.</li><li>Nutzt die frei verfügbaren Daten der gematik nicht.</li></ul></div>
-  </div>
-
-  <div class="ko-empf"><b>Empfehlung</b><p>Variante B. Die Ampel zeigt eine TI-Störung sofort, und fällt die Abfrage aus, bleibt automatisch die Kachel mit Links wie in C. Soll die Seite nichts bei Dritten abfragen, ist C die Wahl.</p></div>
+  <div class="ko-empf"><b>Empfehlung</b><p>So umsetzen. DATEV erst mit Daten anzeigen, wenn DATEV schriftlich zustimmt, bis dahin nur verlinken.</p></div>
  </div>
 </section>

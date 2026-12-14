@@ -1,36 +1,68 @@
 <main>
 <!-- ================= Aktuelle Störungen: eigene öffentliche Infoseite (Konzept 49, Leon 11.12.2026: nicht im Support-Bereich, sondern für Kunden und Interessierte).
-     Grundlage Recherche_Status_und_News_2026-12-11.md Abschnitt 1. Hero kompakt wie Rechtliches. ================= -->
+     Ausbau 14.12.2026 (Leon: „zu flach“, Empfehlung „TI echt, DATEV nur Link“): Gesamtstatus im Kopf, TI als Symbolraster je Dienst,
+     DATEV und Microsoft 365 als Link-Kacheln, Verlauf 7 Tage und geplante Wartungen, dazu „Erst nachsehen, dann anrufen“.
+     Daten: seiten/status_lage.js (eigenes Format, im Betrieb aus /status/lage.json vom Abrufdienst status/abruf.mjs, im Mockup direkt bei der gematik).
+     Ohne Daten (Fehler, älter als 30 Minuten, kein JS): Gesamtstatus, Symbolraster und Verlauf fehlen, alle drei Kacheln zeigen nur ihren Link.
+     Prüfhilfe ?lage=demo (Störung) und ?lage=aus (keine Daten). ================= -->
 <section class="uhero" id="top">
  <div class="wrap uhero-in">
   <nav class="krumen" aria-label="Pfad"><a href="{{LINK:startseite}}">Startseite</a><span>/</span>Aktuelle Störungen</nav>
   <h1>Aktuelle Störungen bei <b>TI, DATEV und Microsoft&nbsp;365</b>.</h1>
   <p class="lead">Fällt das <span class="lx" data-lx="erezept">E-Rezept</span> aus oder hängt DATEV, liegt die Ursache oft nicht bei dir, sondern beim Anbieter.</p>
+  <!-- Gesamtstatus (nur mit Daten): großes Feld, füllt stoerungen.js -->
+  <div class="lg-gesamt glas lg-nur-daten" data-lage="gesamt" aria-live="polite"><i class="lg-gd"></i><div><b class="lg-gt"></b><span class="lg-gz"></span></div></div>
  </div>
 </section>
 
-<!-- ================= Status je Anbieter (Konzept 49)
-     B (Standard, Empfehlung): TI-Ampel je Dienst (E-Rezept, ePA, KIM, VSDM) aus der gematik TI-Lage-API, im Browser abgefragt (CORS offen, ohne Gewähr),
-     DATEV und Microsoft 365 nur verlinkt. C: dieselbe Kachel nur mit Links, keine Abfrage bei Dritten. Umschalter ?stoer49=b|c, Option stoer49.
-     Ohne Daten (Fehler, kein JS) bleibt bei TI nur der Link stehen. DATEV-Status-API nicht nutzen, bis DATEV sie freigibt. ================= -->
-<section class="ab st49-ab" id="lage" data-name="Status je Anbieter">
+<!-- ================= Status je Anbieter: TI mit Symbol je Dienst (Vorbild gematik-Fachportal), DATEV und Microsoft 365 nur verlinkt.
+     DATEV-Status-API nicht nutzen, bis DATEV schriftlich zustimmt (Recherche_Statusquellen_2026-12-14.md). ================= -->
+<section class="ab lg-ab" id="lage" data-name="Status je Anbieter">
  <div class="wrap">
-  <div class="st49 glas">
-   <div class="st49-sp st49-sp-ti">
+  <div class="lg-raster">
+   <div class="lg-k glas lg-ti">
     <h2>Telematik&shy;infrastruktur</h2>
-    <span class="st49-was">E&#8209;Rezept, ePA, KIM und Versichertendaten</span>
-    <div class="st49-ampel" data-ti49="lang"></div>
-    <a class="link" href="https://fachportal.gematik.de/ti-status" target="_blank" rel="noopener"><span class="st49-lt">TI-Status bei gematik</span>{{PFEIL}}</a>
+    <span class="lg-was">E&#8209;Rezept, ePA, KIM und Versichertendaten</span>
+    <ul class="lg-dienste lg-nur-daten">
+     <li data-d="erezept"><span class="lg-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9.5 10v6M9.5 10H12a1.5 1.5 0 0 1 0 3H9.5M11.5 13l3 3"/></svg><i class="lg-bd"></i></span><b>E-Rezept</b><span class="lg-st"></span></li>
+     <li data-d="epa"><span class="lg-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 10.5v5M9.5 13h5"/></svg><i class="lg-bd"></i></span><b>ePA</b><span class="lg-st"></span></li>
+     <li data-d="kim"><span class="lg-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg><i class="lg-bd"></i></span><b>KIM</b><span class="lg-st"></span></li>
+     <li data-d="vsdm"><span class="lg-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="2"/><rect x="5.5" y="9" width="4" height="3.5" rx=".8"/><path d="M13 10h5M13 13.5h3"/></svg><i class="lg-bd"></i></span><b>VSDM</b><span class="lg-st"></span></li>
+     <li data-d="tianschluss"><span class="lg-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v5M15 3v5"/><path d="M7 8h10v3a5 5 0 0 1-10 0z"/><path d="M12 16v5"/></svg><i class="lg-bd"></i></span><b>TI-Anschluss</b><span class="lg-st"></span></li>
+    </ul>
+    <div class="lg-fuss"><span class="lg-quelle lg-nur-daten">Quelle: gematik, ohne Gewähr</span><a class="link" href="https://fachportal.gematik.de/ti-status" target="_blank" rel="noopener">TI-Status bei gematik{{PFEIL}}</a></div>
    </div>
-   <div class="st49-sp">
+   <div class="lg-k glas">
     <h2>DATEV</h2>
-    <span class="st49-was">Rechenzentrum, DATEV&#8209;Cloud und Online&#8209;Anwendungen</span>
-    <a class="link" href="https://www.datev-status.de" target="_blank" rel="noopener">DATEV-Status{{PFEIL}}</a>
+    <span class="lg-was">Rechenzentrum, DATEV&#8209;Cloud und Online&#8209;Anwendungen</span>
+    <div class="lg-fuss"><a class="link" href="https://www.datev-status.de" target="_blank" rel="noopener">DATEV-Status{{PFEIL}}</a></div>
    </div>
-   <div class="st49-sp">
+   <div class="lg-k glas">
     <h2>Microsoft&nbsp;365</h2>
-    <span class="st49-was">Outlook, Teams, OneDrive, SharePoint und Exchange</span>
-    <a class="link" href="https://status.cloud.microsoft/" target="_blank" rel="noopener">Microsoft-Status{{PFEIL}}</a>
+    <span class="lg-was">Outlook, Teams, OneDrive, SharePoint und Exchange</span>
+    <div class="lg-fuss"><a class="link" href="https://status.cloud.microsoft/" target="_blank" rel="noopener">Microsoft-Status{{PFEIL}}</a></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ================= Verlauf (7 Tage, gleichzeitige Vorfälle zusammengefasst) und geplante Wartungen der TI, nur mit Daten ================= -->
+<section class="ab lg-vw lg-nur-daten" id="verlauf" data-name="Verlauf und Wartungen">
+ <div class="wrap">
+  <div class="kopfzeile">
+   <div>
+    <div class="eb">Telematikinfrastruktur</div>
+    <h2>Was zuletzt war, <b>was&nbsp;ansteht</b>.</h2>
+   </div>
+  </div>
+  <div class="lg-vw-in">
+   <div class="lg-spalte">
+    <h3>Verlauf der letzten 7 Tage</h3>
+    <ol class="lg-zeit" data-lage="verlauf"></ol>
+   </div>
+   <div class="lg-spalte">
+    <h3>Geplante Wartungen</h3>
+    <div class="lg-wart" data-lage="wartungen"></div>
    </div>
   </div>
  </div>
@@ -38,7 +70,7 @@
 
 <!-- ================= Bei einer Störung: selbst prüfen, dann anrufen (Seitenabschluss wie Lexikon: kurzer Abschnitt auf Fläche, keine Zusatzmodule).
      Nummern und Zeiten wie Support-Seite: Support Mo bis Fr 8 bis 17 Uhr, sonst Notfallnummer, Mehrkosten möglich. Feiertage bewusst nicht genannt. ================= -->
-<section class="ab alt st49-tun" id="was-tun" data-name="Bei einer Störung">
+<section class="ab alt lg-tun" id="was-tun" data-name="Bei einer Störung">
  <div class="wrap">
   <div class="kopfzeile">
    <div>
@@ -51,7 +83,7 @@
    <div class="st-p"><h3>Eingrenzen</h3><p>Ist ein Arbeitsplatz betroffen, mehrere oder der ganze Betrieb? Und seit wann? Das hilft uns, die Ursache schnell zu finden.</p></div>
    <div class="st-p"><h3>Uns anrufen</h3><p>Ist nichts gemeldet und steht dein Betrieb still, ruf an: Mo bis Fr 8 bis 17 Uhr unter <a class="link-t" href="tel:{{SUPPORT_TEL}}">{{SUPPORT}}</a>, sonst unter <a class="link-t" href="tel:{{NOTFALL_TEL}}">{{NOTFALL}}</a>, Mehrkosten möglich.</p></div>
   </div>
-  <a class="link st49-weiter" href="{{LINK:support}}">Alle Wege zum Support{{PFEIL}}</a>
+  <a class="link lg-weiter" href="{{LINK:support}}">Alle Wege zum Support{{PFEIL}}</a>
  </div>
 </section>
 </main>

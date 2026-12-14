@@ -1,0 +1,37 @@
+<!-- ================= 50 Status bei den News (14.12.2026). Startseite #news, kommt per @von auch auf Niederrhein und die Ortsseiten.
+     Daten wie Konzept 49 (seiten/status_lage.js). Umschalter: Panel „Diese Seite“ → „Status bei den News (K50)“ bzw. ?lage50=a|b, Option lage50,
+     Standard a (Empfehlung). Code am Ende von seiten/startseite.js, CSS am Ende von seiten/startseite.css. Bilder mit ?lage=demo.
+     Bei Wahl: Variante fest, andere Variante (HTML .lg50-a bzw. .lg50-b, CSS) und Umschalter entfernen. ================= -->
+<section class="ab ko" id="newsstatus">
+ <div class="wrap">
+  <div class="ko-kopf">
+   <div><div class="eb">Konzept 50 · Startseite</div><h2>Störungen sehen, <b>wo alle hinschauen</b>.</h2></div>
+   <div class="ko-worum">
+    <h3>Worum es geht</h3>
+    <p>Auf der Startseite steht bei den News, ob die TI gerade läuft, mit Link zur Seite „Aktuelle Störungen“. Läuft alles, ist die Anzeige ruhig und grün. Bei einer Störung wird sie farbig und nennt die betroffenen Dienste. Ohne Daten bleibt nur der Link.</p>
+   </div>
+  </div>
+
+  <div class="ko-wahl" role="group" aria-label="Variante Status bei den News" data-wahl="newsstatus">
+   <button type="button" data-v="A" class="on">A Streifen</button>
+   <button type="button" data-v="B">B Kachel rechts</button>
+  </div>
+
+  <div class="ko-var" data-teil="newsstatus" data-v="A">
+   <div class="ko-fenster"><div class="ko-fl" aria-hidden="true"><i></i><i></i><i></i><span>cloudvibe.de</span></div>
+    <img class="ko-bild" src="{{BILD:konzepte/k50_a.jpg}}" alt="News auf der Startseite mit einem schmalen Streifen zwischen Überschrift und Beiträgen: 2 Störungen bei der TI, E-Rezept und KIM, rechts Zum Status"></div>
+   <div class="ko-erkl"><h3>A: Streifen</h3><p>Eine schmale Zeile über die ganze Breite zwischen der News-Überschrift und den Beiträgen. Links Punkt und Status, rechts der Link zur Seite.</p>
+    <div class="ko-pk">Spricht dafür</div><ul><li>Fällt bei einer Störung sofort auf, weil er sich über die ganze Breite färbt.</li><li>Ändert den Aufbau der News nicht, nur eine Zeile mehr.</li></ul>
+    <div class="ko-pk">Spricht dagegen</div><ul class="minus"><li>Schiebt die Beiträge etwas nach unten.</li></ul></div>
+  </div>
+  <div class="ko-var" data-teil="newsstatus" data-v="B" hidden>
+   <div class="ko-fenster"><div class="ko-fl" aria-hidden="true"><i></i><i></i><i></i><span>cloudvibe.de</span></div>
+    <img class="ko-bild" src="{{BILD:konzepte/k50_b.jpg}}" alt="News auf der Startseite mit einer kleinen Kachel rechts unter Alle Beiträge: 2 Störungen bei der TI, E-Rezept und KIM mit Uhrzeit"></div>
+   <div class="ko-erkl"><h3>B: Kachel rechts</h3><p>Eine kleine Kachel in der Kopfzeile der News, direkt unter „Alle Beiträge“.</p>
+    <div class="ko-pk">Spricht dafür</div><ul><li>Braucht keine eigene Zeile, die Beiträge bleiben, wo sie sind.</li></ul>
+    <div class="ko-pk">Spricht dagegen</div><ul class="minus"><li>Klein und seitlich, eine Störung fällt weniger auf.</li><li>Die Kopfzeile wird höher, die Überschrift links rutscht nach unten.</li></ul></div>
+  </div>
+
+  <div class="ko-empf"><b>Empfehlung</b><p>Variante A. Der Streifen ist ruhig, solange alles läuft, und bei einer Störung nicht zu übersehen.</p></div>
+ </div>
+</section>

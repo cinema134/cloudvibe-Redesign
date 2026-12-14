@@ -1,58 +1,107 @@
 
-/* ================= Aktuelle Störungen (Konzept 49, eigene Seite, Leon 11.12.2026) =================
-   Übernommen aus basis/k49_stoerung.css (bisher Support), nur noch B und C. Umschalter ?stoer49=b|c (Body-Klassen st49-b, st49-c), Standard b.
-   B Kachel mit TI-Ampel (füllt stoerungen.js aus der gematik TI-Lage-API) · C dieselbe Kachel nur mit Links. Ohne Daten bleibt nur der Link.
-   Bei Wahl: Variante fest, Klasse der anderen Variante und den Umschalter entfernen. */
-body{--st49-ok:var(--gt);--st49-teil:#9A6412;--st49-aus:#B8402A}
-body.dark{--st49-teil:#F2B84B;--st49-aus:#FF8D76}
-body.st49-c .st49-ampel{display:none}
+/* ================= Aktuelle Störungen (Konzept 49, Ausbau 14.12.2026) =================
+   Statusfarben je data-s: ok (Grün), wartung (Blau), teil (Bernstein), aus (Rot). Text steht immer daneben, nie nur Farbe.
+   body.lg-da = Daten da (setzt stoerungen.js), sonst sind alle .lg-nur-daten aus und die Kacheln zeigen nur ihren Link. */
+body{--lg-ok:var(--gt);--lg-wartung:var(--blau-t);--lg-teil:#9A6412;--lg-aus:#B8402A}
+body.dark{--lg-teil:#F2B84B;--lg-aus:#FF8D76}
+body:not(.lg-da) .lg-nur-daten{display:none!important}
+[data-s]{--lg-f:var(--lg-ok)}
+[data-s="wartung"]{--lg-f:var(--lg-wartung)}
+[data-s="teil"]{--lg-f:var(--lg-teil)}
+[data-s="aus"]{--lg-f:var(--lg-aus)}
 
-/* Punkt der Ampel, Farbe über data-s, Text steht bei Störung immer daneben (nicht nur Farbe) */
-.st49-d{width:9px;height:9px;border-radius:50%;flex:none;background:var(--st49-ok);box-shadow:0 0 0 3px color-mix(in srgb,var(--st49-ok) 16%,transparent)}
-[data-s="teil"]>.st49-d{background:var(--st49-teil);box-shadow:0 0 0 3px color-mix(in srgb,var(--st49-teil) 18%,transparent)}
-[data-s="aus"]>.st49-d{background:var(--st49-aus);box-shadow:0 0 0 3px color-mix(in srgb,var(--st49-aus) 18%,transparent)}
+/* ---------- Gesamtstatus im Kopf ---------- */
+.lg-gesamt{display:flex;align-items:center;gap:20px;margin-top:clamp(28px,3vw,40px);padding:22px 30px 22px 26px;border-radius:24px;max-width:640px}
+.lg-gd{width:18px;height:18px;border-radius:50%;flex:none;background:var(--lg-f);box-shadow:0 0 0 7px color-mix(in srgb,var(--lg-f) 16%,transparent)}
+.lg-gesamt:is([data-s="teil"],[data-s="aus"]) .lg-gd{animation:lg-puls 2s ease-in-out infinite}
+@keyframes lg-puls{50%{box-shadow:0 0 0 11px color-mix(in srgb,var(--lg-f) 8%,transparent)}}
+@media(prefers-reduced-motion:reduce){.lg-gesamt .lg-gd{animation:none!important}}
+.lg-gesamt>div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.lg-gt{font:700 clamp(22px,2vw,28px)/1.2 Comfortaa,sans-serif;letter-spacing:-.01em;color:var(--text)}
+.lg-gesamt:not([data-s="ok"]) .lg-gt{color:var(--lg-f)}
+.lg-gz{font-size:15px;color:var(--muted)}
 
-/* Kachel direkt unter dem kompakten Hero */
-.ab.st49-ab{padding-top:clamp(36px,4vw,56px);padding-bottom:clamp(64px,7vw,104px)}
-/* B: TI links über die volle Höhe, DATEV und Microsoft rechts übereinander. C (und B ohne Daten): drei gleiche Spalten */
-.st49{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:hidden}
-.st49-sp-ti{grid-row:span 2;border-right:1px solid var(--edge)}
-.st49-sp+.st49-sp+.st49-sp{border-top:1px solid var(--edge)}
-:is(body.st49-c .st49,.st49:has(.st49-ampel:empty)){grid-template-columns:repeat(3,minmax(0,1fr))}
-:is(body.st49-c,.st49:has(.st49-ampel:empty)) .st49-sp-ti{grid-row:auto}
-:is(body.st49-c,.st49:has(.st49-ampel:empty)) .st49-sp+.st49-sp+.st49-sp{border-top:0;border-left:1px solid var(--edge)}
-.st49-sp{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:clamp(26px,2.6vw,34px) clamp(26px,3vw,40px)}
-/* Dienstnamen sind h2 der Seite, sehen aus wie h3 (Kachelüberschrift) */
-.st49-sp h2{font-size:clamp(19px,1.5vw,21px);font-weight:700;letter-spacing:-.01em;line-height:1.2}
-.st49-was{font-size:15px;line-height:1.55;color:var(--muted);flex:1}
-.st49-sp .link{margin-top:auto;padding-top:6px}
-.st49-sp-ti:has(.st49-ampel:not(:empty)) .st49-was{display:none} /* mit Ampel überflüssig, ohne Daten (C, Fehler) steht die Zeile */
-.st49-ampel:empty{display:none}
-.st49-ampel{align-self:stretch;flex:1;display:grid;grid-template-columns:minmax(0,1fr);gap:0 26px;margin:2px 0 4px;border-top:1px solid var(--edge)}
-.st49-z{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--edge);font-size:15px;min-width:0}
-.st49-z b{font-weight:700;color:var(--text);white-space:nowrap}
-.st49-z span:last-child{margin-left:auto;color:var(--muted);font-size:14px;white-space:nowrap}
-.st49-z[data-s="teil"] span:last-child{color:var(--st49-teil);font-weight:700}
-.st49-z[data-s="aus"] span:last-child{color:var(--st49-aus);font-weight:700}
-.st49-stand{grid-column:1/-1;padding-top:12px;font-size:13.5px;line-height:1.5;color:var(--muted)}
-.st49-stand b{color:var(--gt);font-weight:700}
+/* ---------- Kacheln: TI über die volle Breite, DATEV und Microsoft nebeneinander. Ohne Daten drei gleiche Spalten ---------- */
+.ab.lg-ab{padding-top:clamp(36px,4vw,56px)}
+body.lg-da .ab.lg-ab{padding-bottom:clamp(20px,2.4vw,32px)}
+.ab.lg-vw{padding-top:clamp(40px,4.4vw,64px)}
+.lg-raster{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,1.6vw,24px)}
+.lg-ti{grid-column:1/-1}
+body:not(.lg-da) .lg-raster{grid-template-columns:repeat(3,minmax(0,1fr))}
+body:not(.lg-da) .lg-ti{grid-column:auto}
+.lg-k{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:clamp(24px,2.6vw,34px) clamp(24px,3vw,40px)}
+/* Anbieternamen sind h2 der Seite, sehen aus wie h3 (Kachelüberschrift) */
+.lg-k h2{font-size:clamp(19px,1.5vw,21px);font-weight:700;letter-spacing:-.01em;line-height:1.2}
+.lg-was{font-size:15px;line-height:1.55;color:var(--muted)}
+.lg-k:not(.lg-ti) .lg-was{flex:1}
+body.lg-da .lg-ti .lg-was{display:none} /* mit Symbolen überflüssig */
+.lg-fuss{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;align-self:stretch;margin-top:auto;padding-top:6px}
+.lg-quelle{font-size:13.5px;color:var(--muted)}
 
-/* Bei einer Störung: drei Schritte (Baustein .st-reihe), Link zum Support darunter */
-.st49-tun .kopfzeile{margin-bottom:clamp(32px,4vw,52px)}
-.st49-weiter{margin-top:clamp(28px,3vw,40px)}
-.st49-tun a[href^="tel:"]{white-space:nowrap} /* Nummer bricht nicht um (Prüfung 390 px) */
+/* Symbolraster je Dienst (Vorbild gematik-Fachportal, Linien wie die Einstiegs-Symbole) */
+.lg-dienste{list-style:none;margin:14px 0 18px;padding:0;align-self:stretch;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.lg-dienste li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:22px 10px 18px;border-radius:20px;border:1px solid var(--edge);background:color-mix(in srgb,var(--bg) 55%,transparent);min-width:0}
+.lg-dienste li:is([data-s="teil"],[data-s="aus"]){border-color:color-mix(in srgb,var(--lg-f) 45%,transparent);background:color-mix(in srgb,var(--lg-f) 7%,var(--bg))}
+.lg-ic{position:relative;display:grid;place-items:center;width:60px;height:60px;border-radius:18px;margin-bottom:10px;background:color-mix(in srgb,var(--blue) 11%,transparent)}
+.lg-ic svg{width:30px;height:30px;fill:none;stroke:var(--blau-t);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+/* Statuspunkt am Symbol */
+.lg-bd{position:absolute;right:-5px;bottom:-5px;width:20px;height:20px;border-radius:50%;background:var(--lg-f);border:3px solid var(--bg)}
+.lg-bd:after{content:"";position:absolute;inset:0;margin:auto;background:#fff}
+[data-s="ok"] .lg-bd:after{width:7px;height:4px;background:none;border:solid #fff;border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg)}
+[data-s="teil"] .lg-bd:after,[data-s="wartung"] .lg-bd:after{width:2px;height:8px;border-radius:1px}
+[data-s="aus"] .lg-bd:after{width:8px;height:2px;border-radius:1px}
+body.dark [data-s]:not([data-s="ok"]) .lg-bd:after{background:#0B0D10}
+body.dark [data-s="ok"] .lg-bd:after{border-color:#0B0D10}
+.lg-dienste b{font-size:16px;font-weight:700;color:var(--text);white-space:nowrap}
+.lg-st{font-size:14px;color:var(--muted)}
+.lg-dienste li:not([data-s="ok"]) .lg-st{color:var(--lg-f);font-weight:700}
+
+/* ---------- Verlauf und Wartungen ---------- */
+.lg-vw .kopfzeile{margin-bottom:clamp(28px,3.4vw,44px)}
+.lg-vw-in{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:start}
+.lg-spalte h3{font-size:17px;font-weight:700;margin:0 0 14px}
+/* Zeitleiste: neutrale Linie, Punkt je Eintrag in Statusfarbe */
+.lg-zeit{list-style:none;margin:0;padding:0;position:relative}
+.lg-e{position:relative;display:grid;grid-template-columns:118px minmax(0,1fr) auto;gap:4px 18px;align-items:baseline;padding:13px 0 13px 28px;border-bottom:1px solid var(--edge);font-size:15px}
+.lg-e:before{content:"";position:absolute;left:5px;top:0;bottom:0;width:1px;background:var(--edge)}
+.lg-e:first-child:before{top:21px}
+.lg-e:last-child:before{bottom:calc(100% - 21px)}
+.lg-ed{position:absolute;left:0;top:17px;width:11px;height:11px;border-radius:50%;background:var(--lg-f);box-shadow:0 0 0 3px var(--bg)}
+.lg-e.offen .lg-ed{box-shadow:0 0 0 3px var(--bg),0 0 0 6px color-mix(in srgb,var(--lg-f) 25%,transparent)}
+.lg-e time{color:var(--muted);font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.lg-en{font-weight:700;color:var(--text);min-width:0}
+.lg-es{color:var(--muted);font-size:14px;white-space:nowrap;text-align:right}
+.lg-es b{color:var(--lg-f);font-weight:700}
+.lg-leer{margin:0;padding:13px 0;color:var(--muted);font-size:15px;border-bottom:1px solid var(--edge)}
+.lg-zeit .lg-leer{padding-left:0}
+.lg-w{padding:14px 0;border-bottom:1px solid var(--edge);display:flex;flex-direction:column;gap:4px}
+.lg-w time{font-size:14px;color:var(--blau-t);font-weight:700}
+.lg-w b{font-size:15.5px;color:var(--text)}
+.lg-w p{margin:0;font-size:14.5px;line-height:1.55;color:var(--muted)}
+
+/* ---------- Bei einer Störung: drei Schritte (Baustein .st-reihe), Link zum Support darunter ---------- */
+.lg-tun .kopfzeile{margin-bottom:clamp(32px,4vw,52px)}
+.lg-weiter{margin-top:clamp(28px,3vw,40px)}
+.lg-tun a[href^="tel:"]{white-space:nowrap} /* Nummer bricht nicht um (Prüfung 390 px) */
 
 /* ---------- Breiten ---------- */
 @media(max-width:1100px){
- :is(.st49,body.st49-c .st49,.st49:has(.st49-ampel:empty)){grid-template-columns:minmax(0,1fr)}
- .st49-sp-ti{grid-row:auto;border-right:0}
- .st49-sp+.st49-sp,:is(body.st49-c,.st49:has(.st49-ampel:empty)) .st49-sp+.st49-sp+.st49-sp{border-left:0;border-top:1px solid var(--edge)}
- .st49-sp{padding:22px clamp(22px,3vw,36px)}
- .st49-ampel{grid-template-columns:repeat(2,minmax(0,1fr));border-top:0}
- .st49-z:nth-child(-n+2){border-top:1px solid var(--edge)}
+ .lg-dienste{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .lg-vw-in{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:900px){
+ body:not(.lg-da) .lg-raster,.lg-raster{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:560px){
- .st49-sp{padding:20px 18px}
- .st49-ampel{grid-template-columns:minmax(0,1fr);border-top:1px solid var(--edge)}
- .st49-z:nth-child(-n+2){border-top:0}
+ .lg-gesamt{gap:16px;padding:18px 20px}
+ .lg-k{padding:22px 18px}
+ .lg-dienste{grid-template-columns:minmax(0,1fr);gap:8px;margin:8px 0 12px}
+ .lg-dienste li{flex-direction:row;text-align:left;gap:14px;padding:10px 16px 10px 10px;border-radius:16px}
+ .lg-ic{width:44px;height:44px;border-radius:13px;margin:0}
+ .lg-ic svg{width:23px;height:23px}
+ .lg-bd{width:17px;height:17px;right:-4px;bottom:-4px}
+ .lg-dienste .lg-st{margin-left:auto;text-align:right}
+ .lg-e{grid-template-columns:minmax(0,1fr) auto;padding-left:26px}
+ .lg-e time{grid-column:1/-1}
+ .lg-es{text-align:right}
 }
