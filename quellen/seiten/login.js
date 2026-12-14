@@ -28,6 +28,13 @@
     f.addEventListener('input', (e) => e.target.closest('.feld')?.classList.remove('fehlt'));
     f.addEventListener('submit', (e) => {
       e.preventDefault();
+      // Konzept 51 (nur Mockup, Leon 14.12.2026): Zugang admin/admin öffnet den Editor „Inhalte pflegen“.
+      // Nicht übernehmen: In Odoo meldet sich der Pfleger mit seinem echten Konto an (Rolle Eingeschränkter Editor).
+      if (f.dataset.lg === 'an' && document.getElementById('lg-mail').value.trim() === 'admin' && document.getElementById('lg-pw').value === 'admin') {
+        try { sessionStorage.setItem('cloudvibe-editor', '1'); } catch (x) {}
+        location.href = document.getElementById('lgEditor').getAttribute('href');
+        return;
+      }
       if (!pruefe(f)) return;
       zeige(f.dataset.lg === 'an' ? 'drin' : 'gesendet', true);
     });

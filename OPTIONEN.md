@@ -62,7 +62,9 @@ Stand 26.11.2026 fest (kein Umschalter mehr, Adress-Parameter wirken nicht): Fu�
 
 Eyebrow-Farbe Grau (`?ebf=B|G|S`), Hero der Unterseiten mit Wellenkante (`?hero=A|B|C`), Footer-Spalte „cloudvibe“ entfällt, Kontaktformular nur wo jemand Hilfe sucht, Kopfleiste neu. Diese brauchen keine Option, die Werte stehen im Standard.
 
-## Inhalte pflegen (Konzept 51, Stand 14.12.2026, Empfehlung, wartet auf Leon)
+## Inhalte pflegen (Konzept 51, Stand 14.12.2026, Konzept von Leon angenommen)
+
+**Klickbarer Editor im Mockup:** Kundenportal-Login (`/login`) mit **admin / admin** öffnet `/kundenportal/inhalte` („Inhalte pflegen“). Er zeigt Bedienung und Felder wie in der Tabelle unten und speichert nur im Browser (`quellen/basis/inhalte.js`, localStorage `cloudvibe-inhalte`; Stellen in `cloudvibe-karriere-stellen`; Seitentexte über den Bearbeiten-Modus). Team, Termine, News, Startseite, Referenzen, Kontaktdaten und Termin-Seite übernehmen die Änderungen sofort. **Nicht übernehmen:** den admin/admin-Zugang, die Seite selbst und `inhalte.js`. In Odoo meldet sich der Pfleger mit seinem eigenen Konto an, die Daten kommen aus Odoo, die Pflege läuft im Odoo-Backend und Website-Editor. Die Seite dient als Vorlage für Felder, Reihenfolge und Wortlaut.
 
 Zielsystem Odoo (Website-Modul). Leon 14.12.2026: nur der Entscheider pflegt, keine Freigabestufe; Schulungen vorerst nur als Anfrage, keine Anmeldung mit Plätzen. **Umfang zum Start (Leon): alle Listen der Tabelle plus Seitentexte, FAQ und übrige Texte.** Grundsatz: Das Design wird einmal als **festes Odoo-Theme** gebaut (QWeb-Vorlagen aus `quellen/basis` und `quellen/seiten`, Bausteine als Snippets). Der Pfleger arbeitet mit der Rolle **Eingeschränkter Editor** (Inhalte ja, Theme/Design nein). Listen werden von den Vorlagen ausgegeben, nicht frei gestaltet. Bilder des Editors: Konzepte-Seite `#editor`, Vorlage `quellen/assets/konzepte/k51_vorlage.html`.
 

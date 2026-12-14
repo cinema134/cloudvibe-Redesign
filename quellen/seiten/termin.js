@@ -110,7 +110,7 @@
     $('formWahl').innerHTML = a.f.map((f) => `<label><input type="radio" name="t-form" value="${f}"${f === st.form ? ' checked' : ''}><span>${FORM[f]}</span></label>`).join('');
     $('feldTn').hidden = !kurs;
     if (kurs) $('t-tn').max = K36.ktermin ? K36.ktermin.frei : 1;
-    $('sAngaben').querySelector('button[type="submit"]').textContent = kurs ? 'Anmelden' : 'Termin buchen';
+    $('sAngaben').querySelector('button[type="submit"]').textContent = kurs ? (K36.kurs && K36.kurs.anfrage ? 'Anfrage senden' : 'Anmelden') : 'Termin buchen';
     formFelder();
     $('bpFehler').hidden = true;
     document.querySelectorAll('.bp-form .feld.fehlt').forEach((f) => f.classList.remove('fehlt'));
@@ -270,12 +270,28 @@
     const ta = document.querySelector(`.ta[data-art="${st.art}"]`);
     return !!ta && ta.dataset.typ === 'kurs';
   }
-  const KURSE = [...document.querySelectorAll('.t36-kursdaten [data-kurs]')].map((s) => ({
+  let KURSE = [...document.querySelectorAll('.t36-kursdaten [data-kurs]')].map((s) => ({
     id: s.dataset.kurs, titel: s.dataset.titel, text: s.dataset.text, dauer: s.dataset.dauer, ort: s.dataset.ort,
     plaetze: +s.dataset.plaetze || 8, wt: +s.dataset.wt || 3, wochen: (s.dataset.woche || '2').split(',').map(Number), zeit: s.dataset.zeit || '09:00',
     ic: s.querySelector('svg') ? s.querySelector('svg').outerHTML : '',
   }));
+  // Konzept 51 (Mockup): Schulungsarten und Termine aus dem Editor (basis/inhalte.js). Feste Termine statt Rhythmus, nur Anfrage, keine Plätze.
+  const ED = typeof CV_INHALT !== 'undefined' ? CV_INHALT.daten : {};
+  if (ED.arten || ED.termine) {
+    const arten = ED.arten || KURSE.map((k) => ({ id: k.id, titel: k.titel, text: k.text, dauer: k.dauer, icon: k.id }));
+    const termine = ED.termine || [];
+    const alt = Object.fromEntries(KURSE.map((k) => [k.id, k]));
+    KURSE = arten.map((a) => {
+      // Nur die Arten geändert: bekannte Schulungen behalten ihren Rhythmus, nur Name, Text, Dauer und Icon kommen aus dem Editor
+      if (!ED.termine && alt[a.id]) return { ...alt[a.id], titel: a.titel, text: a.text, dauer: a.dauer, ic: CV_INHALT.svg(a.icon) };
+      const liste = termine.filter((t) => t.art === a.id && t.sichtbar !== false).map((t) => ({ d: new Date(t.datum + 'T00:00'), zeit: t.zeit, frei: 20, ort: t.ort, dauer: t.dauer || a.dauer, hinweis: t.hinweis }))
+        .filter((t) => !isNaN(t.d) && t.d > heute).sort((x, y) => x.d - y.d);
+      const orte = [...new Set(liste.map((t) => t.ort))];
+      return { id: a.id, titel: a.titel, text: a.text, dauer: a.dauer, ort: orte.length === 1 ? orte[0] : 'Vor Ort oder online', ic: CV_INHALT.svg(a.icon), liste, anfrage: true };
+    });
+  }
   function kursTermine(k) {
+    if (k.liste) return k.liste.slice(0, 6);
     const l = [];
     for (let i = 0; i <= MAX_MONATE + 1; i++) {
       const j = start.getFullYear(), m = start.getMonth() + i;
@@ -320,7 +336,8 @@
       const b = el36('button', 't36-kt-z' + (on ? ' wahl' : '')); b.type = 'button'; b.dataset.d = t.d.getTime();
       b.setAttribute('aria-pressed', String(on)); b.disabled = !t.frei;
       const dat = el36('span', 't36-kt-d'); dat.append(el36('small', '', WT_K[t.d.getDay()]), el36('b', '', String(t.d.getDate())), el36('small', '', MONATE[t.d.getMonth()].slice(0, 3)));
-      const txt = el36('span', 't36-kt-t'); txt.append(el36('b', '', `${WT[t.d.getDay()]}, ${t.d.getDate()}. ${MONATE[t.d.getMonth()]}, ${t.zeit} Uhr`), el36('small', '', `${K36.kurs.dauer} · ${K36.kurs.ort}`));
+      const txt = el36('span', 't36-kt-t'); txt.append(el36('b', '', `${WT[t.d.getDay()]}, ${t.d.getDate()}. ${MONATE[t.d.getMonth()]}, ${t.zeit} Uhr`), el36('small', '', `${t.dauer || K36.kurs.dauer} · ${t.ort || K36.kurs.ort}${t.hinweis ? ' · ' + t.hinweis : ''}`));
+      if (K36.kurs.anfrage) { b.append(dat, txt); box.appendChild(b); return; }
       const pl = el36('span', 't36-kt-p' + (t.frei ? '' : ' aus'), t.frei ? (t.frei === 1 ? 'noch 1 Platz' : `noch ${t.frei} Plätze`) : 'ausgebucht');
       b.append(dat, txt, pl); box.appendChild(b);
     });

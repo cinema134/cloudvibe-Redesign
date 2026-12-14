@@ -127,7 +127,7 @@ const ALLE_KOPF = { gesundheit: ['{{HC}}', 'Aus Praxen, Apotheken <b>und Pflege<
 // ein Block mit Filter und Zitatkarten statt drei Abschnitten je Bereich.
 function stimmenFilter() {
   const da = Object.keys(ALLE_KOPF).filter((b) => STIMMEN.some((s) => s.branche === b));
-  return `<section class="ab stimmen-alle" id="stimmen-filter" data-name="Kundenstimmen">
+  return `<section class="ab stimmen-alle" id="stimmen-filter" data-name="Kundenstimmen" data-st="alle">
  <div class="wrap">
   <div class="kopfzeile">
    <div><div class="eb">Kundenstimmen</div><h2>Aus Praxen, Kanzleien <b>und Unternehmen</b>.</h2></div>
@@ -152,7 +152,7 @@ function stimmenHtml(was, klasse) {
     const je = ['gesundheit', 'kanzlei', 'unternehmen'].map((b) => STIMMEN.find((s) => s.branche === b));
     if (je.some((s) => !s)) return '';
     return `<!-- ================= Kundenstimmen (Streifen, je Branche eine) ================= -->
-<section class="ab stimmen-start${cls}" id="stimmen">
+<section class="ab stimmen-start${cls}" id="stimmen" data-st="start">
  <div class="wrap">
   <div class="kopfzeile">
    <div><div class="eb">Kundenstimmen</div><p class="h2-gleich">Was Praxen, Kanzleien und Unternehmen <b>sagen</b>.</p></div>
@@ -166,7 +166,7 @@ ${je.map((s) => stimme(s, true)).join('')}  </div>
   const liste = BRANCHE[was] ? STIMMEN.filter((s) => s.branche === was).slice(0, 3) : STIMMEN.filter((s) => s.unterbereich === was).slice(0, 1);
   if (!liste.length) return '';
   return `<!-- ================= Kundenstimmen ================= -->
-<section class="ab stimmen${cls}" id="stimmen">
+<section class="ab stimmen${cls}" id="stimmen" data-st="${was}">
  <div class="wrap st-in">
   <div class="st-kopf">
    <div class="eb">Kundenstimmen</div>
@@ -477,6 +477,8 @@ function baue(id, seite) {
       // als Modul aus (Leon 26.11.2026, Team); Konzept 39 A fest, Leon 02.12.2026: auf Seiten mit Seitentyp entfällt er (Abschluss je Seitentyp)
       .replace('<!--@abschluss:aus-->', () => (seitenTyp(id, seite) ? '' : lies('basis', 'abschluss.html').replace('<section class="ab abs-ab"', '<section class="ab abs-ab mod-aus"')))
       .replace('<!--@lexikon-->', () => lexikonHtml())
+      // Konzept 51 Editor (Mockup): Startdaten, die nicht fest im Editor stehen (Kundenstimmen, Stellen, Telefonnummern)
+      .replace('<!--@editordaten-->', () => '<script type="application/json" id="ed-start">' + JSON.stringify({ stimmen: STIMMEN, stellen: JSON.parse((lies('seiten', 'karriere.html').match(/id="stellen-daten"[^>]*>([\s\S]*?)<\/script>/) || [, '[]'])[1]) }).replace(/</g, '\\u003c') + '</script>')
       // Regionskarte als Inline-SVG (erzeugt von assets/karten/karten.mjs), z. B. <!--@karte:niederrhein--> (30.11.2026)
       .replace(/<!--@karte:([\w-]+)-->/g, (_, n) => lies('assets', 'karten', n + '.svg'))
       // Newsletter-Anmeldung: <!--@newsletter--> (Karte mit Themenwahl) oder <!--@newsletter:zeile--> (schmale Zeile); {{NLB}} macht IDs eindeutig
@@ -499,7 +501,7 @@ function baue(id, seite) {
     (seite.regler ? lies('basis', 'steuerung_start.html') : lies('basis', 'steuerung.html'));
   // "skript" in seiten.json: JS von Vorlagenseiten mitnehmen (z. B. Regionsseiten im Startseiten-Aufbau: "startseite"), 30.11.2026
   const skripte = (seite.skript || '').split(',').map((s) => s.trim()).filter(Boolean).map((s) => teil(s + '.js') + '\n').join('');
-  const js = lies('basis', 'lexikon.js') + '\n' + lies('basis', 'basis.js') + '\n' + skripte + teil(q + '.js');
+  const js = lies('basis', 'lexikon.js') + '\n' + lies('basis', 'basis.js') + '\n' + lies('basis', 'inhalte.js') + '\n' + skripte + teil(q + '.js');
   let html = `<!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <!--@seo-->
