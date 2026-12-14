@@ -1369,17 +1369,6 @@ body:not(.lg-da) .lg-nur-daten{display:none!important}
 [data-s="teil"]{--lg-f:var(--lg-teil)}
 [data-s="aus"]{--lg-f:var(--lg-aus)}
 
-/* ---------- Gesamtstatus im Kopf ---------- */
-.lg-gesamt{display:flex;align-items:center;gap:20px;margin-top:clamp(28px,3vw,40px);padding:22px 30px 22px 26px;border-radius:24px;max-width:640px}
-.lg-gd{width:18px;height:18px;border-radius:50%;flex:none;background:var(--lg-f);box-shadow:0 0 0 7px color-mix(in srgb,var(--lg-f) 16%,transparent)}
-.lg-gesamt:is([data-s="teil"],[data-s="aus"]) .lg-gd{animation:lg-puls 2s ease-in-out infinite}
-@keyframes lg-puls{50%{box-shadow:0 0 0 11px color-mix(in srgb,var(--lg-f) 8%,transparent)}}
-@media(prefers-reduced-motion:reduce){.lg-gesamt .lg-gd{animation:none!important}}
-.lg-gesamt>div{display:flex;flex-direction:column;gap:4px;min-width:0}
-.lg-gt{font:700 clamp(22px,2vw,28px)/1.2 Comfortaa,sans-serif;letter-spacing:-.01em;color:var(--text)}
-.lg-gesamt:not([data-s="ok"]) .lg-gt{color:var(--lg-f)}
-.lg-gz{font-size:15px;color:var(--muted)}
-
 /* ---------- Kacheln: TI über die volle Breite, DATEV und Microsoft nebeneinander. Ohne Daten drei gleiche Spalten ---------- */
 .ab.lg-ab{padding-top:clamp(36px,4vw,56px)}
 body.lg-da .ab.lg-ab{padding-bottom:clamp(20px,2.4vw,32px)}
@@ -1419,18 +1408,14 @@ body.dark [data-s="ok"] .lg-bd:after{border-color:#0B0D10}
 .lg-vw .kopfzeile{margin-bottom:clamp(28px,3.4vw,44px)}
 .lg-vw-in{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:start}
 .lg-spalte h3{font-size:17px;font-weight:700;margin:0 0 14px}
-/* Zeitleiste: neutrale Linie, Punkt je Eintrag in Statusfarbe */
-.lg-zeit{list-style:none;margin:0;padding:0;position:relative}
-.lg-e{position:relative;display:grid;grid-template-columns:118px minmax(0,1fr) auto;gap:4px 18px;align-items:baseline;padding:13px 0 13px 28px;border-bottom:1px solid var(--edge);font-size:15px}
-.lg-e:before{content:"";position:absolute;left:5px;top:0;bottom:0;width:1px;background:var(--edge)}
-.lg-e:first-child:before{top:21px}
-.lg-e:last-child:before{bottom:calc(100% - 21px)}
-.lg-ed{position:absolute;left:0;top:17px;width:11px;height:11px;border-radius:50%;background:var(--lg-f);box-shadow:0 0 0 3px var(--bg)}
-.lg-e.offen .lg-ed{box-shadow:0 0 0 3px var(--bg),0 0 0 6px color-mix(in srgb,var(--lg-f) 25%,transparent)}
-.lg-e time{color:var(--muted);font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
-.lg-en{font-weight:700;color:var(--text);min-width:0}
-.lg-es{color:var(--muted);font-size:14px;white-space:nowrap;text-align:right}
-.lg-es b{color:var(--lg-f);font-weight:700}
+/* Verlauf: ruhige Liste, nur feine Linien, keine Punkte und keine Statusfarben (Leon 14.12.2026) */
+.lg-zeit{list-style:none;margin:0;padding:0;border-top:1px solid var(--edge)}
+.lg-e{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:4px 18px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--edge);font-size:15px}
+.lg-e time{color:var(--muted);font-size:14.5px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.lg-en{color:var(--text);min-width:0}
+.lg-es{color:var(--muted);font-size:14.5px;white-space:nowrap;text-align:right}
+.lg-es b{font-weight:400;color:var(--muted)}
+.lg-e.offen .lg-es b{color:var(--lg-f);font-weight:700}
 .lg-leer{margin:0;padding:13px 0;color:var(--muted);font-size:15px;border-bottom:1px solid var(--edge)}
 .lg-zeit .lg-leer{padding-left:0}
 .lg-w{padding:14px 0;border-bottom:1px solid var(--edge);display:flex;flex-direction:column;gap:4px}
@@ -1452,7 +1437,6 @@ body.dark [data-s="ok"] .lg-bd:after{border-color:#0B0D10}
  body:not(.lg-da) .lg-raster,.lg-raster{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:560px){
- .lg-gesamt{gap:16px;padding:18px 20px}
  .lg-k{padding:22px 18px}
  .lg-dienste{grid-template-columns:minmax(0,1fr);gap:8px;margin:8px 0 12px}
  .lg-dienste li{flex-direction:row;text-align:left;gap:14px;padding:10px 16px 10px 10px;border-radius:16px}
@@ -1460,7 +1444,7 @@ body.dark [data-s="ok"] .lg-bd:after{border-color:#0B0D10}
  .lg-ic svg{width:23px;height:23px}
  .lg-bd{width:17px;height:17px;right:-4px;bottom:-4px}
  .lg-dienste .lg-st{margin-left:auto;text-align:right}
- .lg-e{grid-template-columns:minmax(0,1fr) auto;padding-left:26px}
+ .lg-e{grid-template-columns:minmax(0,1fr) auto}
  .lg-e time{grid-column:1/-1}
  .lg-es{text-align:right}
 }
@@ -1546,18 +1530,16 @@ body.dark [data-s="ok"] .lg-bd:after{border-color:#0B0D10}
 </header>
 <main>
 <!-- ================= Aktuelle Störungen: eigene öffentliche Infoseite (Konzept 49, Leon 11.12.2026: nicht im Support-Bereich, sondern für Kunden und Interessierte).
-     Ausbau 14.12.2026 (Leon: „zu flach“, Empfehlung „TI echt, DATEV nur Link“): Gesamtstatus im Kopf, TI als Symbolraster je Dienst,
-     DATEV und Microsoft 365 als Link-Kacheln, Verlauf 7 Tage und geplante Wartungen, dazu „Erst nachsehen, dann anrufen“.
+     Ausbau 14.12.2026 (Leon: „zu flach“, Empfehlung „TI echt, DATEV nur Link“): kein Gesamtstatus im Kopf (Leon 14.12.2026: wirkt KI-generiert, Symbolraster zeigt es schon), TI als Symbolraster je Dienst,
+     DATEV und Microsoft 365 als Link-Kacheln, ruhiger Verlauf 7 Tage (Liste ohne Zeitstrahl, Leon 14.12.2026) und geplante Wartungen, dazu „Erst nachsehen, dann anrufen“.
      Daten: seiten/status_lage.js (eigenes Format, im Betrieb aus /status/lage.json vom Abrufdienst status/abruf.mjs, im Mockup direkt bei der gematik).
-     Ohne Daten (Fehler, älter als 30 Minuten, kein JS): Gesamtstatus, Symbolraster und Verlauf fehlen, alle drei Kacheln zeigen nur ihren Link.
+     Ohne Daten (Fehler, älter als 30 Minuten, kein JS): Symbolraster und Verlauf fehlen, alle drei Kacheln zeigen nur ihren Link.
      Prüfhilfe ?lage=demo (Störung) und ?lage=aus (keine Daten). ================= -->
 <section class="uhero" id="top">
  <div class="wrap uhero-in">
   <nav class="krumen" aria-label="Pfad"><a href="index.html">Startseite</a><span>/</span>Aktuelle Störungen</nav>
   <h1>Aktuelle Störungen bei <b>TI, DATEV und Microsoft&nbsp;365</b>.</h1>
   <p class="lead">Fällt das <span class="lx" data-lx="erezept">E-Rezept</span> aus oder hängt DATEV, liegt die Ursache oft nicht bei dir, sondern beim Anbieter.</p>
-  <!-- Gesamtstatus (nur mit Daten): großes Feld, füllt stoerungen.js -->
-  <div class="lg-gesamt glas lg-nur-daten" data-lage="gesamt" aria-live="polite"><i class="lg-gd"></i><div><b class="lg-gt"></b><span class="lg-gz"></span></div></div>
  </div>
 </section>
 
@@ -3751,7 +3733,7 @@ var CV_LAGE = (function () {
 if (typeof module !== 'undefined' && module.exports) module.exports = CV_LAGE;
 
 /* Aktuelle Störungen (Konzept 49, Ausbau 14.12.2026). Daten aus seiten/status_lage.js (CV_LAGE), alle 5 Minuten neu.
-   Mit Daten: body.lg-da (zeigt Gesamtstatus, Symbolraster, Verlauf und Wartungen), ohne Daten nur die Link-Kacheln.
+   Mit Daten: body.lg-da (zeigt Symbolraster, Verlauf und Wartungen), ohne Daten nur die Link-Kacheln.
    Beim Speichern (Bearbeiten) wird der Live-Stand nicht in die Datei geschrieben. Prüfhilfe ?lage=demo | ?lage=aus. */
 (function () {
   if (typeof CV_LAGE === 'undefined' || !document.querySelector('.lg-raster')) return;
@@ -3769,11 +3751,6 @@ if (typeof module !== 'undefined' && module.exports) module.exports = CV_LAGE;
   function zeichnen(d) {
     B.classList.toggle('lg-da', !!d);
     if (!d) return;
-    // Gesamtstatus
-    const g = CV_LAGE.gesamt(d), f = $('[data-lage="gesamt"]');
-    f.dataset.s = g.s;
-    $('.lg-gt', f).textContent = g.titel;
-    $('.lg-gz', f).textContent = g.zusatz + ' · Stand ' + CV_LAGE.uhrzeit(d.stand) + ' Uhr';
     // Symbol je Dienst
     d.ti.dienste.forEach((x) => {
       const li = $(`.lg-dienste [data-d="${x.id}"]`);
@@ -3785,13 +3762,13 @@ if (typeof module !== 'undefined' && module.exports) module.exports = CV_LAGE;
     const ol = $('[data-lage="verlauf"]');
     ol.replaceChildren();
     if (!d.verlauf.length) ol.append(el('li', 'lg-leer', 'Keine Störungen in den letzten 7 Tagen.'));
-    d.verlauf.slice(0, 8).forEach((v) => {
+    d.verlauf.slice(0, 5).forEach((v) => {
       const li = el('li', 'lg-e'); li.dataset.s = v.s;
       const t = el('time', '', datum(v.start) + ' · ' + CV_LAGE.uhrzeit(v.start)); t.dateTime = v.start;
       const s = el('span', 'lg-es');
       s.append(el('b', '', CV_LAGE.TEXT[v.s]), ' · ' + (v.ende ? dauer(Date.parse(v.ende) - Date.parse(v.start)) : 'seit ' + dauer(Date.now() - Date.parse(v.start))));
       if (!v.ende) li.classList.add('offen');
-      li.append(el('i', 'lg-ed'), t, el('span', 'lg-en', v.dienste.join(', ')), s);
+      li.append(t, el('span', 'lg-en', v.dienste.join(', ')), s);
       ol.append(li);
     });
     // Wartungen
@@ -3812,7 +3789,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = CV_LAGE;
   if (typeof CV !== 'undefined' && CV.beimSpeichern) CV.beimSpeichern((doc) => {
     doc.body.classList.remove('lg-da');
     doc.querySelectorAll('[data-lage="verlauf"],[data-lage="wartungen"]').forEach((x) => x.replaceChildren());
-    doc.querySelectorAll('.lg-gt,.lg-gz,.lg-st').forEach((x) => (x.textContent = ''));
+    doc.querySelectorAll('.lg-st').forEach((x) => (x.textContent = ''));
     doc.querySelectorAll('[data-s]').forEach((x) => x.removeAttribute('data-s'));
   });
 })();

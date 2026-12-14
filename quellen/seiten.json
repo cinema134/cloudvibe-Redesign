@@ -450,7 +450,7 @@
     "stoerungen": {
       "datei": "Aktuelle-Stoerungen",
       "titel": "Aktuelle Störungen",
-      "version": 9,
+      "version": 11,
       "pfad": "/aktuelle-stoerungen",
       "seoTitel": "Aktuelle Störungen: TI, DATEV und Microsoft 365 | cloudvibe",
       "beschreibung": "Läuft die TI gerade? E-Rezept, ePA, KIM, VSDM und TI-Anschluss im Überblick, dazu DATEV und Microsoft 365 und was du bei einer Störung tun kannst.",

@@ -1,17 +1,15 @@
 <main>
 <!-- ================= Aktuelle Störungen: eigene öffentliche Infoseite (Konzept 49, Leon 11.12.2026: nicht im Support-Bereich, sondern für Kunden und Interessierte).
-     Ausbau 14.12.2026 (Leon: „zu flach“, Empfehlung „TI echt, DATEV nur Link“): Gesamtstatus im Kopf, TI als Symbolraster je Dienst,
-     DATEV und Microsoft 365 als Link-Kacheln, Verlauf 7 Tage und geplante Wartungen, dazu „Erst nachsehen, dann anrufen“.
+     Ausbau 14.12.2026 (Leon: „zu flach“, Empfehlung „TI echt, DATEV nur Link“): kein Gesamtstatus im Kopf (Leon 14.12.2026: wirkt KI-generiert, Symbolraster zeigt es schon), TI als Symbolraster je Dienst,
+     DATEV und Microsoft 365 als Link-Kacheln, ruhiger Verlauf 7 Tage (Liste ohne Zeitstrahl, Leon 14.12.2026) und geplante Wartungen, dazu „Erst nachsehen, dann anrufen“.
      Daten: seiten/status_lage.js (eigenes Format, im Betrieb aus /status/lage.json vom Abrufdienst status/abruf.mjs, im Mockup direkt bei der gematik).
-     Ohne Daten (Fehler, älter als 30 Minuten, kein JS): Gesamtstatus, Symbolraster und Verlauf fehlen, alle drei Kacheln zeigen nur ihren Link.
+     Ohne Daten (Fehler, älter als 30 Minuten, kein JS): Symbolraster und Verlauf fehlen, alle drei Kacheln zeigen nur ihren Link.
      Prüfhilfe ?lage=demo (Störung) und ?lage=aus (keine Daten). ================= -->
 <section class="uhero" id="top">
  <div class="wrap uhero-in">
   <nav class="krumen" aria-label="Pfad"><a href="{{LINK:startseite}}">Startseite</a><span>/</span>Aktuelle Störungen</nav>
   <h1>Aktuelle Störungen bei <b>TI, DATEV und Microsoft&nbsp;365</b>.</h1>
   <p class="lead">Fällt das <span class="lx" data-lx="erezept">E-Rezept</span> aus oder hängt DATEV, liegt die Ursache oft nicht bei dir, sondern beim Anbieter.</p>
-  <!-- Gesamtstatus (nur mit Daten): großes Feld, füllt stoerungen.js -->
-  <div class="lg-gesamt glas lg-nur-daten" data-lage="gesamt" aria-live="polite"><i class="lg-gd"></i><div><b class="lg-gt"></b><span class="lg-gz"></span></div></div>
  </div>
 </section>
 
