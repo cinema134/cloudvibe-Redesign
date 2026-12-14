@@ -151,6 +151,22 @@ body.dark .ed-google b{color:#8AB4F8}body.dark .ed-google small,body.dark .ed-go
 .ed-fass{display:grid;gap:6px;border-top:1px solid var(--line);padding-top:14px}
 .ed-fass div{display:flex;gap:12px;font-size:14.5px}
 @media(max-width:900px){.ed-bs{grid-template-columns:1fr}.ed-bib{position:static}.ed-wahl-s{min-width:0;width:100%}.ed-werkzeug{display:block}}
+/* SEO-Check, Bilder, Weiterleitungen */
+.ed-lab-c{margin-top:16px}
+.ed-check{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.ed-check li{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.35}
+.ed-check i{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:12.5px;margin-top:1px}
+.ed-check li.ok i{background:color-mix(in srgb,var(--accent) 18%,var(--bg));color:color-mix(in srgb,var(--accent) 70%,var(--text))}
+.ed-check li.nein i{background:#FFF3D6;color:#8A5A00}
+.ed-check svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.ed-check small{display:block;color:var(--muted);font-size:12.5px}
+.ed-bilder .ed-z{min-height:64px}
+.ed-bilder input{font:inherit;font-size:14.5px;border:1px solid color-mix(in srgb,var(--text) 18%,transparent);border-radius:10px;padding:9px 12px;background:var(--bg);color:var(--text);width:100%;min-width:0}
+.ed-bild-v{width:52px;height:52px;border-radius:10px;background:color-mix(in srgb,var(--blue) 10%,var(--bg)) center/cover;color:var(--blue);font-size:11px;font-weight:700;display:grid;place-items:center}
+.ed-fb-l{margin-top:16px}
+.ed-mono{font-family:ui-monospace,Consolas,monospace;font-size:13.5px}
+.ed-rot{color:#C0392B;font-style:normal;font-weight:700}
+@media(max-width:900px){.ed-bilder .ed-z{grid-template-columns:52px 1fr;gap:8px 12px}.ed-bilder .ed-z>b{grid-column:1/-1}.ed-bilder .ed-z input{grid-column:2}.ed-bilder .ed-z .ed-ampel{grid-column:2}}
 .ed-toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#14171C;color:#fff;padding:11px 20px;border-radius:100px;font-size:14.5px;transition:.25s;z-index:50;box-shadow:0 18px 44px -18px rgba(0,0,0,.6)}
 .ed-toast.an{opacity:1;transform:translate(-50%,0)}
 @media(max-width:900px){

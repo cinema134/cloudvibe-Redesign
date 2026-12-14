@@ -485,6 +485,17 @@ function editorSeiten() {
         e.m.push({ id: att('data-modul') || att('id') || 'm' + i, n: name.slice(0, 48), an: !/ mod-aus /.test(kl) });
         i++;
       }
+      // SEO-Check: Hauptüberschriften, Zwischenüberschriften, Textprobe, Bilder (img und role="img" in <main>, Reihenfolge wie im Browser)
+      const ohneSkript = main.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<!--[\s\S]*?-->/g, '');
+      const h1 = [...ohneSkript.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/g)].map((x) => text(x[1]));
+      e.h1 = h1.length; e.h1t = h1[0] || '';
+      e.h2 = [...ohneSkript.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/g)].map((x) => text(x[1])).join(' · ').slice(0, 700);
+      e.txt = text(ohneSkript).slice(0, 2500);
+      e.bilder = [...ohneSkript.matchAll(/<img\b[^>]*>|<[a-z]+\b[^>]*\brole="img"[^>]*>/g)].map((x) => {
+        const a = (n) => (x[0].match(new RegExp('\\b' + n + '="([^"]*)"')) || [])[1];
+        const src = a('src') || '';
+        return { a: (x[0].startsWith('<img') ? a('alt') : a('aria-label')) || '', s: src.startsWith('data:') ? '' : src.split('/').pop().slice(0, 60), t: x[0].startsWith('<img') ? 'Foto' : 'Grafik' };
+      });
     }
     aus[id] = e;
   }

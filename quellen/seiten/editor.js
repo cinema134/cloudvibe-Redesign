@@ -55,6 +55,10 @@
     dateien: { fw: { name: '', version: '', datum: '', url: '', daten: '' } },
     recht: { impressum: { stand: '', fassungen: [] }, datenschutz: { stand: '', fassungen: [] }, agb: { stand: '', fassungen: [] } },
     seo: {},
+    alt: {},
+    // Alte Adressen der bisherigen cloudvibe.de, die schon belegt sind (README Uebergabe_Coding, SEO_GEO_Luecken.md); Ziele vor Livegang bestätigen
+    weiter: [['/gesundheitswesen/praxis-check', 'sicherheitscheck'], ['/it-fuer-arztpraxen', 'arztpraxen'], ['/ti-fuer-apotheken', 'apotheken'], ['/datev-support', 'datev'], ['/einsatzgebiet', 'niederrhein']]
+      .map(([alt, ziel]) => ({ alt, ziel, sichtbar: true })),
     kontakt: { sales: I.START_TEL.sales, support: I.START_TEL.support, notfall: I.START_TEL.notfall, zeiten: I.START_ZEIT, adresse: I.START_ADR },
   };
   const SKEY = 'cloudvibe-karriere-stellen';
@@ -108,7 +112,7 @@
       kopf: ['', 'Foto', 'Name', 'Rolle', 'Website', ''], spalten: '28px 52px 1.1fr 1.3fr 128px 116px',
       zeile: (p, i) => `<span></span><span class="ed-foto${p.foto ? ' mit' : ''}"${p.foto ? ` style="background-image:url(${p.foto})"` : ''}>${p.foto ? '' : esc((p.name || '?').split(' ').map((w) => w[0]).slice(0, 2).join(''))}</span><b>${esc(p.name) || '<em>Ohne Namen</em>'}</b><span class="ed-leise">${esc(p.rolle)}</span>${schalter(p.sichtbar !== false, i)}`,
       leer: () => ({ name: '', rolle: '', sichtbar: true, foto: '' }),
-      felder: [['foto', 'Foto', 'foto'], ['name', 'Name', 'text', 'voll'], ['rolle', 'Rolle', 'text', 'voll'], ['sichtbar', 'Auf der Website zeigen', 'schalter']],
+      felder: [['foto', 'Foto', 'foto'], ['name', 'Name', 'text', 'voll'], ['rolle', 'Rolle', 'text', 'voll'], ['alt', 'Bildbeschreibung (leer: Name und Rolle)', 'text', 'voll'], ['sichtbar', 'Auf der Website zeigen', 'schalter']],
     },
     termine: {
       titel: 'Schulungstermine', neu: 'Termin hinzufügen', ziel: Z.termin + '?art=schulung', zusatz: () => `${D.termine.filter((t) => t.sichtbar !== false && t.datum >= heuteIso).length} kommende auf der Website`,
@@ -194,13 +198,36 @@
     seo() {
       if (seoForm) return seoFormular();
       const l = Object.entries(SEITEN);
-      const wert = (id) => Object.assign({ seo: SEITEN[id].seo, b: SEITEN[id].b, ni: SEITEN[id].ni }, D.seo[id] || {});
-      const ampel = (n, max) => `<span class="ed-ampel ${n === 0 ? 'rot' : n > max ? 'gelb' : 'gruen'}">${n}/${max}</span>`;
-      haupt.innerHTML = kopf('SEO je Seite', `${l.length} Seiten`, '', '') +
+      const note = (id) => { const c = seoCheck(id), ok = c.filter((x) => x[1]).length; return { ok, n: c.length, kl: ok === c.length ? 'gruen' : ok >= c.length * 0.7 ? 'gelb' : 'rot' }; };
+      const alle = l.map(([id]) => note(id)), gut = alle.filter((x) => x.kl === 'gruen').length;
+      haupt.innerHTML = kopf('SEO je Seite', `${gut} von ${l.length} Seiten ohne Hinweis`, '', '') +
         `<div class="ed-suche"><input type="search" id="edSuche" placeholder="Seite suchen" aria-label="Seite suchen"></div>
-        <div class="ed-liste" style="--sp:1.2fr 2fr 90px 90px 110px 50px"><div class="ed-z ed-zk"><span>Seite</span><span>Titel in Google</span><span>Titel</span><span>Text</span><span>Suche</span><span></span></div>` +
-        l.map(([id, s]) => { const w = wert(id); return `<div class="ed-z" data-such="${esc(s.t.toLowerCase())}"><b>${esc(s.t)}</b><span class="ed-leise ed-kurz">${esc(w.seo || s.t)}</span>${ampel((w.seo || '').length, 60)}${ampel((w.b || '').length, 155)}<span class="ed-leise">${w.ni ? 'nicht in Google' : 'in Google'}</span><span class="ed-akt"><button type="button" data-a="seobearb" data-s="${id}" title="Bearbeiten">${IC.stift}</button></span></div>`; }).join('') + '</div>' + fuss('seo');
+        <div class="ed-liste" style="--sp:1.1fr 2fr 96px 120px 50px"><div class="ed-z ed-zk"><span>Seite</span><span>Titel in Google</span><span>Check</span><span>Suche</span><span></span></div>` +
+        l.map(([id, s], i) => { const w = seoWert(id), c = alle[i]; return `<div class="ed-z" data-such="${esc(s.t.toLowerCase())}"><b>${esc(s.t)}</b><span class="ed-leise ed-kurz">${esc(w.seo)}</span><span class="ed-ampel ${c.kl}">${c.ok} von ${c.n}</span><span class="ed-leise">${w.ni ? 'nicht in Google' : 'in Google'}</span><span class="ed-akt"><button type="button" data-a="seobearb" data-s="${id}" title="Bearbeiten">${IC.stift}</button></span></div>`; }).join('') + '</div>' + fuss('seo');
       $('#edSuche').oninput = (e) => { const q = e.target.value.trim().toLowerCase(); $$('.ed-z[data-such]').forEach((z) => (z.hidden = q && !z.dataset.such.includes(q))); };
+    },
+    bilder() {
+      const zeilen = [];
+      Object.entries(SEITEN).forEach(([id, s]) => (s.bilder || []).forEach((b, i) => zeilen.push({ id, i, seite: s.t, art: b.t, datei: b.s, orig: b.a, wert: ((D.alt[id] || {})[i] ?? b.a) })));
+      D.team.forEach((p, i) => { if (p.foto) zeilen.push({ team: i, seite: 'Team', art: 'Foto', datei: p.name, orig: '', wert: p.alt || '', auto: `${p.name}, ${p.rolle}`, foto: p.foto }); });
+      const fehlt = zeilen.filter((z) => !z.wert && !z.auto).length;
+      haupt.innerHTML = kopf('Bilder und Alt-Texte', zeilen.length ? `${zeilen.length} Bilder${fehlt ? `, ${fehlt} ohne Beschreibung` : ', alle beschrieben'}` : 'keine Bilder', '', '') +
+        `<form id="edBilder" novalidate><div class="ed-liste ed-bilder" style="--sp:150px 64px 1fr 120px"><div class="ed-z ed-zk"><span>Seite</span><span>Bild</span><span>Beschreibung für Google und Screenreader</span><span></span></div>` +
+        (zeilen.map((z, k) => `<div class="ed-z"><b>${esc(z.seite)}</b><span class="ed-bild-v${z.foto ? ' mit' : ''}"${z.foto ? ` style="background-image:url(${z.foto})"` : ''} title="${esc(z.datei || z.art)}">${z.foto ? '' : esc(z.art)}</span><input type="text" aria-label="Beschreibung Bild ${k + 1}" data-k="${k}" value="${esc(z.wert)}" placeholder="${esc(z.auto || 'Was ist zu sehen?')}"><span class="ed-ampel ${z.wert ? 'gruen' : z.auto ? 'gelb' : 'rot'}">${z.wert ? 'beschrieben' : z.auto ? 'automatisch' : 'fehlt'}</span></div>`).join('') || '<p class="ed-leer">Noch keine Bilder auf der Website.</p>') +
+        `</div>${zeilen.length ? '<div class="ed-fb ed-fb-l"><button class="btn" type="submit">Speichern</button></div>' : ''}</form>` + fuss('alt');
+      const f = $('#edBilder');
+      f.onsubmit = (e) => {
+        e.preventDefault();
+        const alt = {}; let team = false;
+        $$('input[data-k]', f).forEach((x) => {
+          const z = zeilen[+x.dataset.k], v = x.value.trim();
+          if (z.team !== undefined) { if ((D.team[z.team].alt || '') !== v) { D.team[z.team].alt = v; team = true; } return; }
+          if (v !== z.orig) (alt[z.id] = alt[z.id] || {})[z.i] = v;
+        });
+        D.alt = alt; sichern('alt'); if (team) sichern('team');
+        toast('Gespeichert'); zeige();
+      };
+      f.addEventListener('input', (e) => { const x = e.target.closest('input[data-k]'); if (!x) return; const st = x.nextElementSibling, z = zeilen[+x.dataset.k]; const v = x.value.trim(); st.className = 'ed-ampel ' + (v ? 'gruen' : z.auto ? 'gelb' : 'rot'); st.textContent = v ? 'beschrieben' : z.auto ? 'automatisch' : 'fehlt'; });
     },
     social() {
       const s = D.social, N = [['linkedin', 'LinkedIn'], ['facebook', 'Facebook'], ['instagram', 'Instagram'], ['youtube', 'YouTube'], ['xing', 'Xing']];
@@ -244,35 +271,87 @@
         ${r.fassungen.length ? `<div class="ed-fass"><span class="ed-lab">Frühere Fassungen</span>${r.fassungen.map((x) => `<div><b>${esc(datKurz(x.stand))}</b><span class="ed-leise">${esc(x.notiz || '')}</span></div>`).join('')}</div>` : ''}</section>`; }).join('')}</div>` + fuss('recht');
     },
   };
+  /* ---- SEO: wirksame Werte und Check (Grundlage: Generator editorSeiten() in bauen.mjs) ---- */
+  function seoWert(id) {
+    const S = SEITEN[id];
+    return Object.assign({ seo: S.seo || 'cloudvibe · ' + S.t, b: S.b, ni: S.ni, bild: '', fokus: '' }, D.seo[id] || {});
+  }
+  function seoCheck(id, w = seoWert(id)) {
+    const S = SEITEN[id], k = (s) => String(s || '').toLowerCase();
+    const titel = Object.keys(SEITEN).filter((x) => x !== id && k(seoWert(x).seo) === k(w.seo)).map((x) => SEITEN[x].t);
+    const bilder = (S.bilder || []).map((b, i) => (D.alt[id] || {})[i] ?? b.a);
+    const ohne = bilder.filter((a) => !String(a).trim()).length;
+    const c = [
+      ['Titel 30 bis 60 Zeichen', w.seo.length >= 30 && w.seo.length <= 60, `jetzt ${w.seo.length}`],
+      ['Beschreibung 70 bis 155 Zeichen', w.b.length >= 70 && w.b.length <= 155, `jetzt ${w.b.length}`],
+      ['Genau eine Hauptüberschrift', S.h1 === 1, S.h1 ? `${S.h1} gefunden` : 'keine gefunden'],
+      ['Titel nur auf dieser Seite', !titel.length, titel.length ? 'auch bei ' + titel.slice(0, 2).join(', ') : ''],
+      ['Alle Bilder beschrieben', !ohne, bilder.length ? (ohne ? `${ohne} von ${bilder.length} ohne Beschreibung` : '') : 'keine Bilder'],
+    ];
+    const f = k(w.fokus).trim();
+    if (!f) c.push(['Hauptbegriff festgelegt', false, 'z. B. „IT für Arztpraxen“']);
+    else c.push(['Hauptbegriff im Titel', k(w.seo).includes(f), ''], ['Hauptbegriff in der Beschreibung', k(w.b).includes(f), ''], ['Hauptbegriff in der Hauptüberschrift', k(S.h1t).includes(f), S.h1t ? `„${S.h1t.slice(0, 50)}“` : ''], ['Hauptbegriff im Text', k(S.txt + ' ' + S.h2).includes(f), '']);
+    return c;
+  }
   function seoFormular() {
-    const id = seoForm, S = SEITEN[id], w = Object.assign({ seo: S.seo, b: S.b, ni: S.ni, bild: '' }, D.seo[id] || {});
+    const id = seoForm, S = SEITEN[id], w = seoWert(id);
     haupt.innerHTML = `<div class="ed-kopf"><h2><button type="button" class="ed-zur" data-a="seozur" aria-label="Zurück zur Liste">${IC.zur}</button>SEO: ${esc(S.t)}</h2></div>
       <form class="ed-form mit-vorschau" id="edSeo" novalidate><div class="ed-felder">
+       <div class="ed-feld voll"><label for="ed-fokus">Hauptbegriff</label><input id="ed-fokus" data-f="fokus" type="text" value="${esc(w.fokus)}" placeholder="Wonach sollen Kunden diese Seite finden?"></div>
        <div class="ed-feld voll"><label for="ed-seo">Titel in Google <small class="ed-zahl" id="edZ1"></small></label><input id="ed-seo" data-f="seo" type="text" value="${esc(w.seo)}"></div>
        <div class="ed-feld voll"><label for="ed-b">Beschreibung <small class="ed-zahl" id="edZ2"></small></label><textarea id="ed-b" data-f="b" rows="3">${esc(w.b)}</textarea></div>
        <div class="ed-feld voll ed-feld-foto"><span class="ed-foto gross ed-og${w.bild ? ' mit' : ''}" id="edOgB"${w.bild ? ` style="background-image:url(${w.bild})"` : ''}></span><span class="ed-foto-k"><label class="btn zw">Vorschaubild wählen<input type="file" accept="image/*" id="edOg" hidden></label>${w.bild ? '<button type="button" class="ed-reset" id="edOgWeg">Bild entfernen</button>' : ''}</span></div>
        <div class="ed-feld voll ed-feld-sch"><button type="button" class="ed-sch${w.ni ? '' : ' an'}" id="edNi" aria-pressed="${!w.ni}"><i></i></button><span>In Google auffindbar</span></div>
       </div>
-      <aside class="ed-vor"><span class="ed-lab">So erscheint es in Google</span><div class="ed-google"><small>cloudvibe.de${esc(S.pfad === '/' ? '' : S.pfad)}</small><b id="edGT"></b><p id="edGB"></p></div></aside>
+      <aside class="ed-vor"><span class="ed-lab">So erscheint es in Google</span><div class="ed-google"><small>cloudvibe.de${esc(S.pfad === '/' ? '' : S.pfad)}</small><b id="edGT"></b><p id="edGB"></p></div>
+       <span class="ed-lab ed-lab-c" id="edCk"></span><ul class="ed-check" id="edCheck"></ul></aside>
       <div class="ed-fb"><button class="btn" type="submit">Speichern</button><button type="button" class="btn zw" data-a="seozur">Abbrechen</button></div></form>`;
     const f = $('#edSeo');
-    const neu = () => { const t = $('#ed-seo').value, b = $('#ed-b').value; $('#edZ1').textContent = t.length + '/60'; $('#edZ2').textContent = b.length + '/155'; $('#edZ1').className = 'ed-zahl' + (t.length > 60 ? ' zuviel' : ''); $('#edZ2').className = 'ed-zahl' + (b.length > 155 ? ' zuviel' : ''); $('#edGT').textContent = t.length > 60 ? t.slice(0, 58) + ' …' : t || S.t; $('#edGB').textContent = b.length > 155 ? b.slice(0, 152) + ' …' : b; };
+    const jetzt = () => Object.assign({}, w, { seo: $('#ed-seo').value.trim(), b: $('#ed-b').value.trim(), fokus: $('#ed-fokus').value.trim() });
+    const neu = () => {
+      const t = $('#ed-seo').value, b = $('#ed-b').value;
+      $('#edZ1').textContent = t.length + '/60'; $('#edZ2').textContent = b.length + '/155';
+      $('#edZ1').className = 'ed-zahl' + (t.length > 60 ? ' zuviel' : ''); $('#edZ2').className = 'ed-zahl' + (b.length > 155 ? ' zuviel' : '');
+      $('#edGT').textContent = t.length > 60 ? t.slice(0, 58) + ' …' : t || S.t; $('#edGB').textContent = b.length > 155 ? b.slice(0, 152) + ' …' : b;
+      const c = seoCheck(id, jetzt()), ok = c.filter((x) => x[1]).length;
+      $('#edCk').textContent = `Check: ${ok} von ${c.length} erfüllt`;
+      $('#edCheck').innerHTML = c.map(([t2, o, h]) => `<li class="${o ? 'ok' : 'nein'}"><i>${o ? '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>' : '!'}</i><span>${t2}${h && !o ? `<small>${esc(h)}</small>` : ''}</span></li>`).join('');
+    };
     f.addEventListener('input', neu); neu();
     $('#edNi').onclick = (e) => { const b = e.currentTarget; b.classList.toggle('an'); b.setAttribute('aria-pressed', b.classList.contains('an')); };
     $('#edOg').onchange = (e) => {
       const d = e.target.files[0]; if (!d) return;
-      const img = new Image(); img.onload = () => { const c = document.createElement('canvas'), W = 1200, H = 630, r = Math.max(W / img.width, H / img.height); c.width = W; c.height = H; c.getContext('2d').drawImage(img, (W - img.width * r) / 2, (H - img.height * r) / 2, img.width * r, img.height * r); w.bild = c.toDataURL('image/jpeg', 0.75); w.seo = $('#ed-seo').value; w.b = $('#ed-b').value; D.seo[id] = Object.assign({}, D.seo[id], { bild: w.bild }); sichern('seo'); seoFormular(); };
+      const img = new Image(); img.onload = () => { const c = document.createElement('canvas'), W = 1200, H = 630, r = Math.max(W / img.width, H / img.height); c.width = W; c.height = H; c.getContext('2d').drawImage(img, (W - img.width * r) / 2, (H - img.height * r) / 2, img.width * r, img.height * r); D.seo[id] = Object.assign({}, D.seo[id], jetzt(), { bild: c.toDataURL('image/jpeg', 0.75) }); sichern('seo'); seoFormular(); };
       img.src = URL.createObjectURL(d);
     };
-    const ow = $('#edOgWeg'); if (ow) ow.onclick = () => { D.seo[id] = Object.assign({}, D.seo[id], { bild: '' }); sichern('seo'); seoFormular(); };
+    const ow = $('#edOgWeg'); if (ow) ow.onclick = () => { D.seo[id] = Object.assign({}, D.seo[id], jetzt(), { bild: '' }); sichern('seo'); seoFormular(); };
     f.onsubmit = (e) => {
       e.preventDefault();
-      const t = $('#ed-seo').value.trim(), b = $('#ed-b').value.trim();
-      if (!t) { $('#ed-seo').closest('.ed-feld').classList.add('fehlt'); $('#ed-seo').focus(); return; }
-      D.seo[id] = { seo: t, b, ni: !$('#edNi').classList.contains('an'), bild: (D.seo[id] || {}).bild || '' };
+      const j = jetzt();
+      if (!j.seo) { $('#ed-seo').closest('.ed-feld').classList.add('fehlt'); $('#ed-seo').focus(); return; }
+      D.seo[id] = { seo: j.seo, b: j.b, fokus: j.fokus, ni: !$('#edNi').classList.contains('an'), bild: (D.seo[id] || {}).bild || '' };
       sichern('seo'); seoForm = null; toast('Gespeichert'); zeige();
     };
   }
+
+  /* ---- Weiterleitungen: alte Adresse → neue Seite (301 beim Livegang) ---- */
+  LISTEN.weiter = {
+    titel: 'Weiterleitungen', neu: 'Weiterleitung hinzufügen', ziel: '', zusatz: () => `${D.weiter.filter((x) => x.sichtbar !== false).length} aktiv`,
+    kopf: ['', 'Alte Adresse', 'Neue Seite', 'Aktiv', ''], spalten: '28px 1.3fr 1.5fr 128px 116px',
+    zeile: (x, i) => { const S = SEITEN[x.ziel]; return `<span></span><b class="ed-kurz ed-mono">${esc(x.alt)}</b><span class="ed-kurz">${S ? `${esc(S.t)} <a class="ed-leise ed-mono" href="${esc(DATEI[x.ziel] || '#')}" target="_blank" rel="noopener">${esc(S.pfad)}</a>` : '<em class="ed-rot">Zielseite fehlt</em>'}</span>${schalter(x.sichtbar !== false, i).replace(/>sichtbar<|>versteckt</, x.sichtbar !== false ? '>aktiv<' : '>aus<')}`; },
+    leer: () => ({ alt: '/', ziel: 'startseite', sichtbar: true }),
+    felder: [['alt', 'Alte Adresse (Pfad, z. B. /it-fuer-arztpraxen)', 'text', 'voll'], ['ziel', 'Neue Seite', 'select:' + Object.entries(SEITEN).map(([id, s]) => `${id}=${s.t} (${s.pfad})`).join('|'), 'voll'], ['sichtbar', 'Aktiv', 'schalter']],
+    pruefe: (w, i) => {
+      const a = String(w.alt).trim().replace(/^https?:\/\/(www\.)?cloudvibe\.de/, '').replace(/\/+$/, '') || '/';
+      w.alt = a;
+      if (!a.startsWith('/') || /\s/.test(a)) return ['alt', 'Alte Adresse bitte als Pfad, z. B. /it-fuer-arztpraxen'];
+      const neuSeite = Object.values(SEITEN).find((s) => s.pfad === a);
+      if (neuSeite) return ['alt', `Diese Adresse gehört zur neuen Seite „${neuSeite.t}“`];
+      if (D.weiter.some((x, j) => j !== i && x.alt === a)) return ['alt', 'Für diese Adresse gibt es schon eine Weiterleitung'];
+      if (!SEITEN[w.ziel]) return ['ziel', 'Bitte eine neue Seite wählen'];
+      return null;
+    },
+  };
 
   function bsKlick(a, b) {
     const m = b.dataset.m;
@@ -367,7 +446,7 @@
       if (typ.startsWith('select:')) { const o = typ.slice(7).split('|').map((x) => x.split('=')); return `<div class="ed-feld ${kl}"><label for="ed-${k}">${label}</label><select id="ed-${k}" data-f="${k}">${o.map(([v, t]) => `<option value="${esc(v)}"${(w[k] || '') === v ? ' selected' : ''}>${esc(t || v)}</option>`).join('')}</select></div>`; }
       return feld(k, label, typ, w[k], kl);
     }).join('');
-    const ttl = { team: ['Neue Person', 'Person bearbeiten'], termine: ['Neuer Schulungstermin', 'Termin bearbeiten'], arten: ['Neue Schulungsart', 'Schulungsart bearbeiten'], news: ['Neuer Beitrag', 'Beitrag bearbeiten'], stellen: ['Neue Stelle', 'Stelle bearbeiten'], stimmen: ['Neue Kundenstimme', 'Kundenstimme bearbeiten'], banner: ['Neuer Hinweis', 'Hinweis bearbeiten'] }[form.liste][neu ? 0 : 1];
+    const ttl = { team: ['Neue Person', 'Person bearbeiten'], termine: ['Neuer Schulungstermin', 'Termin bearbeiten'], arten: ['Neue Schulungsart', 'Schulungsart bearbeiten'], news: ['Neuer Beitrag', 'Beitrag bearbeiten'], stellen: ['Neue Stelle', 'Stelle bearbeiten'], stimmen: ['Neue Kundenstimme', 'Kundenstimme bearbeiten'], banner: ['Neuer Hinweis', 'Hinweis bearbeiten'], weiter: ['Neue Weiterleitung', 'Weiterleitung bearbeiten'] }[form.liste][neu ? 0 : 1];
     haupt.innerHTML = `<div class="ed-kopf"><h2><button type="button" class="ed-zur" data-a="abbr" aria-label="Zurück zur Liste">${IC.zur}</button>${ttl}</h2></div>
       <form class="ed-form${L.vorschau ? ' mit-vorschau' : ''}" id="edForm" novalidate><div class="ed-felder">${teile}</div>
       ${L.vorschau ? '<aside class="ed-vor"><span class="ed-lab">So steht es auf der Website</span><div id="edVor"></div></aside>' : ''}
@@ -415,8 +494,9 @@
     const fw = $('#edFotoWeg'); if (fw) fw.onclick = () => { lies(); w.foto = ''; zeigeForm(); };
     f.onsubmit = (e) => {
       e.preventDefault(); lies();
-      const pflicht = { team: 'name', termine: 'datum', arten: 'titel', news: 'titel', stellen: 'titel', stimmen: 'zitat', banner: 'text' }[form.liste];
+      const pflicht = { team: 'name', termine: 'datum', arten: 'titel', news: 'titel', stellen: 'titel', stimmen: 'zitat', banner: 'text', weiter: 'alt' }[form.liste];
       if (!String(w[pflicht] || '').trim()) { const x = $(`[data-f="${pflicht}"]`, f); if (x) { x.closest('.ed-feld').classList.add('fehlt'); x.focus(); } return; }
+      if (L.pruefe) { const p = L.pruefe(w, form.i); if (p) { const x = $(`[data-f="${p[0]}"]`, f); if (x) { x.closest('.ed-feld').classList.add('fehlt'); x.focus(); } toast(p[1]); return; } }
       if (form.liste === 'stimmen' && w.freigabe) w.beispiel = false;
       if (form.i < 0) D[form.liste].push(w); else D[form.liste][form.i] = w;
       sichern(form.liste); form = null; toast('Gespeichert'); zeige();

@@ -4073,7 +4073,7 @@ const CV_INHALT = (function () {
   if (d.team) {
     const sicht = d.team.filter((p) => p.sichtbar !== false);
     $$('.team-raster .portraits').forEach((box) => {
-      box.innerHTML = sicht.map((p) => `<figure class="pt"><div class="pt-bild${p.foto ? ' mit-foto' : ''}"${p.foto ? ` style="background:url(${p.foto}) center/cover"` : ''}></div><figcaption><b>${esc(p.name)}</b><span>${esc(p.rolle)}</span></figcaption></figure>`).join('');
+      box.innerHTML = sicht.map((p) => `<figure class="pt"><div class="pt-bild${p.foto ? ' mit-foto' : ''}"${p.foto ? ` style="background:url(${p.foto}) center/cover" role="img" aria-label="${esc(p.alt || [p.name, p.rolle].filter(Boolean).join(', '))}"` : ''}></div><figcaption><b>${esc(p.name)}</b><span>${esc(p.rolle)}</span></figcaption></figure>`).join('');
     });
     $$('.uhero .lead').forEach((l) => { if (/^Sieben Menschen/.test(l.textContent)) l.textContent = l.textContent.replace(/^Sieben Menschen/, (ZAHL[sicht.length] || sicht.length) + (sicht.length === 1 ? ' Mensch' : ' Menschen')); });
   }
@@ -4134,6 +4134,12 @@ const CV_INHALT = (function () {
     if (seo.b) { meta('meta[name="description"]', ['name', 'description'], seo.b); meta('meta[property="og:description"]', ['property', 'og:description'], seo.b); }
     if (typeof seo.ni === 'boolean') meta('meta[name="robots"]', ['name', 'robots'], seo.ni ? 'noindex,nofollow' : 'index,follow,max-image-preview:large');
     if (seo.bild) meta('meta[property="og:image"]', ['property', 'og:image'], seo.bild);
+  }
+
+  /* ---- Alt-Texte: Beschreibungen der Bilder je Seite (Reihenfolge wie im Generator editorSeiten()) ---- */
+  if (d.alt && typeof CV_SEITE_ID !== 'undefined' && d.alt[CV_SEITE_ID]) {
+    const els = $$('main img, main [role="img"]:not(.pt-bild)');
+    Object.entries(d.alt[CV_SEITE_ID]).forEach(([i, t]) => { const el = els[+i]; if (!el) return; if (el.tagName === 'IMG') el.alt = t; else el.setAttribute('aria-label', t); });
   }
 
   /* ---- Social Media: Adressen der Symbole in der Fußzeile; leer = Symbol ausgeblendet ---- */
