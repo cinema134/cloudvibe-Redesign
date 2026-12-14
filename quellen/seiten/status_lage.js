@@ -8,7 +8,10 @@
       die Kacheln zeigen nur die Links. Lieber kein Status als ein falsches „läuft“.
    3. DATEV: keine offizielle Schnittstelle, deshalb nur Link, bis DATEV schriftlich zustimmt. Microsoft 365: nur Link.
    Mockup (Hosting offen, kein Server): LAGE_QUELLE ist leer, dann fragt der Browser ersatzweise direkt die gematik ab,
-   mit demselben Umwandler. Beim Livegang LAGE_QUELLE auf '/status/lage.json' setzen.
+   mit demselben Umwandler. Beim Livegang LAGE_QUELLE auf '/status/lage.json' setzen. Pflicht vor dem Livegang:
+   gematik-Doku (github.com/gematik/api-tilage, content/tilage.md) erlaubt automatischen Abruf höchstens alle 5 Minuten
+   und behält sich vor, Nutzer mit hoher Last auszuschließen. Viele Besucher, die direkt abfragen, wären genau das.
+   Nutzungsrecht geprüft 14.12.2026: öffentlich, ohne Anmeldung, Repository unter Apache 2.0, „as is“, kann jederzeit entfallen.
 
    Eigenes Format (Version 1):
    { v:1, stand:ISO, quelle:'gematik',
@@ -32,10 +35,11 @@ var CV_LAGE = (function () {
   var RANG = { ok: 0, wartung: 1, teil: 2, aus: 3 };
   var hoeher = function (a, b) { return RANG[b] > RANG[a] ? b : a; };
 
+  // Doku (content/tilage.md): outage "none" | "partial" | "full"; hasMaintenance = Einschränkung kommt aus einem Wartungsfenster
   function ausOutage(w) {
     if (!w || w === 'none') return 'ok';
-    if (/full|total|major|complete|outage|aus/i.test(w)) return 'aus';
-    return 'teil'; // weitere Werte sind undokumentiert, im Zweifel „teilweise“
+    if (w === 'full') return 'aus';
+    return 'teil'; // "partial" und unbekannte Werte
   }
   function stufe(code) { return code === 1 ? 'aus' : code === 4 ? 'teil' : null; }
   function textOhneHtml(h) {
@@ -61,7 +65,7 @@ var CV_LAGE = (function () {
     DIENSTE.forEach(function (d) {
       var a = app[d[0]] || {};
       var s = ausOutage(a.outage);
-      if (s === 'ok' && a.hasMaintenance) s = 'wartung';
+      if (a.hasMaintenance && s !== 'aus') s = 'wartung'; // eingeschränkt wegen Wartung, kein Vollausfall
       stand[d[0]] = s;
     });
     // offene Vorfälle heben den Stand an (letzter Schritt 1 = Ausfall, 4 = teilweise, 2 = erholt sich → teilweise)

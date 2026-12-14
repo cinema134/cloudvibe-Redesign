@@ -1600,7 +1600,7 @@ body.dark .lr-echt .logo-maske{background:#fff}
 /* Leon 24.11.2026: Ticket steht oben in der Leiste, die Zeile 'Schon Kunde und etwas klemmt?' im Hero ist dann doppelt (bei Haupt-Button Termin bleibt sie) */
 body.kTicket .tile .ticket{display:none}
 
-/* ---------- Konzept 50 Status bei den News (14.12.2026): A Streifen (Standard), B kleine Kachel unter „Alle Beiträge“ ----------
+/* ---------- Konzept 50 Status bei den News: A Streifen fest (Leon 14.12.2026) ----------
    Statusfarbe über data-s (setzt startseite.js), Text steht immer daneben. Ohne Daten kein Punkt, nur der Link. */
 .lg50{--lg50-f:var(--gt);text-decoration:none;color:var(--text)}
 .lg50[data-s="wartung"]{--lg50-f:var(--blau-t)}
@@ -1612,8 +1612,6 @@ body.dark .lg50[data-s="aus"]{--lg50-f:#FF8D76}
 .lg50:not([data-s]) .lg50-d{display:none}
 .lg50-t b{font-weight:700}
 .lg50:is([data-s="teil"],[data-s="aus"]) .lg50-t b{color:var(--lg50-f)}
-.lg50-b{display:none}
-body.lg50-b-an .lg50-a{display:none}
 /* A: ganze Breite, eine Zeile */
 .lg50-a{display:flex;align-items:center;gap:14px;margin:calc(-1 * clamp(14px,2vw,30px)) 0 clamp(26px,2.8vw,38px);padding:14px 26px;border:1px solid var(--edge);border-radius:100px;background:color-mix(in srgb,var(--bg) 60%,transparent);font-size:15.5px;transition:border-color .2s}
 .lg50-a:hover{border-color:color-mix(in srgb,var(--blue) 45%,transparent)}
@@ -1621,13 +1619,6 @@ body.lg50-b-an .lg50-a{display:none}
 .lg50-a .lg50-t{flex:1;min-width:0;color:var(--muted)}
 .lg50-a .lg50-t b{color:var(--text)}
 .lg50-l{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--blau-t);white-space:nowrap}
-/* B: kleine Kachel, Punkt links, zwei Zeilen */
-body.lg50-b-an .lg50-b{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:2px 12px;margin-top:6px;padding:14px 22px 14px 18px;border-radius:20px;min-width:260px}
-.lg50-b .lg50-d{grid-row:1/3}
-.lg50-b:not([data-s]) .lg50-t,.lg50-b:not([data-s]) .lg50-z{grid-column:1/-1}
-.lg50-b .lg50-t{font-size:15.5px}
-.lg50-b .lg50-z{font-size:13.5px;color:var(--muted)}
-.lg50-b:hover{border-color:color-mix(in srgb,var(--blue) 45%,transparent)}
 @media(max-width:700px){
  .lg50-a{flex-wrap:wrap;border-radius:22px;padding:14px 20px;gap:8px 12px}
  .lg50-a .lg50-t{flex-basis:calc(100% - 30px)}
@@ -2148,11 +2139,9 @@ body.dark .btr-p{background:color-mix(in srgb,var(--bg) 60%,var(--bg2));box-shad
    <div class="rechts">
     <p class="leise">Kurze Beiträge zu Sicherheit, Datensicherung, Telematikinfrastruktur und DATEV, verständlich geschrieben.</p>
     <a class="link" href="news.html">Alle Beiträge<svg class="pf" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    <!-- Konzept 50 B: kleine Statuskachel unter „Alle Beiträge“ (füllt startseite.js aus seiten/status_lage.js) -->
-    <a class="lg50 lg50-b glas" href="stoerungen.html"><i class="lg50-d"></i><span class="lg50-t"><b>Aktuelle Störungen</b></span><span class="lg50-z">TI, DATEV und Microsoft&nbsp;365</span></a>
    </div>
   </div>
-  <!-- Konzept 50 A (Empfehlung): schmaler Statusstreifen zwischen Überschrift und Kacheln. Ohne Daten nur der Link zur Seite -->
+  <!-- Konzept 50 A fest (Leon 14.12.2026): schmaler Statusstreifen zwischen Überschrift und Kacheln. Ohne Daten nur der Link zur Seite -->
   <a class="lg50 lg50-a" href="stoerungen.html"><i class="lg50-d"></i><span class="lg50-t"><b>Aktuelle Störungen</b> bei TI, DATEV und Microsoft&nbsp;365</span><span class="lg50-l">Zum Status<svg class="pf" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
   <!-- Beispielbeiträge (fiktiv, nur für das Mockup) -->
   <div class="news-reihe">
@@ -4050,7 +4039,10 @@ const CV = (function () {
       die Kacheln zeigen nur die Links. Lieber kein Status als ein falsches „läuft“.
    3. DATEV: keine offizielle Schnittstelle, deshalb nur Link, bis DATEV schriftlich zustimmt. Microsoft 365: nur Link.
    Mockup (Hosting offen, kein Server): LAGE_QUELLE ist leer, dann fragt der Browser ersatzweise direkt die gematik ab,
-   mit demselben Umwandler. Beim Livegang LAGE_QUELLE auf '/status/lage.json' setzen.
+   mit demselben Umwandler. Beim Livegang LAGE_QUELLE auf '/status/lage.json' setzen. Pflicht vor dem Livegang:
+   gematik-Doku (github.com/gematik/api-tilage, content/tilage.md) erlaubt automatischen Abruf höchstens alle 5 Minuten
+   und behält sich vor, Nutzer mit hoher Last auszuschließen. Viele Besucher, die direkt abfragen, wären genau das.
+   Nutzungsrecht geprüft 14.12.2026: öffentlich, ohne Anmeldung, Repository unter Apache 2.0, „as is“, kann jederzeit entfallen.
 
    Eigenes Format (Version 1):
    { v:1, stand:ISO, quelle:'gematik',
@@ -4074,10 +4066,11 @@ var CV_LAGE = (function () {
   var RANG = { ok: 0, wartung: 1, teil: 2, aus: 3 };
   var hoeher = function (a, b) { return RANG[b] > RANG[a] ? b : a; };
 
+  // Doku (content/tilage.md): outage "none" | "partial" | "full"; hasMaintenance = Einschränkung kommt aus einem Wartungsfenster
   function ausOutage(w) {
     if (!w || w === 'none') return 'ok';
-    if (/full|total|major|complete|outage|aus/i.test(w)) return 'aus';
-    return 'teil'; // weitere Werte sind undokumentiert, im Zweifel „teilweise“
+    if (w === 'full') return 'aus';
+    return 'teil'; // "partial" und unbekannte Werte
   }
   function stufe(code) { return code === 1 ? 'aus' : code === 4 ? 'teil' : null; }
   function textOhneHtml(h) {
@@ -4103,7 +4096,7 @@ var CV_LAGE = (function () {
     DIENSTE.forEach(function (d) {
       var a = app[d[0]] || {};
       var s = ausOutage(a.outage);
-      if (s === 'ok' && a.hasMaintenance) s = 'wartung';
+      if (a.hasMaintenance && s !== 'aus') s = 'wartung'; // eingeschränkt wegen Wartung, kein Vollausfall
       stand[d[0]] = s;
     });
     // offene Vorfälle heben den Stand an (letzter Schritt 1 = Ausfall, 4 = teilweise, 2 = erholt sich → teilweise)
@@ -4442,48 +4435,29 @@ if (typeof module !== 'undefined' && module.exports) module.exports = CV_LAGE;
    Selbsttest als Leiste #selbsttest-kurz unter Managed Services. Umschalter ?herobtn44 entfernt.
    Verworfen: D (erklärte Selbsttest-Zeile im Hero), bisher, A „So arbeiten wir“, B nur Termin + Zeile. */
 
-/* ---- Konzept 50 Status bei den News (14.12.2026), ?lage50=a|b, Option lage50, Standard a (Empfehlung) ----
-   A schmaler Streifen zwischen News-Überschrift und Kacheln · B kleine Kachel rechts unter „Alle Beiträge“.
-   Daten aus seiten/status_lage.js (CV_LAGE, alle 5 Minuten). Ohne Daten bleibt der Link „Aktuelle Störungen“ ohne Punkt.
-   Gilt auch für Niederrhein und Ortsseiten (News kommt dort per @von, Skript per "skript"). Prüfhilfe ?lage=demo | ?lage=aus. */
+/* ---- Konzept 50 Status bei den News: A Streifen fest (Leon 14.12.2026), B und Umschalter ?lage50 entfernt ----
+   Streifen zwischen News-Überschrift und Kacheln, Daten aus seiten/status_lage.js (CV_LAGE, alle 5 Minuten).
+   Ohne Daten bleibt der Link „Aktuelle Störungen“ ohne Punkt. Gilt auch für Niederrhein und Ortsseiten (News per @von).
+   Prüfhilfe ?lage=demo | ?lage=aus. */
 (function () {
   const ziele = document.querySelectorAll('.lg50');
   if (!ziele.length || typeof CV_LAGE === 'undefined') return;
-  const B = document.body, Q = new URLSearchParams(location.search), hatCV = typeof CV !== 'undefined';
   const roh = [...ziele].map((z) => z.querySelector('.lg50-t').innerHTML);
-  const rohZ = [...ziele].map((z) => (z.querySelector('.lg50-z') || {}).innerHTML);
   function zeichnen(d) {
     ziele.forEach((z, i) => {
-      const t = z.querySelector('.lg50-t'), zz = z.querySelector('.lg50-z');
-      if (!d) { delete z.dataset.s; t.innerHTML = roh[i]; if (zz) zz.innerHTML = rohZ[i]; return; }
-      const g = CV_LAGE.gesamt(d), stand = 'Stand ' + CV_LAGE.uhrzeit(d.stand) + ' Uhr';
+      const t = z.querySelector('.lg50-t');
+      if (!d) { delete z.dataset.s; t.innerHTML = roh[i]; return; }
+      const g = CV_LAGE.gesamt(d);
       z.dataset.s = g.s;
-      t.replaceChildren();
       const b = document.createElement('b'); b.textContent = g.titel + (g.s === 'ok' ? '.' : ':');
-      if (zz) { t.append(b); zz.textContent = (g.s === 'ok' ? '' : g.zusatz + ' · ') + stand; }
-      else t.append(b, ' ' + g.zusatz + ' · ' + stand);
+      t.replaceChildren(b, ' ' + g.zusatz + ' · Stand ' + CV_LAGE.uhrzeit(d.stand) + ' Uhr');
     });
   }
   CV_LAGE.beobachten(zeichnen);
-  const V = ['a', 'b'];
-  function setLage50(v) {
-    if (!V.includes(v)) v = 'a';
-    V.forEach((k) => B.classList.toggle('lg50-' + k + '-an', k === v));
-    document.querySelectorAll('[data-lage50]').forEach((x) => x.classList.toggle('on', x.dataset.lage50 === v));
-    if (hatCV) CV.merke('lage50', v);
-  }
-  if (hatCV && CV.panelZeile) {
-    const z = document.createElement('div');
-    z.className = 'stg-z'; z.dataset.ziel = '#news';
-    z.innerHTML = '<span>Status bei den News (K50)</span><div class="seg"><button type="button" data-lage50="a">A</button><button type="button" data-lage50="b">B</button></div>';
-    CV.panelZeile(z);
-    z.querySelectorAll('[data-lage50]').forEach((x) => (x.onclick = () => setLage50(x.dataset.lage50)));
-    CV.beimSpeichern && CV.beimSpeichern((doc) => doc.querySelectorAll('.lg50').forEach((x, i) => {
-      x.removeAttribute('data-s'); x.querySelector('.lg50-t').innerHTML = roh[i];
-      if (x.querySelector('.lg50-z')) x.querySelector('.lg50-z').innerHTML = rohZ[i];
-    }));
-  }
-  setLage50(String(hatCV ? CV.wert('lage50', Q.get('lage50'), 'a') : Q.get('lage50') || 'a').toLowerCase());
+  if (typeof CV !== 'undefined' && CV.beimSpeichern) CV.beimSpeichern((doc) => doc.querySelectorAll('.lg50').forEach((x, i) => {
+    x.removeAttribute('data-s'); x.querySelector('.lg50-t').innerHTML = roh[i];
+  }));
 })();
+
 </script>
 </body></html>

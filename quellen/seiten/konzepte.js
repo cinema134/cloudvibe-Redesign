@@ -282,7 +282,7 @@
     linkstil: {}, // Konzept 47 (entschieden: C, kein Original-Link) Links im Fließtext
     wasserzeichen: { A: ['arztpraxen', ''] }, // Konzept 48 Branchen-Zeichen: A fest (Leon 11.12.2026), Umschalter entfernt
     stoerung: { _: ['stoerungen', '?lage=demo'] }, // Konzept 49 Aktuelle Störungen, eigene Seite (11.12.2026), ausgebaut 14.12.2026, Varianten entfallen
-    newsstatus: { A: ['startseite', '?lage=demo&lage50=a#news'], B: ['startseite', '?lage=demo&lage50=b#news'] }, // Konzept 50 Status bei den News (14.12.2026)
+    newsstatus: { A: ['startseite', '?lage=demo#news'] }, // Konzept 50 Status bei den News: A fest (Leon 14.12.2026), Umschalter entfernt
   };
   // Konzepte ohne Varianten-Umschalter: Varianten von Hand, sonst nur „So umsetzen“
   const OPT = { kontaktformular: ['A', 'B'], cookies: ['A', 'B', 'C'], kopfleiste: ['A', 'B', 'C'] };

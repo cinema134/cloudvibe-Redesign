@@ -4745,7 +4745,7 @@ body.dark .br-flaeche{background:linear-gradient(180deg,#0B0D10 0%,#0E131C 60%,#
     <div class="ko-pk">Spricht dagegen</div><ul class="minus"><li>Braucht beim Hosting einen Zeitplan für den Abruf (Cronjob oder Serverless-Funktion).</li><li>Die gematik gibt keine Gewähr und kann die Schnittstelle jederzeit ändern.</li></ul></div>
   </div>
 
-  <div class="ko-empf"><b>Empfehlung</b><p>So umsetzen. DATEV erst mit Daten anzeigen, wenn DATEV schriftlich zustimmt, bis dahin nur verlinken.</p></div>
+  <div class="ko-empf"><b>Entschieden</b><p>So umsetzen (Leon 14.12.2026). DATEV erst mit Daten anzeigen, wenn DATEV schriftlich zustimmt, bis dahin nur verlinken.</p></div>
  </div>
 </section>
 
@@ -4783,7 +4783,7 @@ body.dark .br-flaeche{background:linear-gradient(180deg,#0B0D10 0%,#0E131C 60%,#
     <div class="ko-pk">Spricht dagegen</div><ul class="minus"><li>Klein und seitlich, eine Störung fällt weniger auf.</li><li>Die Kopfzeile wird höher, die Überschrift links rutscht nach unten.</li></ul></div>
   </div>
 
-  <div class="ko-empf"><b>Empfehlung</b><p>Variante A. Der Streifen ist ruhig, solange alles läuft, und bei einer Störung nicht zu übersehen.</p></div>
+  <div class="ko-empf"><b>Entschieden</b><p>Variante A (Leon 14.12.2026). Der Streifen ist ruhig, solange alles läuft, und bei einer Störung nicht zu übersehen.</p></div>
  </div>
 </section>
 
@@ -4796,7 +4796,7 @@ body.dark .br-flaeche{background:linear-gradient(180deg,#0B0D10 0%,#0E131C 60%,#
 
 
 
-<script type="application/json" id="ko-entscheidungen">{"ticket":"B","kontaktformular":"A","cookies":"A","kopfleiste":"C","dunkelblau":"B","terminauswahl":"A","vorwahl":"B","herobuttons":"B","footer":"A","welle":"B","newsletter":"A","karriere":"ja","supportmail":"A","hauptbutton":"B","heroaufbau":"A","einstiege":"A","kurzkoepfe":"A","ablaeufe":"A","menschen":"A","telefonie":"A","datevfaq":"B","begriff":"A","stimmen":"C","fusskonzept":"A","ticketfuehrung":"A","ldform":"A","refsform":"A","kachelreihen":"A","ortblock":"A","ticketkarte":"B","terminfuehrung":"B","osterdeko":"B","seitenabschluss":"A","branchenseiten":"C","tkaufnahme":"B","herosatz":"F","herobtn44":"C","ogbild":"B","linkstil":"C","wasserzeichen":"A"}</script>
+<script type="application/json" id="ko-entscheidungen">{"ticket":"B","kontaktformular":"A","cookies":"A","kopfleiste":"C","dunkelblau":"B","terminauswahl":"A","vorwahl":"B","herobuttons":"B","footer":"A","welle":"B","newsletter":"A","karriere":"ja","supportmail":"A","hauptbutton":"B","heroaufbau":"A","einstiege":"A","kurzkoepfe":"A","ablaeufe":"A","menschen":"A","telefonie":"A","datevfaq":"B","begriff":"A","stimmen":"C","fusskonzept":"A","ticketfuehrung":"A","ldform":"A","refsform":"A","kachelreihen":"A","ortblock":"A","ticketkarte":"B","terminfuehrung":"B","osterdeko":"B","seitenabschluss":"A","branchenseiten":"C","tkaufnahme":"B","herosatz":"F","herobtn44":"C","ogbild":"B","linkstil":"C","wasserzeichen":"A","stoerung":"ja","newsstatus":"A"}</script>
 <div id="ko-links" hidden data-startseite="index.html" data-gesundheitswesen="gesundheitswesen.html" data-arztpraxen="gesundheitswesen-arztpraxen.html" data-kanzleien="kanzleien.html" data-unternehmen="unternehmen.html" data-datev="leistungen-datev.html" data-ki="ki-sicher-nutzen.html" data-karriere="ueber-uns-karriere.html" data-newsletter="news-newsletter.html" data-newsbeitrag="news-datensicherung-in-der-praxis.html" data-termin="termin.html" data-support="support.html" data-ticket="support-ticket.html" data-wellen="wellen-varianten.html" data-websites="leistungen-websites.html" data-stoerungen="stoerungen.html"></div>
 </main>
 
@@ -6898,7 +6898,7 @@ const CV = (function () {
     linkstil: {}, // Konzept 47 (entschieden: C, kein Original-Link) Links im Fließtext
     wasserzeichen: { A: ['arztpraxen', ''] }, // Konzept 48 Branchen-Zeichen: A fest (Leon 11.12.2026), Umschalter entfernt
     stoerung: { _: ['stoerungen', '?lage=demo'] }, // Konzept 49 Aktuelle Störungen, eigene Seite (11.12.2026), ausgebaut 14.12.2026, Varianten entfallen
-    newsstatus: { A: ['startseite', '?lage=demo&lage50=a#news'], B: ['startseite', '?lage=demo&lage50=b#news'] }, // Konzept 50 Status bei den News (14.12.2026)
+    newsstatus: { A: ['startseite', '?lage=demo#news'] }, // Konzept 50 Status bei den News: A fest (Leon 14.12.2026), Umschalter entfernt
   };
   // Konzepte ohne Varianten-Umschalter: Varianten von Hand, sonst nur „So umsetzen“
   const OPT = { kontaktformular: ['A', 'B'], cookies: ['A', 'B', 'C'], kopfleiste: ['A', 'B', 'C'] };

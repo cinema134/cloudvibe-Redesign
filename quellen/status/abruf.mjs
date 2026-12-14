@@ -3,7 +3,9 @@
 // und schreibt sie im eigenen Format nach lage.json. Die Website liest nur diese Datei (LAGE_QUELLE in seiten/status_lage.js).
 // Umwandler ist derselbe wie im Browser (seiten/status_lage.js), damit beide nie auseinanderlaufen.
 //
-// Aufruf:  node status/abruf.mjs <ziel/lage.json>     (z. B. als Cronjob */5 * * * * oder als Serverless-Funktion mit Zeitplan)
+// Aufruf:  node status/abruf.mjs <ziel/lage.json>     (Cronjob 1-59/5 * * * * oder Serverless-Funktion mit Zeitplan)
+// Takt laut gematik (content/tilage.md): höchstens alle 5 Minuten, mit Versatz zur Aktualisierung, also xx:x1, xx:x6 usw.
+// Nie öfter abfragen: die gematik kann Nutzer mit hoher Last ohne Vorwarnung sperren.
 // Verhalten:
 //  - Erfolg: Datei wird atomar ersetzt (erst .tmp, dann umbenennen), Ausgabe „ok“.
 //  - Fehler: alte Datei bleibt liegen. Die Seite erkennt am Feld „stand“, wenn sie älter als 30 Minuten ist, und zeigt dann nur Links.

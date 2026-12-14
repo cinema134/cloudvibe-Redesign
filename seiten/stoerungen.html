@@ -1395,7 +1395,7 @@ body:not(.lg-da) .lg-ti{grid-column:auto}
 .lg-k:not(.lg-ti) .lg-was{flex:1}
 body.lg-da .lg-ti .lg-was{display:none} /* mit Symbolen überflüssig */
 .lg-fuss{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;align-self:stretch;margin-top:auto;padding-top:6px}
-.lg-quelle{font-size:13.5px;color:var(--muted)}
+.lg-hinweis{margin:12px 6px 0 0;text-align:right;font-size:12.5px;line-height:1.4;color:color-mix(in srgb,var(--muted) 80%,transparent)}
 
 /* Symbolraster je Dienst (Vorbild gematik-Fachportal, Linien wie die Einstiegs-Symbole) */
 .lg-dienste{list-style:none;margin:14px 0 18px;padding:0;align-self:stretch;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
@@ -1576,7 +1576,7 @@ body.dark [data-s="ok"] .lg-bd:after{border-color:#0B0D10}
      <li data-d="vsdm"><span class="lg-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="2"/><rect x="5.5" y="9" width="4" height="3.5" rx=".8"/><path d="M13 10h5M13 13.5h3"/></svg><i class="lg-bd"></i></span><b>VSDM</b><span class="lg-st"></span></li>
      <li data-d="tianschluss"><span class="lg-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v5M15 3v5"/><path d="M7 8h10v3a5 5 0 0 1-10 0z"/><path d="M12 16v5"/></svg><i class="lg-bd"></i></span><b>TI-Anschluss</b><span class="lg-st"></span></li>
     </ul>
-    <div class="lg-fuss"><span class="lg-quelle lg-nur-daten">Quelle: gematik, ohne Gewähr</span><a class="link" href="https://fachportal.gematik.de/ti-status" target="_blank" rel="noopener">TI-Status bei gematik<svg class="pf" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    <div class="lg-fuss"><a class="link" href="https://fachportal.gematik.de/ti-status" target="_blank" rel="noopener">TI-Status bei gematik<svg class="pf" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
    </div>
    <div class="lg-k glas">
     <h2>DATEV</h2>
@@ -1589,6 +1589,9 @@ body.dark [data-s="ok"] .lg-bd:after{border-color:#0B0D10}
     <div class="lg-fuss"><a class="link" href="https://status.cloud.microsoft/" target="_blank" rel="noopener">Microsoft-Status<svg class="pf" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
    </div>
   </div>
+  <!-- Quellenhinweis dezent am Rand unter den Kacheln (Leon 14.12.2026: „ohne Gewähr“ nicht in der Kachel). gematik verlangt keinen Hinweis,
+       Quelle zu nennen ist fair, „ohne Gewähr“ ist unsere eigene Absicherung -->
+  <p class="lg-hinweis lg-nur-daten">TI-Daten: gematik, ohne Gewähr</p>
  </div>
 </section>
 
@@ -3390,7 +3393,10 @@ const CV = (function () {
       die Kacheln zeigen nur die Links. Lieber kein Status als ein falsches „läuft“.
    3. DATEV: keine offizielle Schnittstelle, deshalb nur Link, bis DATEV schriftlich zustimmt. Microsoft 365: nur Link.
    Mockup (Hosting offen, kein Server): LAGE_QUELLE ist leer, dann fragt der Browser ersatzweise direkt die gematik ab,
-   mit demselben Umwandler. Beim Livegang LAGE_QUELLE auf '/status/lage.json' setzen.
+   mit demselben Umwandler. Beim Livegang LAGE_QUELLE auf '/status/lage.json' setzen. Pflicht vor dem Livegang:
+   gematik-Doku (github.com/gematik/api-tilage, content/tilage.md) erlaubt automatischen Abruf höchstens alle 5 Minuten
+   und behält sich vor, Nutzer mit hoher Last auszuschließen. Viele Besucher, die direkt abfragen, wären genau das.
+   Nutzungsrecht geprüft 14.12.2026: öffentlich, ohne Anmeldung, Repository unter Apache 2.0, „as is“, kann jederzeit entfallen.
 
    Eigenes Format (Version 1):
    { v:1, stand:ISO, quelle:'gematik',
@@ -3414,10 +3420,11 @@ var CV_LAGE = (function () {
   var RANG = { ok: 0, wartung: 1, teil: 2, aus: 3 };
   var hoeher = function (a, b) { return RANG[b] > RANG[a] ? b : a; };
 
+  // Doku (content/tilage.md): outage "none" | "partial" | "full"; hasMaintenance = Einschränkung kommt aus einem Wartungsfenster
   function ausOutage(w) {
     if (!w || w === 'none') return 'ok';
-    if (/full|total|major|complete|outage|aus/i.test(w)) return 'aus';
-    return 'teil'; // weitere Werte sind undokumentiert, im Zweifel „teilweise“
+    if (w === 'full') return 'aus';
+    return 'teil'; // "partial" und unbekannte Werte
   }
   function stufe(code) { return code === 1 ? 'aus' : code === 4 ? 'teil' : null; }
   function textOhneHtml(h) {
@@ -3443,7 +3450,7 @@ var CV_LAGE = (function () {
     DIENSTE.forEach(function (d) {
       var a = app[d[0]] || {};
       var s = ausOutage(a.outage);
-      if (s === 'ok' && a.hasMaintenance) s = 'wartung';
+      if (a.hasMaintenance && s !== 'aus') s = 'wartung'; // eingeschränkt wegen Wartung, kein Vollausfall
       stand[d[0]] = s;
     });
     // offene Vorfälle heben den Stand an (letzter Schritt 1 = Ausfall, 4 = teilweise, 2 = erholt sich → teilweise)
