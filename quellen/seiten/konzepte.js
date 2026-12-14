@@ -280,7 +280,7 @@
     herobtn44: { C: ['startseite', '#selbsttest-kurz'] }, // Konzept 44 Hero-Buttons: C fest (Leon 02.12.2026), Umschalter entfernt
     ogbild: {}, // Konzept 45 Vorschaubild beim Teilen (og:image): wirkt nur im Seitenkopf, kein Original-Link
     linkstil: {}, // Konzept 47 (entschieden: C, kein Original-Link) Links im Fließtext
-    wasserzeichen: { A: ['arztpraxen', ''] }, // Konzept 48 Branchen-Zeichen: A fest (Leon 11.12.2026), Umschalter entfernt
+    wasserzeichen: {}, // Konzept 48 Branchen-Zeichen: A fest (Leon 11.12.2026), dann ganz entfernt (Leon 14.12.2026 „passen nicht“), kein Original-Link
     stoerung: { _: ['stoerungen', '?lage=demo'] }, // Konzept 49 Aktuelle Störungen, eigene Seite (11.12.2026), ausgebaut 14.12.2026, Varianten entfallen
     newsstatus: { A: ['startseite', '?lage=demo#news'] }, // Konzept 50 Status bei den News: A fest (Leon 14.12.2026), Umschalter entfernt
     editor: {}, // Konzept 51 Editor für die ganze Website (Odoo), nur Bilder, kein Original-Link
@@ -300,7 +300,7 @@
     stand[id] = v || '';
     sec.classList.toggle('ko-ent-ja', !!v);
     const eb = $('.ko-kopf .eb', sec);
-    const lab = v === 'ja' ? 'Entschieden' : v ? 'Entschieden: ' + v : '';
+    const lab = sec.dataset.entfernt && v ? 'Entfernt' : v === 'ja' ? 'Entschieden' : v ? 'Entschieden: ' + v : ''; // data-entfernt: Konzept wieder ausgebaut
     if (eb) { if (v) eb.dataset.ent = lab; else delete eb.dataset.ent; }
     $$('.ko-ent-b button', sec).forEach((b) => { b.classList.toggle('on', b.dataset.ent === (v || '')); b.setAttribute('aria-pressed', b.dataset.ent === (v || '')); });
     if (w) $$('button', w).forEach((b) => b.classList.toggle('ent', b.dataset.v === v));

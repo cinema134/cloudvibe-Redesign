@@ -1129,27 +1129,8 @@ body.kopf-eng .kopf .kt-ticket{padding:0 14px}
 .fk-modus button.on{background:color-mix(in srgb,var(--text) 8%,transparent);color:var(--text)}
 .fk-modus svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .fk-modus button:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
-/* Branchen-Zeichen im Hero (Leon 26.11.2026): Arztpraxen/MVZ, Apotheken, Pflege/SAPV, Kanzleien, Unternehmen.
-   Feine Linie in der Bereichsfarbe, sehr blass, rechts im freien Bereich über der Welle, ohne Bewegung. Aus: body.hzAus, ?hz=aus */
-.uhero>.hz{position:absolute;right:max(36px,calc((100% - 1240px)/2 + 8px));top:46%;transform:translateY(-50%);width:clamp(220px,20vw,330px);height:auto;fill:none;stroke:var(--a1,var(--blue));stroke-width:1.6px;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;opacity:.16;pointer-events:none;z-index:0}
-.uhero>.hz *{vector-effect:non-scaling-stroke}
+/* Branchen-Zeichen im Hero entfernt (Leon 14.12.2026) */
 .uhero>.uhero-in{position:relative;z-index:1}
-body.dark .uhero>.hz{opacity:.2}
-body.hzAus .uhero>.hz{display:none}
-/* Designtiefe entschieden (Leon 26.11.2026): D Glas-Prägung, fest über FEST hz; übrige Konzepte entfernt */
-.uhero>.hz{color:var(--a1,var(--blue))}
-.uhero>.hz .hz-echo{display:none}
-/* D Glas-Prägung: wie die Hero-Kachel aus Milchglas, helle Fläche, feiner Rand, weicher Schatten */
-body.hz-glas .uhero>.hz{opacity:1;filter:drop-shadow(0 0 10px rgba(45,108,223,.30)) drop-shadow(0 22px 34px rgba(45,108,223,.18)) drop-shadow(0 2px 4px rgba(20,23,28,.05))} /* naher blauer Schein auch für reine Linien (Leon 26.11.2026: „blauer Schimmer bei Würfel und Pille, bei allen umsetzen“) */
-body.hz-glas .uhero>.hz .hz-form{stroke:color-mix(in srgb,var(--text) 13%,transparent);stroke-width:1.4px} /* Leon 26.11.2026: ohne Bereichsfarbe, neutral */
-body.hz-glas .uhero>.hz .hz-form .f{fill:color-mix(in srgb,#fff 62%,transparent)}
-body.hz-glas .uhero>.hz .hz-form :not(.f){stroke-width:5px;stroke:color-mix(in srgb,#fff 78%,transparent)}
-/* Schlangenkopf (Leon 26.11.2026): helle Linie, gleich dick wie der Körper; Platz rechts: mehr Abstand zur Kachel, an der Inhaltskante */
-body.dark.hz-glas .uhero>.hz{filter:drop-shadow(0 22px 34px rgba(0,0,0,.45))}
-body.dark.hz-glas .uhero>.hz .hz-form{stroke:color-mix(in srgb,#fff 16%,transparent)}
-body.dark.hz-glas .uhero>.hz .hz-form .f{fill:color-mix(in srgb,#fff 7%,transparent)}
-body.dark.hz-glas .uhero>.hz .hz-form :not(.f){stroke:color-mix(in srgb,#fff 14%,transparent)}
-@media(max-width:1100px){.uhero>.hz{display:none}}
 /* Managed Services kurz auf Bereichsseiten (Leon 26.11.2026, basis/managed_kurz.html) */
 .msk-band{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:hidden;border-radius:30px}
 .msk-p{display:block;padding:32px 28px 36px;transition:background .3s}
@@ -1323,42 +1304,6 @@ body.dark .sp-notnr{color:#FF8A80}
 .link-t:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 
 @media (prefers-reduced-motion:reduce){.link-t{transition:none}}
-/* ---------- Konzept 48 Branchen-Zeichen im Hero: A Milchglas-Körper fest (Leon 11.12.2026) ----------
-   Vorher „wirkt noch recht platt, nicht sauber eingearbeitet“. Umschalter ?hz48 entfernt, basis.js setzt immer body.hz48-a.
-   Aufbau im SVG (basis.js): g.hz-lage.hz-tiefe · use.hz-echo · g.hz-form · g.hz-lage.hz-glanz. Die Lagen sind Kopien der Form,
-   anfangs per Attribut display="none", hier eingeschaltet. Linien-Zeichen (Äskulapstab, Paragraph) und Flächen-Zeichen
-   (Kapsel, Herz, Würfel) werden über :has(.f) unterschieden. Regeln auf .hz-form * schlagen die Glas-Regeln aus basis.css (hz-glas).
-   Unter 1100 px aus wie bisher (Regel in basis.css). Keine Bewegung.
-   Das Zeichen ist ein Körper aus Milchglas. Licht von oben wie bei der Text-Kachel: helle Oberkante, dunklere Unterkante, Schatten nach unten. */
-body.hz48-a .uhero>svg.hz .hz-lage{display:inline}
-body.hz48-a .uhero>svg.hz .hz-echo{display:none}
-
-/* Linien-Zeichen: runder Glasstrang */
-body.hz48-a .uhero>svg.hz:not(:has(.f)) .hz-tiefe{stroke:rgba(30,45,80,.16);stroke-width:15px;transform:translate(0,.9px)}
-body.hz48-a .uhero>svg.hz:not(:has(.f)) .hz-form *{stroke:color-mix(in srgb,#fff 90%,var(--blue));stroke-width:13px}
-body.hz48-a .uhero>svg.hz:not(:has(.f)) .hz-glanz{stroke:#fff;stroke-width:4px;transform:translate(-.45px,-.6px)}
-/* Flächen-Zeichen: Glaskörper mit feiner Kante */
-body.hz48-a .uhero>svg.hz:has(.f) .hz-tiefe{stroke:rgba(30,45,80,.18);stroke-width:3px;transform:translate(0,1.4px)}
-body.hz48-a .uhero>svg.hz:has(.f) .hz-tiefe .f{fill:rgba(30,45,80,.16)}
-body.hz48-a .uhero>svg.hz:has(.f) .hz-form *{stroke:color-mix(in srgb,var(--text) 14%,transparent);stroke-width:1.2px}
-body.hz48-a .uhero>svg.hz:has(.f) .hz-form .f{fill:color-mix(in srgb,#fff 88%,var(--blue))}
-body.hz48-a .uhero>svg.hz:has(.f) .hz-form :not(.f,g){stroke:color-mix(in srgb,var(--text) 18%,transparent);stroke-width:1.6px}
-body.hz48-a .uhero>svg.hz:has(.f) .hz-glanz{stroke:#fff;stroke-width:2px;transform:translate(-.3px,-.45px)}
-body.hz48-a .uhero>svg.hz:has(.f) .hz-glanz :not(.f,g){display:none}
-/* Dunkel: Glas mit leichtem Blau, Kante dunkel, Glanz gedämpft */
-body.dark.hz48-a .uhero>svg.hz:not(:has(.f)) .hz-tiefe{stroke:rgba(0,0,0,.55)}
-body.dark.hz48-a .uhero>svg.hz:not(:has(.f)) .hz-form *{stroke:color-mix(in srgb,var(--blue) 14%,color-mix(in srgb,#fff 10%,var(--bg2)))}
-body.dark.hz48-a .uhero>svg.hz:not(:has(.f)) .hz-glanz{stroke:rgba(255,255,255,.30)}
-body.dark.hz48-a .uhero>svg.hz:has(.f) .hz-tiefe{stroke:rgba(0,0,0,.5)}
-body.dark.hz48-a .uhero>svg.hz:has(.f) .hz-tiefe .f{fill:rgba(0,0,0,.5)}
-body.dark.hz48-a .uhero>svg.hz:has(.f) .hz-form *{stroke:rgba(255,255,255,.14)}
-body.dark.hz48-a .uhero>svg.hz:has(.f) .hz-form .f{fill:color-mix(in srgb,var(--blue) 14%,color-mix(in srgb,#fff 8%,var(--bg2)))}
-body.dark.hz48-a .uhero>svg.hz:has(.f) .hz-form :not(.f,g){stroke:rgba(255,255,255,.22)}
-body.dark.hz48-a .uhero>svg.hz:has(.f) .hz-glanz{stroke:rgba(255,255,255,.30)}
-
-/* Frei rechts neben der Kachel, auf Höhe ihrer Mitte, Schatten wie die Kachel */
-body.hz48-a .uhero>svg.hz{opacity:1;width:clamp(230px,19vw,300px);filter:drop-shadow(0 30px 26px rgba(20,30,60,.13)) drop-shadow(0 4px 5px rgba(20,30,60,.07))}
-body.dark.hz48-a .uhero>svg.hz{filter:drop-shadow(0 30px 30px rgba(0,0,0,.55)) drop-shadow(0 0 22px rgba(45,108,223,.16))}
 
 /* ================= Baustein-Bibliothek (Konzept 51 Editor, Chat 27): Stil der hinzugefügten Bausteine auf jeder Seite =================
    Nur innerhalb von .bsn (Abschnitte aus basis/bausteine.html), damit Seiten mit eigener .lp/.ablauf/.orte-Regel unberührt bleiben.
@@ -2455,29 +2400,7 @@ const CV = (function () {
   }
   document.querySelectorAll('[data-leiste]').forEach((x) => (x.onclick = () => setLeiste(x.dataset.leiste)));
   setLeiste(wert('leiste', Q.get('leiste'), 'mitte'));
-  // Branchen-Zeichen im Hero (Leon 26.11.2026: „Designtiefe gefällt mir noch nicht, mehrere Konzepte“), ?hz=linie|echo|verlauf|glas|anschnitt|medaillon|aus
-  // Aufbau zur Laufzeit: Form in <g id>, Echo als <use>, Verlauf als <defs>; Flächen (Klasse f) bekommen je nach Konzept Füllung
-  const HZ = ['linie', 'echo', 'verlauf', 'glas', 'anschnitt', 'medaillon', 'aus'];
-  document.querySelectorAll('.uhero>.hz').forEach((svg, i) => {
-    if (svg.querySelector('.hz-form')) return;
-    const ns = 'http://www.w3.org/2000/svg', g = document.createElementNS(ns, 'g'), id = 'hzForm' + i;
-    g.setAttribute('class', 'hz-form'); g.id = id;
-    while (svg.firstChild) g.appendChild(svg.firstChild);
-    svg.innerHTML = '<defs><linearGradient id="hzVerlauf' + i + '" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".55"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs>';
-    const u = document.createElementNS(ns, 'use'); u.setAttribute('href', '#' + id); u.setAttribute('class', 'hz-echo');
-    svg.appendChild(u); svg.appendChild(g);
-    svg.style.setProperty('--hzv', 'url(#hzVerlauf' + i + ')');
-  });
-  function setHz(v) {
-    if (v === 'an') v = 'linie';
-    if (!HZ.includes(v)) v = 'linie';
-    HZ.forEach((k) => B.classList.toggle('hz-' + k, k === v));
-    B.classList.toggle('hzAus', v === 'aus');
-    if ($('hzStil')) $('hzStil').value = v;
-    merke('hz', v);
-  }
-  if ($('hzStil')) $('hzStil').onchange = (e) => setHz(e.target.value);
-  setHz(wert('hz', Q.get('hz'), 'linie'));
+  // Branchen-Zeichen im Hero entfernt (Leon 14.12.2026 „passen nicht“), Code für ?hz und Konzept 48 raus
   // Schalter Hell | Dunkel in der Fußzeile (Leon 26.11.2026); gemerkt wie im Panel, gilt auf allen Seiten
   document.querySelectorAll('[data-modus]').forEach((x) => (x.onclick = () => setDark(x.dataset.modus === 'dunkel')));
 
@@ -3996,19 +3919,6 @@ const CV = (function () {
     addEventListener('load', () => { if (aktiv !== 'aus') ruecken(); });
   }
   /* Konzept 47 Links im Fließtext: C fest (Leon 07.12.2026), reines CSS in basis/k47_linkstil.css, kein Umschalter mehr. */
-  /* Konzept 48 Branchen-Zeichen im Hero: A Milchglas-Körper fest (Leon 11.12.2026), Umschalter ?hz48 entfernt.
-     CSS in basis/k48_hz.css (Body-Klasse hz48-a). Je Zeichen zwei Kopien der Form als zusätzliche Lagen (Tiefe unten, Glanz oben),
-     anfangs per Attribut aus, das CSS schaltet sie ein. */
-  if (document.querySelector('.uhero>.hz')) {
-    document.querySelectorAll('.uhero>.hz').forEach((svg) => {
-      const form = svg.querySelector('.hz-form');
-      if (!form || svg.querySelector('.hz-lage')) return;
-      const lage = (k) => { const c = form.cloneNode(true); c.removeAttribute('id'); c.setAttribute('class', 'hz-lage ' + k); c.setAttribute('display', 'none'); return c; };
-      svg.insertBefore(lage('hz-tiefe'), svg.querySelector('.hz-echo') || form);
-      form.after(lage('hz-glanz'));
-    });
-    B.classList.add('hz48-a');
-  }
   bereit = true;
 
   return { $, Q, panelZeile, meineSenden, htmlNeu, stickyEinmal, setEdit, setBegriff, setDark, zeichne, flaeche, stillWelle, wellenNeu, baender, BAENDER, wert, merke, LOKAL, onDark: (f) => hoerer.dark.push(f),

@@ -1129,27 +1129,8 @@ body.kopf-eng .kopf .kt-ticket{padding:0 14px}
 .fk-modus button.on{background:color-mix(in srgb,var(--text) 8%,transparent);color:var(--text)}
 .fk-modus svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .fk-modus button:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
-/* Branchen-Zeichen im Hero (Leon 26.11.2026): Arztpraxen/MVZ, Apotheken, Pflege/SAPV, Kanzleien, Unternehmen.
-   Feine Linie in der Bereichsfarbe, sehr blass, rechts im freien Bereich über der Welle, ohne Bewegung. Aus: body.hzAus, ?hz=aus */
-.uhero>.hz{position:absolute;right:max(36px,calc((100% - 1240px)/2 + 8px));top:46%;transform:translateY(-50%);width:clamp(220px,20vw,330px);height:auto;fill:none;stroke:var(--a1,var(--blue));stroke-width:1.6px;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;opacity:.16;pointer-events:none;z-index:0}
-.uhero>.hz *{vector-effect:non-scaling-stroke}
+/* Branchen-Zeichen im Hero entfernt (Leon 14.12.2026) */
 .uhero>.uhero-in{position:relative;z-index:1}
-body.dark .uhero>.hz{opacity:.2}
-body.hzAus .uhero>.hz{display:none}
-/* Designtiefe entschieden (Leon 26.11.2026): D Glas-Prägung, fest über FEST hz; übrige Konzepte entfernt */
-.uhero>.hz{color:var(--a1,var(--blue))}
-.uhero>.hz .hz-echo{display:none}
-/* D Glas-Prägung: wie die Hero-Kachel aus Milchglas, helle Fläche, feiner Rand, weicher Schatten */
-body.hz-glas .uhero>.hz{opacity:1;filter:drop-shadow(0 0 10px rgba(45,108,223,.30)) drop-shadow(0 22px 34px rgba(45,108,223,.18)) drop-shadow(0 2px 4px rgba(20,23,28,.05))} /* naher blauer Schein auch für reine Linien (Leon 26.11.2026: „blauer Schimmer bei Würfel und Pille, bei allen umsetzen“) */
-body.hz-glas .uhero>.hz .hz-form{stroke:color-mix(in srgb,var(--text) 13%,transparent);stroke-width:1.4px} /* Leon 26.11.2026: ohne Bereichsfarbe, neutral */
-body.hz-glas .uhero>.hz .hz-form .f{fill:color-mix(in srgb,#fff 62%,transparent)}
-body.hz-glas .uhero>.hz .hz-form :not(.f){stroke-width:5px;stroke:color-mix(in srgb,#fff 78%,transparent)}
-/* Schlangenkopf (Leon 26.11.2026): helle Linie, gleich dick wie der Körper; Platz rechts: mehr Abstand zur Kachel, an der Inhaltskante */
-body.dark.hz-glas .uhero>.hz{filter:drop-shadow(0 22px 34px rgba(0,0,0,.45))}
-body.dark.hz-glas .uhero>.hz .hz-form{stroke:color-mix(in srgb,#fff 16%,transparent)}
-body.dark.hz-glas .uhero>.hz .hz-form .f{fill:color-mix(in srgb,#fff 7%,transparent)}
-body.dark.hz-glas .uhero>.hz .hz-form :not(.f){stroke:color-mix(in srgb,#fff 14%,transparent)}
-@media(max-width:1100px){.uhero>.hz{display:none}}
 /* Managed Services kurz auf Bereichsseiten (Leon 26.11.2026, basis/managed_kurz.html) */
 .msk-band{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:hidden;border-radius:30px}
 .msk-p{display:block;padding:32px 28px 36px;transition:background .3s}
@@ -1323,42 +1304,6 @@ body.dark .sp-notnr{color:#FF8A80}
 .link-t:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 
 @media (prefers-reduced-motion:reduce){.link-t{transition:none}}
-/* ---------- Konzept 48 Branchen-Zeichen im Hero: A Milchglas-Körper fest (Leon 11.12.2026) ----------
-   Vorher „wirkt noch recht platt, nicht sauber eingearbeitet“. Umschalter ?hz48 entfernt, basis.js setzt immer body.hz48-a.
-   Aufbau im SVG (basis.js): g.hz-lage.hz-tiefe · use.hz-echo · g.hz-form · g.hz-lage.hz-glanz. Die Lagen sind Kopien der Form,
-   anfangs per Attribut display="none", hier eingeschaltet. Linien-Zeichen (Äskulapstab, Paragraph) und Flächen-Zeichen
-   (Kapsel, Herz, Würfel) werden über :has(.f) unterschieden. Regeln auf .hz-form * schlagen die Glas-Regeln aus basis.css (hz-glas).
-   Unter 1100 px aus wie bisher (Regel in basis.css). Keine Bewegung.
-   Das Zeichen ist ein Körper aus Milchglas. Licht von oben wie bei der Text-Kachel: helle Oberkante, dunklere Unterkante, Schatten nach unten. */
-body.hz48-a .uhero>svg.hz .hz-lage{display:inline}
-body.hz48-a .uhero>svg.hz .hz-echo{display:none}
-
-/* Linien-Zeichen: runder Glasstrang */
-body.hz48-a .uhero>svg.hz:not(:has(.f)) .hz-tiefe{stroke:rgba(30,45,80,.16);stroke-width:15px;transform:translate(0,.9px)}
-body.hz48-a .uhero>svg.hz:not(:has(.f)) .hz-form *{stroke:color-mix(in srgb,#fff 90%,var(--blue));stroke-width:13px}
-body.hz48-a .uhero>svg.hz:not(:has(.f)) .hz-glanz{stroke:#fff;stroke-width:4px;transform:translate(-.45px,-.6px)}
-/* Flächen-Zeichen: Glaskörper mit feiner Kante */
-body.hz48-a .uhero>svg.hz:has(.f) .hz-tiefe{stroke:rgba(30,45,80,.18);stroke-width:3px;transform:translate(0,1.4px)}
-body.hz48-a .uhero>svg.hz:has(.f) .hz-tiefe .f{fill:rgba(30,45,80,.16)}
-body.hz48-a .uhero>svg.hz:has(.f) .hz-form *{stroke:color-mix(in srgb,var(--text) 14%,transparent);stroke-width:1.2px}
-body.hz48-a .uhero>svg.hz:has(.f) .hz-form .f{fill:color-mix(in srgb,#fff 88%,var(--blue))}
-body.hz48-a .uhero>svg.hz:has(.f) .hz-form :not(.f,g){stroke:color-mix(in srgb,var(--text) 18%,transparent);stroke-width:1.6px}
-body.hz48-a .uhero>svg.hz:has(.f) .hz-glanz{stroke:#fff;stroke-width:2px;transform:translate(-.3px,-.45px)}
-body.hz48-a .uhero>svg.hz:has(.f) .hz-glanz :not(.f,g){display:none}
-/* Dunkel: Glas mit leichtem Blau, Kante dunkel, Glanz gedämpft */
-body.dark.hz48-a .uhero>svg.hz:not(:has(.f)) .hz-tiefe{stroke:rgba(0,0,0,.55)}
-body.dark.hz48-a .uhero>svg.hz:not(:has(.f)) .hz-form *{stroke:color-mix(in srgb,var(--blue) 14%,color-mix(in srgb,#fff 10%,var(--bg2)))}
-body.dark.hz48-a .uhero>svg.hz:not(:has(.f)) .hz-glanz{stroke:rgba(255,255,255,.30)}
-body.dark.hz48-a .uhero>svg.hz:has(.f) .hz-tiefe{stroke:rgba(0,0,0,.5)}
-body.dark.hz48-a .uhero>svg.hz:has(.f) .hz-tiefe .f{fill:rgba(0,0,0,.5)}
-body.dark.hz48-a .uhero>svg.hz:has(.f) .hz-form *{stroke:rgba(255,255,255,.14)}
-body.dark.hz48-a .uhero>svg.hz:has(.f) .hz-form .f{fill:color-mix(in srgb,var(--blue) 14%,color-mix(in srgb,#fff 8%,var(--bg2)))}
-body.dark.hz48-a .uhero>svg.hz:has(.f) .hz-form :not(.f,g){stroke:rgba(255,255,255,.22)}
-body.dark.hz48-a .uhero>svg.hz:has(.f) .hz-glanz{stroke:rgba(255,255,255,.30)}
-
-/* Frei rechts neben der Kachel, auf Höhe ihrer Mitte, Schatten wie die Kachel */
-body.hz48-a .uhero>svg.hz{opacity:1;width:clamp(230px,19vw,300px);filter:drop-shadow(0 30px 26px rgba(20,30,60,.13)) drop-shadow(0 4px 5px rgba(20,30,60,.07))}
-body.dark.hz48-a .uhero>svg.hz{filter:drop-shadow(0 30px 30px rgba(0,0,0,.55)) drop-shadow(0 0 22px rgba(45,108,223,.16))}
 
 /* ================= Baustein-Bibliothek (Konzept 51 Editor, Chat 27): Stil der hinzugefügten Bausteine auf jeder Seite =================
    Nur innerhalb von .bsn (Abschnitte aus basis/bausteine.html), damit Seiten mit eigener .lp/.ablauf/.orte-Regel unberührt bleiben.
@@ -1456,6 +1401,16 @@ body.dark .ed-marke img{filter:brightness(1.45) saturate(1.15)}
 .ed-z{display:grid;grid-template-columns:var(--sp);align-items:center;gap:14px;padding:11px 16px;border-top:1px solid var(--line);min-height:62px}
 .ed-z:first-child{border-top:0}
 .ed-z[hidden]{display:none}
+/* Seiten nach Bereichen (Leon 14.12.2026): Gruppenkopf als Zeile, klappt die Seiten darunter auf und zu */
+.ed-gr-k{display:flex!important;align-items:center;gap:12px;width:100%;min-height:50px;padding:12px 16px;background:color-mix(in srgb,var(--blue) 5%,var(--bg2));border:0;border-top:1px solid var(--line);font:inherit;color:var(--text);text-align:left;cursor:pointer}
+.ed-gr-k[hidden]{display:none!important}
+.ed-gr-k>b{font-size:15.5px}
+.ed-gr-n{color:var(--muted);font-size:13.5px;flex:1;min-width:0}
+.ed-gr-c{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;color:var(--muted);transition:transform .2s}
+.ed-gr-k.zu .ed-gr-c{transform:rotate(-90deg)}
+.ed-gr-k:hover{background:color-mix(in srgb,var(--blue) 9%,var(--bg2))}
+.ed-gr-k:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.ed-gr .ed-z:not(.ed-gr-k):not(.ed-zk){padding-left:28px}
 .ed-zk{min-height:0;padding:9px 16px;background:var(--bg2);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .ed-z b{font-weight:700;min-width:0}
 .ed-z.aus>b,.ed-z.aus>.ed-art,.ed-z.aus>span:not(.ed-akt){opacity:.55}
@@ -2007,29 +1962,7 @@ const CV = (function () {
   }
   document.querySelectorAll('[data-leiste]').forEach((x) => (x.onclick = () => setLeiste(x.dataset.leiste)));
   setLeiste(wert('leiste', Q.get('leiste'), 'mitte'));
-  // Branchen-Zeichen im Hero (Leon 26.11.2026: „Designtiefe gefällt mir noch nicht, mehrere Konzepte“), ?hz=linie|echo|verlauf|glas|anschnitt|medaillon|aus
-  // Aufbau zur Laufzeit: Form in <g id>, Echo als <use>, Verlauf als <defs>; Flächen (Klasse f) bekommen je nach Konzept Füllung
-  const HZ = ['linie', 'echo', 'verlauf', 'glas', 'anschnitt', 'medaillon', 'aus'];
-  document.querySelectorAll('.uhero>.hz').forEach((svg, i) => {
-    if (svg.querySelector('.hz-form')) return;
-    const ns = 'http://www.w3.org/2000/svg', g = document.createElementNS(ns, 'g'), id = 'hzForm' + i;
-    g.setAttribute('class', 'hz-form'); g.id = id;
-    while (svg.firstChild) g.appendChild(svg.firstChild);
-    svg.innerHTML = '<defs><linearGradient id="hzVerlauf' + i + '" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".55"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs>';
-    const u = document.createElementNS(ns, 'use'); u.setAttribute('href', '#' + id); u.setAttribute('class', 'hz-echo');
-    svg.appendChild(u); svg.appendChild(g);
-    svg.style.setProperty('--hzv', 'url(#hzVerlauf' + i + ')');
-  });
-  function setHz(v) {
-    if (v === 'an') v = 'linie';
-    if (!HZ.includes(v)) v = 'linie';
-    HZ.forEach((k) => B.classList.toggle('hz-' + k, k === v));
-    B.classList.toggle('hzAus', v === 'aus');
-    if ($('hzStil')) $('hzStil').value = v;
-    merke('hz', v);
-  }
-  if ($('hzStil')) $('hzStil').onchange = (e) => setHz(e.target.value);
-  setHz(wert('hz', Q.get('hz'), 'linie'));
+  // Branchen-Zeichen im Hero entfernt (Leon 14.12.2026 „passen nicht“), Code für ?hz und Konzept 48 raus
   // Schalter Hell | Dunkel in der Fußzeile (Leon 26.11.2026); gemerkt wie im Panel, gilt auf allen Seiten
   document.querySelectorAll('[data-modus]').forEach((x) => (x.onclick = () => setDark(x.dataset.modus === 'dunkel')));
 
@@ -3548,19 +3481,6 @@ const CV = (function () {
     addEventListener('load', () => { if (aktiv !== 'aus') ruecken(); });
   }
   /* Konzept 47 Links im Fließtext: C fest (Leon 07.12.2026), reines CSS in basis/k47_linkstil.css, kein Umschalter mehr. */
-  /* Konzept 48 Branchen-Zeichen im Hero: A Milchglas-Körper fest (Leon 11.12.2026), Umschalter ?hz48 entfernt.
-     CSS in basis/k48_hz.css (Body-Klasse hz48-a). Je Zeichen zwei Kopien der Form als zusätzliche Lagen (Tiefe unten, Glanz oben),
-     anfangs per Attribut aus, das CSS schaltet sie ein. */
-  if (document.querySelector('.uhero>.hz')) {
-    document.querySelectorAll('.uhero>.hz').forEach((svg) => {
-      const form = svg.querySelector('.hz-form');
-      if (!form || svg.querySelector('.hz-lage')) return;
-      const lage = (k) => { const c = form.cloneNode(true); c.removeAttribute('id'); c.setAttribute('class', 'hz-lage ' + k); c.setAttribute('display', 'none'); return c; };
-      svg.insertBefore(lage('hz-tiefe'), svg.querySelector('.hz-echo') || form);
-      form.after(lage('hz-glanz'));
-    });
-    B.classList.add('hz48-a');
-  }
   bereit = true;
 
   return { $, Q, panelZeile, meineSenden, htmlNeu, stickyEinmal, setEdit, setBegriff, setDark, zeichne, flaeche, stillWelle, wellenNeu, baender, BAENDER, wert, merke, LOKAL, onDark: (f) => hoerer.dark.push(f),
@@ -3981,7 +3901,45 @@ const CV_INHALT = (function () {
   const SEITEN = START.seiten || {};
   const DATEI = Object.fromEntries([['startseite', Z.startseite]].concat(CV_SEITEN.map((s) => [s.id, s.f])));
   const schl = (id) => decodeURIComponent(String(DATEI[id] || '').split('/').pop()).replace(/_v\d+\.html$/, '');
-  const seitenWahl = (aktiv, gruppe) => `<label class="ed-wahl-s"><span class="ed-lab">Seite</span><select id="edSeite">${Object.entries(SEITEN).filter(([id, s]) => !gruppe || s.m.length > 1).map(([id, s]) => `<option value="${id}"${id === aktiv ? ' selected' : ''}>${esc(s.t)}</option>`).join('')}</select></label>`;
+  /* ---- Seiten nach Bereichen (Leon 14.12.2026: „alle Startseiten zusammen und dann je Abschnitt, damit man diese schneller findet“) ----
+     Oben die Hauptseiten in der Reihenfolge der Kopfleiste (basis/kopf.html), darunter je Bereich die Unterseiten nach Elternseite (CV_SEITEN.e).
+     Ohne Elternseite: Sicherheits-Check zum Gesundheitswesen, KI zu den Leistungen (Kopfleiste „Leistungen“), alles Übrige zu „Service und Rechtliches“. */
+  const KOPF = ['startseite', 'gesundheitswesen', 'kanzleien', 'unternehmen', 'managed', 'ueber', 'niederrhein', 'news', 'support'];
+  const ZU = { sicherheitscheck: 'gesundheitswesen', ki: 'managed' };
+  const SINFO = Object.fromEntries([['startseite', { t: 'Startseite', e: '' }]].concat(CV_SEITEN.map((s) => [s.id, s])));
+  const bereichVon = (id) => {
+    if (KOPF.includes(id)) return 'haupt';
+    let e = ZU[id] || (SINFO[id] || {}).e || '', n = 0;
+    while (e && !KOPF.includes(e) && SINFO[e] && n++ < 5) e = SINFO[e].e;
+    return KOPF.includes(e) ? e : 'service';
+  };
+  const gruppen = (ids) => {
+    const g = [{ k: 'haupt', n: 'Hauptseiten', ids: [] }].concat(KOPF.map((k) => ({ k, n: (SINFO[k] || {}).t || k, ids: [] })), [{ k: 'service', n: 'Service und Rechtliches', ids: [] }]);
+    ids.forEach((id) => { const b = bereichVon(id); (g.find((x) => x.k === b) || g[g.length - 1]).ids.push(id); });
+    g[0].ids.sort((a, b) => KOPF.indexOf(a) - KOPF.indexOf(b));
+    return g.filter((x) => x.ids.length);
+  };
+  const grName = (k) => (k === 'haupt' ? 'Hauptseiten' : k === 'service' ? 'Service und Rechtliches' : (SINFO[k] || {}).t || k);
+  const grKopf = (g, info) => `<button type="button" class="ed-z ed-gr-k" data-gk="${g.k}" aria-expanded="false"><b>${esc(g.n)}</b><span class="ed-gr-n">${info}</span><svg class="ed-gr-c" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>`;
+  const GR_AUF = {}; // je Ansicht die offenen Gruppen, bleibt beim Neuzeichnen erhalten
+  // Auf- und Zuklappen; die Suche findet auch über den Bereichsnamen, Gruppen ohne Treffer verschwinden
+  const gruppenBinden = (root, ansicht) => {
+    const auf = GR_AUF[ansicht] || (GR_AUF[ansicht] = new Set(['haupt']));
+    const such = $('#edSuche'), q0 = () => (such ? such.value.trim().toLowerCase() : '');
+    const neu = () => {
+      const q = q0();
+      $$('.ed-gr-k', root).forEach((k) => {
+        const g = k.dataset.gk; let treffer = 0;
+        $$(`.ed-z[data-gr="${g}"]`, root).forEach((r) => { const m = !q || (r.dataset.such || '').includes(q); if (m) treffer++; r.hidden = q ? !m : !auf.has(g); });
+        const offen = q ? treffer > 0 : auf.has(g);
+        k.hidden = !!q && !treffer; k.setAttribute('aria-expanded', offen); k.classList.toggle('zu', !offen);
+      });
+    };
+    $$('.ed-gr-k', root).forEach((k) => (k.onclick = () => { if (q0()) return; const g = k.dataset.gk; if (auf.has(g)) auf.delete(g); else auf.add(g); neu(); }));
+    if (such) such.oninput = neu;
+    neu();
+  };
+  const seitenWahl = (aktiv, gruppe) => { const ids = Object.keys(SEITEN).filter((id) => !gruppe || SEITEN[id].m.length > 1); return `<label class="ed-wahl-s"><span class="ed-lab">Seite</span><select id="edSeite">${gruppen(ids).map((g) => `<optgroup label="${esc(g.n)}">${g.ids.map((id) => `<option value="${id}"${id === aktiv ? ' selected' : ''}>${esc(SEITEN[id].t)}</option>`).join('')}</optgroup>`).join('')}</select></label>`; };
   let bsSeite = 'startseite', seoForm = null, bsZuletzt = '';
   // Stand wie basis.js → „Module je Seite“; neu = im Editor hinzugefügte Bausteine [{id, art, t}] (Chat 27)
   const modStand = (id) => {
@@ -4049,21 +4007,25 @@ const CV_INHALT = (function () {
       const note = (id) => { const c = seoCheck(id), ok = c.filter((x) => x[1]).length; return { ok, n: c.length, kl: ok === c.length ? 'gruen' : ok >= c.length * 0.7 ? 'gelb' : 'rot' }; };
       const alle = l.map(([id]) => note(id)), gut = alle.filter((x) => x.kl === 'gruen').length;
       haupt.innerHTML = kopf('SEO je Seite', `${gut} von ${l.length} Seiten ohne Hinweis`, '', '') +
-        `<div class="ed-suche"><input type="search" id="edSuche" placeholder="Seite suchen" aria-label="Seite suchen"></div>
-        <div class="ed-liste" style="--sp:1.1fr 2fr 96px 120px 50px"><div class="ed-z ed-zk"><span>Seite</span><span>Titel in Google</span><span>Check</span><span>Suche</span><span></span></div>` +
-        l.map(([id, s], i) => { const w = seoWert(id), c = alle[i]; return `<div class="ed-z" data-such="${esc(s.t.toLowerCase())}"><b>${esc(s.t)}</b><span class="ed-leise ed-kurz">${esc(w.seo)}</span><span class="ed-ampel ${c.kl}">${c.ok} von ${c.n}</span><span class="ed-leise">${w.ni ? 'nicht in Google' : 'in Google'}</span><span class="ed-akt"><button type="button" data-a="seobearb" data-s="${id}" title="Bearbeiten">${IC.stift}</button></span></div>`; }).join('') + '</div>' + fuss('seo');
-      $('#edSuche').oninput = (e) => { const q = e.target.value.trim().toLowerCase(); $$('.ed-z[data-such]').forEach((z) => (z.hidden = q && !z.dataset.such.includes(q))); };
+        `<div class="ed-suche"><input type="search" id="edSuche" placeholder="Seite oder Bereich suchen" aria-label="Seite oder Bereich suchen"></div>
+        <div class="ed-liste ed-gr" style="--sp:1.1fr 2fr 96px 120px 50px"><div class="ed-z ed-zk"><span>Seite</span><span>Titel in Google</span><span>Check</span><span>Suche</span><span></span></div>` +
+        gruppen(l.map(([id]) => id)).map((g) => { return grKopf(g, `${g.ids.length} ${g.ids.length === 1 ? 'Seite' : 'Seiten'}`) + g.ids.map((id) => { const s = SEITEN[id], w = seoWert(id), c = alle[l.findIndex(([x]) => x === id)]; return `<div class="ed-z" data-gr="${g.k}" data-such="${esc((s.t + ' ' + g.n).toLowerCase())}"><b>${esc(s.t)}</b><span class="ed-leise ed-kurz">${esc(w.seo)}</span><span class="ed-ampel ${c.kl}">${c.ok} von ${c.n}</span><span class="ed-leise">${w.ni ? 'nicht in Google' : 'in Google'}</span><span class="ed-akt"><button type="button" data-a="seobearb" data-s="${id}" title="Bearbeiten">${IC.stift}</button></span></div>`; }).join(''); }).join('') + '</div>' + fuss('seo');
+      gruppenBinden(haupt, 'seo');
     },
     bilder() {
       const zeilen = [];
       Object.entries(SEITEN).forEach(([id, s]) => (s.bilder || []).forEach((b, i) => zeilen.push({ id, i, seite: s.t, art: b.t, datei: b.s, orig: b.a, wert: ((D.alt[id] || {})[i] ?? b.a) })));
-      D.team.forEach((p, i) => { if (p.foto) zeilen.push({ team: i, seite: 'Team', art: 'Foto', datei: p.name, orig: '', wert: p.alt || '', auto: `${p.name}, ${p.rolle}`, foto: p.foto }); });
+      D.team.forEach((p, i) => { if (p.foto) zeilen.push({ id: 'team', team: i, seite: 'Team', art: 'Foto', datei: p.name, orig: '', wert: p.alt || '', auto: `${p.name}, ${p.rolle}`, foto: p.foto }); });
+      const bGr = gruppen([...new Set(zeilen.map((z) => z.id))]).map((g) => ({ ...g, z: zeilen.map((z, k) => [z, k]).filter(([z]) => g.ids.includes(z.id)) }));
       const fehlt = zeilen.filter((z) => !z.wert && !z.auto).length;
       haupt.innerHTML = kopf('Bilder und Alt-Texte', zeilen.length ? `${zeilen.length} Bilder${fehlt ? `, ${fehlt} ohne Beschreibung` : ', alle beschrieben'}` : 'keine Bilder', '', '') +
-        `<form id="edBilder" novalidate><div class="ed-liste ed-bilder" style="--sp:150px 64px 1fr 120px"><div class="ed-z ed-zk"><span>Seite</span><span>Bild</span><span>Beschreibung für Google und Screenreader</span><span></span></div>` +
-        (zeilen.map((z, k) => `<div class="ed-z"><b>${esc(z.seite)}</b><span class="ed-bild-v${z.foto ? ' mit' : ''}"${z.foto ? ` style="background-image:url(${z.foto})"` : ''} title="${esc(z.datei || z.art)}">${z.foto ? '' : esc(z.art)}</span><input type="text" aria-label="Beschreibung Bild ${k + 1}" data-k="${k}" value="${esc(z.wert)}" placeholder="${esc(z.auto || 'Was ist zu sehen?')}"><span class="ed-ampel ${z.wert ? 'gruen' : z.auto ? 'gelb' : 'rot'}">${z.wert ? 'beschrieben' : z.auto ? 'automatisch' : 'fehlt'}</span></div>`).join('') || '<p class="ed-leer">Noch keine Bilder auf der Website.</p>') +
+        `<form id="edBilder" novalidate><div class="ed-liste ed-bilder ed-gr" style="--sp:150px 64px 1fr 120px"><div class="ed-z ed-zk"><span>Seite</span><span>Bild</span><span>Beschreibung für Google und Screenreader</span><span></span></div>` +
+        (bGr.map((g) => { const f = g.z.filter(([z]) => !z.wert && !z.auto).length; return grKopf(g, `${g.z.length} ${g.z.length === 1 ? 'Bild' : 'Bilder'}${f ? ` · <em class="ed-rot">${f} ohne Beschreibung</em>` : ''}`) + g.z.map(([z, k]) => `<div class="ed-z" data-gr="${g.k}"><b>${esc(z.seite)}</b><span class="ed-bild-v${z.foto ? ' mit' : ''}"${z.foto ? ` style="background-image:url(${z.foto})"` : ''} title="${esc(z.datei || z.art)}">${z.foto ? '' : esc(z.art)}</span><input type="text" aria-label="Beschreibung Bild ${k + 1}" data-k="${k}" value="${esc(z.wert)}" placeholder="${esc(z.auto || 'Was ist zu sehen?')}"><span class="ed-ampel ${z.wert ? 'gruen' : z.auto ? 'gelb' : 'rot'}">${z.wert ? 'beschrieben' : z.auto ? 'automatisch' : 'fehlt'}</span></div>`).join(''); }).join('') || '<p class="ed-leer">Noch keine Bilder auf der Website.</p>') +
         `</div>${zeilen.length ? '<div class="ed-fb ed-fb-l"><button class="btn" type="submit">Speichern</button></div>' : ''}</form>` + fuss('alt');
       const f = $('#edBilder');
+      // offen: Hauptseiten und jede Gruppe, in der eine Beschreibung fehlt
+      if (!GR_AUF.bilder) GR_AUF.bilder = new Set(['haupt'].concat(bGr.filter((g) => g.z.some(([z]) => !z.wert && !z.auto)).map((g) => g.k)));
+      gruppenBinden(f, 'bilder');
       f.onsubmit = (e) => {
         e.preventDefault();
         const alt = {}; let team = false;
@@ -4209,7 +4171,7 @@ const CV_INHALT = (function () {
     kopf: ['', 'Alte Adresse', 'Neue Seite', 'Aktiv', ''], spalten: '28px 1.3fr 1.5fr 128px 116px',
     zeile: (x, i) => { const S = SEITEN[x.ziel]; return `<span></span><b class="ed-kurz ed-mono">${esc(x.alt)}</b><span class="ed-kurz">${S ? `${esc(S.t)} <a class="ed-leise ed-mono" href="${esc(DATEI[x.ziel] || '#')}" target="_blank" rel="noopener">${esc(S.pfad)}</a>` : '<em class="ed-rot">Zielseite fehlt</em>'}</span>${schalter(x.sichtbar !== false, i).replace(/>sichtbar<|>versteckt</, x.sichtbar !== false ? '>aktiv<' : '>aus<')}`; },
     leer: () => ({ alt: '/', ziel: 'startseite', sichtbar: true }),
-    felder: [['alt', 'Alte Adresse (Pfad, z. B. /it-fuer-arztpraxen)', 'text', 'voll'], ['ziel', 'Neue Seite', 'select:' + Object.entries(SEITEN).map(([id, s]) => `${id}=${s.t} (${s.pfad})`).join('|'), 'voll'], ['sichtbar', 'Aktiv', 'schalter']],
+    felder: [['alt', 'Alte Adresse (Pfad, z. B. /it-fuer-arztpraxen)', 'text', 'voll'], ['ziel', 'Neue Seite', 'seite', 'voll'], ['sichtbar', 'Aktiv', 'schalter']],
     pruefe: (w, i) => {
       const a = String(w.alt).trim().replace(/^https?:\/\/(www\.)?cloudvibe\.de/, '').replace(/\/+$/, '') || '/';
       w.alt = a;
@@ -4299,10 +4261,10 @@ const CV_INHALT = (function () {
     const l = [{ id: 'startseite', t: 'Startseite', f: Z.startseite }].concat(CV_SEITEN.filter((s) => !['editor', 'login', 'konzepte', 'wellen', 'ticket'].includes(s.id)));
     const gesamt = l.reduce((a, s) => a + n(s.f), 0);
     haupt.innerHTML = kopf('Seiten und Texte', gesamt ? `${gesamt} ${gesamt === 1 ? 'Text' : 'Texte'} geändert` : `${l.length} Seiten`, '', '') +
-      `<div class="ed-suche"><input type="search" id="edSuche" placeholder="Seite suchen" aria-label="Seite suchen"></div>` +
-      `<div class="ed-liste" style="--sp:1.4fr 1fr 110px 290px"><div class="ed-z ed-zk"><span>Seite</span><span>Bereich</span><span>Geändert</span><span></span></div>` +
-      l.map((s) => { const c = n(s.f); return `<div class="ed-z" data-such="${esc((s.t + ' ' + (titel[s.e] || '')).toLowerCase())}"><b>${esc(s.t)}</b><span class="ed-leise">${esc(titel[s.e] || 'Hauptseite')}</span><span class="ed-leise">${c ? `${c} ${c === 1 ? 'Text' : 'Texte'}` : '–'}</span><span class="ed-akt ed-akt-s">${c ? `<button type="button" class="ed-reset" data-a="txreset" data-f="${esc(s.f)}">Zurücksetzen</button>` : ''}<a class="btn zw ed-bearb" href="${esc(s.f)}?bearbeiten=1&amp;vom=editor">Seite bearbeiten</a></span></div>`; }).join('') + '</div>';
-    $('#edSuche').oninput = (e) => { const q = e.target.value.trim().toLowerCase(); $$('.ed-z[data-such]').forEach((z) => (z.hidden = q && !z.dataset.such.includes(q))); };
+      `<div class="ed-suche"><input type="search" id="edSuche" placeholder="Seite oder Bereich suchen" aria-label="Seite oder Bereich suchen"></div>` +
+      `<div class="ed-liste ed-gr" style="--sp:1.6fr 110px 290px"><div class="ed-z ed-zk"><span>Seite</span><span>Geändert</span><span></span></div>` +
+      gruppen(l.map((s) => s.id)).map((g) => { const ss = g.ids.map((id) => l.find((s) => s.id === id)), ge = ss.reduce((a, s) => a + n(s.f), 0); return grKopf(g, `${ss.length} ${ss.length === 1 ? 'Seite' : 'Seiten'}${ge ? ` · ${ge} ${ge === 1 ? 'Text' : 'Texte'} geändert` : ''}`) + ss.map((s) => { const c = n(s.f); return `<div class="ed-z" data-gr="${g.k}" data-such="${esc((s.t + ' ' + g.n + ' ' + (titel[s.e] || '')).toLowerCase())}"><b>${esc(s.t)}</b><span class="ed-leise">${c ? `${c} ${c === 1 ? 'Text' : 'Texte'}` : '–'}</span><span class="ed-akt ed-akt-s">${c ? `<button type="button" class="ed-reset" data-a="txreset" data-f="${esc(s.f)}">Zurücksetzen</button>` : ''}<a class="btn zw ed-bearb" href="${esc(s.f)}?bearbeiten=1&amp;vom=editor">Seite bearbeiten</a></span></div>`; }).join(''); }).join('') + '</div>';
+    gruppenBinden(haupt, 'seiten');
   }
   function zeigeKontakt() {
     const k = D.kontakt;
@@ -4333,6 +4295,7 @@ const CV_INHALT = (function () {
       if (typ === 'icon') return `<div class="ed-feld ${kl}"><span class="ed-lab">${label}</span><div class="ed-icons" role="group" aria-label="Icon">${Object.keys(I.ICONS).map((n) => `<button type="button" class="ed-icon${w.icon === n ? ' an' : ''}" data-icon="${n}" aria-pressed="${w.icon === n}" aria-label="Icon ${n}">${I.svg(n)}</button>`).join('')}</div></div>`;
       if (typ === 'kat') return `<div class="ed-feld ${kl}"><span class="ed-lab">${label}</span><div class="ed-chips">${KAT.map(([v, t]) => `<label class="ed-chip"><input type="checkbox" data-kat="${v}"${(w.kat || []).includes(v) ? ' checked' : ''}><span>${t}</span></label>`).join('')}</div></div>`;
       if (typ.startsWith('seg:')) return `<div class="ed-feld ${kl}"><span class="ed-lab">${label}</span><div class="ed-seg" data-f="${k}" data-typ="seg">${typ.slice(4).split('|').map((o) => `<button type="button" data-o="${esc(o)}" class="${w[k] === o ? 'an' : ''}" aria-pressed="${w[k] === o}">${esc(o)}</button>`).join('')}</div></div>`;
+      if (typ === 'seite') return `<div class="ed-feld ${kl}"><label for="ed-${k}">${label}</label><select id="ed-${k}" data-f="${k}">${gruppen(Object.keys(SEITEN)).map((g) => `<optgroup label="${esc(g.n)}">${g.ids.map((id) => `<option value="${id}"${w[k] === id ? ' selected' : ''}>${esc(SEITEN[id].t)} (${esc(SEITEN[id].pfad)})</option>`).join('')}</optgroup>`).join('')}</select></div>`;
       if (typ.startsWith('select:')) { const o = typ.slice(7).split('|').map((x) => x.split('=')); return `<div class="ed-feld ${kl}"><label for="ed-${k}">${label}</label><select id="ed-${k}" data-f="${k}">${o.map(([v, t]) => `<option value="${esc(v)}"${(w[k] || '') === v ? ' selected' : ''}>${esc(t || v)}</option>`).join('')}</select></div>`; }
       return feld(k, label, typ, w[k], kl);
     }).join('');

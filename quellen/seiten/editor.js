@@ -178,7 +178,45 @@
   const SEITEN = START.seiten || {};
   const DATEI = Object.fromEntries([['startseite', Z.startseite]].concat(CV_SEITEN.map((s) => [s.id, s.f])));
   const schl = (id) => decodeURIComponent(String(DATEI[id] || '').split('/').pop()).replace(/_v\d+\.html$/, '');
-  const seitenWahl = (aktiv, gruppe) => `<label class="ed-wahl-s"><span class="ed-lab">Seite</span><select id="edSeite">${Object.entries(SEITEN).filter(([id, s]) => !gruppe || s.m.length > 1).map(([id, s]) => `<option value="${id}"${id === aktiv ? ' selected' : ''}>${esc(s.t)}</option>`).join('')}</select></label>`;
+  /* ---- Seiten nach Bereichen (Leon 14.12.2026: „alle Startseiten zusammen und dann je Abschnitt, damit man diese schneller findet“) ----
+     Oben die Hauptseiten in der Reihenfolge der Kopfleiste (basis/kopf.html), darunter je Bereich die Unterseiten nach Elternseite (CV_SEITEN.e).
+     Ohne Elternseite: Sicherheits-Check zum Gesundheitswesen, KI zu den Leistungen (Kopfleiste „Leistungen“), alles Übrige zu „Service und Rechtliches“. */
+  const KOPF = ['startseite', 'gesundheitswesen', 'kanzleien', 'unternehmen', 'managed', 'ueber', 'niederrhein', 'news', 'support'];
+  const ZU = { sicherheitscheck: 'gesundheitswesen', ki: 'managed' };
+  const SINFO = Object.fromEntries([['startseite', { t: 'Startseite', e: '' }]].concat(CV_SEITEN.map((s) => [s.id, s])));
+  const bereichVon = (id) => {
+    if (KOPF.includes(id)) return 'haupt';
+    let e = ZU[id] || (SINFO[id] || {}).e || '', n = 0;
+    while (e && !KOPF.includes(e) && SINFO[e] && n++ < 5) e = SINFO[e].e;
+    return KOPF.includes(e) ? e : 'service';
+  };
+  const gruppen = (ids) => {
+    const g = [{ k: 'haupt', n: 'Hauptseiten', ids: [] }].concat(KOPF.map((k) => ({ k, n: (SINFO[k] || {}).t || k, ids: [] })), [{ k: 'service', n: 'Service und Rechtliches', ids: [] }]);
+    ids.forEach((id) => { const b = bereichVon(id); (g.find((x) => x.k === b) || g[g.length - 1]).ids.push(id); });
+    g[0].ids.sort((a, b) => KOPF.indexOf(a) - KOPF.indexOf(b));
+    return g.filter((x) => x.ids.length);
+  };
+  const grName = (k) => (k === 'haupt' ? 'Hauptseiten' : k === 'service' ? 'Service und Rechtliches' : (SINFO[k] || {}).t || k);
+  const grKopf = (g, info) => `<button type="button" class="ed-z ed-gr-k" data-gk="${g.k}" aria-expanded="false"><b>${esc(g.n)}</b><span class="ed-gr-n">${info}</span><svg class="ed-gr-c" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>`;
+  const GR_AUF = {}; // je Ansicht die offenen Gruppen, bleibt beim Neuzeichnen erhalten
+  // Auf- und Zuklappen; die Suche findet auch über den Bereichsnamen, Gruppen ohne Treffer verschwinden
+  const gruppenBinden = (root, ansicht) => {
+    const auf = GR_AUF[ansicht] || (GR_AUF[ansicht] = new Set(['haupt']));
+    const such = $('#edSuche'), q0 = () => (such ? such.value.trim().toLowerCase() : '');
+    const neu = () => {
+      const q = q0();
+      $$('.ed-gr-k', root).forEach((k) => {
+        const g = k.dataset.gk; let treffer = 0;
+        $$(`.ed-z[data-gr="${g}"]`, root).forEach((r) => { const m = !q || (r.dataset.such || '').includes(q); if (m) treffer++; r.hidden = q ? !m : !auf.has(g); });
+        const offen = q ? treffer > 0 : auf.has(g);
+        k.hidden = !!q && !treffer; k.setAttribute('aria-expanded', offen); k.classList.toggle('zu', !offen);
+      });
+    };
+    $$('.ed-gr-k', root).forEach((k) => (k.onclick = () => { if (q0()) return; const g = k.dataset.gk; if (auf.has(g)) auf.delete(g); else auf.add(g); neu(); }));
+    if (such) such.oninput = neu;
+    neu();
+  };
+  const seitenWahl = (aktiv, gruppe) => { const ids = Object.keys(SEITEN).filter((id) => !gruppe || SEITEN[id].m.length > 1); return `<label class="ed-wahl-s"><span class="ed-lab">Seite</span><select id="edSeite">${gruppen(ids).map((g) => `<optgroup label="${esc(g.n)}">${g.ids.map((id) => `<option value="${id}"${id === aktiv ? ' selected' : ''}>${esc(SEITEN[id].t)}</option>`).join('')}</optgroup>`).join('')}</select></label>`; };
   let bsSeite = 'startseite', seoForm = null, bsZuletzt = '';
   // Stand wie basis.js → „Module je Seite“; neu = im Editor hinzugefügte Bausteine [{id, art, t}] (Chat 27)
   const modStand = (id) => {
@@ -246,21 +284,25 @@
       const note = (id) => { const c = seoCheck(id), ok = c.filter((x) => x[1]).length; return { ok, n: c.length, kl: ok === c.length ? 'gruen' : ok >= c.length * 0.7 ? 'gelb' : 'rot' }; };
       const alle = l.map(([id]) => note(id)), gut = alle.filter((x) => x.kl === 'gruen').length;
       haupt.innerHTML = kopf('SEO je Seite', `${gut} von ${l.length} Seiten ohne Hinweis`, '', '') +
-        `<div class="ed-suche"><input type="search" id="edSuche" placeholder="Seite suchen" aria-label="Seite suchen"></div>
-        <div class="ed-liste" style="--sp:1.1fr 2fr 96px 120px 50px"><div class="ed-z ed-zk"><span>Seite</span><span>Titel in Google</span><span>Check</span><span>Suche</span><span></span></div>` +
-        l.map(([id, s], i) => { const w = seoWert(id), c = alle[i]; return `<div class="ed-z" data-such="${esc(s.t.toLowerCase())}"><b>${esc(s.t)}</b><span class="ed-leise ed-kurz">${esc(w.seo)}</span><span class="ed-ampel ${c.kl}">${c.ok} von ${c.n}</span><span class="ed-leise">${w.ni ? 'nicht in Google' : 'in Google'}</span><span class="ed-akt"><button type="button" data-a="seobearb" data-s="${id}" title="Bearbeiten">${IC.stift}</button></span></div>`; }).join('') + '</div>' + fuss('seo');
-      $('#edSuche').oninput = (e) => { const q = e.target.value.trim().toLowerCase(); $$('.ed-z[data-such]').forEach((z) => (z.hidden = q && !z.dataset.such.includes(q))); };
+        `<div class="ed-suche"><input type="search" id="edSuche" placeholder="Seite oder Bereich suchen" aria-label="Seite oder Bereich suchen"></div>
+        <div class="ed-liste ed-gr" style="--sp:1.1fr 2fr 96px 120px 50px"><div class="ed-z ed-zk"><span>Seite</span><span>Titel in Google</span><span>Check</span><span>Suche</span><span></span></div>` +
+        gruppen(l.map(([id]) => id)).map((g) => { return grKopf(g, `${g.ids.length} ${g.ids.length === 1 ? 'Seite' : 'Seiten'}`) + g.ids.map((id) => { const s = SEITEN[id], w = seoWert(id), c = alle[l.findIndex(([x]) => x === id)]; return `<div class="ed-z" data-gr="${g.k}" data-such="${esc((s.t + ' ' + g.n).toLowerCase())}"><b>${esc(s.t)}</b><span class="ed-leise ed-kurz">${esc(w.seo)}</span><span class="ed-ampel ${c.kl}">${c.ok} von ${c.n}</span><span class="ed-leise">${w.ni ? 'nicht in Google' : 'in Google'}</span><span class="ed-akt"><button type="button" data-a="seobearb" data-s="${id}" title="Bearbeiten">${IC.stift}</button></span></div>`; }).join(''); }).join('') + '</div>' + fuss('seo');
+      gruppenBinden(haupt, 'seo');
     },
     bilder() {
       const zeilen = [];
       Object.entries(SEITEN).forEach(([id, s]) => (s.bilder || []).forEach((b, i) => zeilen.push({ id, i, seite: s.t, art: b.t, datei: b.s, orig: b.a, wert: ((D.alt[id] || {})[i] ?? b.a) })));
-      D.team.forEach((p, i) => { if (p.foto) zeilen.push({ team: i, seite: 'Team', art: 'Foto', datei: p.name, orig: '', wert: p.alt || '', auto: `${p.name}, ${p.rolle}`, foto: p.foto }); });
+      D.team.forEach((p, i) => { if (p.foto) zeilen.push({ id: 'team', team: i, seite: 'Team', art: 'Foto', datei: p.name, orig: '', wert: p.alt || '', auto: `${p.name}, ${p.rolle}`, foto: p.foto }); });
+      const bGr = gruppen([...new Set(zeilen.map((z) => z.id))]).map((g) => ({ ...g, z: zeilen.map((z, k) => [z, k]).filter(([z]) => g.ids.includes(z.id)) }));
       const fehlt = zeilen.filter((z) => !z.wert && !z.auto).length;
       haupt.innerHTML = kopf('Bilder und Alt-Texte', zeilen.length ? `${zeilen.length} Bilder${fehlt ? `, ${fehlt} ohne Beschreibung` : ', alle beschrieben'}` : 'keine Bilder', '', '') +
-        `<form id="edBilder" novalidate><div class="ed-liste ed-bilder" style="--sp:150px 64px 1fr 120px"><div class="ed-z ed-zk"><span>Seite</span><span>Bild</span><span>Beschreibung für Google und Screenreader</span><span></span></div>` +
-        (zeilen.map((z, k) => `<div class="ed-z"><b>${esc(z.seite)}</b><span class="ed-bild-v${z.foto ? ' mit' : ''}"${z.foto ? ` style="background-image:url(${z.foto})"` : ''} title="${esc(z.datei || z.art)}">${z.foto ? '' : esc(z.art)}</span><input type="text" aria-label="Beschreibung Bild ${k + 1}" data-k="${k}" value="${esc(z.wert)}" placeholder="${esc(z.auto || 'Was ist zu sehen?')}"><span class="ed-ampel ${z.wert ? 'gruen' : z.auto ? 'gelb' : 'rot'}">${z.wert ? 'beschrieben' : z.auto ? 'automatisch' : 'fehlt'}</span></div>`).join('') || '<p class="ed-leer">Noch keine Bilder auf der Website.</p>') +
+        `<form id="edBilder" novalidate><div class="ed-liste ed-bilder ed-gr" style="--sp:150px 64px 1fr 120px"><div class="ed-z ed-zk"><span>Seite</span><span>Bild</span><span>Beschreibung für Google und Screenreader</span><span></span></div>` +
+        (bGr.map((g) => { const f = g.z.filter(([z]) => !z.wert && !z.auto).length; return grKopf(g, `${g.z.length} ${g.z.length === 1 ? 'Bild' : 'Bilder'}${f ? ` · <em class="ed-rot">${f} ohne Beschreibung</em>` : ''}`) + g.z.map(([z, k]) => `<div class="ed-z" data-gr="${g.k}"><b>${esc(z.seite)}</b><span class="ed-bild-v${z.foto ? ' mit' : ''}"${z.foto ? ` style="background-image:url(${z.foto})"` : ''} title="${esc(z.datei || z.art)}">${z.foto ? '' : esc(z.art)}</span><input type="text" aria-label="Beschreibung Bild ${k + 1}" data-k="${k}" value="${esc(z.wert)}" placeholder="${esc(z.auto || 'Was ist zu sehen?')}"><span class="ed-ampel ${z.wert ? 'gruen' : z.auto ? 'gelb' : 'rot'}">${z.wert ? 'beschrieben' : z.auto ? 'automatisch' : 'fehlt'}</span></div>`).join(''); }).join('') || '<p class="ed-leer">Noch keine Bilder auf der Website.</p>') +
         `</div>${zeilen.length ? '<div class="ed-fb ed-fb-l"><button class="btn" type="submit">Speichern</button></div>' : ''}</form>` + fuss('alt');
       const f = $('#edBilder');
+      // offen: Hauptseiten und jede Gruppe, in der eine Beschreibung fehlt
+      if (!GR_AUF.bilder) GR_AUF.bilder = new Set(['haupt'].concat(bGr.filter((g) => g.z.some(([z]) => !z.wert && !z.auto)).map((g) => g.k)));
+      gruppenBinden(f, 'bilder');
       f.onsubmit = (e) => {
         e.preventDefault();
         const alt = {}; let team = false;
@@ -406,7 +448,7 @@
     kopf: ['', 'Alte Adresse', 'Neue Seite', 'Aktiv', ''], spalten: '28px 1.3fr 1.5fr 128px 116px',
     zeile: (x, i) => { const S = SEITEN[x.ziel]; return `<span></span><b class="ed-kurz ed-mono">${esc(x.alt)}</b><span class="ed-kurz">${S ? `${esc(S.t)} <a class="ed-leise ed-mono" href="${esc(DATEI[x.ziel] || '#')}" target="_blank" rel="noopener">${esc(S.pfad)}</a>` : '<em class="ed-rot">Zielseite fehlt</em>'}</span>${schalter(x.sichtbar !== false, i).replace(/>sichtbar<|>versteckt</, x.sichtbar !== false ? '>aktiv<' : '>aus<')}`; },
     leer: () => ({ alt: '/', ziel: 'startseite', sichtbar: true }),
-    felder: [['alt', 'Alte Adresse (Pfad, z. B. /it-fuer-arztpraxen)', 'text', 'voll'], ['ziel', 'Neue Seite', 'select:' + Object.entries(SEITEN).map(([id, s]) => `${id}=${s.t} (${s.pfad})`).join('|'), 'voll'], ['sichtbar', 'Aktiv', 'schalter']],
+    felder: [['alt', 'Alte Adresse (Pfad, z. B. /it-fuer-arztpraxen)', 'text', 'voll'], ['ziel', 'Neue Seite', 'seite', 'voll'], ['sichtbar', 'Aktiv', 'schalter']],
     pruefe: (w, i) => {
       const a = String(w.alt).trim().replace(/^https?:\/\/(www\.)?cloudvibe\.de/, '').replace(/\/+$/, '') || '/';
       w.alt = a;
@@ -496,10 +538,10 @@
     const l = [{ id: 'startseite', t: 'Startseite', f: Z.startseite }].concat(CV_SEITEN.filter((s) => !['editor', 'login', 'konzepte', 'wellen', 'ticket'].includes(s.id)));
     const gesamt = l.reduce((a, s) => a + n(s.f), 0);
     haupt.innerHTML = kopf('Seiten und Texte', gesamt ? `${gesamt} ${gesamt === 1 ? 'Text' : 'Texte'} geändert` : `${l.length} Seiten`, '', '') +
-      `<div class="ed-suche"><input type="search" id="edSuche" placeholder="Seite suchen" aria-label="Seite suchen"></div>` +
-      `<div class="ed-liste" style="--sp:1.4fr 1fr 110px 290px"><div class="ed-z ed-zk"><span>Seite</span><span>Bereich</span><span>Geändert</span><span></span></div>` +
-      l.map((s) => { const c = n(s.f); return `<div class="ed-z" data-such="${esc((s.t + ' ' + (titel[s.e] || '')).toLowerCase())}"><b>${esc(s.t)}</b><span class="ed-leise">${esc(titel[s.e] || 'Hauptseite')}</span><span class="ed-leise">${c ? `${c} ${c === 1 ? 'Text' : 'Texte'}` : '–'}</span><span class="ed-akt ed-akt-s">${c ? `<button type="button" class="ed-reset" data-a="txreset" data-f="${esc(s.f)}">Zurücksetzen</button>` : ''}<a class="btn zw ed-bearb" href="${esc(s.f)}?bearbeiten=1&amp;vom=editor">Seite bearbeiten</a></span></div>`; }).join('') + '</div>';
-    $('#edSuche').oninput = (e) => { const q = e.target.value.trim().toLowerCase(); $$('.ed-z[data-such]').forEach((z) => (z.hidden = q && !z.dataset.such.includes(q))); };
+      `<div class="ed-suche"><input type="search" id="edSuche" placeholder="Seite oder Bereich suchen" aria-label="Seite oder Bereich suchen"></div>` +
+      `<div class="ed-liste ed-gr" style="--sp:1.6fr 110px 290px"><div class="ed-z ed-zk"><span>Seite</span><span>Geändert</span><span></span></div>` +
+      gruppen(l.map((s) => s.id)).map((g) => { const ss = g.ids.map((id) => l.find((s) => s.id === id)), ge = ss.reduce((a, s) => a + n(s.f), 0); return grKopf(g, `${ss.length} ${ss.length === 1 ? 'Seite' : 'Seiten'}${ge ? ` · ${ge} ${ge === 1 ? 'Text' : 'Texte'} geändert` : ''}`) + ss.map((s) => { const c = n(s.f); return `<div class="ed-z" data-gr="${g.k}" data-such="${esc((s.t + ' ' + g.n + ' ' + (titel[s.e] || '')).toLowerCase())}"><b>${esc(s.t)}</b><span class="ed-leise">${c ? `${c} ${c === 1 ? 'Text' : 'Texte'}` : '–'}</span><span class="ed-akt ed-akt-s">${c ? `<button type="button" class="ed-reset" data-a="txreset" data-f="${esc(s.f)}">Zurücksetzen</button>` : ''}<a class="btn zw ed-bearb" href="${esc(s.f)}?bearbeiten=1&amp;vom=editor">Seite bearbeiten</a></span></div>`; }).join(''); }).join('') + '</div>';
+    gruppenBinden(haupt, 'seiten');
   }
   function zeigeKontakt() {
     const k = D.kontakt;
@@ -530,6 +572,7 @@
       if (typ === 'icon') return `<div class="ed-feld ${kl}"><span class="ed-lab">${label}</span><div class="ed-icons" role="group" aria-label="Icon">${Object.keys(I.ICONS).map((n) => `<button type="button" class="ed-icon${w.icon === n ? ' an' : ''}" data-icon="${n}" aria-pressed="${w.icon === n}" aria-label="Icon ${n}">${I.svg(n)}</button>`).join('')}</div></div>`;
       if (typ === 'kat') return `<div class="ed-feld ${kl}"><span class="ed-lab">${label}</span><div class="ed-chips">${KAT.map(([v, t]) => `<label class="ed-chip"><input type="checkbox" data-kat="${v}"${(w.kat || []).includes(v) ? ' checked' : ''}><span>${t}</span></label>`).join('')}</div></div>`;
       if (typ.startsWith('seg:')) return `<div class="ed-feld ${kl}"><span class="ed-lab">${label}</span><div class="ed-seg" data-f="${k}" data-typ="seg">${typ.slice(4).split('|').map((o) => `<button type="button" data-o="${esc(o)}" class="${w[k] === o ? 'an' : ''}" aria-pressed="${w[k] === o}">${esc(o)}</button>`).join('')}</div></div>`;
+      if (typ === 'seite') return `<div class="ed-feld ${kl}"><label for="ed-${k}">${label}</label><select id="ed-${k}" data-f="${k}">${gruppen(Object.keys(SEITEN)).map((g) => `<optgroup label="${esc(g.n)}">${g.ids.map((id) => `<option value="${id}"${w[k] === id ? ' selected' : ''}>${esc(SEITEN[id].t)} (${esc(SEITEN[id].pfad)})</option>`).join('')}</optgroup>`).join('')}</select></div>`;
       if (typ.startsWith('select:')) { const o = typ.slice(7).split('|').map((x) => x.split('=')); return `<div class="ed-feld ${kl}"><label for="ed-${k}">${label}</label><select id="ed-${k}" data-f="${k}">${o.map(([v, t]) => `<option value="${esc(v)}"${(w[k] || '') === v ? ' selected' : ''}>${esc(t || v)}</option>`).join('')}</select></div>`; }
       return feld(k, label, typ, w[k], kl);
     }).join('');

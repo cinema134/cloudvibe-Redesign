@@ -549,7 +549,7 @@ function baue(id, seite) {
   const q = seite.quelle || id; // mehrere Probeseiten können eine Quelle teilen
   // "stil" in seiten.json: CSS von Vorlagenseiten mitnehmen, mehrere mit Komma (z. B. "arztpraxen" oder "arztpraxen,unternehmen")
   const vorlagen = (seite.stil || '').split(',').map((s) => s.trim()).filter(Boolean).map((s) => teil(s + '.css')).join('');
-  const css = lies('assets', 'schriften.css') + lies('basis', 'basis.css') + lies('basis', 'k47_linkstil.css') + lies('basis', 'k48_hz.css') + lies('basis', 'bausteine.css') + vorlagen + teil(q + '.css');
+  const css = lies('assets', 'schriften.css') + lies('basis', 'basis.css') + lies('basis', 'k47_linkstil.css') + lies('basis', 'bausteine.css') + vorlagen + teil(q + '.css');
   const body =
     lies('basis', 'kopf.html') +
     mitZusatz(id, seite, vonSeite(teil(q + '.html')))
