@@ -327,6 +327,51 @@ const CV = (function () {
   });
   addEventListener('pagehide', texteMerken);
 
+  /* ---- Bausteine aus dem Editor (Konzept 51, Chat 27): im Editor „Bausteine je Seite“ hinzugefügte Abschnitte ----
+     Stand der Seite (cloudvibe-module-<datei>) hat zusätzlich neu: [{id, art, t: {Nummer: HTML}}]. Vorlagen liegen je Seite in
+     <template id="cv-bausteine"> (bauen.mjs ← basis/bausteine.html). Eingesetzt wird hier, nach der Nummerierung der Seitentexte
+     (deren Nummern bleiben gleich) und vor Formularen und „Module je Seite“ (die neuen Abschnitte werden normale Module).
+     Texte der neuen Abschnitte speichert „Seite bearbeiten“ im Baustein selbst (t), nicht in cloudvibe-texte-<datei>. */
+  const MODSEITE = (location.pathname.split('/').pop() || '').replace(/_v\d+\.html$/, '');
+  const MODKEY = 'cloudvibe-module-' + MODSEITE;
+  const MODROH = (() => {
+    let s = null;
+    try { s = JSON.parse(localStorage.getItem(MODKEY)); } catch (e) {}
+    if (!s && EINST.module && EINST.module[MODSEITE]) s = JSON.parse(JSON.stringify(EINST.module[MODSEITE]));
+    if (!s) { const d = $('module-stand'); if (d) try { s = JSON.parse(d.textContent); } catch (e) {} }
+    return s && Array.isArray(s.o) ? s : null;
+  })();
+  (function () {
+    const vor = $('cv-bausteine'), main = document.querySelector('main');
+    if (!MODROH || !Array.isArray(MODROH.neu) || !MODROH.neu.length || !vor || !main) return;
+    MODROH.neu.forEach((b) => {
+      const v = vor.content.querySelector('section[data-art="' + b.art + '"]');
+      if (!v) return;
+      const s = v.cloneNode(true);
+      s.removeAttribute('data-art');
+      s.dataset.neu = b.art; s.dataset.modul = b.id;
+      // ids eindeutig machen (mehrere Kontakt- oder Newsletter-Blöcke), Bezüge mitziehen
+      s.querySelectorAll('[id]').forEach((x) => (x.id += '-' + b.id));
+      s.querySelectorAll('label[for]').forEach((x) => (x.htmlFor += '-' + b.id));
+      s.querySelectorAll('[aria-labelledby],[aria-describedby],[aria-controls]').forEach((x) => ['aria-labelledby', 'aria-describedby', 'aria-controls'].forEach((a) => { if (x.hasAttribute(a)) x.setAttribute(a, x.getAttribute(a).split(/\s+/).map((t) => t + '-' + b.id).join(' ')); }));
+      s.id = b.id;
+      main.appendChild(s);
+      const el = editierbar(s);
+      Object.entries(b.t || {}).forEach(([i, h]) => { if (el[+i]) el[+i].innerHTML = h; });
+    });
+    let uhr = 0, offen = false;
+    const sichern = () => { if (!offen) return; offen = false; try { localStorage.setItem(MODKEY, JSON.stringify(MODROH)); } catch (x) {} if (LOKAL) setDirty(true); };
+    document.addEventListener('input', (e) => {
+      const z = e.target.closest && e.target.closest('[contenteditable="true"]'), sec = z && z.closest('section[data-neu]');
+      if (!sec) return;
+      const b = MODROH.neu.find((x) => x.id === sec.dataset.modul); if (!b) return;
+      const i = editierbar(sec).indexOf(z); if (i < 0) return;
+      (b.t = b.t || {})[i] = sauber(z);
+      offen = true; clearTimeout(uhr); uhr = setTimeout(sichern, 500);
+    });
+    addEventListener('pagehide', sichern);
+  })();
+
   let edit = false, dirty = false;
   const vorSpeichern = [];
   const toast = (t, ms = 2600) => {
@@ -368,7 +413,7 @@ const CV = (function () {
   // Neue Datei = Originalstand + geänderte Texte (Regler, Schalter und Scrollzustand werden nicht mitgespeichert)
   function htmlNeu() {
     const d = new DOMParser().parseFromString(ROH, 'text/html');
-    const alt = editierbar(d), neu = editierbar(document);
+    const alt = editierbar(d), neu = editierbar(document).filter((e) => !e.closest('section[data-neu]')); // hinzugefügte Bausteine speichern ihre Texte im Modul-Stand
     if (alt.length !== neu.length) throw new Error('Seitenaufbau passt nicht zum Original');
     neu.forEach((e, i) => {
       const c = e.cloneNode(true);
@@ -756,10 +801,9 @@ const CV = (function () {
     const STD = { o: M.map((m) => m.id), an: M.filter((m) => m.std).map((m) => m.id) };
     let st = null;
     const q = Q.get('mod');
-    if (q) { const ids = q.split(','); st = { o: ids.concat(STD.o.filter((x) => !ids.includes(x))), an: ids }; }
-    if (!st) try { st = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
-    if (!st && EINST.module && EINST.module[seite]) st = JSON.parse(JSON.stringify(EINST.module[seite])); // für alle festgelegt (einstellungen.js)
-    if (!st) { const d = $('module-stand'); if (d) try { st = JSON.parse(d.textContent); } catch (e) {} }
+    if (q) { const ids = q.split(','); st = { o: ids.concat(STD.o.filter((x) => !ids.includes(x))), an: ids }; if (MODROH && MODROH.neu) st.neu = MODROH.neu; }
+    // gemerkt > für alle festgelegt (einstellungen.js) > in der Datei gespeichert; schon oben gelesen (MODROH, gleiches Objekt wie die Bausteine)
+    if (!st) st = MODROH;
     if (!st) st = JSON.parse(JSON.stringify(STD));
     // Konzept 39 A fest, Leon 02.12.2026: Abschlussblöcke (Klasse k39), die im gemerkten Stand noch nicht vorkommen, sichtbar und an ihrer Standardstelle übernehmen
     if (!q) STD.o.forEach((id, i) => {
@@ -845,7 +889,7 @@ const CV = (function () {
       inhalt.insertBefore(gr, inhalt.children[1] || null);
       ol = gr.querySelector('.mod-liste');
       // Zurücksetzen: auf den für alle festgelegten Aufbau (einstellungen.js), sonst auf den Standard der Seite
-      gr.querySelector('[data-mk="std"]').onclick = () => { st = JSON.parse(JSON.stringify((EINST.module && EINST.module[seite]) || STD)); anwenden(); try { localStorage.removeItem(KEY); } catch (e) {} liste(); };
+      gr.querySelector('[data-mk="std"]').onclick = () => { const mitNeu = (st.neu || []).length; st = JSON.parse(JSON.stringify((EINST.module && EINST.module[seite]) || STD)); anwenden(); try { localStorage.removeItem(KEY); } catch (e) {} if (mitNeu) location.reload(); else liste(); }; // hinzugefügte Bausteine verschwinden erst mit neuem Laden
       gr.querySelector('[data-mk="kopie"]').onclick = async (e) => {
         const bgt = Object.entries(st.bg || {}).filter(([x]) => st.an.includes(x)).map(([x, v]) => x + '=' + (v === 'h' ? 'hell' : 'fläche'));
         const wt = Object.keys(st.welle || {}).filter((x) => st.an.includes(x));

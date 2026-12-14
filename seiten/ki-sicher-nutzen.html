@@ -1360,6 +1360,64 @@ body.dark.hz48-a .uhero>svg.hz:has(.f) .hz-glanz{stroke:rgba(255,255,255,.30)}
 body.hz48-a .uhero>svg.hz{opacity:1;width:clamp(230px,19vw,300px);filter:drop-shadow(0 30px 26px rgba(20,30,60,.13)) drop-shadow(0 4px 5px rgba(20,30,60,.07))}
 body.dark.hz48-a .uhero>svg.hz{filter:drop-shadow(0 30px 30px rgba(0,0,0,.55)) drop-shadow(0 0 22px rgba(45,108,223,.16))}
 
+/* ================= Baustein-Bibliothek (Konzept 51 Editor, Chat 27): Stil der hinzugefügten Bausteine auf jeder Seite =================
+   Nur innerhalb von .bsn (Abschnitte aus basis/bausteine.html), damit Seiten mit eigener .lp/.ablauf/.orte-Regel unberührt bleiben.
+   Werte wie arztpraxen.css (Kacheln, Text, Text mit Bild, Ablauf, Fakten) und ueber.css (.orte-4). FAQ, Leistungen im Detail,
+   So starten wir, Kundenstimmen, News, Newsletter, Kontakt und Abschluss liegen ohnehin in basis.css. */
+.bsn .liegt-raster{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:hidden}
+.bsn .lp{display:grid;grid-template-columns:44px minmax(0,1fr);gap:18px;align-items:start;padding:34px 32px 36px;border-left:1px solid var(--edge);border-top:1px solid var(--edge)}
+.bsn .lp:nth-child(3n+1){border-left:0}
+.bsn .lp:nth-child(-n+3){border-top:0}
+.bsn .ic{width:44px;height:44px;padding:10px;border-radius:14px;fill:none;stroke:var(--blue);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;background:color-mix(in srgb,var(--blue) 8%,transparent)}
+.bsn .lp h3{font-size:20px;margin:2px 0 8px}
+.bsn .lp p{font-size:15px;color:var(--muted)}
+.bsn .ti-kurz-in{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px clamp(40px,6vw,88px);align-items:start}
+.bsn .ti-kurz-text{display:flex;flex-direction:column;align-items:flex-start;gap:20px;padding-top:40px}
+.bsn .backup-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,88px);align-items:center}
+.bsn .backup-in .lead{margin:26px 0 28px}
+.bsn .ablauf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--edge);border-bottom:1px solid var(--edge)}
+.bsn .ab-p{padding:34px clamp(22px,3vw,40px) 38px}
+.bsn .ab-p:first-child{padding-left:0}
+.bsn .ab-p+.ab-p{border-left:1px solid var(--edge)}
+.bsn .ab-p h3{font-size:22px;margin:0 0 10px}
+.bsn .ab-p p{color:var(--muted);max-width:340px}
+.bsn .orte{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--edge);border-bottom:1px solid var(--edge)}
+.bsn .ort{display:flex;flex-direction:column;gap:6px;padding:30px 22px 32px 0}
+.bsn .ort+.ort{padding-left:22px;border-left:1px solid var(--edge)}
+.bsn .ort-n{font:300 clamp(24px,2.1vw,32px)/1.1 Comfortaa,sans-serif;letter-spacing:-.02em}
+.bsn .ort-a{font-size:14px;color:var(--muted)}
+/* Hero als Abschnitt (die Seite behält ihre eine H1 oben): Milchglas-Kachel mit großer Überschrift */
+.bsn-hero-k{max-width:920px;padding:clamp(32px,5vw,64px)}
+.bsn-hero-k h2{font-size:clamp(34px,4.2vw,56px);line-height:1.08;margin:6px 0 0}
+.bsn-hero-k .lead{margin:22px 0 30px;max-width:640px}
+/* Text mit Bild: Bildfläche als Platzhalter, bis ein Bild gesetzt ist */
+.bsn-bild{display:grid;place-items:center;align-content:center;gap:12px;aspect-ratio:4/3;margin:0;border-radius:30px}
+.bsn-bild svg{width:64px;height:64px;fill:none;stroke:var(--blue);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;opacity:.7}
+.bsn-bild figcaption{font-size:14px;color:var(--muted)}
+@media(max-width:1000px){
+ .bsn .liegt-raster{grid-template-columns:1fr 1fr}
+ .bsn .lp:nth-child(n){border-left:1px solid var(--edge);border-top:1px solid var(--edge)}
+ .bsn .lp:nth-child(2n+1){border-left:0}
+ .bsn .lp:nth-child(-n+2){border-top:0}
+ .bsn .ti-kurz-in,.bsn .backup-in{grid-template-columns:1fr}
+ .bsn .ti-kurz-text{padding-top:0}
+ .bsn .orte{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .bsn .ort:nth-child(3){border-left:0;padding-left:0}
+ .bsn .ort:nth-child(n+3){border-top:1px solid var(--edge)}
+}
+@media(max-width:700px){
+ .bsn .liegt-raster{grid-template-columns:1fr}
+ .bsn .lp:nth-child(n){border-left:0;border-top:1px solid var(--edge);padding:26px 22px}
+ .bsn .lp:first-child{border-top:0}
+ .bsn .ablauf{grid-template-columns:1fr}
+ .bsn .ab-p,.bsn .ab-p:first-child{padding:26px 0 28px}
+ .bsn .ab-p+.bsn .ab-p,.bsn .ab-p+.ab-p{border-left:0;border-top:1px solid var(--edge)}
+ .bsn .orte{grid-template-columns:minmax(0,1fr)}
+ .bsn .ort:nth-child(n){border-left:0;padding-left:0;border-top:1px solid var(--edge)}
+ .bsn .ort:first-child{border-top:0}
+ .bsn-bild{aspect-ratio:16/10;border-radius:24px}
+}
+
 /* ================= Arztpraxen (Vorlage für Apotheken, Pflege, TI, Praxis-Check) ================= */
 .uhero h1{max-width:860px}
 
@@ -2277,6 +2335,51 @@ const CV = (function () {
   });
   addEventListener('pagehide', texteMerken);
 
+  /* ---- Bausteine aus dem Editor (Konzept 51, Chat 27): im Editor „Bausteine je Seite“ hinzugefügte Abschnitte ----
+     Stand der Seite (cloudvibe-module-<datei>) hat zusätzlich neu: [{id, art, t: {Nummer: HTML}}]. Vorlagen liegen je Seite in
+     <template id="cv-bausteine"> (bauen.mjs ← basis/bausteine.html). Eingesetzt wird hier, nach der Nummerierung der Seitentexte
+     (deren Nummern bleiben gleich) und vor Formularen und „Module je Seite“ (die neuen Abschnitte werden normale Module).
+     Texte der neuen Abschnitte speichert „Seite bearbeiten“ im Baustein selbst (t), nicht in cloudvibe-texte-<datei>. */
+  const MODSEITE = (location.pathname.split('/').pop() || '').replace(/_v\d+\.html$/, '');
+  const MODKEY = 'cloudvibe-module-' + MODSEITE;
+  const MODROH = (() => {
+    let s = null;
+    try { s = JSON.parse(localStorage.getItem(MODKEY)); } catch (e) {}
+    if (!s && EINST.module && EINST.module[MODSEITE]) s = JSON.parse(JSON.stringify(EINST.module[MODSEITE]));
+    if (!s) { const d = $('module-stand'); if (d) try { s = JSON.parse(d.textContent); } catch (e) {} }
+    return s && Array.isArray(s.o) ? s : null;
+  })();
+  (function () {
+    const vor = $('cv-bausteine'), main = document.querySelector('main');
+    if (!MODROH || !Array.isArray(MODROH.neu) || !MODROH.neu.length || !vor || !main) return;
+    MODROH.neu.forEach((b) => {
+      const v = vor.content.querySelector('section[data-art="' + b.art + '"]');
+      if (!v) return;
+      const s = v.cloneNode(true);
+      s.removeAttribute('data-art');
+      s.dataset.neu = b.art; s.dataset.modul = b.id;
+      // ids eindeutig machen (mehrere Kontakt- oder Newsletter-Blöcke), Bezüge mitziehen
+      s.querySelectorAll('[id]').forEach((x) => (x.id += '-' + b.id));
+      s.querySelectorAll('label[for]').forEach((x) => (x.htmlFor += '-' + b.id));
+      s.querySelectorAll('[aria-labelledby],[aria-describedby],[aria-controls]').forEach((x) => ['aria-labelledby', 'aria-describedby', 'aria-controls'].forEach((a) => { if (x.hasAttribute(a)) x.setAttribute(a, x.getAttribute(a).split(/\s+/).map((t) => t + '-' + b.id).join(' ')); }));
+      s.id = b.id;
+      main.appendChild(s);
+      const el = editierbar(s);
+      Object.entries(b.t || {}).forEach(([i, h]) => { if (el[+i]) el[+i].innerHTML = h; });
+    });
+    let uhr = 0, offen = false;
+    const sichern = () => { if (!offen) return; offen = false; try { localStorage.setItem(MODKEY, JSON.stringify(MODROH)); } catch (x) {} if (LOKAL) setDirty(true); };
+    document.addEventListener('input', (e) => {
+      const z = e.target.closest && e.target.closest('[contenteditable="true"]'), sec = z && z.closest('section[data-neu]');
+      if (!sec) return;
+      const b = MODROH.neu.find((x) => x.id === sec.dataset.modul); if (!b) return;
+      const i = editierbar(sec).indexOf(z); if (i < 0) return;
+      (b.t = b.t || {})[i] = sauber(z);
+      offen = true; clearTimeout(uhr); uhr = setTimeout(sichern, 500);
+    });
+    addEventListener('pagehide', sichern);
+  })();
+
   let edit = false, dirty = false;
   const vorSpeichern = [];
   const toast = (t, ms = 2600) => {
@@ -2318,7 +2421,7 @@ const CV = (function () {
   // Neue Datei = Originalstand + geänderte Texte (Regler, Schalter und Scrollzustand werden nicht mitgespeichert)
   function htmlNeu() {
     const d = new DOMParser().parseFromString(ROH, 'text/html');
-    const alt = editierbar(d), neu = editierbar(document);
+    const alt = editierbar(d), neu = editierbar(document).filter((e) => !e.closest('section[data-neu]')); // hinzugefügte Bausteine speichern ihre Texte im Modul-Stand
     if (alt.length !== neu.length) throw new Error('Seitenaufbau passt nicht zum Original');
     neu.forEach((e, i) => {
       const c = e.cloneNode(true);
@@ -2706,10 +2809,9 @@ const CV = (function () {
     const STD = { o: M.map((m) => m.id), an: M.filter((m) => m.std).map((m) => m.id) };
     let st = null;
     const q = Q.get('mod');
-    if (q) { const ids = q.split(','); st = { o: ids.concat(STD.o.filter((x) => !ids.includes(x))), an: ids }; }
-    if (!st) try { st = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
-    if (!st && EINST.module && EINST.module[seite]) st = JSON.parse(JSON.stringify(EINST.module[seite])); // für alle festgelegt (einstellungen.js)
-    if (!st) { const d = $('module-stand'); if (d) try { st = JSON.parse(d.textContent); } catch (e) {} }
+    if (q) { const ids = q.split(','); st = { o: ids.concat(STD.o.filter((x) => !ids.includes(x))), an: ids }; if (MODROH && MODROH.neu) st.neu = MODROH.neu; }
+    // gemerkt > für alle festgelegt (einstellungen.js) > in der Datei gespeichert; schon oben gelesen (MODROH, gleiches Objekt wie die Bausteine)
+    if (!st) st = MODROH;
     if (!st) st = JSON.parse(JSON.stringify(STD));
     // Konzept 39 A fest, Leon 02.12.2026: Abschlussblöcke (Klasse k39), die im gemerkten Stand noch nicht vorkommen, sichtbar und an ihrer Standardstelle übernehmen
     if (!q) STD.o.forEach((id, i) => {
@@ -2795,7 +2897,7 @@ const CV = (function () {
       inhalt.insertBefore(gr, inhalt.children[1] || null);
       ol = gr.querySelector('.mod-liste');
       // Zurücksetzen: auf den für alle festgelegten Aufbau (einstellungen.js), sonst auf den Standard der Seite
-      gr.querySelector('[data-mk="std"]').onclick = () => { st = JSON.parse(JSON.stringify((EINST.module && EINST.module[seite]) || STD)); anwenden(); try { localStorage.removeItem(KEY); } catch (e) {} liste(); };
+      gr.querySelector('[data-mk="std"]').onclick = () => { const mitNeu = (st.neu || []).length; st = JSON.parse(JSON.stringify((EINST.module && EINST.module[seite]) || STD)); anwenden(); try { localStorage.removeItem(KEY); } catch (e) {} if (mitNeu) location.reload(); else liste(); }; // hinzugefügte Bausteine verschwinden erst mit neuem Laden
       gr.querySelector('[data-mk="kopie"]').onclick = async (e) => {
         const bgt = Object.entries(st.bg || {}).filter(([x]) => st.an.includes(x)).map(([x, v]) => x + '=' + (v === 'h' ? 'hell' : 'fläche'));
         const wt = Object.keys(st.welle || {}).filter((x) => st.an.includes(x));
@@ -3604,6 +3706,8 @@ const CV_INHALT = (function () {
     if (CV_SEITE_ID === 'startseite' || $$('.news-reihe').some((r) => !r.classList.contains('news-alle') && r.closest('#news'))) {
       $$('#news .news-reihe').forEach((box) => { if (!box.classList.contains('news-alle')) box.innerHTML = l.slice(0, 3).map((n) => karte(n, false)).join(''); });
     }
+    // im Editor hinzugefügter Baustein „News“ (basis.js, Chat 27): die drei neuesten
+    $$('section[data-neu="news"] .news-reihe').forEach((box) => (box.innerHTML = l.slice(0, 3).map((n) => karte(n, false)).join('')));
   }
 
   /* ---- Kundenstimmen: jeder Abschnitt mit data-st wird aus der Liste neu gefüllt (wie bauen.mjs → stimmenHtml) ---- */

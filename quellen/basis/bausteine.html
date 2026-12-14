@@ -1,0 +1,172 @@
+<!-- ================= Baustein-Bibliothek (Konzept 51 Editor, Chat 27, Leon 14.12.2026: „von allen gebauten Bausteinen/Modulen sehe ich da keine“) =================
+     Jede Baustein-Art aus dem Werkzeugkasten (Mockup_Briefing Punkt 2) als Vorlage. bauen.mjs legt alle Vorlagen als <template id="cv-bausteine">
+     hinter <main> in jede Seite (zählen so weder für SEO noch für FAQ-JSON-LD noch als Modul). Im Editor „Bausteine je Seite“ → „Hinzufügen“
+     setzt basis.js eine Kopie in die Seite (Speicher cloudvibe-module-<datei> → neu). Platzhaltertexte sind über „Seite bearbeiten“ änderbar.
+     Echte Inhaltsblöcke (Kundenstimmen, News, Karriere, Newsletter, Kontakt, Abschluss, Software, Managed Services) kommen mit ihrem echten Inhalt.
+     Reihenfolge = Reihenfolge in der Bibliothek. Kopf: <!--#baustein:art|Name--> -->
+<!--#baustein:hero|Hero-->
+<section class="ab bsn-hero">
+ <div class="wrap">
+  <div class="bsn-hero-k glas">
+   <div class="eb">Neuer Abschnitt</div>
+   <h2>Eine Überschrift, <b>die neugierig macht</b>.</h2>
+   <p class="lead">Platzhalter: In zwei Sätzen, worum es hier geht und was dein Besucher davon hat.</p>
+   <div class="btns"><a class="btn" href="{{LINK:termin}}?art=erst">Termin vereinbaren</a></div>
+  </div>
+ </div>
+</section>
+<!--#baustein:text|Text-->
+<section class="ab">
+ <div class="wrap ti-kurz-in">
+  <div>
+   <div class="eb">Neuer Abschnitt</div>
+   <h2>Eine Überschrift <b>für deinen Text</b>.</h2>
+  </div>
+  <div class="ti-kurz-text">
+   <p class="lead">Platzhalter: der wichtigste Gedanke in einem Satz.</p>
+   <p class="leise">Platzhalter: Hier ist Platz für zwei oder drei weitere Sätze, die den Gedanken erklären.</p>
+  </div>
+ </div>
+</section>
+<!--#baustein:textbild|Text mit Bild-->
+<section class="ab">
+ <div class="wrap backup-in">
+  <div>
+   <div class="eb">Neuer Abschnitt</div>
+   <h2>Text links, <b>Bild rechts</b>.</h2>
+   <p class="lead">Platzhalter: Beschreib in zwei Sätzen, was auf dem Bild zu sehen ist und warum es wichtig ist.</p>
+   <a class="link" href="{{LINK:kontakt}}">Mehr erfahren{{PFEIL}}</a>
+  </div>
+  <figure class="bsn-bild glas" role="img" aria-label="Platzhalter für ein Bild">
+   <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="9.5" r="1.8"/><path d="M3.5 17.5l5-5 4 4 3-3 5 5"/></svg>
+   <figcaption>Bild folgt</figcaption>
+  </figure>
+ </div>
+</section>
+<!--#baustein:kacheln|Kacheln-->
+<section class="ab">
+ <div class="wrap">
+  <div class="kopfzeile">
+   <div>
+    <div class="eb">Neuer Abschnitt</div>
+    <h2>Drei Punkte <b>auf einen Blick</b>.</h2>
+   </div>
+   <div class="rechts"><p class="leise">Platzhalter: ein Satz, der die drei Punkte zusammenfasst.</p></div>
+  </div>
+  <div class="liegt-raster glas">
+   <div class="lp"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-4.5"/></svg><div><h3>Erster Punkt</h3><p>Platzhalter: ein kurzer Satz dazu.</p></div></div>
+   <div class="lp"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><div><h3>Zweiter Punkt</h3><p>Platzhalter: ein kurzer Satz dazu.</p></div></div>
+   <div class="lp"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14.6c2.7.2 4.5 2.2 4.5 5"/></svg><div><h3>Dritter Punkt</h3><p>Platzhalter: ein kurzer Satz dazu.</p></div></div>
+  </div>
+ </div>
+</section>
+<!--#baustein:fakten|Fakten-->
+<section class="ab">
+ <div class="wrap">
+  <div class="kopfzeile">
+   <div>
+    <div class="eb">Neuer Abschnitt</div>
+    <h2>Das Wichtigste <b>in Zahlen</b>.</h2>
+   </div>
+   <div class="rechts"><p class="leise">Platzhalter: Zahlen und Fakten nur mit Beleg eintragen.</p></div>
+  </div>
+  <div class="orte bsn-orte">
+   <div class="ort"><span class="ort-n">Fakt 1</span><span class="ort-a">Platzhalter: kurze Erklärung</span></div>
+   <div class="ort"><span class="ort-n">Fakt 2</span><span class="ort-a">Platzhalter: kurze Erklärung</span></div>
+   <div class="ort"><span class="ort-n">Fakt 3</span><span class="ort-a">Platzhalter: kurze Erklärung</span></div>
+   <div class="ort"><span class="ort-n">Fakt 4</span><span class="ort-a">Platzhalter: kurze Erklärung</span></div>
+  </div>
+ </div>
+</section>
+<!--#baustein:ablauf|Ablauf-->
+<section class="ab">
+ <div class="wrap">
+  <div class="kopfzeile">
+   <div>
+    <div class="eb">Neuer Abschnitt</div>
+    <h2>So läuft <b>es ab</b>.</h2>
+   </div>
+   <div class="rechts"><p class="leise">Platzhalter: ein Satz zum Ablauf.</p></div>
+  </div>
+  <div class="ablauf">
+   <div class="ab-p"><h3>Erster Schritt</h3><p>Platzhalter: was in diesem Schritt passiert.</p></div>
+   <div class="ab-p"><h3>Zweiter Schritt</h3><p>Platzhalter: was in diesem Schritt passiert.</p></div>
+   <div class="ab-p"><h3>Dritter Schritt</h3><p>Platzhalter: was in diesem Schritt passiert.</p></div>
+  </div>
+ </div>
+</section>
+<!--#baustein:faq|Häufige Fragen-->
+<section class="ab faq">
+ <div class="wrap faq-in">
+  <div class="faq-kopf">
+   <div class="eb">Häufige Fragen</div>
+   <h2>Was Kunden <b>uns fragen</b>.</h2>
+   <p class="lead">Deine Frage ist nicht dabei? Schreib uns kurz, wir melden uns.</p>
+   <a class="link" href="{{LINK:kontakt}}">Frage stellen{{PFEIL}}</a>
+  </div>
+  <div class="faq-liste">
+   <details name="faq"><summary>Platzhalter: Wie lautet die erste Frage?</summary><div class="faq-a"><p>Platzhalter: Die Antwort beginnt mit der Kernaussage, danach ein oder zwei Sätze zur Erklärung.</p></div></details>
+   <details name="faq"><summary>Platzhalter: Wie lautet die zweite Frage?</summary><div class="faq-a"><p>Platzhalter: Die Antwort beginnt mit der Kernaussage, danach ein oder zwei Sätze zur Erklärung.</p></div></details>
+   <details name="faq"><summary>Platzhalter: Wie lautet die dritte Frage?</summary><div class="faq-a"><p>Platzhalter: Die Antwort beginnt mit der Kernaussage, danach ein oder zwei Sätze zur Erklärung.</p></div></details>
+  </div>
+ </div>
+</section>
+<!--#baustein:stimmen|Kundenstimmen-->
+<!--@stimmen-->
+<!--#baustein:software|Softwarekarten-->
+<section class="ab">
+ <div class="wrap">
+  <div class="kopfzeile"><div><div class="eb">Software</div><h2>Du arbeitest mit DATEV oder SelectLine? <b>Wir unterstützen dich.</b></h2></div></div>
+  <!--@softwarekarten-->
+ </div>
+</section>
+<!--#baustein:ld|Leistungen im Detail-->
+<section class="ab ld">
+ <div class="wrap ld-in">
+  <div class="ld-kopf">
+   <div class="eb">Leistungen im Detail</div>
+   <h2>Was <b>dazugehört</b>.</h2>
+   <p class="lead">Wähl einen Punkt, um zu sehen, was jeweils dahintersteckt.</p>
+  </div>
+  <div class="ld-liste">
+   <details name="ld"><summary><h3>Erste Leistung</h3><span class="ld-k">Platzhalter: ein Satz, worum es geht.</span></summary>
+    <div class="ld-a"><div><h4>Ausgangslage</h4><p>Platzhalter: Was ist heute das Problem?</p></div><div><h4>Was wir tun</h4><p>Platzhalter: Was übernehmen wir?</p></div><div><h4>Was du davon hast</h4><p><b>Platzhalter: der Nutzen in einem Satz.</b></p></div></div></details>
+   <details name="ld"><summary><h3>Zweite Leistung</h3><span class="ld-k">Platzhalter: ein Satz, worum es geht.</span></summary>
+    <div class="ld-a"><div><h4>Ausgangslage</h4><p>Platzhalter: Was ist heute das Problem?</p></div><div><h4>Was wir tun</h4><p>Platzhalter: Was übernehmen wir?</p></div><div><h4>Was du davon hast</h4><p><b>Platzhalter: der Nutzen in einem Satz.</b></p></div></div></details>
+   <details name="ld"><summary><h3>Dritte Leistung</h3><span class="ld-k">Platzhalter: ein Satz, worum es geht.</span></summary>
+    <div class="ld-a"><div><h4>Ausgangslage</h4><p>Platzhalter: Was ist heute das Problem?</p></div><div><h4>Was wir tun</h4><p>Platzhalter: Was übernehmen wir?</p></div><div><h4>Was du davon hast</h4><p><b>Platzhalter: der Nutzen in einem Satz.</b></p></div></div></details>
+  </div>
+ </div>
+</section>
+<!--#baustein:start|So starten wir-->
+<section class="ab start">
+ <div class="wrap">
+  <div class="st-kopf">
+   <div class="eb">So starten wir</div>
+   <h2>Vom ersten Gespräch <b>zum Ziel</b>.</h2>
+   <p class="lead">Platzhalter: ein Satz, wie der Start abläuft.</p>
+  </div>
+  <div class="st-reihe">
+   <div class="st-p"><span class="nr">01</span><h3>Kennenlernen</h3><p>Platzhalter: was in diesem Schritt passiert.</p></div>
+   <div class="st-p"><span class="nr">02</span><h3>Bestandsaufnahme</h3><p>Platzhalter: was in diesem Schritt passiert.</p></div>
+   <div class="st-p"><span class="nr">03</span><h3>Umsetzung</h3><p>Platzhalter: was in diesem Schritt passiert.</p></div>
+   <div class="st-p"><span class="nr">04</span><h3>Laufender Betrieb</h3><p>Platzhalter: was in diesem Schritt passiert.</p></div>
+  </div>
+ </div>
+</section>
+<!--#baustein:managed|Managed Services kurz-->
+<!--@managed-->
+<!--#baustein:news|News-->
+<!--@zusatz:news-->
+<!--#baustein:karriere|Karriere-->
+<!--@zusatz:karriere-->
+<!--#baustein:newsletter|Newsletter-->
+<section class="ab">
+ <div class="wrap">
+  <!--@newsletter-->
+ </div>
+</section>
+<!--#baustein:abschluss|Abschluss-->
+<!--@abschluss-->
+<!--#baustein:kontakt|Kontaktblock-->
+<!--@kontakt-->

@@ -461,6 +461,43 @@ function vonSeite(html) {
 // Konzept 51 Editor (Mockup): je Seite SEO-Felder und Bausteine (Module) für „Bausteine je Seite“ und „SEO je Seite“.
 // Die Module liest es aus der zuletzt gebauten Datei in Mockup/ (der Editor steht in seiten.json hinten, die übrigen Seiten sind dann schon gebaut).
 // Gleiche Regeln wie basis.js → „Module je Seite“: direkte <section> in <main> ohne Hero, id = data-modul | id | m<Index>, an = ohne mod-aus.
+// Chat 27: lesbare Namen für „Bausteine je Seite“ (statt roher ids wie „team“, „beitraege“; ohne „ .“ und abgeschnittene Sätze)
+const NAMEN_ID = { team: 'Team', beitraege: 'Beiträge', begriffe: 'Begriffe A bis Z', ticket: 'Ticket schreiben', 'stimmen-filter': 'Kundenstimmen' };
+function bausteinName(n, id) {
+  let s = String(n).replace(/\s*\((bisher|entfernt)\)\s*$/, '').replace(/\s+([.?!,:])/g, '$1').trim();
+  if (NAMEN_ID[s] || s === id) s = NAMEN_ID[s] || NAMEN_ID[id] || s.charAt(0).toUpperCase() + s.slice(1).replace(/-/g, ' ');
+  if (s.length > 40) { const satz = s.match(/^(.{12,40}?[?!.:])\s/); s = satz ? satz[1] : s.slice(0, 40).replace(/\s+\S*$/, '') + ' …'; }
+  return s.replace(/\.$/, '');
+}
+// Chat 27: Vorlagen aller Baustein-Arten (basis/bausteine.html) als <template> hinter <main>; basis.js setzt hinzugefügte Bausteine daraus ein.
+// Echte Inhaltsblöcke kommen aus den gemeinsamen Dateien; Kundenstimmen passend zum Bereich der Seite.
+const BAUSTEIN_OHNE = ['editor', 'login', 'konzepte', 'wellen', 'welten'];
+function bausteinVorlagen(id) {
+  const welt = WELT[id] || 'allgemein';
+  const BL = Object.fromEntries(lies('basis', 'zusatzmodule.html').split(/<!--#modul:(\w+)-->\n?/).slice(1).reduce((a, x, i, arr) => (i % 2 ? a : a.concat([[x, arr[i + 1]]])), []));
+  const t = lies('basis', 'bausteine.html').split(/<!--#baustein:(\w+)\|([^>]*?)-->\n?/).slice(1);
+  let aus = '';
+  for (let i = 0; i < t.length; i += 3) {
+    const art = t[i], name = t[i + 1];
+    let h = t[i + 2].trim()
+      .replace('<!--@kontakt-->', () => lies('basis', 'kontakt.html'))
+      .replace('<!--@abschluss-->', () => lies('basis', 'abschluss.html'))
+      .replace('<!--@managed-->', () => lies('basis', 'managed_kurz.html'))
+      .replace('<!--@newsletter-->', () => lies('basis', 'newsletter.html').replaceAll('{{NLB}}', 'bs'))
+      .replace('<!--@softwarekarten-->', () => lies('basis', 'softwarekarten.html').replace('{{LINK:datev}}"', '{{LINK:datev}}?fuer=unternehmen"'))
+      .replace(/<!--@zusatz:(\w+)-->/, (_, n) => BL[n] || '')
+      // Kundenstimmen passend zum Bereich; gibt es dort keine (heute nur Gesundheitswesen), die des Gesundheitswesens
+      .replace('<!--@stimmen-->', () => (welt === 'allgemein' ? '' : stimmenHtml(welt, '')) || stimmenHtml('start', '') || stimmenHtml('gesundheit', ''))
+      .replace(/<!--[\s\S]*?-->\n?/g, '');
+    h = h.replace(/<section\b([^>]*)>/, (m, a) => {
+      const kl = ((a.match(/class="([^"]*)"/) || [])[1] || 'ab').split(/\s+/).filter((c) => c && c !== 'mod-aus');
+      const st = (a.match(/data-st="[^"]*"/) || [''])[0];
+      return `<section class="${[...new Set(kl.concat('bsn'))].join(' ')}" data-art="${art}" data-name="${name}"${st ? ' ' + st : ''}>`;
+    });
+    aus += h + '\n';
+  }
+  return '<template id="cv-bausteine">\n' + aus + '</template>';
+}
 function editorSeiten() {
   const text = (s) => s.replace(/<[^>]+>/g, ' ').replace(/&shy;/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
   const aus = {};
@@ -482,7 +519,10 @@ function editorSeiten() {
         const kl = ' ' + (att('class') || '') + ' ';
         if (/ (uhero|hero) /.test(kl) || att('id') === 'top') continue;
         const name = att('data-name') || text((inhalt.match(/class="eb[^"]*"[^>]*>([\s\S]*?)<\/(div|p|span)>/) || [])[1] || '') || text((inhalt.match(/<(h2|p class="h2-gleich")[^>]*>([\s\S]*?)<\/(h2|p)>/) || [])[2] || '') || att('id') || 'Abschnitt';
-        e.m.push({ id: att('data-modul') || att('id') || 'm' + i, n: name.slice(0, 48), an: !/ mod-aus /.test(kl) });
+        const mid = att('data-modul') || att('id') || 'm' + i;
+        // Chat 27: Altvarianten („(bisher)“, „(entfernt)“, id …-bisher) bleiben im Modul-Stand, der Editor blendet sie aus (alt: true)
+        const alt = /\((bisher|entfernt)\)\s*$/.test(name) || /-bisher$/.test(mid);
+        e.m.push({ id: mid, n: bausteinName(name, mid), an: !/ mod-aus /.test(kl), ...(alt ? { alt: true } : {}) });
         i++;
       }
       // SEO-Check: Hauptüberschriften, Zwischenüberschriften, Textprobe, Bilder (img und role="img" in <main>, Reihenfolge wie im Browser)
@@ -509,7 +549,7 @@ function baue(id, seite) {
   const q = seite.quelle || id; // mehrere Probeseiten können eine Quelle teilen
   // "stil" in seiten.json: CSS von Vorlagenseiten mitnehmen, mehrere mit Komma (z. B. "arztpraxen" oder "arztpraxen,unternehmen")
   const vorlagen = (seite.stil || '').split(',').map((s) => s.trim()).filter(Boolean).map((s) => teil(s + '.css')).join('');
-  const css = lies('assets', 'schriften.css') + lies('basis', 'basis.css') + lies('basis', 'k47_linkstil.css') + lies('basis', 'k48_hz.css') + vorlagen + teil(q + '.css');
+  const css = lies('assets', 'schriften.css') + lies('basis', 'basis.css') + lies('basis', 'k47_linkstil.css') + lies('basis', 'k48_hz.css') + lies('basis', 'bausteine.css') + vorlagen + teil(q + '.css');
   const body =
     lies('basis', 'kopf.html') +
     mitZusatz(id, seite, vonSeite(teil(q + '.html')))
@@ -551,11 +591,14 @@ function baue(id, seite) {
 <style>${css}</style></head>
 <body class="lgB ${seite.body || ''}${seite.hero === 'kompakt' ? ' heroK' : seite.hero === 'werkzeug' ? ' heroW' : ''}" data-welt="${WELT[id] || 'allgemein'}">
 ${body}
+<!--@bausteine-->
 <script>const BEGRIFF_START=${JSON.stringify(cfg.begriff)};const CV_SEITE_ID=${JSON.stringify(id)};const CV_SEITEN=${JSON.stringify(Object.entries(cfg.seiten).filter(([k, s]) => s.pfad && k !== 'startseite').map(([k, s]) => ({ id: k, t: s.titel, e: s.eltern || '', f: dateiVon(k) })))};</script>
 <script>${js}</script>
 </body></html>`;
   html = ersetze(html, seite, id);
   html = html.replace('<!--@seo-->', () => seoKopf(id, seite, html));
+  // nach seoKopf, damit Platzhalter-Fragen der Vorlagen nicht ins FAQ-JSON-LD gelangen
+  html = html.replace('<!--@bausteine-->', () => (!seite.pfad || BAUSTEIN_OHNE.includes(id) ? '' : ersetze(bausteinVorlagen(id), seite, id)));
   const rest = html.match(/\{\{[A-Z_]+(:[a-z_]+)?\}\}/g);
   if (rest) throw new Error(datei + ': unersetzte Marken ' + [...new Set(rest)].join(', '));
   if (UEB) {

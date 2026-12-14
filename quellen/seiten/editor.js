@@ -86,6 +86,7 @@
     hoch: '<svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg>',
     plus: '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
     zur: '<svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>',
+    auge: '<svg viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 6.1A9.8 9.8 0 0 1 12 6c5 0 9 6 9 6a17 17 0 0 1-2.7 3.3M6.5 7.6C4.3 9.2 3 12 3 12s4 6 9 6c1.6 0 3-.4 4.3-1.1M9.9 10a3 3 0 0 0 4.2 4.2"/></svg>',
     raus: '<svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
   };
   const toast = (t) => {
@@ -178,15 +179,41 @@
   const DATEI = Object.fromEntries([['startseite', Z.startseite]].concat(CV_SEITEN.map((s) => [s.id, s.f])));
   const schl = (id) => decodeURIComponent(String(DATEI[id] || '').split('/').pop()).replace(/_v\d+\.html$/, '');
   const seitenWahl = (aktiv, gruppe) => `<label class="ed-wahl-s"><span class="ed-lab">Seite</span><select id="edSeite">${Object.entries(SEITEN).filter(([id, s]) => !gruppe || s.m.length > 1).map(([id, s]) => `<option value="${id}"${id === aktiv ? ' selected' : ''}>${esc(s.t)}</option>`).join('')}</select></label>`;
-  let bsSeite = 'startseite', seoForm = null;
+  let bsSeite = 'startseite', seoForm = null, bsZuletzt = '';
+  // Stand wie basis.js → „Module je Seite“; neu = im Editor hinzugefügte Bausteine [{id, art, t}] (Chat 27)
   const modStand = (id) => {
     const S = SEITEN[id]; if (!S) return null;
     const std = { o: S.m.map((m) => m.id), an: S.m.filter((m) => m.an).map((m) => m.id) };
     let st = null; try { st = JSON.parse(localStorage.getItem('cloudvibe-module-' + schl(id))); } catch (e) {}
-    if (!st || !Array.isArray(st.o)) return { st: std, std, eigen: false };
-    st.o = st.o.filter((x) => std.o.includes(x)).concat(std.o.filter((x) => !st.o.includes(x)));
+    if (!st || !Array.isArray(st.o)) return { st: { ...kopie(std), neu: [] }, std, eigen: false };
+    st.neu = Array.isArray(st.neu) ? st.neu : [];
+    const gibt = std.o.concat(st.neu.map((b) => b.id));
+    st.o = st.o.filter((x) => gibt.includes(x)).concat(gibt.filter((x) => !st.o.includes(x)));
     return { st, std, eigen: true };
   };
+  /* ---- Baustein-Bibliothek (Chat 27): alle Arten aus dem Werkzeugkasten, Vorlagen in basis/bausteine.html ----
+     [art, Name, kurz, Vorschau]; Vorschau = Rechtecke im Feld 120 × 72: [Klasse, x, y, b, h] (h Überschrift, b Blau, t Text, k Fläche, l Linie) */
+  const ARTEN = [
+    ['hero', 'Hero', 'Große Überschrift mit Knopf', [['k', 8, 10, 104, 52], ['h', 16, 20, 62, 7], ['b', 16, 30, 40, 7], ['t', 16, 42, 70, 3], ['b', 16, 50, 26, 6]]],
+    ['text', 'Text', 'Überschrift und Text', [['h', 8, 16, 44, 5], ['b', 8, 24, 30, 5], ['t', 64, 16, 48, 3], ['t', 64, 23, 44, 3], ['t', 64, 30, 46, 3], ['t', 64, 37, 38, 3]]],
+    ['textbild', 'Text mit Bild', 'Text neben einem Bild', [['h', 8, 18, 44, 5], ['b', 8, 26, 30, 5], ['t', 8, 36, 46, 3], ['t', 8, 42, 40, 3], ['k', 64, 10, 48, 52], ['bild', 64, 10, 48, 52]]],
+    ['kacheln', 'Kacheln', 'Drei Punkte mit Symbol', [['h', 8, 9, 48, 5], ['k', 8, 22, 104, 42], ['b', 14, 29, 8, 8], ['b', 49, 29, 8, 8], ['b', 84, 29, 8, 8], ['t', 14, 42, 26, 3], ['t', 49, 42, 26, 3], ['t', 84, 42, 22, 3], ['l', 43, 22, 1, 42], ['l', 78, 22, 1, 42]]],
+    ['fakten', 'Fakten', 'Vier Zahlen oder Stichworte', [['h', 8, 10, 48, 5], ['l', 8, 26, 104, 1], ['h', 8, 33, 18, 7], ['h', 35, 33, 18, 7], ['h', 62, 33, 18, 7], ['h', 89, 33, 18, 7], ['t', 8, 45, 22, 3], ['t', 35, 45, 22, 3], ['t', 62, 45, 22, 3], ['t', 89, 45, 20, 3], ['l', 8, 56, 104, 1]]],
+    ['ablauf', 'Ablauf', 'Drei Schritte nebeneinander', [['h', 8, 10, 40, 5], ['l', 8, 24, 104, 1], ['h', 8, 32, 26, 5], ['h', 44, 32, 26, 5], ['h', 80, 32, 26, 5], ['t', 8, 42, 30, 3], ['t', 44, 42, 30, 3], ['t', 80, 42, 28, 3], ['l', 40, 24, 1, 34], ['l', 76, 24, 1, 34], ['l', 8, 58, 104, 1]]],
+    ['faq', 'Häufige Fragen', 'Fragen zum Aufklappen', [['h', 8, 14, 36, 5], ['b', 8, 22, 26, 5], ['t', 8, 32, 34, 3], ['k', 54, 10, 58, 11], ['k', 54, 24, 58, 11], ['k', 54, 38, 58, 11], ['k', 54, 52, 58, 11], ['b', 104, 14, 3, 3], ['b', 104, 28, 3, 3], ['b', 104, 42, 3, 3], ['b', 104, 56, 3, 3]]],
+    ['stimmen', 'Kundenstimmen', 'Zitate aus der Liste Kundenstimmen', [['h', 8, 14, 36, 5], ['b', 8, 22, 26, 5], ['k', 54, 10, 58, 52], ['b', 60, 17, 10, 7], ['t', 60, 30, 46, 3], ['t', 60, 37, 42, 3], ['t', 60, 44, 36, 3], ['h', 60, 53, 22, 3]]],
+    ['software', 'Softwarekarten', 'Karten zu DATEV und SelectLine', [['h', 8, 10, 60, 5], ['k', 8, 24, 50, 38], ['k', 62, 24, 50, 38], ['b', 14, 30, 10, 10], ['b', 68, 30, 10, 10], ['h', 14, 46, 28, 4], ['h', 68, 46, 28, 4], ['t', 14, 53, 36, 3], ['t', 68, 53, 36, 3]]],
+    ['ld', 'Leistungen im Detail', 'Leistungen zum Aufklappen', [['h', 8, 10, 52, 5], ['t', 8, 19, 40, 3], ['l', 8, 28, 104, 1], ['h', 8, 33, 34, 4], ['t', 60, 34, 44, 3], ['l', 8, 43, 104, 1], ['h', 8, 48, 30, 4], ['t', 60, 49, 40, 3], ['l', 8, 58, 104, 1]]],
+    ['start', 'So starten wir', 'Vier Schritte als Zeitleiste', [['h', 8, 10, 48, 5], ['l', 8, 33, 104, 1], ['b', 10, 30, 7, 7], ['b', 38, 30, 7, 7], ['b', 66, 30, 7, 7], ['b', 94, 30, 7, 7], ['h', 8, 44, 20, 4], ['h', 36, 44, 20, 4], ['h', 64, 44, 20, 4], ['h', 92, 44, 18, 4], ['t', 8, 51, 22, 3], ['t', 36, 51, 22, 3], ['t', 64, 51, 22, 3], ['t', 92, 51, 18, 3]]],
+    ['managed', 'Managed Services kurz', 'Die vier Bereiche im Überblick', [['h', 8, 10, 52, 5], ['k', 8, 24, 104, 38], ['b', 14, 31, 8, 8], ['b', 40, 31, 8, 8], ['b', 66, 31, 8, 8], ['b', 92, 31, 8, 8], ['t', 14, 46, 18, 3], ['t', 40, 46, 18, 3], ['t', 66, 46, 18, 3], ['t', 92, 46, 16, 3]]],
+    ['news', 'News', 'Die drei neuesten Beiträge', [['h', 8, 9, 44, 5], ['k', 8, 21, 32, 42], ['k', 44, 21, 32, 42], ['k', 80, 21, 32, 42], ['bildf', 8, 21, 32, 16], ['bildf', 44, 21, 32, 16], ['bildf', 80, 21, 32, 16], ['h', 12, 43, 22, 3], ['h', 48, 43, 22, 3], ['h', 84, 43, 22, 3], ['t', 12, 50, 24, 3], ['t', 48, 50, 24, 3], ['t', 84, 50, 24, 3]]],
+    ['karriere', 'Karriere', 'Hinweis auf Jobs und Ausbildung', [['h', 8, 18, 40, 5], ['b', 8, 26, 30, 5], ['t', 64, 18, 48, 3], ['t', 64, 25, 44, 3], ['t', 64, 32, 40, 3], ['b', 64, 42, 26, 3]]],
+    ['newsletter', 'Newsletter', 'Anmeldung mit Themenwahl', [['k', 8, 10, 104, 52], ['h', 16, 18, 40, 5], ['t', 16, 27, 52, 3], ['k', 16, 38, 58, 10], ['b', 78, 38, 26, 10], ['t', 16, 53, 40, 3]]],
+    ['abschluss', 'Abschluss', 'Kurzer Aufruf mit Termin', [['k', 8, 18, 104, 36], ['h', 16, 27, 44, 5], ['t', 16, 36, 50, 3], ['b', 74, 30, 16, 8], ['k', 92, 30, 14, 8]]],
+    ['kontakt', 'Kontaktblock', 'Formular mit Telefon und E-Mail', [['h', 8, 12, 40, 5], ['b', 8, 20, 30, 5], ['t', 8, 30, 40, 3], ['t', 8, 36, 34, 3], ['k', 58, 10, 54, 10], ['k', 58, 24, 54, 10], ['k', 58, 38, 54, 14], ['b', 58, 56, 22, 7]]],
+  ];
+  const ART = Object.fromEntries(ARTEN.map(([a, n, k, v]) => [a, { n, k, v }]));
+  const vorschau = (v) => `<svg class="ed-tn" viewBox="0 0 120 72" aria-hidden="true">${v.map(([c, x, y, w, h]) => c === 'bild' ? `<path class="bl" d="M${x + 12} ${y + h - 12}l${w * 0.22} ${-h * 0.3} ${w * 0.16} ${h * 0.16} ${w * 0.12} ${-h * 0.1} ${w * 0.16} ${h * 0.24}"/><circle class="bl" cx="${x + w * 0.32}" cy="${y + h * 0.32}" r="3.5"/>` : c === 'bildf' ? `<rect class="bf" x="${x}" y="${y}" width="${w}" height="${h}" rx="5"/>` : `<rect class="${c}" x="${x}" y="${y}" width="${w}" height="${h}" rx="${c === 'k' ? 5 : c === 'l' ? 0 : Math.min(h, w) / 2}"/>`).join('')}</svg>`;
   const modSichern = (id, st) => { try { localStorage.setItem('cloudvibe-module-' + schl(id), JSON.stringify(st)); } catch (e) {} };
 
   const EXTRA = {
@@ -194,18 +221,24 @@
       if (!SEITEN[bsSeite] || SEITEN[bsSeite].m.length < 2) bsSeite = Object.keys(SEITEN).find((k) => SEITEN[k].m.length > 1) || bsSeite;
       const S = SEITEN[bsSeite], M = modStand(bsSeite);
       if (!S || !M) { haupt.innerHTML = kopf('Bausteine je Seite', '', '', '') + '<p class="ed-leer">Keine Seiten gefunden.</p>'; return; }
-      const name = (id) => (S.m.find((m) => m.id === id) || {}).n || id;
-      const an = M.st.o.filter((x) => M.st.an.includes(x)), aus = M.st.o.filter((x) => !M.st.an.includes(x));
-      // Bibliothek: Bausteine, die auf mehreren Seiten vorkommen
-      const zaehl = {}; Object.values(SEITEN).forEach((s) => s.m.forEach((m) => { const n = m.n.replace(/\s*\((entfernt|bisher)\)$/, ''); (zaehl[n] = zaehl[n] || new Set()).add(s.t); }));
-      const bib = Object.entries(zaehl).filter(([, v]) => v.size > 1).sort((a, b) => b[1].size - a[1].size).slice(0, 12);
-      haupt.innerHTML = kopf('Bausteine je Seite', `${an.length} von ${S.m.length} sichtbar`, '', DATEI[bsSeite]) +
-        `<div class="ed-bs"><div><div class="ed-werkzeug">${seitenWahl(bsSeite, true)}</div>
-        <h3 class="ed-h3">Auf der Seite</h3><div class="ed-liste ed-bs-l">${an.map((id, i) => `<div class="ed-z"><span class="ed-bs-n"><i>${i + 1}</i><b>${esc(name(id))}</b></span><span class="ed-akt"><button type="button" data-a="bshoch" data-m="${esc(id)}" title="Nach oben"${i ? '' : ' disabled'}>${IC.hoch}</button><button type="button" data-a="bsrunter" data-m="${esc(id)}" title="Nach unten"${i < an.length - 1 ? '' : ' disabled'}>${IC.hoch.replace('M12 19V5M6 11l6-6 6 6', 'M12 5v14M6 13l6 6 6-6')}</button><button type="button" class="weg" data-a="bsaus" data-m="${esc(id)}" title="Von der Seite nehmen">${IC.weg}</button></span></div>`).join('') || '<p class="ed-leer">Keine Bausteine sichtbar.</p>'}</div>
-        <h3 class="ed-h3">Verfügbar für diese Seite</h3><div class="ed-liste ed-bs-l">${aus.map((id) => `<div class="ed-z"><span class="ed-bs-n"><i>${IC.plus}</i><b>${esc(name(id))}</b></span><button type="button" class="btn zw ed-bearb" data-a="bsan" data-m="${esc(id)}">Hinzufügen</button></div>`).join('') || '<p class="ed-leer">Alle Bausteine sind auf der Seite.</p>'}</div>
+      // Links: Abschnitte der Seite mit sauberen Namen (Altvarianten ausgeblendet), dazu die hinzugefügten Bausteine (neu)
+      const alt = new Set(S.m.filter((m) => m.alt).map((m) => m.id));
+      const neu = Object.fromEntries(M.st.neu.map((b) => [b.id, b]));
+      const nr = {}; M.st.neu.forEach((b) => { nr[b.art] = (nr[b.art] || 0) + 1; b._n = nr[b.art]; });
+      const name = (id) => (neu[id] ? (ART[neu[id].art] || { n: 'Baustein' }).n + (nr[neu[id].art] > 1 ? ' ' + neu[id]._n : '') : (S.m.find((m) => m.id === id) || {}).n || id);
+      const zeigbar = M.st.o.filter((x) => !alt.has(x));
+      const an = zeigbar.filter((x) => M.st.an.includes(x)), aus = zeigbar.filter((x) => !M.st.an.includes(x) && !neu[x]);
+      const runter = IC.hoch.replace('M12 19V5M6 11l6-6 6 6', 'M12 5v14M6 13l6 6 6-6');
+      const bearbLink = (id) => `${esc(DATEI[bsSeite])}?bearbeiten=1&amp;vom=editor#${esc(id)}`;
+      const zeile = (id, i) => `<div class="ed-z${neu[id] ? ' ed-bs-neu' : ''}" data-bs="${esc(id)}"><span class="ed-bs-n"><i>${i + 1}</i><b>${esc(name(id))}</b>${neu[id] ? '<em class="ed-bs-tag">neu</em>' : ''}</span><span class="ed-akt"><button type="button" data-a="bshoch" data-m="${esc(id)}" title="Nach oben"${i ? '' : ' disabled'}>${IC.hoch}</button><button type="button" data-a="bsrunter" data-m="${esc(id)}" title="Nach unten"${i < an.length - 1 ? '' : ' disabled'}>${runter}</button><a class="ed-akt-a" href="${bearbLink(id)}" title="Texte auf der Seite bearbeiten">${IC.stift}</a>${neu[id] ? `<button type="button" class="weg" data-a="bsweg" data-m="${esc(id)}" title="Baustein entfernen">${IC.weg}</button>` : `<button type="button" data-a="bsaus" data-m="${esc(id)}" title="Ausblenden">${IC.auge}</button>`}</span></div>`;
+      haupt.innerHTML = kopf('Bausteine je Seite', `${an.length} auf der Seite`, '', DATEI[bsSeite]) +
+        `<div class="ed-bs"><div class="ed-bs-links"><div class="ed-werkzeug">${seitenWahl(bsSeite, true)}</div>
+        <h3 class="ed-h3">Auf der Seite</h3><div class="ed-liste ed-bs-l">${an.map(zeile).join('') || '<p class="ed-leer">Keine Abschnitte sichtbar.</p>'}</div>
+        ${aus.length ? `<h3 class="ed-h3">Ausgeblendet</h3><div class="ed-liste ed-bs-l">${aus.map((id) => `<div class="ed-z aus" data-bs="${esc(id)}"><span class="ed-bs-n"><b>${esc(name(id))}</b></span><button type="button" class="btn zw ed-bearb" data-a="bsan" data-m="${esc(id)}">Zeigen</button></div>`).join('')}</div>` : ''}
         ${M.eigen ? '<p class="ed-fuss"><button type="button" class="ed-reset" data-a="bsreset">Ausgangsstand wiederherstellen</button></p>' : ''}</div>
-        <aside class="ed-vor ed-bib"><span class="ed-lab">Bibliothek: Bausteine auf mehreren Seiten</span>${bib.map(([n, v]) => `<div class="ed-bib-z"><b>${esc(n)}</b><small>${v.size} Seiten</small></div>`).join('')}</aside></div>`;
+        <section class="ed-bib" aria-label="Baustein-Bibliothek"><h3 class="ed-h3">Bibliothek</h3><div class="ed-bib-raster">${ARTEN.map(([a, n, k, v]) => `<button type="button" class="ed-bib-k" data-a="bsneu" data-art="${a}" aria-label="${esc(n)} hinzufügen">${vorschau(v)}<b>${esc(n)}</b><small>${esc(k)}</small><span class="ed-bib-plus">${IC.plus}Hinzufügen</span></button>`).join('')}</div></section></div>`;
       $('#edSeite').onchange = (e) => { bsSeite = e.target.value; zeige(); };
+      if (bsZuletzt) { const z = $(`[data-bs="${CSS.escape(bsZuletzt)}"]`, haupt); bsZuletzt = ''; if (z) { z.classList.add('blitz'); z.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } }
     },
     seo() {
       if (seoForm) return seoFormular();
@@ -390,15 +423,28 @@
     const m = b.dataset.m;
     if (a.startsWith('bs')) {
       const M = modStand(bsSeite); if (!M) return true;
-      const st = M.st, an = st.o.filter((x) => st.an.includes(x));
+      const st = M.st, alt = new Set((SEITEN[bsSeite].m || []).filter((x) => x.alt).map((x) => x.id));
+      const an = st.o.filter((x) => st.an.includes(x) && !alt.has(x));
+      const ansHinter = (id) => { const letzt = an[an.length - 1]; st.o = st.o.filter((x) => x !== id); st.o.splice(letzt ? st.o.indexOf(letzt) + 1 : st.o.length, 0, id); };
+      let txt = 'Verschoben';
       if (a === 'bsreset') { try { localStorage.removeItem('cloudvibe-module-' + schl(bsSeite)); } catch (e) {} toast('Ausgangsstand wiederhergestellt'); zeige(); return true; }
-      if (a === 'bsaus') st.an = st.an.filter((x) => x !== m);
-      if (a === 'bsan') { st.an.push(m); const letzt = an[an.length - 1]; st.o = st.o.filter((x) => x !== m); st.o.splice(letzt ? st.o.indexOf(letzt) + 1 : st.o.length, 0, m); }
+      if (a === 'bsaus') { st.an = st.an.filter((x) => x !== m); txt = 'Ausgeblendet'; }
+      if (a === 'bsan') { st.an.push(m); ansHinter(m); txt = 'Wieder auf der Seite'; bsZuletzt = m; }
+      if (a === 'bsneu') {
+        const art = b.dataset.art, id = 'neu-' + Date.now().toString(36);
+        st.neu.push({ id, art, t: {} }); st.an.push(id); ansHinter(id);
+        txt = `${(ART[art] || {}).n || 'Baustein'} hinzugefügt, ganz unten auf der Seite`; bsZuletzt = id;
+      }
+      if (a === 'bsweg') {
+        if (wegBest !== b) { wegBest = b; b.classList.add('frage'); toast('Nochmal klicken zum Entfernen'); setTimeout(() => { if (wegBest === b) { wegBest = null; b.classList.remove('frage'); } }, 3000); return true; }
+        wegBest = null; st.neu = st.neu.filter((x) => x.id !== m); st.o = st.o.filter((x) => x !== m); st.an = st.an.filter((x) => x !== m); txt = 'Baustein entfernt';
+      }
       if (a === 'bshoch' || a === 'bsrunter') {
         const j = an.indexOf(m), k = a === 'bshoch' ? j - 1 : j + 1; if (k < 0 || k >= an.length) return true;
-        const x = st.o.indexOf(m), y = st.o.indexOf(an[k]); st.o[x] = an[k]; st.o[y] = m;
+        const x = st.o.indexOf(m), y = st.o.indexOf(an[k]); st.o[x] = an[k]; st.o[y] = m; bsZuletzt = m;
       }
-      modSichern(bsSeite, st); toast(a === 'bsan' ? 'Hinzugefügt' : a === 'bsaus' ? 'Von der Seite genommen' : 'Verschoben'); zeige(); return true;
+      st.neu.forEach((x) => delete x._n);
+      modSichern(bsSeite, st); toast(txt); zeige(); return true;
     }
     if (a === 'seobearb') { seoForm = b.dataset.s; zeige(); scrollTo(0, 0); return true; }
     if (a === 'seozur') { seoForm = null; zeige(); return true; }

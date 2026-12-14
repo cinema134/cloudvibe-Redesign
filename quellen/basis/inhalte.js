@@ -58,6 +58,8 @@ const CV_INHALT = (function () {
     if (CV_SEITE_ID === 'startseite' || $$('.news-reihe').some((r) => !r.classList.contains('news-alle') && r.closest('#news'))) {
       $$('#news .news-reihe').forEach((box) => { if (!box.classList.contains('news-alle')) box.innerHTML = l.slice(0, 3).map((n) => karte(n, false)).join(''); });
     }
+    // im Editor hinzugefügter Baustein „News“ (basis.js, Chat 27): die drei neuesten
+    $$('section[data-neu="news"] .news-reihe').forEach((box) => (box.innerHTML = l.slice(0, 3).map((n) => karte(n, false)).join('')));
   }
 
   /* ---- Kundenstimmen: jeder Abschnitt mit data-st wird aus der Liste neu gefüllt (wie bauen.mjs → stimmenHtml) ---- */
