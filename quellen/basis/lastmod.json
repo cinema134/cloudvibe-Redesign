@@ -1,0 +1,162 @@
+{
+ "/": {
+  "hash": "5b06678df675",
+  "datum": "2026-12-14"
+ },
+ "/gesundheitswesen": {
+  "hash": "a904799eda9f",
+  "datum": "2026-12-14"
+ },
+ "/gesundheitswesen/arztpraxen": {
+  "hash": "91054e01681a",
+  "datum": "2026-12-14"
+ },
+ "/gesundheitswesen/apotheken": {
+  "hash": "869ae7da5310",
+  "datum": "2026-12-14"
+ },
+ "/gesundheitswesen/pflegeeinrichtungen": {
+  "hash": "8403cc26f77e",
+  "datum": "2026-12-14"
+ },
+ "/gesundheitswesen/telematikinfrastruktur": {
+  "hash": "40ccdad20ed8",
+  "datum": "2026-12-14"
+ },
+ "/sicherheits-check": {
+  "hash": "516106ab152a",
+  "datum": "2026-12-14"
+ },
+ "/kanzleien": {
+  "hash": "85bb46b72b01",
+  "datum": "2026-12-14"
+ },
+ "/unternehmen": {
+  "hash": "66d86f31f517",
+  "datum": "2026-12-14"
+ },
+ "/leistungen/datev": {
+  "hash": "eea770babf0e",
+  "datum": "2026-12-14"
+ },
+ "/leistungen/selectline": {
+  "hash": "b43ffdfb7a94",
+  "datum": "2026-12-14"
+ },
+ "/managed-services": {
+  "hash": "e308e68f9748",
+  "datum": "2026-12-14"
+ },
+ "/ki-sicher-nutzen": {
+  "hash": "255c177312dc",
+  "datum": "2026-12-14"
+ },
+ "/leistungen/schulungen": {
+  "hash": "1dfdbaab2323",
+  "datum": "2026-12-14"
+ },
+ "/leistungen/websites": {
+  "hash": "30b3b50a4892",
+  "datum": "2026-12-14"
+ },
+ "/leistungen/managed-backup": {
+  "hash": "f011b1dd1e31",
+  "datum": "2026-12-14"
+ },
+ "/leistungen/microsoft-365-backup": {
+  "hash": "9691e8ed301e",
+  "datum": "2026-12-14"
+ },
+ "/leistungen/firewall-security": {
+  "hash": "777df3164b2a",
+  "datum": "2026-12-14"
+ },
+ "/leistungen/wlan": {
+  "hash": "c833e689659e",
+  "datum": "2026-12-14"
+ },
+ "/leistungen/cloud-telefonie": {
+  "hash": "03f918cdb61e",
+  "datum": "2026-12-14"
+ },
+ "/ueber-uns": {
+  "hash": "bc6eb375dd64",
+  "datum": "2026-12-14"
+ },
+ "/ueber-uns/team": {
+  "hash": "7c6fb8c79153",
+  "datum": "2026-12-14"
+ },
+ "/ueber-uns/referenzen": {
+  "hash": "a3037a2da713",
+  "datum": "2026-12-14"
+ },
+ "/ueber-uns/karriere": {
+  "hash": "66d7b2548aeb",
+  "datum": "2026-12-14"
+ },
+ "/it-service-niederrhein": {
+  "hash": "b7dd911f289d",
+  "datum": "2026-12-14"
+ },
+ "/it-service-kleve": {
+  "hash": "a9528b3b7d32",
+  "datum": "2026-12-14"
+ },
+ "/it-service-emmerich": {
+  "hash": "7ef4a5a0f4a0",
+  "datum": "2026-12-14"
+ },
+ "/it-service-kalkar": {
+  "hash": "ced4dda3baf4",
+  "datum": "2026-12-14"
+ },
+ "/it-service-goch": {
+  "hash": "5a5f27533c3a",
+  "datum": "2026-12-14"
+ },
+ "/it-service-kevelaer": {
+  "hash": "801b9afec5dd",
+  "datum": "2026-12-14"
+ },
+ "/it-service-geldern": {
+  "hash": "80173505fa24",
+  "datum": "2026-12-14"
+ },
+ "/news": {
+  "hash": "069fc638d8d1",
+  "datum": "2026-12-14"
+ },
+ "/news/newsletter": {
+  "hash": "d8dbb4653ae1",
+  "datum": "2026-12-14"
+ },
+ "/news/datensicherung-in-der-praxis": {
+  "hash": "a4de57e28870",
+  "datum": "2026-12-14"
+ },
+ "/impressum": {
+  "hash": "66425b6a263e",
+  "datum": "2026-12-14"
+ },
+ "/lexikon": {
+  "hash": "9ec60bd64de7",
+  "datum": "2026-12-14"
+ },
+ "/aktuelle-stoerungen": {
+  "hash": "dfcf238bcc21",
+  "datum": "2026-12-14"
+ },
+ "/termin": {
+  "hash": "ef9483e967a2",
+  "datum": "2026-12-14"
+ },
+ "/support": {
+  "hash": "cd957145e3a5",
+  "datum": "2026-12-14"
+ },
+ "/support/ticket": {
+  "hash": "0b99f6341f39",
+  "datum": "2026-12-14"
+ }
+}

@@ -197,7 +197,7 @@ function lexikonHtml() {
   const LJ = fs.existsSync(path.join(Q, 'basis', 'lexikon_lang.json')) ? JSON.parse(lies('basis', 'lexikon_lang.json')) : {};
   const LANG = { ...(LJ.lang || {}), ...Object.fromEntries(Object.entries(LJ.neu || {}).map(([k, e]) => [k, e.l])) };
   // geschützte Leerzeichen (Prüfung 11.12.2026: „§ 390 SGB V“ brach um)
-  const fest = (s) => s.replace(/§ (\d)/g, '§&nbsp;$1').replace(/SGB ([IVX]+)\b/g, 'SGB&nbsp;$1').replace(/Art\. (\d)/g, 'Art.&nbsp;$1').replace(/(\d) (GB|MB|TB|Mbit|Min\.?|Stunden|Tage|%)/g, '$1&nbsp;$2')
+  const fest = (s) => s.replace(/§ (\d)/g, '§&nbsp;$1').replace(/(§&nbsp;\d+[a-z]?) (ZPO|FGO|BSIG|TKG|BRAO|StBerG|DSGVO|SGB)\b/g, '$1&nbsp;$2').replace(/SGB ([IVX]+)\b/g, 'SGB&nbsp;$1').replace(/Art\. (\d)/g, 'Art.&nbsp;$1').replace(/(\d) (GB|MB|TB|Mbit|Min\.?|Stunden|Tage|%)/g, '$1&nbsp;$2')
     .replace(/(\d{1,2})\. (Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember)\b/g, '$1.&nbsp;$2');
   const absaetze = (s) => s.split(/\n\s*\n/).map((p) => `<p>${fest(p.trim())}</p>`).join('');
   const ohne = (s) => s.replace(/<[^>]+>/g, '');
@@ -243,13 +243,23 @@ function seoKopf(id, seite, html) {
   const url = D + (seite.pfad || '/');
   const titel = seite.seoTitel || `cloudvibe · ${seite.titel}`;
   const tel = (s) => s.replace(/[^\d+]/g, '');
+  // SEO/GEO 14.12.2026 (Chat 29): LocalBusiness statt ProfessionalService (bei schema.org veraltet), dazu description, logo, image und
+  // Leistungskatalog ohne Preise aus seiten.json. geo und hasMap erst, wenn sie in seiten.json → "firma" gesetzt sind (Ersteinrichtung, nicht erfinden).
+  const leistungen = Object.entries(cfg.seiten).filter(([, s]) => s.leistung && s.pfad && !s.noindex && !s.pfad.startsWith('/it-service-'));
+  const fz = cfg.firma || {};
   const firma = {
-    '@type': 'ProfessionalService', '@id': D + '/#firma', name: 'cloudvibe GmbH', legalName: 'cloudvibe GmbH', alternateName: 'cloudvibe',
+    '@type': 'LocalBusiness', '@id': D + '/#firma', name: 'cloudvibe GmbH', legalName: 'cloudvibe GmbH', alternateName: 'cloudvibe',
+    description: cfg.seiten.startseite.beschreibung,
+    logo: { '@type': 'ImageObject', '@id': D + '/#logo', url: D + '/icon-512.png', contentUrl: D + '/icon-512.png', width: 512, height: 512, caption: 'cloudvibe' },
+    image: D + '/og/og_b.jpg',
+    ...(fz.geo ? { geo: { '@type': 'GeoCoordinates', latitude: fz.geo[0], longitude: fz.geo[1] } } : {}),
+    ...(fz.karte ? { hasMap: fz.karte } : {}),
     slogan: 'Your IT. Our business.', url: D + '/', email: 'kontakt@cloudvibe.de', telephone: tel(cfg.sales), vatID: 'DE358683658',
     address: { '@type': 'PostalAddress', streetAddress: 'Von-Monschaw-Str. 12a', postalCode: '47574', addressLocality: 'Goch', addressRegion: 'Nordrhein-Westfalen', addressCountry: 'DE' },
     // Einsatzgebiet (Leon 30.11.2026: nur Niederrhein, „Kreis Kleve“ raus; Kunden deutschlandweit)
     areaServed: [{ '@type': 'City', name: 'Goch' }, { '@type': 'City', name: 'Kleve' }, { '@type': 'AdministrativeArea', name: 'Niederrhein' }, { '@type': 'Country', name: 'Deutschland' }],
     numberOfEmployees: { '@type': 'QuantitativeValue', value: 7 },
+    sameAs: ['https://www.youtube.com/@cloudvibegmbh'], // Leon 14.12.2026: YouTube bleibt; Facebook, Instagram, LinkedIn bei der Ersteinrichtung ergänzen
     openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '08:00', closes: '17:00' }],
     contactPoint: [
       { '@type': 'ContactPoint', contactType: 'sales', telephone: tel(cfg.sales), email: 'kontakt@cloudvibe.de', availableLanguage: 'de' },
@@ -257,17 +267,31 @@ function seoKopf(id, seite, html) {
     ],
     // nur Belegtes (alte Website, Stand 27.11.2026): TI-Komponenten als Telekonnekt-Partner, Managed Services, Microsoft 365, Cloud-Telefonie, DATEV-Support, SelectLine
     knowsAbout: ['IT-Betreuung', 'Managed Services', 'Telematikinfrastruktur', 'TI-Anbindung', 'Konnektor', 'TI-Gateway', 'KIM', 'E-Rezept', 'Elektronische Patientenakte', 'Datensicherung', 'Firewall', 'IT-Sicherheit', 'Fernwartung', 'Microsoft 365', 'Cloud-Telefonie', 'DATEV', 'SelectLine'],
+    // Leistungen ohne Preise (Projektregel); Ortsseiten sind dieselben Leistungen in einer Region und stehen nicht im Katalog
+    hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Leistungen von cloudvibe', itemListElement: leistungen.map(([, s]) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', '@id': D + s.pfad + '#leistung', name: s.leistung, url: D + s.pfad } })) },
   };
+  // Seitentyp je Seite (schema.org WebPage-Untertypen), sonst WebPage
+  const SEITENTYP = { ueber: 'AboutPage', team: 'AboutPage', referenzen: 'AboutPage', termin: 'ContactPage', support: 'ContactPage', news: 'CollectionPage', lexikon: 'CollectionPage' };
+  const mitPfad = seite.pfad && seite.pfad !== '/';
   const graph = [firma,
-    { '@type': 'WebSite', '@id': D + '/#website', url: D + '/', name: 'cloudvibe', inLanguage: 'de-DE', publisher: { '@id': D + '/#firma' } },
-    { '@type': 'WebPage', '@id': url + '#seite', url, name: titel, description: seite.beschreibung || '', inLanguage: 'de-DE', isPartOf: { '@id': D + '/#website' }, about: { '@id': D + '/#firma' } }];
-  if (seite.pfad && seite.pfad !== '/') {
+    { '@type': 'WebSite', '@id': D + '/#website', url: D + '/', name: 'cloudvibe', alternateName: 'cloudvibe GmbH', inLanguage: 'de-DE', publisher: { '@id': D + '/#firma' } },
+    { '@type': SEITENTYP[id] || 'WebPage', '@id': url + '#seite', url, name: titel, description: seite.beschreibung || '', inLanguage: 'de-DE', isPartOf: { '@id': D + '/#website' }, about: { '@id': D + '/#firma' },
+      primaryImageOfPage: { '@type': 'ImageObject', url: D + '/og/og_b.jpg', width: 1200, height: 630 },
+      ...(mitPfad ? { breadcrumb: { '@id': url + '#pfad' } } : {}), ...(seite.leistung ? { mainEntity: { '@id': url + '#leistung' } } : {}) }];
+  if (mitPfad) {
     const kette = [['Startseite', D + '/']];
     if (seite.eltern) { const e = cfg.seiten[seite.eltern]; kette.push([e.titel === 'Gesundheitswesen' ? cfg.begriff : e.titel, D + e.pfad]); }
     kette.push([seite.titel === 'Gesundheitswesen' ? cfg.begriff : seite.titel, url]);
-    graph.push({ '@type': 'BreadcrumbList', itemListElement: kette.map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: u })) });
+    graph.push({ '@type': 'BreadcrumbList', '@id': url + '#pfad', itemListElement: kette.map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: u })) });
   }
-  if (seite.leistung) graph.push({ '@type': 'Service', name: seite.leistung, serviceType: seite.leistung, description: seite.beschreibung, provider: { '@id': D + '/#firma' }, areaServed: firma.areaServed, url });
+  if (seite.leistung) graph.push({ '@type': 'Service', '@id': url + '#leistung', name: seite.leistung, serviceType: seite.leistung, description: seite.beschreibung, provider: { '@id': D + '/#firma' }, areaServed: firma.areaServed, url });
+  // Autoren (vorbereitet, Person-Schema): basis/autoren.json, nur Einträge mit "freigegeben": true (echte Namen, Einwilligung).
+  // Erscheinen auf der Team-Seite und auf Seiten mit "autor" in seiten.json; BlogPosting.author verweist dann auf {"@id": D + "/ueber-uns/team#<schluessel>"}.
+  if (gibt('basis', 'autoren.json')) {
+    const AUT = JSON.parse(lies('basis', 'autoren.json')).autoren.filter((a) => a.freigegeben && a.name);
+    for (const a of AUT.filter((a) => id === 'team' || a.schluessel === seite.autor))
+      graph.push({ '@type': 'Person', '@id': D + '/ueber-uns/team#' + a.schluessel, name: a.name, ...(a.rolle ? { jobTitle: a.rolle } : {}), worksFor: { '@id': D + '/#firma' }, url: D + '/ueber-uns/team' });
+  }
   // FAQ automatisch aus der Seite: <details><summary> (FAQ-Baustein) und .fr h3+p (Kanzleien)
   const faq = [];
   // nur <details name="faq"> (sonst greift die Regel auch „Leistungen im Detail“ ab), Kommentare vor </details> erlaubt (Chat 19)
@@ -275,13 +299,16 @@ function seoKopf(id, seite, html) {
   for (const m of html.matchAll(/<div class="fr">\s*<h3>([\s\S]*?)<\/h3>\s*<p>([\s\S]*?)<\/p>/g)) faq.push([m[1], m[2]]);
   if (faq.length) graph.push({ '@type': 'FAQPage', '@id': url + '#faq', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: textAus(q), acceptedAnswer: { '@type': 'Answer', text: textAus(a) } })) });
   const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+  // Beitragsseiten (eigener BlogPosting-Block in der Seite): og:type article mit Datum, sonst website
+  const bp = html.match(/<script type="application\/ld\+json">\{"@context":"https:\/\/schema\.org","@type":"BlogPosting"[^<]*?"datePublished":"([^"]+)"[^<]*?"dateModified":"([^"]+)"/);
+  const ogTyp = bp ? `<meta property="og:type" content="article"><meta property="article:published_time" content="${bp[1]}"><meta property="article:modified_time" content="${bp[2]}">` : '<meta property="og:type" content="website">';
   return [
     `<title>${esc(titel)}</title>`,
     `<meta name="description" content="${esc(seite.beschreibung || '')}">`,
     seite.noindex ? '<meta name="robots" content="noindex,nofollow">' : '<meta name="robots" content="index,follow,max-image-preview:large">',
     `<link rel="canonical" href="${url}">`,
     faviconKopf(),
-    '<meta property="og:type" content="website"><meta property="og:locale" content="de_DE"><meta property="og:site_name" content="cloudvibe">',
+    ogTyp + '<meta property="og:locale" content="de_DE"><meta property="og:site_name" content="cloudvibe">',
     `<meta property="og:title" content="${esc(titel)}"><meta property="og:description" content="${esc(seite.beschreibung || '')}"><meta property="og:url" content="${url}">`,
     '<meta property="og:image" content="https://cloudvibe.de/og/og_b.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="cloudvibe: Gute IT fällt nicht auf. Wir sorgen dafür.">',
     '<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://cloudvibe.de/og/og_b.jpg">',
@@ -718,9 +745,42 @@ if (UEB) {
       const csv = (z) => z.map((x) => /[;"\n]/.test(x) ? '"' + x.replace(/"/g, '""') + '"' : x).join(';');
       fs.writeFileSync(path.join(LG, 'weiterleitungen.csv'), '\ufeff' + [csv(['Alte Adresse', 'Neue Adresse', 'Art', 'Hinweis', 'Warum nötig']), ...WL.liste.map(([a, id, an, h, w]) => csv([a, ziel(id, an), '301', h || '', w || ''])), ...WL.bleiben.map(([a, h]) => csv([a, a, 'bleibt', h, '']))].join('\r\n') + '\r\n');
     }
-    fs.writeFileSync(path.join(LG, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /login\n\nSitemap: ${D}/sitemap.xml\n`);
-    fs.writeFileSync(path.join(LG, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${oeffentlich.map(([, s]) => `  <url><loc>${D}${s.pfad}</loc><lastmod>${heute}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+    // robots.txt mit eigenen Gruppen für KI-Crawler (SEO/GEO 14.12.2026). Variante A „alle zulassen“ (Empfehlung für GEO), Variante B in SEO_GEO_Plan.
+    // Gesperrt nur Login und Kundenportal (in Odoo zusätzlich /web/login und /my, siehe Plan). Ein Crawler mit eigener Gruppe liest NUR diese Gruppe,
+    // deshalb steht die Sperre in jeder Gruppe.
+    const SPERRE = 'Disallow: /login\nDisallow: /kundenportal/\n';
+    const KI = [
+      ['Suche und Antworten (Nutzer sehen die Quelle mit Link)', ['OAI-SearchBot', 'ChatGPT-User', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User']],
+      ['Training von KI-Modellen (Entscheidung Leon, Empfehlung zulassen)', ['GPTBot', 'ClaudeBot', 'Google-Extended', 'Applebot-Extended', 'CCBot']],
+    ];
+    fs.writeFileSync(path.join(LG, 'robots.txt'), `# robots.txt cloudvibe.de (Variante A: Suchmaschinen und KI-Dienste zugelassen)\n\nUser-agent: *\nAllow: /\n${SPERRE}\n` +
+      KI.map(([was, bots]) => `# ${was}\n${bots.map((b) => `User-agent: ${b}`).join('\n')}\nAllow: /\n${SPERRE}`).join('\n') + `\nSitemap: ${D}/sitemap.xml\n`);
+    // lastmod je Seite (Google und Bing nutzen lastmod nur, wenn es stimmt): Datum ändert sich nur, wenn sich der eigene Inhalt der Seite ändert
+    // (seiten/<quelle>.html, Titel, Beschreibung). Stand in basis/lastmod.json, wird hier fortgeschrieben.
+    const LMF = path.join(Q, 'basis', 'lastmod.json');
+    const LM = fs.existsSync(LMF) ? JSON.parse(fs.readFileSync(LMF, 'utf8')) : {};
+    const { createHash } = await import('node:crypto');
+    for (const [id, s] of oeffentlich) {
+      const q = s.quelle || id;
+      const roh = (gibt('seiten', q + '.html') ? lies('seiten', q + '.html') : '') + '|' + (s.seoTitel || s.titel) + '|' + (s.beschreibung || '');
+      const h = createHash('sha1').update(roh).digest('hex').slice(0, 12);
+      if (!LM[s.pfad] || LM[s.pfad].hash !== h) LM[s.pfad] = { hash: h, datum: heute };
+    }
+    fs.writeFileSync(LMF, JSON.stringify(LM, null, 1) + '\n');
+    fs.writeFileSync(path.join(LG, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${oeffentlich.map(([, s]) => `  <url><loc>${D}${s.pfad}</loc><lastmod>${LM[s.pfad].datum}</lastmod></url>`).join('\n')}\n</urlset>\n`);
     const gruppe = (ids) => oeffentlich.filter(([id]) => ids.includes(id)).map(([, s]) => `- [${s.seoTitel ? s.seoTitel.replace(/ \| cloudvibe.*$/, '') : s.titel}](${D}${s.pfad}): ${s.beschreibung || ''}`).join('\n');
+    // llms.txt (llmstxt.org): jede öffentliche Seite genau einmal; was in keiner Gruppe steht, landet unter „Weitere Seiten“
+    const GR = {
+      start: ['startseite'],
+      gesundheit: ['gesundheitswesen', 'arztpraxen', 'apotheken', 'pflege', 'ti'],
+      kanzlei: ['kanzleien', 'unternehmen', 'datev', 'selectline'],
+      leistungen: ['managed', 'backup', 'microsoft_backup', 'firewall', 'wlan', 'telefonie', 'websites', 'schulungen', 'ki', 'sicherheitscheck'],
+      region: ['niederrhein', 'goch', 'kleve', 'emmerich', 'kalkar', 'kevelaer', 'geldern'],
+      kontakt: ['termin', 'support', 'ticket', 'stoerungen'],
+      ueber: ['ueber', 'team', 'referenzen', 'karriere', 'lexikon', 'news', 'newsbeitrag', 'newsletter'],
+    };
+    const vergeben = Object.values(GR).flat();
+    const rest = oeffentlich.filter(([id]) => !vergeben.includes(id)).map(([id]) => id);
     fs.writeFileSync(path.join(LG, 'llms.txt'), `# cloudvibe GmbH
 
 > IT-Dienstleister aus Goch am Niederrhein mit einem siebenköpfigen Team. Betreut Arztpraxen, Zahnarztpraxen und MVZ, Apotheken, Pflegeeinrichtungen und SAPV-Teams, Kanzleien und Steuerberatung sowie mittelständische Unternehmen. Vor Ort am ganzen Niederrhein, Kunden in ganz Deutschland.
@@ -730,18 +790,27 @@ if (UEB) {
 - Software: DATEV-Support (kein DATEV-Partner, kein Vertrieb) und SelectLine als zertifizierter Partner.
 - Kontakt: kontakt@cloudvibe.de, Support support@cloudvibe.de, Büro Von-Monschaw-Str. 12a, 47574 Goch.
 
+## Start
+${gruppe(GR.start)}
+
 ## Gesundheitswesen
-${gruppe(['gesundheitswesen', 'arztpraxen', 'apotheken', 'pflege', 'ti'])}
+${gruppe(GR.gesundheit)}
 
 ## Kanzleien und Unternehmen
-${gruppe(['kanzleien', 'unternehmen', 'datev', 'selectline'])}
+${gruppe(GR.kanzlei)}
 
 ## Leistungen
-${gruppe(['managed', 'sicherheitscheck', 'ki', 'schulungen'])}
+${gruppe(GR.leistungen)}
+
+## Vor Ort am Niederrhein
+${gruppe(GR.region)}
+
+## Kontakt und Support
+${gruppe(GR.kontakt)}
 
 ## Über cloudvibe
-${gruppe(['ueber', 'team', 'referenzen', 'lexikon', 'news'])}
-`);
+${gruppe(GR.ueber)}
+${rest.length ? `\n## Weitere Seiten\n${gruppe(rest)}\n` : ''}`);
   }
   // Quellen für die KI: Bausteine, Seitenteile, Assets, Konfiguration und Bauskript
   const QZ = path.join(UZ, 'quellen');

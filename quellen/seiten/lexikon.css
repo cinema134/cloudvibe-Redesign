@@ -15,7 +15,8 @@
 .lx-abc a,.lx-abc span{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;font:700 15px Comfortaa,sans-serif}
 .lx-abc a{color:var(--blau-t)}
 .lx-abc a:hover{background:color-mix(in srgb,var(--blue) 8%,transparent)}
-.lx-abc a.jetzt{background:color-mix(in srgb,var(--blue) 12%,transparent)}
+/* Chat 29: aktueller Buchstabe auch im Dunkelmodus klar erkennbar (feiner Rahmen zusätzlich zur Fläche) */
+.lx-abc a.jetzt{background:color-mix(in srgb,var(--blue) 14%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--blue) 45%,transparent)}
 .lx-abc span,.lx-abc a.aus{color:color-mix(in srgb,var(--text) 25%,transparent)}
 .lx-abc a.aus{pointer-events:none;background:none}
 .lx-gruppe{display:grid;grid-template-columns:90px minmax(0,1fr);gap:24px;padding:28px 0;border-top:1px solid var(--edge);scroll-margin-top:170px}

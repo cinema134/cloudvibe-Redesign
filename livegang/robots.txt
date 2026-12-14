@@ -1,5 +1,29 @@
+# robots.txt cloudvibe.de (Variante A: Suchmaschinen und KI-Dienste zugelassen)
+
 User-agent: *
 Allow: /
 Disallow: /login
+Disallow: /kundenportal/
+
+# Suche und Antworten (Nutzer sehen die Quelle mit Link)
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+Allow: /
+Disallow: /login
+Disallow: /kundenportal/
+
+# Training von KI-Modellen (Entscheidung Leon, Empfehlung zulassen)
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+Allow: /
+Disallow: /login
+Disallow: /kundenportal/
 
 Sitemap: https://cloudvibe.de/sitemap.xml

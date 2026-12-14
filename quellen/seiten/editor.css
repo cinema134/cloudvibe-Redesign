@@ -317,3 +317,59 @@ body.dark .ed-google b{color:#8AB4F8}body.dark .ed-google small,body.dark .ed-go
 .ed-btn-rot{background:#C0392B;border-color:#C0392B;color:#fff}
 .ed-gr-lexikon .ed-z .ed-ampel{white-space:nowrap}
 @media(max-width:600px){.ed-stellen li{grid-template-columns:1fr;gap:2px}.ed-modal-k{padding:18px}}
+
+/* Ersteinrichtung (Chat 29, Leon 14.12.2026): Checkliste vor, beim und nach dem Livegang, Hinweis im Editor-Start, Zahl in der Navigation */
+.ed-nav-z{margin-left:auto;min-width:22px;height:22px;padding:0 7px;border-radius:100px;background:#FFF3D6;color:#8A5A00;font-size:12px;font-weight:700;display:inline-grid;place-items:center;line-height:1}
+.ed-nav-z[hidden]{display:none}
+.ed-e-hinweis{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;padding:16px 20px;margin:0 0 24px;border-radius:16px;background:#FFF8E6;border:1px solid #F1DDA6;border-left:5px solid #D99A1E}
+.ed-e-hinweis b{display:block;font-size:16px;line-height:1.35;margin-bottom:2px}
+.ed-e-hinweis span{color:var(--muted);font-size:14.5px;line-height:1.45}
+body.dark .ed-e-hinweis{background:color-mix(in srgb,#D99A1E 13%,var(--bg));border-color:color-mix(in srgb,#D99A1E 40%,transparent);border-left-color:#D99A1E}
+.ed-e-kopf{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:18px 20px;display:grid;gap:14px}
+.ed-e-kopf p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.5}
+.ed-e-bar{height:8px;border-radius:100px;background:var(--bg2);overflow:hidden}
+.ed-e-bar i{display:block;height:100%;min-width:8px;background:var(--accent);border-radius:inherit;transition:width .3s}
+.ed-e-gr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ed-e-gr button{display:grid;gap:2px;text-align:left;font:inherit;color:var(--text);background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;cursor:pointer}
+.ed-e-gr button:hover,.ed-e-gr button:focus-visible{border-color:var(--blue);outline:0}
+.ed-e-gr b{font-size:14.5px}
+.ed-e-gr span{font-size:13px;color:var(--muted)}
+.ed-e-gr .fertig span{color:color-mix(in srgb,var(--accent) 70%,var(--text));font-weight:700}
+.ed-e-sek{scroll-margin-top:84px}
+.ed-e-sk{display:flex;align-items:baseline;gap:6px 12px;flex-wrap:wrap;margin:28px 0 10px}
+.ed-e-sk .ed-h3-f{margin:0;font-size:18px}
+.ed-e-sk span{font-size:14px}
+.ed-e{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:14px;align-items:start;padding:14px 16px;border-top:1px solid var(--line)}
+.ed-e:first-child{border-top:0}
+.ed-e-ck{width:26px;height:26px;padding:0;margin-top:1px;border-radius:50%;border:2px solid color-mix(in srgb,var(--text) 28%,transparent);background:var(--bg);display:grid;place-items:center;cursor:pointer;color:#fff}
+.ed-e-ck:hover{border-color:var(--accent)}
+.ed-e-ck:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.ed-e-ck svg{width:14px;height:14px;stroke-width:3}
+.ed-e.erl .ed-e-ck{background:var(--accent);border-color:var(--accent)}
+.ed-e-in{min-width:0;display:grid;gap:3px}
+.ed-e-in b{font-size:15.5px;line-height:1.35}
+.ed-e-in p{margin:0;font-size:14px;line-height:1.5;color:var(--muted)}
+.ed-e-info{font-size:12.5px;font-weight:700;color:var(--blau-t,var(--blue));margin-top:2px}
+.ed-e.erl .ed-e-in>b,.ed-e.erl .ed-e-in>p,.ed-e.erl .ed-e-in>small{opacity:.55}
+.ed-e-wo{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;align-items:center;max-width:290px}
+.ed-e-wo .ed-bearb{padding:7px 14px;font-size:13.5px}
+.ed-e-zu{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:100px;border:1px solid var(--line);color:var(--text);text-decoration:none;font-size:13.5px;white-space:nowrap}
+.ed-e-zu:hover,.ed-e-zu:focus-visible{border-color:var(--blue);color:var(--blue);outline:0}
+.ed-e-zu svg{width:14px;height:14px}
+.ed-e-tag{font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:100px;background:var(--bg2);color:var(--muted);white-space:nowrap}
+.ed-e-form{margin-top:10px;padding:14px;border-radius:12px;background:var(--bg2);display:grid;gap:12px}
+@media(max-width:900px){
+ .ed-e{grid-template-columns:26px minmax(0,1fr);gap:8px 12px;padding:14px}
+ .ed-e-wo{grid-column:2;justify-content:flex-start;max-width:none}
+ .ed-e-gr{gap:6px}.ed-e-gr button{padding:8px 10px}.ed-e-gr b{font-size:13px;line-height:1.25}.ed-e-gr span{font-size:12px}
+ .ed-e-hinweis{padding:14px 16px}
+ .ed-e-hinweis .btn{width:100%;justify-content:center;text-align:center}
+ .ed-nav-ein .ed-nav-z{margin-left:6px}
+}
+/* Ersteinrichtung: Umschalter Checkliste / Ablauf News und Social Media, Schrittnummer, Wer-Angabe */
+.ed-e-tabs{max-width:520px;margin:0 0 14px;background:var(--bg)}
+.ed-e-tabs button{min-height:42px}
+.ed-e-nr{display:inline-grid;place-items:center;width:22px;height:22px;margin-right:8px;border-radius:7px;background:color-mix(in srgb,var(--blue) 12%,var(--bg));color:var(--blue);font-style:normal;font-size:12.5px;font-weight:700;vertical-align:1px}
+.ed-e-wer{background:color-mix(in srgb,var(--blue) 9%,var(--bg));color:var(--blau-t,var(--blue))}
+button.ed-e-zu{font:inherit;font-size:13.5px;background:var(--bg);cursor:pointer}
+@media(max-width:900px){.ed-e-tabs{max-width:none}.ed-e-tabs button{white-space:normal;font-size:13.5px;line-height:1.25}}

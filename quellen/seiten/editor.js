@@ -22,8 +22,8 @@
   /* ---- Startwerte (wie die gebauten Seiten) ---- */
   const STANDARD = {
     team: [
-      ['Lukas M. Kowal', 'Geschäftsführung'], ['Anna Becker', 'Vertrieb und Beratung'], ['Jonas Hoffmann', 'Projektleitung Gesundheitswesen'],
-      ['Sarah Peters', 'Systemadministration'], ['Tim Wagner', 'Support'], ['Laura Schmitz', 'Support und Kundenportal'], ['Max Jansen', 'Auszubildender Fachinformatik'],
+      // echte Namen (Leon 14.12.2026, Chat 29); Rollen von Oliver Wachter und Maurice Hau sowie drei weitere Personen folgen (Ersteinrichtung)
+      ['Lukas M. Kowal', 'Geschäftsführung'], ['Robert Peerenboom', 'Datenschutzbeauftragter'], ['Oliver Wachter', ''], ['Maurice Hau', ''],
     ].map(([name, rolle]) => ({ name, rolle, sichtbar: true, foto: '' })),
     arten: [
       { id: 'word', titel: 'Grundschulung Word', text: 'Briefe, Vorlagen und lange Dokumente, ohne Formatierungschaos.', dauer: '3 Stunden', icon: 'word' },
@@ -51,7 +51,7 @@
     ].map(([titel, datum, rubrik, kat, text]) => ({ titel, datum, rubrik, kat, text, beispiel: true, sichtbar: true })),
     stimmen: (START.stimmen || []).map((s) => ({ sichtbar: true, ...s })),
     banner: [],
-    social: { linkedin: '', facebook: '', instagram: '', youtube: '' }, // Xing entfernt (Leon 14.12.2026)
+    social: { linkedin: '', facebook: '', instagram: '', youtube: 'https://www.youtube.com/@cloudvibegmbh' }, // Xing entfernt; YouTube-Kanal bekannt (Leon 14.12.2026, Chat 29)
     werbung: { ga: '', ads: '', gtm: '', meta: '' },
     dateien: { fw: { name: '', version: '', datum: '', url: '', daten: '' } },
     recht: { impressum: { stand: '', fassungen: [] }, datenschutz: { stand: '', fassungen: [] }, agb: { stand: '', fassungen: [] } },
@@ -62,6 +62,10 @@
     // Lexikon (Chat 28): Begriffe aus basis/lexikon.js und lexikon_lang.json über START.lex; k = Schlüssel (data-lx, Anker lx-k), d = Kurztext, l = Langtext, q = Quellen
     lexikon: (START.lex || []).map((e) => ({ ...e, q: e.q || [], sichtbar: true })),
     kontakt: { sales: I.START_TEL.sales, support: I.START_TEL.support, notfall: I.START_TEL.notfall, zeiten: I.START_ZEIT, adresse: I.START_ADR },
+    // Ersteinrichtung (Chat 29): Firmenzahlen aus der Checkliste (Über uns, foundingDate) und Status je Punkt { id: Datum erledigt }
+    firma: { gruendung: '', kunden: '' },
+    // Leon 14.12.2026: KI-Crawler alle zulassen (Variante A); Einwilligungen Teamfotos liegen vor; Odoo ist Enterprise, Social Marketing nicht installiert, Postiz bleibt
+    einrichtung: { 'ki-crawler': '2026-12-14', teamfoto: '2026-12-14', 'ns-edition': '2026-12-14', 'ns-weg': '2026-12-14' },
   };
   const SKEY = 'cloudvibe-karriere-stellen';
   const gespeichert = I.daten || {};
@@ -89,6 +93,8 @@
     zur: '<svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>',
     auge: '<svg viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 6.1A9.8 9.8 0 0 1 12 6c5 0 9 6 9 6a17 17 0 0 1-2.7 3.3M6.5 7.6C4.3 9.2 3 12 3 12s4 6 9 6c1.6 0 3-.4 4.3-1.1M9.9 10a3 3 0 0 0 4.2 4.2"/></svg>',
     raus: '<svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
+    haken: '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+    pfeil: '<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
   };
   const toast = (t) => {
     let el = $('#edToast');
@@ -588,10 +594,174 @@
     return false;
   }
 
+  /* ================= Ersteinrichtung (Chat 29, Leon 14.12.2026: „Alles, was Demo oder Platzhalter ist oder vor der Ersteinrichtung gemacht werden muss,
+     … als Funktion in den Editor, die unter Ersteinrichtung oder Inbetriebnahme gemacht werden muss, bevor es live geht bzw. wenn es live geht“) =================
+     Checkliste in drei Gruppen. NEUE PUNKTE: eine Zeile in EINRICHTUNG ergänzen, sonst nichts.
+       id    eindeutig und fest (der Status hängt daran)
+       gr    'vor' | 'beim' | 'nach'
+       t, d  Titel und ein bis zwei Sätze (du, ohne Gedankenstriche)
+       wo    Liste: Editor-Bereich (data-v aus der Navigation, z. B. 'team', 'weiter') wird zum Sprung-Knopf,
+             alles andere ist ein Hinweis, wer es macht ('Programmierer', 'Odoo-Einstellungen', 'Intern klären')
+       feld  optional 'firma' | 'social': Eingabe direkt im Punkt, schreibt in dieselben Daten wie der Editor (D.firma, D.social)
+       info  optional: kurzer Stand aus den Editor-Daten
+       q     Fundstelle im Projekt (nur für Programmierer, wird nicht angezeigt)
+     Status: D.einrichtung = { id: Datum erledigt } im Browser (CV_INHALT, Schlüssel einrichtung). In Odoo: kleine Checkliste im Backend oder als Aufgabenliste im Projekt. */
+  const zahl = (n, eins, mehr) => `${n} ${n === 1 ? eins : mehr}`;
+  const EINRICHTUNG = [
+    // ---- Vor dem Livegang: Beispiele und Platzhalter ersetzen, Entscheidungen und Technik vorbereiten
+    { id: 'firma', gr: 'vor', t: 'Gründungsjahr und Kundenzahl eintragen', d: 'Belegbare Zahlen für Über uns und die Firmendaten in Google. Nur eintragen, was ihr nachweisen könnt.', feld: 'firma', wo: [],
+      info: () => [D.firma.gruendung && 'Gegründet ' + D.firma.gruendung, D.firma.kunden && D.firma.kunden + ' Kunden'].filter(Boolean).join(' · ') || 'noch leer', q: 'Projektstand „Von Leon nachzureichen“, SEO_GEO_Luecken.md (foundingDate)' },
+    { id: 'social', gr: 'vor', t: 'Social-Media-Adressen eintragen', d: 'LinkedIn, Facebook, Instagram und YouTube. Ein leeres Feld blendet das Symbol aus. Die Adressen gehen auch als sameAs in die Firmendaten.', feld: 'social', wo: ['social'],
+      info: () => `${['linkedin', 'facebook', 'instagram', 'youtube'].filter((k) => D.social[k]).length} von 4 eingetragen`, q: 'basis/fuss.html, seiten/startseite.html, niederrhein.html und Ortsseiten: href="#"' },
+    { id: 'team', gr: 'vor', t: 'Team vervollständigen', d: 'Rollen von Oliver Wachter und Maurice Hau eintragen, dazu Namen und Rollen der drei weiteren Personen. Einzelfotos nur mit schriftlicher Einwilligung.', wo: ['team'],
+      info: () => zahl(D.team.length, 'Person', 'Personen') + (D.team.filter((p) => !p.rolle).length ? `, ${D.team.filter((p) => !p.rolle).length} ohne Rolle` : ''), q: 'seiten/team.html (Kommentar Z. 32 f.), Dokumente/Alte_Website/README.md' },
+    { id: 'teamfoto', gr: 'vor', t: 'Einwilligungen für Teamfotos', d: 'Die Einwilligungen liegen vor. Die Gruppenfotos sind auf Team und Über uns als Baustein „Teamfoto“ eingeschaltet.', wo: ['bausteine'], q: 'assets/team/alt, Module auf team.html und ueber.html (Helfer Recht/Team)' },
+    { id: 'stimmen', gr: 'vor', t: 'Kundenstimmen freigeben lassen', d: 'Name, Funktion und Ort fehlen noch. Online nur mit schriftlicher Freigabe des Kunden, Datum im Feld „Freigabe am“.', wo: ['stimmen'],
+      info: () => zahl(D.stimmen.filter((s) => s.sichtbar !== false && (s.beispiel || !s.freigabe)).length, 'Stimme', 'Stimmen') + ' ohne Freigabe', q: 'basis/stimmen.json (Feld offen, kein freigabe)' },
+    { id: 'news', gr: 'vor', t: 'Beispielbeiträge ersetzen', d: 'Die News und der ausgearbeitete Beitrag mit Beispielbildern sind fiktiv. Echte Beiträge mit Datum und Autor anlegen, Beispiele entfernen.', wo: ['news'],
+      info: () => zahl(D.news.filter((n) => n.beispiel).length, 'Beispiel', 'Beispiele'), q: 'seiten/news.html, startseite.html, newsbeitrag.html, basis/zusatzmodule.html' },
+    { id: 'stellen', gr: 'vor', t: 'Stellen prüfen', d: 'Die ausgeschriebenen Stellen sind Beispiele. Echte Stellen eintragen oder die Beispiele entfernen.', wo: ['stellen'],
+      info: () => zahl(D.stellen.filter((s) => s.beispiel).length, 'Beispiel', 'Beispiele'), q: 'seiten/karriere.html #stellen-daten ("beispiel":true)' },
+    { id: 'termine', gr: 'vor', t: 'Schulungstermine eintragen', d: 'Die Termine werden heute aus einem festen Rhythmus berechnet. Echte Termine eintragen und die Schulungsarten prüfen.', wo: ['termine', 'arten'],
+      info: () => zahl(D.termine.filter((t) => t.sichtbar !== false && t.datum >= heuteIso).length, 'kommender Termin', 'kommende Termine'), q: 'seiten/termin.html .t36-kursdaten' },
+    { id: 'inhalte', gr: 'vor', t: 'Offene Inhalte liefern', d: 'Partner-Logos, Inhalte der SLA, Umfang des Praxis-Checks und die offenen Fragen zu Backup, Microsoft-365-Backup, WLAN und Telefonie.', wo: ['seiten'], q: 'Uebergabe_Coding/README.md „Noch offen“, Startprompt Chat 29 Punkt 5' },
+    { id: 'fakten', gr: 'vor', t: 'Fristen und Zahlen prüfen', d: 'TI-Fristen, BSI-Zahlen und die unsicheren Angaben im Lexikon mit aktuellen, möglichst amtlichen Quellen prüfen.', wo: ['lexikon', 'seiten'], q: 'README „Noch offen“, Startprompt Chat 29 Punkt 7' },
+    { id: 'recht', gr: 'vor', t: 'Rechtstexte fertigstellen', d: 'Datenschutzerklärung neu (Formulare, Termin, Ticket, Cookie-Abfrage, Newsletter, Google Ads, Tag Manager, Meta-Pixel), AGB liefern, ladungsfähige Anschrift im Impressum klären.', wo: ['recht'],
+      info: () => `${['impressum', 'datenschutz', 'agb'].filter((k) => D.recht[k].stand).length} von 3 mit Stand`, q: 'seiten/recht.html Z. 55 und 66 ([[Platzhalter …]])' },
+    { id: 'notfall', gr: 'vor', t: 'Echte Notfallnummer eintragen', d: 'Die Notfallnummer mit der Endung -99 ist ein Platzhalter. Die echte Nummer hier oder unter Kontakt und Zeiten eintragen.', feld: 'notfall', wo: ['kontakt'],
+      info: () => (D.kontakt.notfall === I.START_TEL.notfall ? 'noch Platzhalter' : 'eingetragen: ' + D.kontakt.notfall), q: 'seiten.json → notfall, OPTIONEN.md „Support-Menü und Notfallnummer“' },
+    { id: 'kontakt', gr: 'vor', t: 'Kontaktdaten bestätigen', d: 'Beratungsnummer, support@ und die Servicezeiten bestätigen.', wo: ['kontakt'], q: 'README „Noch offen“ (Bestätigung Sales-Nummer, support@)' },
+    { id: 'fw', gr: 'vor', t: 'Fernwartungsdatei prüfen und hinterlegen', d: 'Die heutige Datei unter /fernwartung/cloudvibe-quicksupport.exe hat nur rund 183 KB, für RustDesk ungewöhnlich klein. Versionsangaben und Signatur lesen, ohne sie zu starten. Dann die neue Datei hinterlegen, die Adresse bleibt.', wo: ['dateien'],
+      info: () => (D.dateien.fw.daten ? 'neue Datei hinterlegt' : 'noch keine neue Datei'), q: 'Dokumente/Alte_Website/README.md „Fernwartung“, seiten.json fernwartung, basis.js data-fw-pfad' },
+    { id: 'pdf', gr: 'vor', t: 'Kurzanleitung als PDF bereitstellen', d: 'Die Knöpfe „PDF herunterladen“ auf der Support-Seite und der Eintrag im Support-Menü haben noch kein Ziel.', wo: ['Programmierer'], q: 'seiten/support.html Z. 124 und 155, basis/kopf.html Z. 59 (href="#")' },
+    { id: 'login', gr: 'vor', t: 'Ziele nach dem Login festlegen', d: 'Adressen der Kundenplattform und von „Tickets und Belege“ (Odoo /my) eintragen. Ein Konto für beides (Single Sign-on) mit dem Anbieter klären.', wo: ['Programmierer'], q: 'seiten/login.html (href="#" data-zu), OPTIONEN.md „Kundenlogin“' },
+    { id: 'demo', gr: 'vor', t: 'Beispielangaben aus Ticket und Termin entfernen', d: 'Zum Testen stehen dort „Anna Beispiel“, anna@beispiel.de, „Praxis am Markt“, die Ticketnummer CV-48217 und ein Beispiel-Inventar. Live kommen Nummer und Geräte aus Odoo.', wo: ['Programmierer'], q: 'seiten/ticket.js (INVENTAR, Z. 511, 535, 553), support.js Z. 81 und 104 f., termin.js Z. 453, newsletter.html Z. 186' },
+    { id: 'anbindung', gr: 'vor', t: 'Formulare und Termine anbinden', d: 'Ticket an Odoo Helpdesk, freie Zeiten an den echten Kalender mit Video-Tool, Newsletter an den Versand mit Bestätigungsmail. Die Mail je Bereich prüfen.', wo: ['Programmierer'], q: 'seiten/termin.js Z. 51 (Beispiel-Slots), README „Noch offen“ (Buchungssystem und Video-Tool)' },
+    { id: 'cookie', gr: 'vor', t: 'Cookie-Abfrage mit Kategorien bauen', d: 'Notwendig, Statistik, Marketing und Externe Medien, mit Consent Mode v2. Der Odoo-Standard kennt keine Kategorien je Anbieter, im Testsystem prüfen.', wo: ['Programmierer'], q: 'OPTIONEN.md „Werbung und Statistik“' },
+    { id: 'schema', gr: 'vor', t: 'Firmendaten für Google ergänzen', d: 'Schulungstermine als Event, News als Article mit Autor, dazu sameAs aus Social Media und das Gründungsjahr in den strukturierten Daten.', wo: ['Programmierer'], q: 'OPTIONEN.md „Ohne Pflege, beim Bau … noch ergänzen“' },
+    { id: 'og', gr: 'vor', t: 'Vorschaubild beim Teilen festlegen', d: 'Konzept 45 ist noch offen, Empfehlung B. Nach der Wahl wird das Bild auf allen Seiten eingebunden.', wo: ['Programmierer'], q: 'OPTIONEN.md Konzept 45, assets/og/' },
+    { id: 'rolle', gr: 'vor', t: 'Odoo-Rolle „Eingeschränkter Editor“ prüfen', d: 'Laut einer Fremdquelle darf die Rolle keine Bausteine einfügen, Weiterleitungen gehen nur im Entwicklermodus. Im Testsystem klären.', wo: ['Odoo-Einstellungen'], q: 'OPTIONEN.md „Bausteine je Seite“, Recherche_Editor_vollwertig.md' },
+    { id: 'ablauf', gr: 'vor', t: 'Ablauf News und Social Media starten', d: 'Die Anträge bei Meta und LinkedIn dauern teils Wochen. Schritte, wer und wann stehen im Ablaufplan.', wo: ['ns'],
+      info: () => `${NS.filter((p) => eErl(p.id)).length} von ${NS.length} Schritten erledigt`, q: 'Recherche_News_Schnittstellen_2026-12-14.md Abschnitte 2 und 3' },
+    { id: 'ki-crawler', gr: 'vor', t: 'KI-Crawler: alle zulassen', d: 'Entschieden: Suche und Training durch KI-Dienste sind erlaubt (robots.txt Variante A). Beim Livegang so eintragen.', wo: ['Programmierer'], q: 'SEO_GEO_Plan_2026-12-14.md Abschnitt 3' },
+    { id: 'gbp', gr: 'vor', t: 'Google-Unternehmensprofil abgleichen', d: 'Name, Adresse und Telefon exakt wie auf der Website, dazu Kategorien, Leistungen und Einsatzgebiet. Koordinaten und Kartenlink für die Firmendaten daraus übernehmen.', wo: ['kontakt', 'Programmierer'], q: 'SEO_GEO_Plan Abschnitt 5 (geo, hasMap)' },
+    { id: 'seo-titel', gr: 'vor', t: 'Titel kürzen und SEO-Prüfung', d: 'Titel über 60 Zeichen kürzen (Lexikon, Microsoft-365-Backup, SelectLine, Ticket). Die SEO-Prüfung über alle Seiten muss ohne Fehler laufen.', wo: ['seo', 'Programmierer'], q: 'SEO_GEO_Plan Abschnitt 5, seo-pruefen.cjs' },
+    { id: 'weiter', gr: 'vor', t: 'Weiterleitungen bestätigen', d: 'Jede alte Adresse hat ein Ziel. Die Ziele durchsehen, besonders /ti-fuer-apotheken.', wo: ['weiter'],
+      info: () => `${D.weiter.filter((x) => x.sichtbar !== false).length} aktiv`, q: 'basis/weiterleitungen.json, livegang/weiterleitungen.csv' },
+    // ---- Beim Livegang: am Tag der Umstellung
+    { id: 'noindex', gr: 'beim', t: 'Sperre für Suchmaschinen aufheben', d: 'Die Testfassung trägt auf allen Seiten noindex. Live entfällt das Tag, nur Login und „Inhalte pflegen“ bleiben gesperrt.', wo: ['Programmierer'], q: 'README „Staging, nicht indexieren“' },
+    { id: 'adressen', gr: 'beim', t: 'Adressen, Canonical und Sitemap', d: 'Seiten unter den echten Pfaden von cloudvibe.de ausliefern, robots.txt, sitemap.xml und llms.txt aus dem Ordner livegang übernehmen.', wo: ['Programmierer'], q: 'Uebergabe_Coding/livegang/, Projektstand „flache Dateinamen → Canonical“' },
+    { id: 'weiter-ein', gr: 'beim', t: 'Weiterleitungen einspielen', d: 'Die Liste als 301 in Odoo importieren (Website, Konfiguration, Weiterleitungen). Parameter wie utm_source müssen erhalten bleiben.', wo: ['weiter', 'Odoo-Einstellungen'], q: 'livegang/weiterleitungen.csv, OPTIONEN.md „Weiterleitungen alte Seite“' },
+    { id: 'fw-test', gr: 'beim', t: 'Fernwartung unter der alten Adresse testen', d: 'Download über /fernwartung/cloudvibe-quicksupport.exe aufrufen, auch über den Knopf in der Kopfleiste.', wo: ['dateien', 'Programmierer'], q: 'OPTIONEN.md „Dateien“' },
+    { id: 'stoerung', gr: 'beim', t: 'Abruf der Störungsdaten starten', d: 'Geplante Aktion in Odoo alle 5 Minuten mit Versatz, schreibt /status/lage.json. Danach liest die Störungsseite nur noch diese Datei.', wo: ['Programmierer'], q: 'seiten/status_lage.js (LAGE_QUELLE leer), quellen/status/abruf.mjs, OPTIONEN.md Konzept 49' },
+    { id: 'zugang', gr: 'beim', t: 'Eigene Konten statt Testzugang', d: 'Den Testzugang zu „Inhalte pflegen“ nicht übernehmen. Wer pflegt, meldet sich mit dem eigenen Odoo-Konto an.', wo: ['Odoo-Einstellungen'], q: 'OPTIONEN.md „Klickbarer Editor im Mockup … Nicht übernehmen“' },
+    { id: 'werbung', gr: 'beim', t: 'Statistik und Werbung einbinden', d: 'IDs für Google Analytics, Ads, Tag Manager und Meta-Pixel eintragen, erst wenn die Datenschutzerklärung sie nennt.', wo: ['werbung'],
+      info: () => `${['ga', 'ads', 'gtm', 'meta'].filter((k) => D.werbung[k]).length} von 4 eingetragen`, q: 'OPTIONEN.md „Werbung und Statistik“' },
+    { id: 'formulare', gr: 'beim', t: 'Formulare einmal echt testen', d: 'Kontakt, Termin, Ticket und Newsletter absenden und prüfen, ob alles im richtigen Postfach oder in Odoo ankommt.', wo: ['Programmierer'] },
+    { id: 'indexnow', gr: 'beim', t: 'IndexNow einrichten', d: 'Schlüssel erzeugen und eine Meldung testen, Antwort 200 oder 202. Gilt für Bing und andere Suchmaschinen, nicht für Google.', wo: ['Programmierer'], q: 'SEO_GEO_Plan Abschnitt 4 Punkt 9' },
+    { id: 'rich', gr: 'beim', t: 'Strukturierte Daten stichprobenartig prüfen', d: 'Rich-Results-Test von Google und validator.schema.org mit Startseite, einer Leistungsseite, einem Beitrag und dem Lexikon.', wo: ['Programmierer'], q: 'SEO_GEO_Plan Abschnitt 5' },
+    { id: 'search', gr: 'beim', t: 'Search Console und Bing verknüpfen', d: 'Domain bei Google Search Console und Bing Webmaster Tools bestätigen, die Sitemap einreichen.', wo: ['Programmierer'], q: 'Projektstand „Search Console erst nach Livegang“, Recherche_Editor_vollwertig.md' },
+    // ---- Nach dem Livegang: in den ersten Wochen
+    { id: 'fehler', gr: 'nach', t: 'Alte Adressen und Fehler beobachten', d: 'In den ersten Wochen wöchentlich Indexierung, Fehlerseiten und Weiterleitungen in der Search Console prüfen, fehlende Weiterleitungen ergänzen.', wo: ['weiter'] },
+    { id: 'speed', gr: 'nach', t: 'Ladezeit messen', d: 'PageSpeed Insights und Core Web Vitals für Startseite und Bereichsseiten prüfen.', wo: ['Programmierer'], q: 'Projektstand „Nicht geprüft: Ladezeit, Core Web Vitals“' },
+    { id: 'postiz-utm', gr: 'nach', t: 'Links aus Postiz kennzeichnen', d: 'UTM-Angaben je Kanal setzen. Ausgewertet wird in Google Analytics, sofern eingebunden.', wo: ['Intern klären'], q: 'OPTIONEN.md „Postiz“ Punkt 3' },
+    { id: 'bewertungen', gr: 'nach', t: 'Bewertungen nur im Google-Profil sammeln', d: 'Auf der Website keine Sternebewertung auszeichnen. Eigene Kundenstimmen zählen bei Google nicht als Bewertung.', wo: ['Intern klären'], q: 'SEO_GEO_Plan Abschnitt 5' },
+    { id: 'crawler-liste', gr: 'nach', t: 'Crawler-Liste zweimal im Jahr prüfen', d: 'Neue KI-Dienste in robots.txt ergänzen, ab 2027 auch das angekündigte Signal von Google.', wo: ['Programmierer'], q: 'SEO_GEO_Plan Abschnitt 3 und 5' },
+    { id: 'lexikon-url', gr: 'nach', t: 'Eigene Adressen für Lexikon-Begriffe prüfen', d: 'Je Begriff eine eigene Seite unter /lexikon/ kann bei der Suche helfen. Nach den ersten Wochen entscheiden.', wo: ['lexikon', 'Programmierer'], q: 'OPTIONEN.md „Lexikon: Langtexte“' },
+    { id: 'datev', gr: 'nach', t: 'DATEV-Status anfragen', d: 'Die Schnittstelle von DATEV nur mit schriftlicher Zustimmung nutzen. Bis dahin zeigt die Störungsseite nur den Link.', wo: ['Intern klären'], q: 'Recherche_Statusquellen_2026-12-14.md, OPTIONEN.md Konzept 49' },
+  ];
+  /* Ablaufplan „News und Social Media“ (Leon 14.12.2026, Zusatzauftrag): Postiz selbst gehostet, Odoo selbst gehostet, vermutlich Enterprise.
+     Grundlage Recherche_News_Schnittstellen_2026-12-14.md (Abschnitte 2 und 3). Gleicher Aufbau wie EINRICHTUNG, dazu wer (Liste),
+     Reihenfolge = Reihenfolge der Zeilen. Status ebenfalls in D.einrichtung (ids mit 'ns-'). Neue Schritte: eine Zeile ergänzen. */
+  const NS = [
+    { id: 'ns-edition', gr: 'vor', wer: ['Leon'], t: 'Odoo-Edition prüfen', d: 'Bestätigt: Odoo Enterprise, selbst gehostet. Damit sind eigene Module möglich. Zur Kontrolle steht die Version unter Einstellungen ganz unten, Enterprise endet auf „+e“.', q: 'Recherche Abschnitt 3 (eigenes Modul nur Odoo.sh oder selbst gehostet), Offene Frage 1' },
+    { id: 'ns-weg', gr: 'vor', wer: ['Leon'], t: 'Weg festlegen: Postiz', d: 'Entschieden: Postiz. Die App Social Marketing von Odoo ist nicht installiert, Postiz ist freier bei Kanälen und Planung.', q: 'Recherche Abschnitt 2 „Alternative in Odoo selbst“' },
+    { id: 'ns-meta', gr: 'vor', wer: ['Leon'], t: 'Meta: Entwickler-App beantragen', d: 'Selbst gehostet braucht Postiz für Facebook und Instagram eine eigene App, die Meta prüft. Das dauert laut Postiz teils Wochen, deshalb früh beantragen.', q: 'Recherche Abschnitt 2 „Haken beim Selbsthosting“' },
+    { id: 'ns-linkedin', gr: 'vor', wer: ['Leon'], t: 'LinkedIn: App verifizieren lassen', d: 'Nur wenn eine LinkedIn-Unternehmensseite gepflegt wird. Die App braucht eine Verifizierung und den Antrag „Advertising API“, sonst laufen die Zugänge ab.', q: 'Recherche Abschnitt 2, docs.postiz.com/self-host/providers/linkedin-page' },
+    { id: 'ns-server', gr: 'vor', wer: ['Server/IT'], t: 'Server für Postiz bereitstellen', d: 'Docker mit PostgreSQL, Redis und Temporal, dazu Speicher für Bilder und E-Mail-Versand.', q: 'Recherche Abschnitt 2 „Selbsthosting“' },
+    { id: 'ns-adresse', gr: 'vor', wer: ['Server/IT'], t: 'Eigene Adresse mit Zertifikat', d: 'Postiz unter einer eigenen Adresse mit HTTPS erreichbar machen.' },
+    { id: 'ns-kanaele', gr: 'vor', wer: ['Leon'], t: 'Kanäle in Postiz verbinden', d: 'Nach der Freigabe der Apps die Facebook-Seite, Instagram und, falls gepflegt, die LinkedIn-Seite verbinden.', q: 'Recherche Abschnitt 2 „Kanäle“' },
+    { id: 'ns-modul', gr: 'vor', wer: ['Programmierer'], t: 'Odoo-Modul „News-Quellen“ beauftragen', d: 'Odoo liest keine fremden Feeds ein. Das Modul holt die Feeds stündlich ab, listet die Meldungen und legt per Knopf „Als News übernehmen“ einen Blog-Entwurf an. Geschätzt 2 bis 3 Tage.', q: 'Recherche Abschnitt 3, Schritte 1 und 2, Tabelle „Fremde Feeds einlesen“' },
+    { id: 'ns-quellen', gr: 'vor', wer: ['Leon'], t: 'Startquellen festlegen', d: 'Vorschlag: heise Security, Bürger-CERT, Allianz für Cyber-Sicherheit, gematik, KBV, DATEV, dazu BRAK beA, falls Anwälte Zielgruppe sind.', q: 'Recherche Abschnitt 1 „Vorschlag Startauswahl“' },
+    { id: 'ns-regeln', gr: 'vor', wer: ['Leon'], t: 'Regeln für Übernahmen festlegen', d: 'Überschrift, Datum, Link und eine eigene Einordnung in zwei bis vier Sätzen. Volltext nur bei heise, Bilder nie aus Feeds, eigenes Titelbild.', q: 'Recherche Abschnitte 3 und 4' },
+    { id: 'ns-feed', gr: 'beim', wer: ['Programmierer'], t: 'Blog-Feed der News prüfen', d: 'Odoo liefert den Feed des News-Blogs von Haus aus unter /blog/<blog>/feed. Prüfen, ob Links und Bild stimmen.', q: 'Recherche Abschnitt 3, Tabelle „Atom-Feed“' },
+    { id: 'ns-autopost', gr: 'beim', wer: ['Leon'], t: 'Blog-Feed in Postiz „Auto Post“ eintragen', d: 'Feed-Adresse eintragen und Kanäle wählen. Postiz legt je neuem Beitrag nur einen Entwurf an und veröffentlicht nie selbst.', q: 'Recherche Abschnitt 2 „Auto Post per RSS“, Abschnitt 3 Schritt 5' },
+    { id: 'ns-freigabe', gr: 'beim', wer: ['Leon'], t: 'Freigabe in Postiz festlegen', d: 'Festlegen, wer die Entwürfe prüft und freigibt. Abrufintervall und übernommene Felder im Tool prüfen.', q: 'Recherche Abschnitt 2 („nicht dokumentiert, im Tool prüfen“)' },
+    { id: 'ns-probe', gr: 'beim', wer: ['Leon', 'Programmierer'], t: 'Probelauf', d: 'Eine Meldung übernehmen, Einordnung schreiben, veröffentlichen, den Entwurf in Postiz prüfen und freigeben. Die Vorschau beim Teilen mit dem Sharing Debugger von Meta und dem Post Inspector von LinkedIn prüfen.', q: 'Recherche Abschnitt 3, OPTIONEN.md „Postiz“ Punkt 2' },
+    { id: 'ns-takt', gr: 'nach', wer: ['Leon'], t: 'Takt und Redaktion festlegen', d: 'Wie oft News erscheinen und wer die Einordnung schreibt.', q: 'Recherche Offene Frage 6' },
+    { id: 'ns-warnungen', gr: 'nach', wer: ['Leon', 'Programmierer'], t: 'Optional: Block „Aktuelle Sicherheitswarnungen“', d: 'Nur Überschrift, Datum und Link aus heise Alerts und Bürger-CERT, aus den gespeicherten Meldungen. Erst entscheiden, dann bauen.', q: 'Recherche Abschnitt 3 Schritt 6, Offene Frage 5' },
+  ];
+  let eTab = 'liste'; // 'liste' = Checkliste Livegang, 'ns' = Ablauf News und Social Media
+  const EGR = [['vor', 'Vor dem Livegang', 'Muss erledigt sein, bevor die neue Seite öffentlich wird.'], ['beim', 'Beim Livegang', 'Am Tag der Umstellung.'], ['nach', 'Nach dem Livegang', 'In den ersten Wochen danach.']];
+  const SOC = [['linkedin', 'LinkedIn'], ['facebook', 'Facebook'], ['instagram', 'Instagram'], ['youtube', 'YouTube']];
+  const eErl = (id) => !!(D.einrichtung || {})[id];
+  const eOffen = (gr) => EINRICHTUNG.filter((p) => (!gr || p.gr === gr) && !eErl(p.id));
+  const istBereich = (w) => w !== 'ns' && !!(LISTEN[w] || EXTRA[w] || w === 'kontakt' || w === 'seiten');
+  const navName = (v) => { const a = $(`#edNav a[data-v="${v}"]`); return a ? a.textContent.trim() : v; };
+  const EIN_AUF = new Set(); // Punkte mit geöffnetem Eingabefeld
+  const eFeld = (p) => {
+    const F = p.feld === 'notfall' ? [['notfall', 'Telefon Notfall', D.kontakt.notfall === I.START_TEL.notfall ? '' : D.kontakt.notfall, 'national, z. B. 02823 …', ' type="tel"']]
+      : p.feld === 'firma'
+      ? [['gruendung', 'Gründungsjahr', D.firma.gruendung, 'vierstellig', ' inputmode="numeric" maxlength="4"'], ['kunden', 'Anzahl Kunden', D.firma.kunden, 'nur belegbare Zahl', '']]
+      : SOC.map(([k, t]) => [k, t, D.social[k], `https://www.${k}.com/…`, ' type="url"']);
+    return `<form class="ed-e-form" data-ef="${p.feld}" data-id="${p.id}" novalidate><div class="ed-felder">${F.map(([k, t, w, ph, x]) => `<div class="ed-feld"><label for="ed-e-${k}">${t}</label><input id="ed-e-${k}" data-f="${k}" value="${esc(w)}" placeholder="${esc(ph)}"${x || ' type="text"'} autocomplete="off"></div>`).join('')}</div><div class="ed-fb"><button class="btn" type="submit">Speichern</button></div></form>`;
+  };
+  EXTRA.einrichtung = () => {
+    const L0 = eTab === 'ns' ? NS : EINRICHTUNG, n = L0.length, ok = L0.filter((p) => eErl(p.id)).length;
+    const wo = (p) => (p.wo || []).map((w) => (w === 'ns' ? `<button type="button" class="ed-e-zu" data-a="etab" data-t="ns">Ablaufplan${IC.pfeil}</button>` : istBereich(w) ? `<a class="ed-e-zu" href="#${w}">${esc(navName(w))}${IC.pfeil}</a>` : `<span class="ed-e-tag">${esc(w)}</span>`)).join('')
+      + (p.wer || []).map((w) => `<span class="ed-e-tag ed-e-wer">${esc(w)}</span>`).join('');
+    const L = eTab === 'ns' ? NS : EINRICHTUNG, nr = (p) => (eTab === 'ns' ? `<i class="ed-e-nr">${NS.indexOf(p) + 1}</i>` : '');
+    const zeile = (p) => {
+      const e = eErl(p.id), info = p.info ? p.info() : '', auf = EIN_AUF.has(p.id);
+      return `<div class="ed-e${e ? ' erl' : ''}" data-eid="${p.id}"><button type="button" class="ed-e-ck" data-a="eck" data-id="${p.id}" aria-pressed="${e}" aria-label="${esc(p.t)}: ${e ? 'erledigt' : 'offen'}" title="${e ? 'Erledigt, zum Zurücksetzen klicken' : 'Als erledigt abhaken'}">${e ? IC.haken : ''}</button>` +
+        `<div class="ed-e-in"><b>${nr(p)}${esc(p.t)}</b><p>${esc(p.d)}</p>${info ? `<small class="ed-e-info">${esc(info)}</small>` : ''}${p.feld && auf ? eFeld(p) : ''}</div>` +
+        `<div class="ed-e-wo">${p.feld ? `<button type="button" class="btn zw ed-bearb" data-a="eauf" data-id="${p.id}" aria-expanded="${auf}">${auf ? 'Schließen' : 'Eintragen'}</button>` : ''}${wo(p)}</div></div>`;
+    };
+    haupt.innerHTML = kopf('Ersteinrichtung', `${ok} von ${n} erledigt`, '', '') +
+      `<div class="ed-seg ed-e-tabs" role="group" aria-label="Ansicht">${[['liste', 'Checkliste Livegang'], ['ns', 'News und Social Media']].map(([k, t]) => `<button type="button" data-a="etab" data-t="${k}" class="${eTab === k ? 'an' : ''}" aria-pressed="${eTab === k}">${t}</button>`).join('')}</div>` +
+      `<div class="ed-e-kopf"><p>${eTab === 'ns' ? 'Ablauf für Postiz und Odoo, beide selbst gehostet: Meldungen aus Fachquellen auswählen, als News einordnen, über Postiz auf Facebook, Instagram und LinkedIn teilen. Die Schritte der Reihe nach, je Schritt wer.' : 'Was vor, beim und nach dem Livegang zu tun ist: Beispiele und Platzhalter ersetzen, Technik umstellen, danach prüfen. Hake ab, was erledigt ist.'}</p>
+      <div class="ed-e-bar" role="progressbar" aria-label="Fortschritt" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${ok}"><i style="width:${n ? Math.round((ok / n) * 100) : 0}%"></i></div>
+      <div class="ed-e-gr">${EGR.map(([g, t]) => { const a = L.filter((p) => p.gr === g), o = a.filter((p) => eErl(p.id)).length; return `<button type="button" data-a="egr" data-g="${g}" class="${o === a.length ? 'fertig' : ''}"><b>${t}</b><span>${o} von ${a.length} erledigt</span></button>`; }).join('')}</div></div>` +
+      EGR.map(([g, t, s]) => `<section class="ed-e-sek" id="ein-${g}" aria-labelledby="ein-${g}-t"><div class="ed-e-sk"><h3 class="ed-h3 ed-h3-f" id="ein-${g}-t">${t}</h3><span class="ed-leise">${s}</span></div><div class="ed-liste">${L.filter((p) => p.gr === g).map(zeile).join('')}</div></section>`).join('') + (eTab === 'ns' ? '' : fuss('einrichtung'));
+    $$('.ed-e-form', haupt).forEach((f) => (f.onsubmit = (ev) => {
+      ev.preventDefault();
+      const id = f.dataset.id, neu = Object.fromEntries($$('[data-f]', f).map((x) => [x.dataset.f, x.value.trim()]));
+      const fehler = (k, t) => { const x = $(`[data-f="${k}"]`, f); x.closest('.ed-feld').classList.add('fehlt'); x.focus(); toast(t); };
+      if (f.dataset.ef === 'notfall') {
+        if (!/^0\d[\d\s-]{5,}$/.test(neu.notfall)) return fehler('notfall', 'Telefon bitte national, z. B. 02823 8901434-00');
+        D.kontakt = Object.assign({}, D.kontakt, neu); sichern('kontakt');
+      } else if (f.dataset.ef === 'firma') {
+        if (neu.gruendung && (!/^(19|20)\d\d$/.test(neu.gruendung) || +neu.gruendung > new Date().getFullYear())) return fehler('gruendung', 'Gründungsjahr bitte vierstellig');
+        if (neu.kunden && !/\d/.test(neu.kunden)) return fehler('kunden', 'Anzahl Kunden bitte als Zahl');
+        D.firma = neu; sichern('firma');
+      } else {
+        const falsch = Object.entries(neu).find(([, v]) => v && !/^https:\/\/[^\s.]+\.[^\s]+$/.test(v));
+        if (falsch) return fehler(falsch[0], 'Adresse bitte mit https:// beginnen');
+        D.social = Object.assign({}, D.social, neu); sichern('social');
+      }
+      // alle Felder gefüllt → Punkt gilt als erledigt (lässt sich wieder öffnen)
+      const voll = Object.values(neu).every(Boolean);
+      if (voll && !eErl(id)) { D.einrichtung[id] = heuteIso; sichern('einrichtung'); }
+      EIN_AUF.delete(id); toast(voll ? 'Gespeichert und abgehakt' : 'Gespeichert'); zeige();
+    }));
+  };
+  function eKlick(a, b) {
+    const id = b.dataset.id;
+    if (a === 'eck') { if (eErl(id)) delete D.einrichtung[id]; else D.einrichtung[id] = heuteIso; sichern('einrichtung'); zeige(); const z = $(`[data-eid="${id}"] .ed-e-ck`, haupt); if (z) z.focus({ preventScroll: true }); return true; }
+    if (a === 'eauf') { if (EIN_AUF.has(id)) EIN_AUF.delete(id); else EIN_AUF.add(id); zeige(); const x = $(`[data-eid="${id}"] input`, haupt); if (x) x.focus({ preventScroll: true }); return true; }
+    if (a === 'etab') { eTab = b.dataset.t; zeige(); if (location.hash !== '#einrichtung') location.hash = 'einrichtung'; else scrollTo(0, 0); return true; }
+    if (a === 'egr') { const s = $('#ein-' + b.dataset.g); if (s) s.scrollIntoView({ behavior: 'smooth', block: 'start' }); return true; }
+    return false;
+  }
+  // Hinweis im Editor-Start, solange Punkte „Vor dem Livegang“ offen sind
+  const eHinweis = () => { const o = eOffen('vor').length; return o ? `<div class="ed-e-hinweis" role="status"><div><b>Vor dem Livegang ${o === 1 ? 'ist noch 1 Punkt' : `sind noch ${o} Punkte`} offen.</b><span>Beispiele, Platzhalter und Technik, die vor der Freischaltung erledigt sein müssen.</span></div><a class="btn" href="#einrichtung">Zur Ersteinrichtung</a></div>` : ''; };
+  const eNavZahl = () => { const z = $('#edNavZ'); if (!z) return; const o = eOffen('vor').length; z.textContent = o; z.hidden = !o; z.setAttribute('aria-label', `${o} offen vor dem Livegang`); };
+
   /* ---- Ansichten ---- */
   let ansicht = 'seiten', form = null; // form: { liste, i (−1 = neu), wert }
   function zeige() {
     $$('#edNav a').forEach((a) => a.classList.toggle('on', a.dataset.v === ansicht));
+    eNavZahl();
     const selten = $('#edNavSelten'); if (selten && $('a.on', selten)) selten.open = true; // Gruppe „Selten genutzt“ geht auf, wenn man dort ist
     if (form) return zeigeForm();
     if (ansicht === 'seiten') return zeigeSeiten();
@@ -636,7 +806,7 @@
     const titel = Object.fromEntries(CV_SEITEN.map((s) => [s.id, s.t]));
     const l = [{ id: 'startseite', t: 'Startseite', f: Z.startseite }].concat(CV_SEITEN.filter((s) => !['editor', 'login', 'konzepte', 'wellen', 'ticket'].includes(s.id)));
     const gesamt = l.reduce((a, s) => a + n(s.f), 0);
-    haupt.innerHTML = kopf('Seiten und Texte', gesamt ? `${gesamt} ${gesamt === 1 ? 'Text' : 'Texte'} geändert` : `${l.length} Seiten`, '', '') +
+    haupt.innerHTML = eHinweis() + kopf('Seiten und Texte', gesamt ? `${gesamt} ${gesamt === 1 ? 'Text' : 'Texte'} geändert` : `${l.length} Seiten`, '', '') +
       `<div class="ed-suche"><input type="search" id="edSuche" placeholder="Seite oder Bereich suchen" aria-label="Seite oder Bereich suchen"></div>` +
       `<div class="ed-liste ed-gr" style="--sp:1.6fr 110px 290px"><div class="ed-z ed-zk"><span>Seite</span><span>Geändert</span><span></span></div>` +
       gruppen(l.map((s) => s.id)).map((g) => { const ss = g.ids.map((id) => l.find((s) => s.id === id)), ge = ss.reduce((a, s) => a + n(s.f), 0); return grKopf(g, `${ss.length} ${ss.length === 1 ? 'Seite' : 'Seiten'}${ge ? ` · ${ge} ${ge === 1 ? 'Text' : 'Texte'} geändert` : ''}`) + ss.map((s) => { const c = n(s.f); return `<div class="ed-z" data-gr="${g.k}" data-such="${esc((s.t + ' ' + g.n + ' ' + (titel[s.e] || '')).toLowerCase())}"><b>${esc(s.t)}</b><span class="ed-leise">${c ? `${c} ${c === 1 ? 'Text' : 'Texte'}` : '–'}</span><span class="ed-akt ed-akt-s">${c ? `<button type="button" class="ed-reset" data-a="txreset" data-f="${esc(s.f)}">Zurücksetzen</button>` : ''}<a class="btn zw ed-bearb" href="${esc(s.f)}?bearbeiten=1&amp;vom=editor">Seite bearbeiten</a></span></div>`; }).join(''); }).join('') + '</div>';
@@ -750,7 +920,7 @@
   haupt.addEventListener('click', (e) => {
     const b = e.target.closest('[data-a]'); if (!b) return;
     const a = b.dataset.a, i = +b.dataset.i, liste = form ? form.liste : ansicht, L = LISTEN[liste];
-    if (bsKlick(a, b)) return;
+    if (bsKlick(a, b) || eKlick(a, b)) return;
     if (a === 'neu') { form = { liste, i: -1, wert: L.leer() }; zeige(); return; }
     if (a === 'bearb') { form = { liste, i, wert: kopie(D[liste][i]) }; zeige(); return; }
     if (a === 'abbr') { form = null; zeige(); return; }

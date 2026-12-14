@@ -1,0 +1,6 @@
+{
+ "_hinweis": "Autoren für das Person-Schema (SEO/GEO, vorbereitet 14.12.2026). Nur Einträge mit freigegeben: true und echtem Namen erscheinen im JSON-LD (Team-Seite und Seiten mit \"autor\" in seiten.json). Erst eintragen, wenn Name, Rolle und Einwilligung vorliegen. In Odoo kommt der Autor eines Beitrags aus dem Blog-Beitrag (Autor = Kontakt).",
+ "autoren": [
+  { "schluessel": "beispiel", "name": "", "rolle": "", "freigegeben": false }
+ ]
+}
