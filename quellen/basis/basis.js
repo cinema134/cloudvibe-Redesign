@@ -924,7 +924,8 @@ const CV = (function () {
   document.addEventListener('toggle', () => stickyEinmal(false), true); // aufgeklappt kann ein Abschnitt lang genug werden
 
   /* ---- Fernwartung = direkter Download der RustDesk-.exe, keine eigene Seite (Leon 24.11.2026) ----
-     Link aus seiten.json ("fernwartung"); solange er fehlt (#), startet im Mockup kein Download. Danach kurzer Hinweis, was als Nächstes kommt. */
+     Feste Adresse aus seiten.json ("fernwartung", /fernwartung/cloudvibe-quicksupport.exe, data-fw-pfad); im Mockup steht href="#", dann startet kein Download
+     (außer im Editor wurde eine Datei hochgeladen, inhalte.js setzt sie dann als data-URL). Danach kurzer Hinweis, was als Nächstes kommt. */
   document.querySelectorAll('[data-fw]').forEach((a) => a.addEventListener('click', (e) => {
     if (a.getAttribute('href') === '#') e.preventDefault();
     toast('RustDesk wird heruntergeladen. Datei öffnen und uns am Telefon die angezeigte ID und das Passwort nennen: ' + (a.dataset.fw || ''), 7000);

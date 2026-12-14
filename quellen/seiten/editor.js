@@ -382,25 +382,27 @@
       };
     },
     dateien() {
-      const f = D.dateien.fw;
+      /* Fernwartung (Leon 14.12.2026: „ja dann bitte so umstellen“): Adresse fest wie auf der alten cloudvibe.de (START.fwPfad, seiten.json „fernwartung“),
+         damit alte Lesezeichen und Verknüpfungen weiter laufen. Kein Adressfeld mehr: „Datei ersetzen“ tauscht nur die Datei hinter derselben Adresse, dazu Version und Stand. */
+      const f = D.dateien.fw, pfad = START.fwPfad || '', dname = pfad.split('/').pop() || 'Datei';
       haupt.innerHTML = kopf('Dateien', '', '', Z.support) +
         `<form class="ed-form ed-form-k" id="edDatei" novalidate><h3 class="ed-h3 ed-h3-f">Fernwartung</h3><div class="ed-felder">
-        <div class="ed-feld voll ed-feld-foto"><span class="ed-datei">${f.name ? `<b>${esc(f.name)}</b><small>${f.daten ? Math.round(f.daten.length * 0.75 / 1024) + ' KB' : 'über Adresse'}${f.datum ? ' · ' + esc(datKurz(f.datum)) : ''}</small>` : '<b>Keine eigene Datei</b><small>Alle Download-Links nutzen die Adresse unten</small>'}</span><label class="btn zw">Datei ersetzen<input type="file" id="edFw" hidden></label></div>
-        ${feld('url', 'Adresse der Datei', 'url', f.url, 'voll')}${feld('version', 'Version', 'text', f.version)}${feld('datum', 'Stand', 'date', f.datum)}
-        </div><div class="ed-fb"><button class="btn" type="submit">Speichern</button><a class="ed-ansehen" href="${esc(f.daten || f.url || '#')}"${f.name ? ` download="${esc(f.name)}"` : ''}>Herunterladen testen${IC.raus}</a></div></form>` + fuss('dateien');
+        <div class="ed-feld voll"><span class="ed-lab">Adresse</span><span class="ed-fest ed-mono" id="edFwPfad">cloudvibe.de${esc(pfad)}</span></div>
+        <div class="ed-feld voll ed-feld-foto"><span class="ed-datei">${f.daten ? `<b>${esc(f.name || dname)}</b><small>${Math.max(1, Math.round(f.daten.length * 0.75 / 1024))} KB${f.datum ? ' · ' + esc(datKurz(f.datum)) : ''}</small>` : `<b>${esc(dname)}</b><small>Ausgangsdatei</small>`}</span><label class="btn zw">Datei ersetzen<input type="file" id="edFw" hidden></label></div>
+        ${feld('version', 'Version', 'text', f.version)}${feld('datum', 'Stand', 'date', f.datum)}
+        </div><div class="ed-fb"><button class="btn" type="submit">Speichern</button>${f.daten ? `<a class="ed-ansehen" href="${esc(f.daten)}" download="${esc(dname)}">Herunterladen testen${IC.raus}</a>` : ''}</div></form>` + fuss('dateien');
       const frm = $('#edDatei');
+      const lies2 = () => Object.fromEntries($$('[data-f]', frm).map((x) => [x.dataset.f, x.value.trim()]));
       $('#edFw').onchange = (e) => {
         const d = e.target.files[0]; if (!d) return;
-        const lies2 = () => Object.fromEntries($$('[data-f]', frm).map((x) => [x.dataset.f, x.value.trim()]));
-        const neu = Object.assign({}, f, lies2(), { name: d.name, datum: heuteIso });
-        if (d.size > 1.5 * 1024 * 1024) { neu.daten = ''; D.dateien.fw = neu; sichern('dateien'); toast('Im Mockup nur bis 1,5 MB, bitte Adresse eintragen'); zeige(); return; }
+        const neu = Object.assign({}, f, lies2(), { name: d.name, datum: heuteIso }); delete neu.url;
+        if (d.size > 1.5 * 1024 * 1024) { toast('Im Mockup nur bis 1,5 MB'); return; }
         const r = new FileReader(); r.onload = () => { neu.daten = r.result; D.dateien.fw = neu; sichern('dateien'); toast('Datei ersetzt'); zeige(); }; r.readAsDataURL(d);
       };
       frm.onsubmit = (e) => {
         e.preventDefault();
-        const w = Object.fromEntries($$('[data-f]', frm).map((x) => [x.dataset.f, x.value.trim()]));
-        if (w.url && !/^https?:\/\//.test(w.url)) { $('[data-f="url"]', frm).closest('.ed-feld').classList.add('fehlt'); toast('Adresse bitte mit https:// beginnen'); return; }
-        D.dateien.fw = Object.assign({}, f, w); sichern('dateien'); toast('Gespeichert'); zeige();
+        const neu = Object.assign({}, f, lies2()); delete neu.url;
+        D.dateien.fw = neu; sichern('dateien'); toast('Gespeichert'); zeige();
       };
     },
     recht() {
@@ -590,6 +592,7 @@
   let ansicht = 'seiten', form = null; // form: { liste, i (−1 = neu), wert }
   function zeige() {
     $$('#edNav a').forEach((a) => a.classList.toggle('on', a.dataset.v === ansicht));
+    const selten = $('#edNavSelten'); if (selten && $('a.on', selten)) selten.open = true; // Gruppe „Selten genutzt“ geht auf, wenn man dort ist
     if (form) return zeigeForm();
     if (ansicht === 'seiten') return zeigeSeiten();
     if (ansicht === 'kontakt') return zeigeKontakt();

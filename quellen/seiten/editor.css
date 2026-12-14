@@ -285,6 +285,25 @@ body.dark .ed-google b{color:#8AB4F8}body.dark .ed-google small,body.dark .ed-go
 .ed-wl-alt{display:grid;gap:3px;min-width:0}
 .ed-wl-alt small{font-size:12.5px;line-height:1.35}
 
+/* Navigation: Gruppe „Selten genutzt“ (Bilder, Weiterleitungen), einklappbar, anfangs zu (Leon 14.12.2026) */
+.ed-nav-gr{margin-top:6px;border-top:1px solid var(--line);padding-top:6px}
+.ed-nav-gr summary{list-style:none;display:flex;align-items:center;gap:8px;cursor:pointer;font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);padding:12px 12px 6px;border-radius:11px}
+.ed-nav-gr summary::-webkit-details-marker{display:none}
+.ed-nav-gr summary span{flex:1}
+.ed-nav-gr summary svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s;transform:rotate(-90deg)}
+.ed-nav-gr[open] summary svg{transform:none}
+.ed-nav-gr summary:hover{color:var(--text)}
+.ed-nav-gr summary:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.ed-nav-gr-in{display:flex;flex-direction:column;gap:2px}
+@media(max-width:900px){
+ .ed-nav-gr{display:flex;align-items:center;gap:4px;margin:0 0 0 4px;padding:0 0 0 8px;border-top:0;border-left:1px solid var(--line);flex:none}
+ .ed-nav-gr summary{padding:8px 12px;font-size:13px;letter-spacing:0;text-transform:none;font-weight:400;white-space:nowrap;border:1px solid var(--line);border-radius:100px}
+ .ed-nav-gr-in{flex-direction:row;gap:4px}
+}
+
+/* Fernwartung: feste Adresse, nur angezeigt (Leon 14.12.2026) */
+.ed-fest{display:block;padding:10px 12px;border-radius:11px;background:var(--bg2);border:1px solid var(--line);color:var(--text);overflow-wrap:anywhere}
+
 /* Lexikon (Chat 28): Zähler Langtext, Warnung mit Liste der Stellen */
 .ed-zahl.ok{color:color-mix(in srgb,var(--accent) 70%,var(--text));font-weight:700}
 .ed-modal{position:fixed;inset:0;z-index:70;background:rgba(20,23,28,.45);display:grid;place-items:center;padding:20px}

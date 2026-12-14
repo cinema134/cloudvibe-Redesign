@@ -1852,7 +1852,7 @@ body.dark .tk-fm{color:#FF8D76}
     </div>
    </div>
    <a class="kt-ticket" href="support-ticket.html" aria-label="Ticket eröffnen" title="Ticket eröffnen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a3 3 0 0 0 0 6v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a3 3 0 0 0 0-6z"/><path d="M10 5v14" stroke-dasharray="2 2.5"/></svg><span>Ticket</span></a>
-   <a class="cta cta-fw" href="#" data-fw="02823 8901434-00"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Fernwartung</a>
+   <a class="cta cta-fw" href="/fernwartung/cloudvibe-quicksupport.exe" download data-fw-pfad="/fernwartung/cloudvibe-quicksupport.exe" data-fw="02823 8901434-00"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Fernwartung</a>
   </div>
   <!-- Bisherige Leiste (Vergleich, Umschalter "Kopfleiste") -->
   <nav class="nav-alt" aria-label="Hauptmenü (bisher)">
@@ -1863,7 +1863,7 @@ body.dark .tk-fm{color:#FF8D76}
    <a href="#">News</a>
    <a href="ueber-uns.html">Über uns<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></a>
   </nav>
-  <a class="cta nav-alt" href="#" data-fw="02823 8901434-00">Fernwartung</a>
+  <a class="cta nav-alt" href="/fernwartung/cloudvibe-quicksupport.exe" download data-fw-pfad="/fernwartung/cloudvibe-quicksupport.exe" data-fw="02823 8901434-00">Fernwartung</a>
  </div>
 </header>
 <main>
@@ -1943,7 +1943,7 @@ body.dark .tk-fm{color:#FF8D76}
    <p class="leise">Dafür brauchst du keinen Zugang.</p>
    <ul class="lg-wege">
     <li><a href="support-ticket.html"><span class="sp-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h11A2.5 2.5 0 0 1 20 7.5v2a2.5 2.5 0 0 0 0 5v2a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5v-2a2.5 2.5 0 0 0 0-5z"/><path d="M14 5v14" stroke-dasharray="2 2.5"/></svg></span><span><b>Ticket eröffnen</b><small>In drei kurzen Schritten</small></span></a></li>
-    <li><a href="#" data-fw="02823 8901434-00"><span class="sp-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12.5" rx="2.5"/><path d="M8.5 20h7M12 16.5V20M12 7v6M9.5 10.5L12 13l2.5-2.5"/></svg></span><span><b>Fernwartung starten</b><small>RustDesk herunterladen</small></span></a></li>
+    <li><a href="/fernwartung/cloudvibe-quicksupport.exe" download data-fw-pfad="/fernwartung/cloudvibe-quicksupport.exe" data-fw="02823 8901434-00"><span class="sp-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12.5" rx="2.5"/><path d="M8.5 20h7M12 16.5V20M12 7v6M9.5 10.5L12 13l2.5-2.5"/></svg></span><span><b>Fernwartung starten</b><small>RustDesk herunterladen</small></span></a></li>
     <li><a href="tel:+492823890143400"><span class="sp-ic lg-ic-tel" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span><span><b>Anrufen</b><small>02823 8901434-00</small></span></a></li>
    </ul>
   </aside>
@@ -3099,7 +3099,8 @@ const CV = (function () {
   document.addEventListener('toggle', () => stickyEinmal(false), true); // aufgeklappt kann ein Abschnitt lang genug werden
 
   /* ---- Fernwartung = direkter Download der RustDesk-.exe, keine eigene Seite (Leon 24.11.2026) ----
-     Link aus seiten.json ("fernwartung"); solange er fehlt (#), startet im Mockup kein Download. Danach kurzer Hinweis, was als Nächstes kommt. */
+     Feste Adresse aus seiten.json ("fernwartung", /fernwartung/cloudvibe-quicksupport.exe, data-fw-pfad); im Mockup steht href="#", dann startet kein Download
+     (außer im Editor wurde eine Datei hochgeladen, inhalte.js setzt sie dann als data-URL). Danach kurzer Hinweis, was als Nächstes kommt. */
   document.querySelectorAll('[data-fw]').forEach((a) => a.addEventListener('click', (e) => {
     if (a.getAttribute('href') === '#') e.preventDefault();
     toast('RustDesk wird heruntergeladen. Datei öffnen und uns am Telefon die angezeigte ID und das Passwort nennen: ' + (a.dataset.fw || ''), 7000);
@@ -3918,10 +3919,12 @@ const CV_INHALT = (function () {
     });
   }
 
-  /* ---- Fernwartung: eine Datei für alle Download-Links (Kopfleiste, Support, Kundenportal) ---- */
-  if (d.dateien && d.dateien.fw) {
-    const fw = d.dateien.fw, ziel = fw.daten || fw.url;
-    if (ziel) $$('a[data-fw]').forEach((a) => { a.href = ziel; if (fw.name) a.setAttribute('download', fw.name); else a.setAttribute('download', ''); });
+  /* ---- Fernwartung: eine Datei für alle Download-Links (Kopfleiste, Support, Kundenportal) ----
+     Adresse fest (data-fw-pfad, /fernwartung/cloudvibe-quicksupport.exe, Leon 14.12.2026); der Editor ersetzt nur die Datei dahinter.
+     Nur Mockup: eine hochgeladene Datei wirkt als data-URL, Dateiname wie die feste Adresse. Ein früher gespeichertes freies Adressfeld (fw.url) zählt nicht mehr. */
+  if (d.dateien && d.dateien.fw && d.dateien.fw.daten) {
+    const fw = d.dateien.fw;
+    $$('a[data-fw]').forEach((a) => { a.href = fw.daten; a.setAttribute('download', (a.dataset.fwPfad || '').split('/').pop() || fw.name || ''); });
   }
 
   /* ---- Rechtliches: Stand je Rechtstext unter der Überschrift ---- */

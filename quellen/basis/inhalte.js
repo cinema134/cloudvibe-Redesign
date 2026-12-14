@@ -131,10 +131,12 @@ const CV_INHALT = (function () {
     });
   }
 
-  /* ---- Fernwartung: eine Datei für alle Download-Links (Kopfleiste, Support, Kundenportal) ---- */
-  if (d.dateien && d.dateien.fw) {
-    const fw = d.dateien.fw, ziel = fw.daten || fw.url;
-    if (ziel) $$('a[data-fw]').forEach((a) => { a.href = ziel; if (fw.name) a.setAttribute('download', fw.name); else a.setAttribute('download', ''); });
+  /* ---- Fernwartung: eine Datei für alle Download-Links (Kopfleiste, Support, Kundenportal) ----
+     Adresse fest (data-fw-pfad, /fernwartung/cloudvibe-quicksupport.exe, Leon 14.12.2026); der Editor ersetzt nur die Datei dahinter.
+     Nur Mockup: eine hochgeladene Datei wirkt als data-URL, Dateiname wie die feste Adresse. Ein früher gespeichertes freies Adressfeld (fw.url) zählt nicht mehr. */
+  if (d.dateien && d.dateien.fw && d.dateien.fw.daten) {
+    const fw = d.dateien.fw;
+    $$('a[data-fw]').forEach((a) => { a.href = fw.daten; a.setAttribute('download', (a.dataset.fwPfad || '').split('/').pop() || fw.name || ''); });
   }
 
   /* ---- Rechtliches: Stand je Rechtstext unter der Überschrift ---- */

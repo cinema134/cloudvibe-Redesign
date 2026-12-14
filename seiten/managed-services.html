@@ -1643,7 +1643,7 @@ body.dark .mgu-plan{background:color-mix(in srgb,var(--blue) 9%,var(--bg));borde
     </div>
    </div>
    <a class="kt-ticket" href="support-ticket.html" aria-label="Ticket eröffnen" title="Ticket eröffnen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a3 3 0 0 0 0 6v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a3 3 0 0 0 0-6z"/><path d="M10 5v14" stroke-dasharray="2 2.5"/></svg><span>Ticket</span></a>
-   <a class="cta cta-fw" href="#" data-fw="02823 8901434-00"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Fernwartung</a>
+   <a class="cta cta-fw" href="/fernwartung/cloudvibe-quicksupport.exe" download data-fw-pfad="/fernwartung/cloudvibe-quicksupport.exe" data-fw="02823 8901434-00"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Fernwartung</a>
   </div>
   <!-- Bisherige Leiste (Vergleich, Umschalter "Kopfleiste") -->
   <nav class="nav-alt" aria-label="Hauptmenü (bisher)">
@@ -1654,7 +1654,7 @@ body.dark .mgu-plan{background:color-mix(in srgb,var(--blue) 9%,var(--bg));borde
    <a href="#">News</a>
    <a href="ueber-uns.html">Über uns<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></a>
   </nav>
-  <a class="cta nav-alt" href="#" data-fw="02823 8901434-00">Fernwartung</a>
+  <a class="cta nav-alt" href="/fernwartung/cloudvibe-quicksupport.exe" download data-fw-pfad="/fernwartung/cloudvibe-quicksupport.exe" data-fw="02823 8901434-00">Fernwartung</a>
  </div>
 </header>
 <main>
@@ -3032,7 +3032,8 @@ const CV = (function () {
   document.addEventListener('toggle', () => stickyEinmal(false), true); // aufgeklappt kann ein Abschnitt lang genug werden
 
   /* ---- Fernwartung = direkter Download der RustDesk-.exe, keine eigene Seite (Leon 24.11.2026) ----
-     Link aus seiten.json ("fernwartung"); solange er fehlt (#), startet im Mockup kein Download. Danach kurzer Hinweis, was als Nächstes kommt. */
+     Feste Adresse aus seiten.json ("fernwartung", /fernwartung/cloudvibe-quicksupport.exe, data-fw-pfad); im Mockup steht href="#", dann startet kein Download
+     (außer im Editor wurde eine Datei hochgeladen, inhalte.js setzt sie dann als data-URL). Danach kurzer Hinweis, was als Nächstes kommt. */
   document.querySelectorAll('[data-fw]').forEach((a) => a.addEventListener('click', (e) => {
     if (a.getAttribute('href') === '#') e.preventDefault();
     toast('RustDesk wird heruntergeladen. Datei öffnen und uns am Telefon die angezeigte ID und das Passwort nennen: ' + (a.dataset.fw || ''), 7000);
@@ -3851,10 +3852,12 @@ const CV_INHALT = (function () {
     });
   }
 
-  /* ---- Fernwartung: eine Datei für alle Download-Links (Kopfleiste, Support, Kundenportal) ---- */
-  if (d.dateien && d.dateien.fw) {
-    const fw = d.dateien.fw, ziel = fw.daten || fw.url;
-    if (ziel) $$('a[data-fw]').forEach((a) => { a.href = ziel; if (fw.name) a.setAttribute('download', fw.name); else a.setAttribute('download', ''); });
+  /* ---- Fernwartung: eine Datei für alle Download-Links (Kopfleiste, Support, Kundenportal) ----
+     Adresse fest (data-fw-pfad, /fernwartung/cloudvibe-quicksupport.exe, Leon 14.12.2026); der Editor ersetzt nur die Datei dahinter.
+     Nur Mockup: eine hochgeladene Datei wirkt als data-URL, Dateiname wie die feste Adresse. Ein früher gespeichertes freies Adressfeld (fw.url) zählt nicht mehr. */
+  if (d.dateien && d.dateien.fw && d.dateien.fw.daten) {
+    const fw = d.dateien.fw;
+    $$('a[data-fw]').forEach((a) => { a.href = fw.daten; a.setAttribute('download', (a.dataset.fwPfad || '').split('/').pop() || fw.name || ''); });
   }
 
   /* ---- Rechtliches: Stand je Rechtstext unter der Überschrift ---- */
