@@ -465,6 +465,13 @@ button.ed-e-zu{font:inherit;font-size:13.5px;background:var(--bg);cursor:pointer
  .ed-haupt:has(>.ed-form-k)>.ed-kopf,.ed-haupt:has(>.ed-recht)>.ed-kopf{max-width:1200px}
  .ed-haupt:has(>.ed-dat-raster)>.ed-kopf{max-width:1480px}
 }
+/* Karten Kundenstimmen, Stellen, News, Schulungsarten (Leon 15.12.2026: „zu schmal, da kann man nicht lesen, was man reingeschrieben hat“):
+   mindestens 360 statt 250 px, also 3 bis 4 Spalten statt 5 bis 6; Zitat bis 8 Zeilen, Kurztext 3 Zeilen. Team bleibt schmal (Fotokarten). */
+.ed-karten{grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:18px}
+.ed-karten-team{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+.ed-k .ed-kurz{-webkit-line-clamp:3}
+.ed-k .ed-k-zitat{-webkit-line-clamp:8}
+@media(max-width:900px){.ed-karten{grid-template-columns:1fr}.ed-karten-team{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
 /* Formularseiten: Kopf mit „Auf der Website“ endet bündig mit dem Formular statt am rechten Rand */
 @media(min-width:901px) and (max-width:1599px){
  .ed-haupt:has(>.ed-form-k)>.ed-kopf,.ed-haupt:has(>.ed-recht)>.ed-kopf{max-width:1080px}

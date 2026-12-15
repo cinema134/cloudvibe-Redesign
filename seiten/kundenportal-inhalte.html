@@ -2056,6 +2056,13 @@ button.ed-e-zu{font:inherit;font-size:13.5px;background:var(--bg);cursor:pointer
  .ed-haupt:has(>.ed-form-k)>.ed-kopf,.ed-haupt:has(>.ed-recht)>.ed-kopf{max-width:1200px}
  .ed-haupt:has(>.ed-dat-raster)>.ed-kopf{max-width:1480px}
 }
+/* Karten Kundenstimmen, Stellen, News, Schulungsarten (Leon 15.12.2026: „zu schmal, da kann man nicht lesen, was man reingeschrieben hat“):
+   mindestens 360 statt 250 px, also 3 bis 4 Spalten statt 5 bis 6; Zitat bis 8 Zeilen, Kurztext 3 Zeilen. Team bleibt schmal (Fotokarten). */
+.ed-karten{grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:18px}
+.ed-karten-team{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+.ed-k .ed-kurz{-webkit-line-clamp:3}
+.ed-k .ed-k-zitat{-webkit-line-clamp:8}
+@media(max-width:900px){.ed-karten{grid-template-columns:1fr}.ed-karten-team{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
 /* Formularseiten: Kopf mit „Auf der Website“ endet bündig mit dem Formular statt am rechten Rand */
 @media(min-width:901px) and (max-width:1599px){
  .ed-haupt:has(>.ed-form-k)>.ed-kopf,.ed-haupt:has(>.ed-recht)>.ed-kopf{max-width:1080px}
@@ -3766,7 +3773,6 @@ const CV = (function () {
         anlass(W, 'Weihnachten', true, P('advent1'), P('fest', 0, 6, 1), W, { kopf: W, folge: W, karten: W, anhaenger: W, fuss: W }),
         anlass(K, 'Karneval', true, P('weiberfastnacht'), P('aschermittwoch'), K, { kopf: K, folge: K, karten: K, anhaenger: K, fuss: K }),
         anlass(O, 'Ostern', true, P('ostersonntag', -7), P('ostersonntag', 1), O, { folge: O, karten: O, anhaenger: O, fuss: O }),
-        anlass('elfter', 'Karnevalsauftakt am 11.11.', false, P('fest', 0, 11, 11), P('fest', 0, 11, 11), '', {}),
       ],
     };
     // gespeicherte Anlässe vervollständigen (fehlende Felder aus dem Standard bzw. leer)
@@ -3786,7 +3792,9 @@ const CV = (function () {
     const aktivAm = (S, jetzt) => S.anlaesse.find((a) => a.an !== false && gestaltet(a) && (termin(a, jetzt) || {}).laeuft) || null;
     const lesen = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
     const ED = (Q.get('entwurf') === '1' && lesen('cloudvibe-saison-entwurf')) || (lesen('cloudvibe-inhalte') || {}).saison || null;
-    const S = ED && Array.isArray(ED.anlaesse) ? Object.assign({}, STANDARD, ED, { anlaesse: ED.anlaesse.map(normal) }) : STANDARD;
+    // Karnevalsauftakt am 11.11. entfällt (Leon 15.12.2026: „den werden wir nicht bauen“); früher gespeicherte Einträge mit id 'elfter' auslassen
+    const ENTFALLEN = ['elfter'];
+    const S = ED && Array.isArray(ED.anlaesse) ? Object.assign({}, STANDARD, ED, { anlaesse: ED.anlaesse.filter((a) => !ENTFALLEN.includes(a.id)).map(normal) }) : STANDARD;
     // Startseiten-Hero: Weihnachten leichter Schnee, Karneval dezent rieselndes Konfetti (Leon 27.11.2026: „wie bei Weihnachten mit dem Schnee“)
     const schnee = (art) => {
       const hero = document.querySelector('main>.hero');
@@ -4402,7 +4410,7 @@ const CV_INHALT = (function () {
   const fxBild = (k, art) => (k === 'kopf' ? flocken(art, 9) : k === 'fuss' ? fussBild(art) : `<span class="ssm-svg ssm-svg-${k}" aria-hidden="true">${SZ.BILD[k][art]()}</span>`);
 
   /* ---- Stand: E = Entwurf, D.saison = gespeichert ---- */
-  const norm = (s) => { s = s || {}; return { modus: s.modus || STD.modus, immer: s.immer || STD.immer, anlaesse: (s.anlaesse || STD.anlaesse).map(SZ.normal), fassungen: s.fassungen || [] }; };
+  const norm = (s) => { s = s || {}; return { modus: s.modus || STD.modus, immer: s.immer || STD.immer, anlaesse: (s.anlaesse || STD.anlaesse).filter((a) => a.id !== 'elfter').map(SZ.normal) /* 11.11. entfällt (Leon 15.12.2026) */, fassungen: s.fassungen || [] }; };
   const kern = (s) => JSON.stringify({ modus: s.modus, immer: s.immer, anlaesse: s.anlaesse });
   let E = null, basis = '', offen = null, formAnsicht = false, wegFrage = '';
   const sync = () => { const j = JSON.stringify(api.D.saison); if (!E || j !== basis) { E = norm(kopie(api.D.saison)); basis = j; } };

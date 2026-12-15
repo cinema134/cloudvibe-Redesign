@@ -60,7 +60,7 @@
   const fxBild = (k, art) => (k === 'kopf' ? flocken(art, 9) : k === 'fuss' ? fussBild(art) : `<span class="ssm-svg ssm-svg-${k}" aria-hidden="true">${SZ.BILD[k][art]()}</span>`);
 
   /* ---- Stand: E = Entwurf, D.saison = gespeichert ---- */
-  const norm = (s) => { s = s || {}; return { modus: s.modus || STD.modus, immer: s.immer || STD.immer, anlaesse: (s.anlaesse || STD.anlaesse).map(SZ.normal), fassungen: s.fassungen || [] }; };
+  const norm = (s) => { s = s || {}; return { modus: s.modus || STD.modus, immer: s.immer || STD.immer, anlaesse: (s.anlaesse || STD.anlaesse).filter((a) => a.id !== 'elfter').map(SZ.normal) /* 11.11. entfällt (Leon 15.12.2026) */, fassungen: s.fassungen || [] }; };
   const kern = (s) => JSON.stringify({ modus: s.modus, immer: s.immer, anlaesse: s.anlaesse });
   let E = null, basis = '', offen = null, formAnsicht = false, wegFrage = '';
   const sync = () => { const j = JSON.stringify(api.D.saison); if (!E || j !== basis) { E = norm(kopie(api.D.saison)); basis = j; } };

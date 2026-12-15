@@ -3596,7 +3596,6 @@ const CV = (function () {
         anlass(W, 'Weihnachten', true, P('advent1'), P('fest', 0, 6, 1), W, { kopf: W, folge: W, karten: W, anhaenger: W, fuss: W }),
         anlass(K, 'Karneval', true, P('weiberfastnacht'), P('aschermittwoch'), K, { kopf: K, folge: K, karten: K, anhaenger: K, fuss: K }),
         anlass(O, 'Ostern', true, P('ostersonntag', -7), P('ostersonntag', 1), O, { folge: O, karten: O, anhaenger: O, fuss: O }),
-        anlass('elfter', 'Karnevalsauftakt am 11.11.', false, P('fest', 0, 11, 11), P('fest', 0, 11, 11), '', {}),
       ],
     };
     // gespeicherte Anlässe vervollständigen (fehlende Felder aus dem Standard bzw. leer)
@@ -3616,7 +3615,9 @@ const CV = (function () {
     const aktivAm = (S, jetzt) => S.anlaesse.find((a) => a.an !== false && gestaltet(a) && (termin(a, jetzt) || {}).laeuft) || null;
     const lesen = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
     const ED = (Q.get('entwurf') === '1' && lesen('cloudvibe-saison-entwurf')) || (lesen('cloudvibe-inhalte') || {}).saison || null;
-    const S = ED && Array.isArray(ED.anlaesse) ? Object.assign({}, STANDARD, ED, { anlaesse: ED.anlaesse.map(normal) }) : STANDARD;
+    // Karnevalsauftakt am 11.11. entfällt (Leon 15.12.2026: „den werden wir nicht bauen“); früher gespeicherte Einträge mit id 'elfter' auslassen
+    const ENTFALLEN = ['elfter'];
+    const S = ED && Array.isArray(ED.anlaesse) ? Object.assign({}, STANDARD, ED, { anlaesse: ED.anlaesse.filter((a) => !ENTFALLEN.includes(a.id)).map(normal) }) : STANDARD;
     // Startseiten-Hero: Weihnachten leichter Schnee, Karneval dezent rieselndes Konfetti (Leon 27.11.2026: „wie bei Weihnachten mit dem Schnee“)
     const schnee = (art) => {
       const hero = document.querySelector('main>.hero');
