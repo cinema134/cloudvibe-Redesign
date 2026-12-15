@@ -1,5 +1,8 @@
-/* ================= Saisonschmuck im Editor (Chat 30, Helfer „saison“; Vorlage: drei Bilder von Leon, 15.12.2026) =================
-   Oben der Modus (automatisch nach Datum, aus, immer ein Anlass) mit „Heute aktiv“ und „Danach“, darunter die Anlässe.
+/* ================= Saisonschmuck im Editor (Chat 30; neu geordnet nach Konzept 54, Leon 15.12.2026: „Ja, umsetzen“) =================
+   Übersicht: Schalter „Saisonschmuck nach Kalender“ (Modus auto/aus), Statuskarte „Gerade zu sehen“, Jahresleiste der nächsten 12 Monate
+   (eine Zeile je Anlass, Heute-Linie), Karten je Anlass mit „Kommt jedes Jahr“ und „Bearbeiten“, darunter frühere Fassungen und das Formular.
+   Bearbeiten: drei Schritte (1 Wann, 2 Was erscheint, 3 Farben) mit Vorschau daneben und Speicherleiste unten.
+   „Ab sofort, bis ich ausschalte“ in Schritt 1 entspricht dem früheren Modus „Immer zeigen“.
    Je Anlass: Zeitraum (fest oder bezogen auf 1. Advent, Ostersonntag, Weiberfastnacht, Aschermittwoch ± Tage), Logo, Effekte, Farben,
    Vorschau und „Auf der Website ansehen“ (Startseite mit ?saison=<id>&entwurf=1, zeigt auch noch nicht Gespeichertes).
    Gespeichert erst mit „Speichern“ in 'cloudvibe-inhalte'.saison; frühere Fassungen (bis 5) liegen mit im selben Eintrag.
@@ -75,17 +78,83 @@
   const PF_AUF = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
   const RAUS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
 
-  const modusKarte = () => {
-    const M = [['auto', 'Automatisch nach Datum', 'Jeder eingeschaltete Anlass erscheint in seinem Zeitraum von selbst.'], ['aus', 'Aus', 'Kein Saisonschmuck: normales Logo, normale Farben, keine Effekte.'], ['immer', 'Immer zeigen: …', 'Ein Anlass gilt ab sofort, egal welches Datum ist.']];
-    const a = heuteAktiv(), t = a && SZ.termin(a);
-    const naechst = E.modus === 'auto' ? E.anlaesse.filter((x) => x !== a && x.an !== false && SZ.gestaltet(x)).map((x) => [x, SZ.termin(x)]).filter(([, t2]) => t2 && !t2.laeuft).sort((p, q) => p[1].b - q[1].b)[0] : null;
-    const zeile1 = E.modus === 'aus' ? 'Saisonschmuck ist <b>aus</b>. Die Website zeigt das normale Logo und die normalen Farben.'
-      : E.modus === 'immer' ? (a ? `Immer aktiv: <b>${esc(a.name)}</b>, unabhängig vom Datum.` : 'Bitte einen Anlass wählen.')
-      : a ? `Heute aktiv: <b>${esc(a.name)}</b> · ${lang(t.b)} bis ${lang(t.e)}` : 'Heute ist kein Anlass aktiv. Die Website zeigt das normale Logo.';
-    const zeile2 = naechst ? `Danach: ${esc(naechst[0].name)} ab ${lang(naechst[1].b)}` : E.modus === 'immer' ? 'Zurück zur Automatik mit „Automatisch nach Datum“.' : '';
-    return `<section class="ssm-karte" aria-label="Wann erscheint der Schmuck?"><div class="ssm-modi" role="radiogroup" aria-label="Saisonschmuck">${M.map(([k, t1, d]) => `<div class="ssm-modus${E.modus === k ? ' an' : ''}"><label><input type="radio" name="ssmModus" value="${k}" data-s="modus"${E.modus === k ? ' checked' : ''}><span><b>${k === 'immer' && E.modus === 'immer' ? 'Immer zeigen:' : t1}</b><small>${d}</small></span></label>${k === 'immer' && E.modus === 'immer' ? `<select data-s="immer" aria-label="Anlass, der immer gezeigt wird">${E.anlaesse.map((x) => `<option value="${esc(x.id)}"${x.id === E.immer ? ' selected' : ''}>${esc(x.name)}</option>`).join('')}</select>` : ''}</div>`).join('')}</div>
-      <div class="ssm-info${a ? ' aktiv' : ''}"><span class="ssm-logo-k"><img src="${esc(a ? logoVon(a) : grundLogo())}" alt=""></span><div><p>${zeile1}</p>${zeile2 ? `<small>${zeile2}</small>` : ''}</div></div></section>`;
+  /* ---- Übersicht (Konzept 54) ---- */
+  const MONK = ['Jan', 'Feb', 'März', 'Apr', 'Mai', 'Juni', 'Juli', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'];
+  const tagK = (d) => `${d.getDate()}. ${MONK[d.getMonth()]}`;
+  const bereichK = (b, e) => (+b === +e ? tagK(b) : b.getMonth() === e.getMonth() && b.getFullYear() === e.getFullYear() ? `${b.getDate()}. bis ${tagK(e)}` : `${tagK(b)} bis ${tagK(e)}`);
+  const kurzWt = (d) => `${WT[d.getDay()].replace('.', '')}, ${kurz(d)}`;
+  const FARBE = { weihnachten: '#C0392B', silvester: '#C99A2E', karneval: '#E0662A', ostern: '#5FA83A' };
+  const farbeVon = (a, i) => FARBE[a.id] || a.farben.haupt || ['#2D6CDF', '#8E5BD0', '#1C9AA8', '#D6477F'][i % 4];
+  const ARTNAME = Object.fromEntries(FX.map(([k, , , arten]) => [k, Object.fromEntries(arten)]));
+  const artN = (k, art) => ARTNAME[k][art] || ARTNAME[k][Object.keys(ARTNAME[k])[0]];
+  // ein Teil der Gestaltung in Worten, für Karten („Logo, Schnee, Tannenzweig …“) und für Schritt 2
+  const TEIL = {
+    kopf: [(n) => `${n} im Kopfbereich`, 'Startseite und Standortseiten, nur auf größeren Bildschirmen'],
+    folge: [(n) => `${n} bei „Folge uns“`, 'Am YouTube-Knopf auf der Startseite und den Standortseiten'],
+    karten: [(n) => `${n} auf den Karten`, 'Karte im Kopfbereich der Unterseiten und Kontaktkarte'],
+    anhaenger: [(n) => `${n} an den Karten`, 'Hängen an markierten Karten und den Kacheln der Startseite'],
+    fuss: [(n) => `${n} unter den Social-Icons`, 'Im Footer jeder Seite'],
   };
+  // kurz für die Karte: Logo und die Motive ohne Doppelungen („Christbaumkugel“ steckt in „Christbaumkugeln“)
+  const wasZeigt = (a) => {
+    const n = [...new Set(SZ.FXK.filter((k) => a.fx[k].an).map((k) => artN(k, a.fx[k].art)))];
+    const l = (a.logo ? ['Logo'] : []).concat(n.filter((x) => !n.some((y) => y !== x && y.startsWith(x))));
+    return l.length ? l.join(', ') : 'Noch nichts eingeschaltet';
+  };
+  const tageBis = (d) => { const h = new Date(); return Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - new Date(h.getFullYear(), h.getMonth(), h.getDate())) / 864e5); };
+  // hat dieser Anlass beim nächsten Termin Vorrang vor einem weiter unten stehenden, der sich überschneidet?
+  const vorrang = (a) => { const t = SZ.termin(a); if (!t) return ''; const i = E.anlaesse.indexOf(a); const u = E.anlaesse.slice(i + 1).find((x) => x.an !== false && SZ.gestaltet(x) && [-1, 0, 1].some((dj) => { const [b, e] = SZ.zeitraum(x, t.b.getFullYear() + dj); return b <= t.e && e >= t.b; })); return u ? `hat Vorrang vor ${u.name}` : ''; };
+  const allesLink = (a, txt) => `<a class="ssm-ans" href="${esc(ZIEL)}?saison=${encodeURIComponent(a.id)}&amp;entwurf=1" target="_blank" rel="noopener" data-s="ansehen" title="Startseite mit ${esc(a.name)} ansehen, auch wenn der Zeitraum gerade nicht läuft">${txt}${RAUS}</a>`;
+
+  const statusKarte = (aktiv) => {
+    const a = aktiv, t = a && SZ.termin(a);
+    const naechst = E.modus === 'auto' ? E.anlaesse.filter((x) => x !== a && x.an !== false && SZ.gestaltet(x)).map((x) => [x, SZ.termin(x)]).filter(([, t2]) => t2 && !t2.laeuft).sort((p, q) => p[1].b - q[1].b)[0] : null;
+    const titel = E.modus === 'aus' ? 'Saisonschmuck ist aus' : a ? `Gerade zu sehen: ${esc(a.name)}` : 'Gerade kein Saisonschmuck';
+    const text = E.modus === 'aus' ? 'Die Website zeigt das normale Logo und die normalen Farben. Einschalten oben rechts.'
+      : E.modus === 'immer' ? (a ? `Ab sofort, unabhängig vom Datum, bis du es ausschaltest oder zum Kalender zurückkehrst.` : 'Bitte einen Anlass wählen.')
+      : (a && t ? `Seit ${tagK(t.b)}, noch bis ${lang(t.e)}.` : 'Die Website zeigt das normale Logo.') + (naechst ? ` Danach ${esc(naechst[0].name)} ab ${lang(naechst[1].b)}.` : '');
+    const rechts = E.modus === 'immer' ? `<button type="button" class="btn zw" data-s="kalender-zurueck">Zurück zum Kalender</button>` : '';
+    return `<section class="sn-status${a ? ' akt' : ''}${E.modus === 'aus' ? ' aus' : ''}"><span class="sn-status-logo"><img src="${esc(a ? logoVon(a) : grundLogo())}" alt=""></span>
+      <div><h3><span class="sn-punkt"></span>${titel}</h3><p>${text}</p></div>
+      <div class="sn-status-r">${a ? allesLink(a, 'Auf der Website ansehen') + `<button type="button" class="ssm-link" data-s="bearbeiten" data-id="${esc(a.id)}">${esc(a.name)} bearbeiten</button>` : ''}${rechts}</div></section>`;
+  };
+
+  // Jahresleiste: nächste 12 Monate ab dem 1. des laufenden Monats, je Anlass eine Zeile
+  const jahresleiste = (aktiv) => {
+    const h = new Date(), start = new Date(h.getFullYear(), h.getMonth(), 1), ende = new Date(h.getFullYear(), h.getMonth() + 12, 1);
+    const gesamt = (ende - start) / 864e5, pct = (d) => Math.max(0, Math.min(100, ((d - start) / 864e5 / gesamt) * 100));
+    const mon = Array.from({ length: 12 }, (_, i) => new Date(start.getFullYear(), start.getMonth() + i, 1));
+    const spalten = mon.map((m) => new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate() + 'fr').join(' ');
+    const kopf = mon.map((m, i) => (m.getMonth() === 0 && i ? `<span class="j">Jan ${m.getFullYear()}</span>` : `<span>${MONK[m.getMonth()]}</span>`)).join('');
+    const raster = '<span></span>'.repeat(12);
+    const zeilen = E.anlaesse.map((a, i) => {
+      const segs = [];
+      [-1, 0, 1].forEach((dj) => { const [b, e] = SZ.zeitraum(a, start.getFullYear() + dj); const e1 = new Date(e.getFullYear(), e.getMonth(), e.getDate() + 1); if (e1 > start && b < ende && !segs.some((s) => +s.b === +b)) segs.push({ b, e, e1 }); });
+      const an = a.an !== false && E.modus !== 'aus', ist = aktiv === a;
+      const balken = segs.map((s, k) => {
+        const l = pct(s.b), r = pct(s.e1), w = Math.max(r - l, 0.6), abgeschn = s.b < start, offen = s.e1 > ende;
+        const txt = abgeschn ? `bis ${tagK(s.e)}` : offen ? `ab ${tagK(s.b)}` : bereichK(s.b, s.e);
+        const vr = !k && !abgeschn && !offen ? vorrang(a) : '';
+        const lab = r < 68 ? `<span class="jl-t" style="left:calc(${r}% + 8px)">${ist && s.b <= h ? '<b>läuft</b> ' : ''}${txt}${vr ? `, ${esc(vr)}` : ''}</span>` : `<span class="jl-t r" style="right:calc(${100 - l}% + 8px)">${txt}</span>`;
+        return `<i class="jl-b" style="left:${l}%;width:${w}%;border-radius:${abgeschn ? '0 6px 6px 0' : offen ? '6px 0 0 6px' : '6px'}"></i>${lab}`;
+      }).join('');
+      return `<div class="jl-zeile${ist ? ' akt' : ''}${an ? '' : ' aus'}" style="--f:${farbeVon(a, i)}"><span class="jl-name${ist ? ' akt' : ''}" title="${esc(a.name)}"><i></i><span class="jl-n-l">${esc(a.name)}</span><span class="jl-n-k">${esc(a.name.split(' ')[0])}</span></span><div class="jl-spur" style="grid-template-columns:${spalten}">${raster}${balken}</div></div>`;
+    }).join('');
+    return `<section class="sn-jahr" aria-label="Die nächsten 12 Monate"><div class="sn-jahr-t"><b>Die nächsten 12 Monate</b><span>Karneval und Ostern wandern mit dem Kalender, das rechnet der Editor selbst aus.</span></div>
+      <div class="jl"><span></span><div class="jl-mon" style="grid-template-columns:${spalten}">${kopf}</div>${zeilen}<div class="jl-rahmen"><span class="jl-heute" style="left:${pct(new Date(h.getFullYear(), h.getMonth(), h.getDate(), 12))}%"><b>heute</b></span></div></div></section>`;
+  };
+
+  const karte = (a, aktiv, i) => {
+    const t = SZ.termin(a), ges = SZ.gestaltet(a), n = t ? tageBis(t.b) : 0;
+    const mark = aktiv === a ? 'Läuft gerade' : a.an === false ? 'Ausgeschaltet' : !ges ? 'Nicht gestaltet' : !t ? '' : n === 1 ? 'morgen' : n <= 31 ? `in ${n} Tagen` : MON[t.b.getMonth()];
+    const vr = vorrang(a);
+    return `<article class="sn-k${aktiv === a ? ' akt' : ''}${a.an === false ? ' aus' : ''}" data-id="${esc(a.id)}" style="--f:${farbeVon(a, i)}">
+      <div class="sn-k-bild">${mark ? `<span class="sn-k-mark">${mark}</span>` : ''}<img src="${esc(logoVon(a))}" alt=""></div>
+      <div class="sn-k-in"><h3>${esc(a.name)}</h3><span class="sn-k-wann">${esc(regel(a))}</span>${t ? `<span class="sn-k-dat">${kurz(t.b)} bis ${kurz(t.e)}${vr ? ` · ${esc(vr)}` : ''}</span>` : ''}<span class="sn-k-was">${esc(wasZeigt(a))}</span></div>
+      <div class="sn-k-fuss">${sch(a.an !== false, `data-s="an" title="${esc(a.name)}: kommt jedes Jahr ${a.an !== false ? 'an' : 'aus'}"`, 'Kommt jedes Jahr')}<button type="button" class="btn zw" data-s="bearbeiten">Bearbeiten</button></div></article>`;
+  };
+
+  const speicherLeiste = (d) => `<div class="sn-sp${d ? ' offen' : ''}"><span class="ssm-stand${d ? ' offen' : ''}" role="status">${d ? 'Nicht gespeicherte Änderungen' : 'Alles gespeichert'}</span><button type="button" class="btn zw" data-s="verwerfen"${d ? '' : ' disabled'}>Verwerfen</button><button type="button" class="btn" data-s="speichern"${d ? '' : ' disabled'}>Speichern</button></div>`;
 
   const zeitpunkt = (a, w) => {
     const p = a[w], t = SZ.termin(a), d = t ? (w === 'beginn' ? t.b : t.e) : null;
@@ -112,37 +181,52 @@
       <p class="ssm-v-t">So ungefähr sieht es auf der Website aus: Logo, Farben, fallender Schnee oder Konfetti, Deko an einer Karte und Anhänger im Footer.</p>`;
   };
 
-  const panel = (a) => {
-    const fxKarte = ([k, t, d, arten]) => `<div class="ssm-fx${a.fx[k].an ? '' : ' aus'}"><div class="ssm-fx-k"><div><b>${t}</b><small>${d}</small></div>${sch(a.fx[k].an, `data-s="fx" data-k="${k}" title="${esc(t)}: ${a.fx[k].an ? 'an' : 'aus'}"`, a.fx[k].an ? 'An' : 'Aus')}</div>
-      <div class="ssm-wahl" role="radiogroup" aria-label="${esc(t)}">${arten.map(([v, n]) => `<button type="button" class="ssm-w${a.fx[k].art === v ? ' an' : ''}" role="radio" aria-checked="${a.fx[k].art === v}" data-s="art" data-k="${k}" data-v="${v}"><span class="ssm-w-b">${fxBild(k, v)}</span><span class="ssm-w-n">${n}</span></button>`).join('')}</div></div>`;
-    const farbe = (k, t, d) => { const v = a.farben[k]; return `<div class="ssm-farbe"><label class="ssm-swatch" style="background:${esc(v || STDFARBE[k])}"><input type="color" data-s="farbe" data-k="${k}" value="${esc(v || STDFARBE[k])}" aria-label="${t} wählen"></label><div><b>${t}</b><small>${v ? `Eigene Farbe ${esc(v.toUpperCase())}` : 'Standard'} · ${d}</small></div><button type="button" class="ssm-std" data-s="farbstd" data-k="${k}"${v ? '' : ' disabled'}>Standard</button></div>`; };
-    const logos = LOGOS.concat(a.logoBild ? [['eigen', 'Eigenes Bild']] : []);
-    return `<div class="ssm-p"><div class="ssm-p-l">
-      <h4 class="ssm-h">Zeitraum</h4><div class="ssm-zr">${zeitpunkt(a, 'beginn')}${zeitpunkt(a, 'ende')}</div>
-      <p class="ssm-hinw">Beide Tage zählen mit. Liegt das Ende vor dem Beginn, ist es im folgenden Jahr gemeint (wie 1. Advent bis 6. Januar).</p>
-      <h4 class="ssm-h">Logo</h4>
-      <div class="ssm-logo2"><figure><img src="${esc(logoVon(a))}" alt="Logo hell"><figcaption>Helle Ansicht</figcaption></figure><figure class="dunkel"><img src="${esc(logoVon(a))}" alt="Logo dunkel"><figcaption>Dunkle Ansicht</figcaption></figure></div>
-      <div class="ssm-wahl ssm-wahl-logo" role="radiogroup" aria-label="Logo">${logos.map(([v, n]) => `<button type="button" class="ssm-w${(a.logo || '') === v ? ' an' : ''}" role="radio" aria-checked="${(a.logo || '') === v}" data-s="logo" data-v="${v}"><span class="ssm-w-b"><img src="${esc(v === 'eigen' ? a.logoBild : v ? SZ.logo(v) : grundLogo())}" alt=""></span><span class="ssm-w-n">${n}</span></button>`).join('')}</div>
-      <label class="ssm-medien">Aus Medien wählen …<input type="file" accept="image/png,image/webp,image/svg+xml" data-s="medien" hidden></label>
-      <h4 class="ssm-h">Effekte</h4>${FX.map(fxKarte).join('')}
-      <h4 class="ssm-h">Farben</h4>${farbe('haupt', 'Hauptfarbe', 'Knöpfe, Links und hervorgehobene Wörter')}${farbe('akzent', 'Akzentfarbe', 'grüne Akzente wie Häkchen und Hinweise')}
-      <details class="ssm-erw"><summary>Erweitert</summary><div class="ssm-erw-in">
-        <label class="ssm-feld"><span>Name des Anlasses</span><input type="text" data-s="name" value="${esc(a.name)}" maxlength="60"></label>
-        <p class="ssm-feld"><span>Adresse zum Prüfen</span><code>…/?saison=${esc(a.id)}</code><small>Zeigt die Website mit diesem Anlass, egal welches Datum ist.</small></p>
-      </div></details>
-    </div><aside class="ssm-p-r"><h4 class="ssm-h">Vorschau</h4>${vorschau(a)}</aside></div>`;
+  /* ---- Anlass bearbeiten: drei Schritte, Vorschau daneben ---- */
+  // Tage mit Namen für den Satz „Von … bis …“; alles andere über „Ein paar Tage früher oder später …“
+  const PUNKTE = [['advent1:0', '1. Advent'], ['weiberfastnacht:0', 'Weiberfastnacht'], ['weiberfastnacht:4', 'Rosenmontag'], ['aschermittwoch:0', 'Aschermittwoch'], ['ostersonntag:-7', 'Palmsonntag'], ['ostersonntag:-2', 'Karfreitag'], ['ostersonntag:0', 'Ostersonntag'], ['ostersonntag:1', 'Ostermontag'], ['fest', 'Datum']];
+  const punktWert = (p) => (p.bezug === 'fest' ? 'fest' : `${p.bezug}:${+p.tage || 0}`);
+  const punktWahl = (a, w) => {
+    const p = a[w], v = punktWert(p), l = PUNKTE.some(([k]) => k === v) ? PUNKTE : [[v, pName(p)]].concat(PUNKTE);
+    const opt = (lst, x) => lst.map(([k, n]) => `<option value="${k}"${String(x) === String(k) ? ' selected' : ''}>${esc(n)}</option>`).join('');
+    const wort = w === 'beginn' ? 'Beginn' : 'Ende';
+    return `<span class="sn-punkt-w"><select class="sn-sel" data-s="punkt" data-w="${w}" aria-label="${wort}">${opt(l, v)}</select>${p.bezug === 'fest' ? `<select class="sn-sel sn-sel-k" data-s="tag" data-w="${w}" aria-label="${wort}: Tag">${opt(Array.from({ length: 31 }, (_, i) => [i + 1, i + 1 + '.']), p.tag)}</select><select class="sn-sel" data-s="monat" data-w="${w}" aria-label="${wort}: Monat">${opt(MON.map((m, i) => [i + 1, m]), p.monat)}</select>` : ''}</span>`;
   };
-
-  const zeile = (a, aktiv) => {
-    const t = SZ.termin(a), auf = offen === a.id, ges = SZ.gestaltet(a);
-    return `<article class="ssm-a${auf ? ' auf' : ''}${a.an === false ? ' aus' : ''}${ges ? '' : ' leer'}" data-id="${esc(a.id)}">
-      <div class="ssm-a-k"><span class="ssm-logo-k"><img src="${esc(logoVon(a))}" alt=""></span>
-      <div class="ssm-a-t"><h3>${esc(a.name)}${ges ? '' : ' <small>(nicht gestaltet)</small>'}${aktiv === a ? ' <em class="ssm-heute">Heute aktiv</em>' : ''}</h3>
-        <p><span>${esc(regel(a))}</span>${t ? `<span>${t.laeuft ? 'läuft gerade' : 'nächstes Mal'}: <b>${spanne(t.b, t.e)}</b></span>` : ''}</p></div>
-      <div class="ssm-a-r">${sch(a.an !== false, `data-s="an" title="${esc(a.name)}: automatisch zeigen ${a.an !== false ? 'an' : 'aus'}"`, 'Automatisch zeigen')}
-        <a class="ssm-ans" href="${esc(ZIEL)}?saison=${encodeURIComponent(a.id)}&amp;entwurf=1" target="_blank" rel="noopener" data-s="ansehen" title="Startseite mit ${esc(a.name)} ansehen, auch wenn der Zeitraum gerade nicht läuft">Auf der Website${RAUS}</a>
-        <button type="button" class="ssm-auf" data-s="auf" aria-expanded="${auf}">${auf ? 'Schließen' : 'Anpassen'}${PF_AUF}</button></div></div>
-      ${auf ? panel(a) : ''}</article>`;
+  const LOGOMERK = {};
+  const stdLogo = (a) => ((STD.anlaesse.find((x) => x.id === a.id) || {}).logo || (LOGOS.some(([k]) => k === a.id) ? a.id : 'weihnachten'));
+  const FARBAUF = new Set();
+  const bearbeiten = (a, aktiv) => {
+    const t = SZ.termin(a), sofort = E.modus === 'immer' && E.immer === a.id, jahr = !sofort && a.an !== false;
+    const unter = E.modus === 'aus' ? 'Saisonschmuck ist aus' : aktiv === a ? 'läuft gerade' : a.an === false && !sofort ? 'ausgeschaltet' : t ? `nächstes Mal ab ${lang(t.b)}` : '';
+    const teil = (bild, titel, text, an, attr) => `<div class="sn-teil${an ? '' : ' aus'}"><span class="sn-teil-b">${bild}</span><div><b>${titel}</b><span>${text}</span></div>${sch(an, `${attr} title="${esc(titel)}: ${an ? 'an' : 'aus'}"`, an ? 'An' : 'Aus')}</div>`;
+    const logoTeil = teil(`<img src="${esc(a.logo ? logoVon(a) : SZ.logo(LOGOMERK[a.id] || stdLogo(a)) || grundLogo())}" alt="">`, a.logo === 'eigen' ? 'Eigenes Logo' : 'Logo zum Anlass', 'Oben links auf jeder Seite', !!a.logo, 'data-s="logo-an"');
+    const fxTeile = FX.map(([k]) => teil(fxBild(k, a.fx[k].art), TEIL[k][0](artN(k, a.fx[k].art)), TEIL[k][1], a.fx[k].an, `data-s="fx" data-k="${k}"`)).join('');
+    const logos = LOGOS.concat(a.logoBild ? [['eigen', 'Eigenes Bild']] : []);
+    const motive = `<h4 class="ssm-h">Logo</h4><div class="ssm-wahl ssm-wahl-logo" role="radiogroup" aria-label="Logo">${logos.map(([v, n]) => `<button type="button" class="ssm-w${(a.logo || '') === v ? ' an' : ''}" role="radio" aria-checked="${(a.logo || '') === v}" data-s="logo" data-v="${v}"><span class="ssm-w-b"><img src="${esc(v === 'eigen' ? a.logoBild : v ? SZ.logo(v) : grundLogo())}" alt=""></span><span class="ssm-w-n">${n}</span></button>`).join('')}</div>
+      <label class="ssm-medien">Eigenes Logo hochladen …<input type="file" accept="image/png,image/webp,image/svg+xml" data-s="medien" hidden></label>
+      ${FX.map(([k, tt, , arten]) => `<h4 class="ssm-h">${esc(tt)}</h4><div class="ssm-wahl" role="radiogroup" aria-label="${esc(tt)}">${arten.map(([v, n]) => `<button type="button" class="ssm-w${a.fx[k].art === v ? ' an' : ''}" role="radio" aria-checked="${a.fx[k].art === v}" data-s="art" data-k="${k}" data-v="${v}"><span class="ssm-w-b">${fxBild(k, v)}</span><span class="ssm-w-n">${n}</span></button>`).join('')}</div>`).join('')}`;
+    const eigen = !!(a.farben.haupt || a.farben.akzent) || FARBAUF.has(a.id);
+    const farbe = (k, tt, d) => { const v = a.farben[k]; return `<div class="ssm-farbe"><label class="ssm-swatch" style="background:${esc(v || STDFARBE[k])}"><input type="color" data-s="farbe" data-k="${k}" value="${esc(v || STDFARBE[k])}" aria-label="${tt} wählen"></label><div><b>${tt}</b><small>${v ? `Eigene Farbe ${esc(v.toUpperCase())}` : 'Standard'} · ${d}</small></div><button type="button" class="ssm-std" data-s="farbstd" data-k="${k}"${v ? '' : ' disabled'}>Standard</button></div>`; };
+    return `<div class="sn-bearb-w" data-id="${esc(a.id)}">
+      <button type="button" class="ssm-link sn-zur" data-s="zurueck">← Alle Anlässe</button>
+      <div class="ed-kopf sn-kopf"><h2>${esc(a.name)}${unter ? ` <small>${unter}</small>` : ''}</h2><div class="ed-kopf-r">${allesLink(a, 'Auf der Website ansehen')}</div></div>
+      <div class="sn-bearb"><div class="sn-schritte">
+      <section class="sn-schritt"><div class="sn-schritt-k"><span class="sn-nr">1</span><h3>Wann</h3></div><p>Wann der Schmuck auf der Website erscheint.</p>
+        <div class="sn-wahl2"><button type="button" class="${jahr ? 'an' : ''}" data-s="wann" data-v="jahr" aria-pressed="${jahr}"><b>Jedes Jahr zur gleichen Zeit</b><span>Kommt und geht von selbst</span></button><button type="button" class="${sofort ? 'an' : ''}" data-s="wann" data-v="sofort" aria-pressed="${sofort}"><b>Ab sofort, bis ich ausschalte</b><span>Zum Testen oder für einen Sonderfall</span></button></div>
+        ${sofort ? `<p class="sn-hinweis">Erscheint nach dem Speichern sofort, egal welches Datum ist. Zurück mit „Jedes Jahr zur gleichen Zeit“.</p>` : `${jahr ? '' : '<p class="sn-hinweis">Gerade ausgeschaltet. Mit „Jedes Jahr zur gleichen Zeit“ kommt er wieder von selbst.</p>'}
+        <div class="sn-satz">Von ${punktWahl(a, 'beginn')} bis ${punktWahl(a, 'ende')}</div>
+        ${t ? `<div class="sn-erg"><span>${t.laeuft ? 'Dieses Mal' : 'Nächstes Mal'}: <b>${kurzWt(t.b)} bis ${kurzWt(t.e)}</b></span><span>Beide Tage zählen mit.</span></div>` : ''}
+        <details class="sn-gen" data-g="zeit"><summary>Ein paar Tage früher oder später …</summary><div class="ssm-zr">${zeitpunkt(a, 'beginn')}${zeitpunkt(a, 'ende')}</div><p class="ssm-hinw">Liegt das Ende vor dem Beginn, ist es im folgenden Jahr gemeint (wie 1. Advent bis 6. Januar). Überschneiden sich zwei Anlässe, gilt der weiter vorn in der Liste.</p></details>`}
+      </section>
+      <section class="sn-schritt"><div class="sn-schritt-k"><span class="sn-nr">2</span><h3>Was erscheint</h3><span class="sn-alle"><button type="button" class="ssm-link" data-s="alle" data-v="1">Alles an</button><button type="button" class="ssm-link" data-s="alle" data-v="0">Alles aus</button></span></div>
+        <p>Die Gestaltung gehört zu ${esc(a.name)}. Schalte nur ab, was nicht erscheinen soll.</p>
+        <div class="sn-teile">${logoTeil}${fxTeile}</div>
+        <details class="sn-gen" data-g="motive"><summary>Andere Motive oder eigenes Logo wählen …</summary><div class="sn-motive">${motive}</div></details>
+      </section>
+      <section class="sn-schritt"><div class="sn-schritt-k"><span class="sn-nr">3</span><h3>Farben</h3><span class="sn-alle">${sch(eigen, 'data-s="eigenfarben"', 'Eigene Farben')}</span></div>
+        <p>Meist nicht nötig. Eingeschaltet färbt der Anlass Knöpfe und Akzente um.</p>
+        ${eigen ? `<div class="sn-farben">${farbe('haupt', 'Hauptfarbe', 'Knöpfe, Links, hervorgehobene Wörter')}${farbe('akzent', 'Akzentfarbe', 'Häkchen und Hinweise')}</div>` : ''}
+      </section></div>
+      <aside class="sn-vor"><h4 class="ssm-h">So sieht es aus</h4>${vorschau(a)}</aside></div></div>`;
   };
 
   const formular = () => `<div class="ssm-form"><div class="ssm-form-k"><b>Anlässe bearbeiten</b><small>Namen ändern, Reihenfolge festlegen (oben gilt bei Überschneidung), Anlässe hinzufügen oder entfernen.</small></div>
@@ -160,21 +244,23 @@
   function zeichne() {
     sync();
     const aktiv = heuteAktiv();
-    if (offen === null) offen = aktiv ? aktiv.id : '';
     const d = dirty();
     const fokus = document.activeElement && haupt.contains(document.activeElement) ? document.activeElement : null;
     const fSel = fokus && fokus.dataset.s ? `[data-s="${fokus.dataset.s}"]${fokus.dataset.w ? `[data-w="${fokus.dataset.w}"]` : ''}${fokus.dataset.k ? `[data-k="${fokus.dataset.k}"]` : ''}${fokus.dataset.v != null ? `[data-v="${fokus.dataset.v}"]` : ''}` : '';
     const fId = fokus && fokus.closest('[data-id]') ? fokus.closest('[data-id]').dataset.id : '';
-    const erwAuf = $$('.ssm-erw', haupt).filter((x) => x.open).map((x) => x.closest('[data-id]').dataset.id);
+    const gAuf = $$('details[data-g]', haupt).filter((x) => x.open).map((x) => x.dataset.g);
     const fassAuf = !!$('.ssm-fass[open]', haupt);
-    haupt.innerHTML = `<div class="ssm">
-      <div class="ed-kopf ssm-kopf"><h2>Saisonschmuck</h2><div class="ed-kopf-r ssm-leiste"><span class="ssm-stand${d ? ' offen' : ''}" role="status">${d ? 'Nicht gespeicherte Änderungen' : 'Alles gespeichert'}</span><button type="button" class="btn zw" data-s="verwerfen"${d ? '' : ' disabled'}>Verwerfen</button><button type="button" class="btn" data-s="speichern"${d ? '' : ' disabled'}>Speichern</button></div></div>
-      ${modusKarte()}
-      <div class="ssm-abs"><h3 class="ssm-h2">Anlässe</h3><p>Jeder Anlass hat einen Zeitraum, ein Logo, Effekte und auf Wunsch eigene Farben. Mit „Automatisch zeigen“ erscheint er von selbst, sobald sein Zeitraum beginnt. Überschneiden sich zwei Zeiträume, gilt der obere.</p></div>
-      ${formAnsicht ? formular() : `<div class="ssm-liste">${E.anlaesse.map((a) => zeile(a, aktiv)).join('')}</div>
-      <p class="ssm-unten"><button type="button" class="ssm-link" data-s="form">Erweitert: als Formular bearbeiten</button><span>Dort lassen sich auch Anlässe hinzufügen oder entfernen.</span></p>`}
-      ${fassungen()}${api.fuss('saison')}</div>`;
-    erwAuf.forEach((id) => { const x = $(`[data-id="${CSS.escape(id)}"] .ssm-erw`, haupt); if (x) x.open = true; });
+    const a = offen && finde(offen);
+    if (!a) offen = '';
+    haupt.innerHTML = a ? `<div class="ssm sn">${bearbeiten(a, aktiv)}${speicherLeiste(d)}</div>`
+      : `<div class="ssm sn">
+      <div class="ed-kopf sn-kopf"><h2>Saisonschmuck <small>${E.anlaesse.length} ${E.anlaesse.length === 1 ? 'Anlass' : 'Anlässe'} im Jahr</small></h2><div class="ed-kopf-r">${sch(E.modus !== 'aus', 'data-s="kalender" title="Aus: nirgends Saisonschmuck, normales Logo und normale Farben"', 'Saisonschmuck nach Kalender')}</div></div>
+      ${statusKarte(aktiv)}${jahresleiste(aktiv)}
+      <div class="sn-ab"><h3>Anlässe</h3><span>Jeder Anlass bringt seine Gestaltung mit. Du legst nur fest, wann er kommt und was davon erscheint.</span></div>
+      ${formAnsicht ? formular() : `<div class="sn-karten">${E.anlaesse.map((x, i) => karte(x, aktiv, i)).join('')}</div>`}
+      <div class="sn-unten">${fassungen()}${formAnsicht ? '' : '<button type="button" class="ssm-link" data-s="form">Anlässe hinzufügen, entfernen oder umsortieren</button>'}</div>
+      ${d ? speicherLeiste(d) : ''}${api.fuss('saison')}</div>`;
+    gAuf.forEach((g) => { const x = $(`details[data-g="${g}"]`, haupt); if (x) x.open = true; });
     if (fassAuf) { const x = $('.ssm-fass', haupt); if (x) x.open = true; }
     if (fSel) { const wo = fId ? $(`[data-id="${CSS.escape(fId)}"]`, haupt) : haupt; const x = wo && $(fSel, wo); if (x) x.focus({ preventScroll: true }); }
   }
@@ -189,7 +275,7 @@
     const b = e.target.closest('[data-s]'); if (!b || b.disabled) return;
     const s = b.dataset.s, a = anl(b);
     if (s === 'ansehen') { entwurfSichern(); return; } // Link öffnet die Startseite in neuem Tab
-    if (['modus', 'immer', 'bezug', 'tag', 'monat', 'tage', 'richtung', 'farbe', 'name', 'medien'].includes(s)) return; // über change
+    if (['modus', 'immer', 'punkt', 'bezug', 'tag', 'monat', 'tage', 'richtung', 'farbe', 'name', 'medien'].includes(s)) return; // über change
     if (s === 'speichern') {
       const alt = norm(api.D.saison);
       api.D.saison = Object.assign(kopie({ modus: E.modus, immer: E.immer, anlaesse: E.anlaesse }), { fassungen: [{ zeit: new Date().toISOString(), modus: alt.modus, immer: alt.immer, anlaesse: alt.anlaesse }].concat(alt.fassungen).slice(0, 5) });
@@ -197,6 +283,10 @@
     }
     if (s === 'verwerfen') { E = null; basis = ''; toast('Änderungen verworfen'); return neuZeichnen(); }
     if (s === 'fassung') { const f = norm(api.D.saison).fassungen[+b.dataset.i]; if (f) { E.modus = f.modus; E.immer = f.immer; E.anlaesse = kopie(f.anlaesse).map(SZ.normal); toast('Fassung geladen. Zum Übernehmen speichern.'); } return neuZeichnen(); }
+    if (s === 'kalender') { E.modus = E.modus === 'aus' ? 'auto' : 'aus'; return neuZeichnen(); }
+    if (s === 'kalender-zurueck') { E.modus = 'auto'; return neuZeichnen(); }
+    if (s === 'zurueck') { offen = ''; neuZeichnen(); scrollTo(0, 0); return; }
+    if (s === 'bearbeiten' && a) { offen = a.id; neuZeichnen(); scrollTo(0, 0); return; }
     if (s === 'form') { formAnsicht = true; return neuZeichnen(); }
     if (s === 'formzu') { formAnsicht = false; return neuZeichnen(); }
     if (s === 'neu') {
@@ -210,8 +300,15 @@
       E.anlaesse.splice(E.anlaesse.indexOf(a), 1); if (E.immer === a.id && E.anlaesse[0]) E.immer = E.anlaesse[0].id; if (offen === a.id) offen = ''; return neuZeichnen();
     }
     if (!a) return;
-    if (s === 'auf') { offen = offen === a.id ? '' : a.id; neuZeichnen(); const z = $(`[data-id="${CSS.escape(a.id)}"]`, haupt); if (z && offen) z.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return; }
     if (s === 'an') { a.an = a.an === false; return neuZeichnen(); }
+    if (s === 'wann') {
+      if (b.dataset.v === 'sofort') { E.modus = 'immer'; E.immer = a.id; }
+      else { if (E.modus === 'immer' && E.immer === a.id) E.modus = 'auto'; a.an = true; }
+      return neuZeichnen();
+    }
+    if (s === 'logo-an') { if (a.logo) { LOGOMERK[a.id] = a.logo; a.logo = ''; } else a.logo = LOGOMERK[a.id] || stdLogo(a); return neuZeichnen(); }
+    if (s === 'alle') { const an = b.dataset.v === '1'; SZ.FXK.forEach((k) => (a.fx[k].an = an)); if (an && !a.logo) a.logo = LOGOMERK[a.id] || stdLogo(a); if (!an && a.logo) { LOGOMERK[a.id] = a.logo; a.logo = ''; } return neuZeichnen(); }
+    if (s === 'eigenfarben') { if (a.farben.haupt || a.farben.akzent || FARBAUF.has(a.id)) { FARBAUF.delete(a.id); a.farben.haupt = ''; a.farben.akzent = ''; } else FARBAUF.add(a.id); return neuZeichnen(); }
     if (s === 'fx') { const k = b.dataset.k; a.fx[k].an = !a.fx[k].an; return neuZeichnen(); }
     if (s === 'art') { const k = b.dataset.k; a.fx[k].art = b.dataset.v; a.fx[k].an = true; return neuZeichnen(); }
     if (s === 'logo') { a.logo = b.dataset.v; return neuZeichnen(); }
@@ -227,6 +324,12 @@
     if (!a) return;
     if (s === 'name') { a.name = x.value.trim() || a.name; return neuZeichnen(); }
     if (s === 'bezug') { const alt = a[w]; a[w] = x.value === 'fest' ? { bezug: 'fest', tage: 0, tag: alt.bezug === 'fest' ? alt.tag : 1, monat: alt.bezug === 'fest' ? alt.monat : 1 } : { bezug: x.value, tage: alt.bezug === 'fest' ? 0 : alt.tage, tag: 1, monat: 1 }; return neuZeichnen(); }
+    if (s === 'punkt') {
+      const alt = a[w];
+      if (x.value === 'fest') { const dd = SZ.punkt(alt, new Date().getFullYear()); a[w] = { bezug: 'fest', tage: 0, tag: alt.bezug === 'fest' ? alt.tag : dd.getDate(), monat: alt.bezug === 'fest' ? alt.monat : dd.getMonth() + 1 }; }
+      else { const [bz, tg] = x.value.split(':'); a[w] = { bezug: bz, tage: +tg || 0, tag: 1, monat: 1 }; }
+      return neuZeichnen();
+    }
     if (s === 'tag' || s === 'monat') { a[w][s] = +x.value; return neuZeichnen(); }
     if (s === 'tage') { const v = Math.max(0, Math.min(120, Math.round(+x.value) || 0)); a[w].tage = (a[w].tage < 0 ? -1 : 1) * v; return neuZeichnen(); }
     if (s === 'richtung') { a[w].tage = (x.value === 'vor' ? -1 : 1) * Math.abs(a[w].tage); return neuZeichnen(); }
