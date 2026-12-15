@@ -1,375 +1,372 @@
 {
- "_info": "Weiterleitungen alte cloudvibe.de → neue Seite (301). Erfasst am 14.12.2026 mit Werkzeuge/alte_seite_holen.mjs (Sitemap + alle Links, Archiv in Dokumente/Alte_Website). Je Eintrag: [alte Adresse, neue Seite (id aus seiten.json), Anker auf der Seite oder leer, Hinweis, warum nötig]. Anfragen mit ?… (z. B. /appointment/6?staff_user_id=5) gehen über den Pfad ohne Parameter mit.",
- "liste": [
-  [
-   "/healthcare",
-   "gesundheitswesen",
-   "",
-   "",
-   "Bisherige Seite mit Google-Ranking und Links aus Angeboten und Mails; ohne Weiterleitung ginge beides verloren"
+  "_info": "Weiterleitungen alte cloudvibe.de → neue Seite (301). Erfasst am 14.12.2026 mit Werkzeuge/alte_seite_holen.mjs (Sitemap + alle Links, Archiv in Dokumente/Alte_Website). Je Eintrag: [alte Adresse, neue Seite (id aus seiten.json), Anker auf der Seite oder leer, Hinweis, warum nötig]. Anfragen mit ?… (z. B. /appointment/6?staff_user_id=5) gehen über den Pfad ohne Parameter mit.",
+  "liste": [
+    [
+      "/healthcare",
+      "gesundheitswesen",
+      "",
+      "",
+      "Bisherige Seite mit Google-Ranking und Links aus Angeboten und Mails; ohne Weiterleitung ginge beides verloren"
+    ],
+    [
+      "/it-fuer-arztpraxen",
+      "arztpraxen",
+      "",
+      "",
+      "Bisherige Seite mit Google-Ranking und Links aus Angeboten und Mails; ohne Weiterleitung ginge beides verloren"
+    ],
+    [
+      "/ti-anbindung-arztpraxis",
+      "ti",
+      "",
+      "",
+      "Bisherige Seite mit Google-Ranking und Links aus Angeboten und Mails; ohne Weiterleitung ginge beides verloren"
+    ],
+    [
+      "/telematikinfrastruktur",
+      "ti",
+      "",
+      "",
+      "Bisherige Seite mit Google-Ranking und Links aus Angeboten und Mails; ohne Weiterleitung ginge beides verloren"
+    ],
+    [
+      "/ti-fuer-apotheken",
+      "apotheken",
+      "",
+      "",
+      "Bisherige Seite mit Google-Ranking und Links aus Angeboten und Mails; ohne Weiterleitung ginge beides verloren"
+    ],
+    [
+      "/ti-fuer-pflegeeinrichtungen",
+      "pflege",
+      "",
+      "",
+      "Bisherige Seite mit Google-Ranking und Links aus Angeboten und Mails; ohne Weiterleitung ginge beides verloren"
+    ],
+    [
+      "/datev-support",
+      "datev",
+      "",
+      "",
+      "Bisherige Seite mit Google-Ranking und Links aus Angeboten und Mails; ohne Weiterleitung ginge beides verloren"
+    ],
+    [
+      "/selectline-software",
+      "selectline",
+      "",
+      "",
+      "Bisherige Seite mit Google-Ranking und Links aus Angeboten und Mails; ohne Weiterleitung ginge beides verloren"
+    ],
+    [
+      "/managed-backup",
+      "backup",
+      "",
+      "",
+      "Bisherige Seite mit Google-Ranking und Links aus Angeboten und Mails; ohne Weiterleitung ginge beides verloren"
+    ],
+    [
+      "/managed-firewall",
+      "firewall",
+      "",
+      "",
+      "Bisherige Seite mit Google-Ranking und Links aus Angeboten und Mails; ohne Weiterleitung ginge beides verloren"
+    ],
+    [
+      "/managed-security",
+      "firewall",
+      "",
+      "",
+      "Bisherige Seite mit Google-Ranking und Links aus Angeboten und Mails; ohne Weiterleitung ginge beides verloren"
+    ],
+    [
+      "/managed-phone-service",
+      "telefonie",
+      "",
+      "",
+      "Bisherige Seite mit Google-Ranking und Links aus Angeboten und Mails; ohne Weiterleitung ginge beides verloren"
+    ],
+    [
+      "/managed-infrastructure",
+      "managed",
+      "",
+      "keine eigene neue Seite",
+      "Bisherige Seite mit Google-Ranking und Links aus Angeboten und Mails; ohne Weiterleitung ginge beides verloren"
+    ],
+    [
+      "/managed-server",
+      "managed",
+      "",
+      "keine eigene neue Seite",
+      "Bisherige Seite mit Google-Ranking und Links aus Angeboten und Mails; ohne Weiterleitung ginge beides verloren"
+    ],
+    [
+      "/referenzen",
+      "referenzen",
+      "",
+      "",
+      "Bisherige Seite mit Google-Ranking und Links aus Angeboten und Mails; ohne Weiterleitung ginge beides verloren"
+    ],
+    [
+      "/kontakt",
+      "termin",
+      "",
+      "neue Seite hat kein /kontakt; Termin und Kontaktwege",
+      "Häufig verlinkte und gesuchte Adresse; die neue Seite hat kein /kontakt"
+    ],
+    [
+      "/appointment",
+      "termin",
+      "",
+      "Odoo-Terminbuchung",
+      "Terminlink aus Mails, Signaturen und Angeboten; sonst landen Interessenten auf einer Fehlerseite"
+    ],
+    [
+      "/appointment/5",
+      "termin",
+      "",
+      "Kostenlose IT-Erstberatung",
+      "Terminlink aus Mails, Signaturen und Angeboten; sonst landen Interessenten auf einer Fehlerseite"
+    ],
+    [
+      "/appointment/6",
+      "termin",
+      "",
+      "Technikgespräch (30 Minuten)",
+      "Terminlink aus Mails, Signaturen und Angeboten; sonst landen Interessenten auf einer Fehlerseite"
+    ],
+    [
+      "/calendar",
+      "termin",
+      "",
+      "leitet heute schon auf /appointment",
+      "Terminlink aus Mails, Signaturen und Angeboten; sonst landen Interessenten auf einer Fehlerseite"
+    ],
+    [
+      "/events",
+      "schulungen",
+      "",
+      "Odoo-Veranstaltungen",
+      "Link zu Veranstaltungen aus Einladungen und Newslettern"
+    ],
+    [
+      "/event",
+      "schulungen",
+      "",
+      "Odoo-Veranstaltungen",
+      "Link zu Veranstaltungen aus Einladungen und Newslettern"
+    ],
+    [
+      "/helpdesk",
+      "ticket",
+      "",
+      "",
+      "Supportlink, den Kunden als Lesezeichen und aus Ticket-Mails kennen"
+    ],
+    [
+      "/helpdesk/support-team-1",
+      "ticket",
+      "",
+      "",
+      "Supportlink, den Kunden als Lesezeichen und aus Ticket-Mails kennen"
+    ],
+    [
+      "/helpdesk/support-team-1/knowledgebase",
+      "support",
+      "",
+      "",
+      "Supportlink, den Kunden als Lesezeichen und aus Ticket-Mails kennen"
+    ],
+    [
+      "/einsatzgebiet",
+      "niederrhein",
+      "",
+      "",
+      "Bisherige Seite zum Einsatzgebiet, bei Google gefunden"
+    ],
+    [
+      "/it-dienstleister-goch",
+      "goch",
+      "",
+      "",
+      "Ortsseite für die Suche nach IT-Dienstleister vor Ort; führt zur neuen Ortsseite"
+    ],
+    [
+      "/it-dienstleister-kleve",
+      "kleve",
+      "",
+      "",
+      "Ortsseite für die Suche nach IT-Dienstleister vor Ort; führt zur neuen Ortsseite"
+    ],
+    [
+      "/it-dienstleister-kreis-kleve",
+      "niederrhein",
+      "",
+      "",
+      "Ortsseite für die Suche nach IT-Dienstleister in der Region; ohne eigene neue Seite führt sie zur Niederrhein-Seite"
+    ],
+    [
+      "/it-dienstleister-kreis-wesel",
+      "niederrhein",
+      "",
+      "keine eigene neue Seite",
+      "Ortsseite für die Suche nach IT-Dienstleister in der Region; ohne eigene neue Seite führt sie zur Niederrhein-Seite"
+    ],
+    [
+      "/it-dienstleister-kreis-borken",
+      "niederrhein",
+      "",
+      "keine eigene neue Seite",
+      "Ortsseite für die Suche nach IT-Dienstleister in der Region; ohne eigene neue Seite führt sie zur Niederrhein-Seite"
+    ],
+    [
+      "/it-dienstleister-kreis-viersen",
+      "niederrhein",
+      "",
+      "keine eigene neue Seite",
+      "Ortsseite für die Suche nach IT-Dienstleister in der Region; ohne eigene neue Seite führt sie zur Niederrhein-Seite"
+    ],
+    [
+      "/it-dienstleister-krefeld",
+      "niederrhein",
+      "",
+      "keine eigene neue Seite",
+      "Ortsseite für die Suche nach IT-Dienstleister in der Region; ohne eigene neue Seite führt sie zur Niederrhein-Seite"
+    ],
+    [
+      "/it-dienstleister-duisburg",
+      "niederrhein",
+      "",
+      "keine eigene neue Seite",
+      "Ortsseite für die Suche nach IT-Dienstleister in der Region; ohne eigene neue Seite führt sie zur Niederrhein-Seite"
+    ],
+    [
+      "/it-dienstleister-duesseldorf",
+      "niederrhein",
+      "",
+      "keine eigene neue Seite",
+      "Ortsseite für die Suche nach IT-Dienstleister in der Region; ohne eigene neue Seite führt sie zur Niederrhein-Seite"
+    ],
+    [
+      "/it-dienstleister-moenchengladbach",
+      "niederrhein",
+      "",
+      "keine eigene neue Seite",
+      "Ortsseite für die Suche nach IT-Dienstleister in der Region; ohne eigene neue Seite führt sie zur Niederrhein-Seite"
+    ],
+    [
+      "/it-dienstleister-rhein-kreis-neuss",
+      "niederrhein",
+      "",
+      "keine eigene neue Seite",
+      "Ortsseite für die Suche nach IT-Dienstleister in der Region; ohne eigene neue Seite führt sie zur Niederrhein-Seite"
+    ],
+    [
+      "/lexikon/backup",
+      "lexikon",
+      "lx-backup",
+      "",
+      "Langer Lexikon-Artikel, bei Google gefunden und von anderen Seiten verlinkt; führt jetzt zum Begriff"
+    ],
+    [
+      "/lexikon/cloud-backup",
+      "lexikon",
+      "lx-backup",
+      "",
+      "Langer Lexikon-Artikel, bei Google gefunden und von anderen Seiten verlinkt; führt jetzt zum Begriff"
+    ],
+    [
+      "/lexikon/kim",
+      "lexikon",
+      "lx-kim",
+      "",
+      "Langer Lexikon-Artikel, bei Google gefunden und von anderen Seiten verlinkt; führt jetzt zum Begriff"
+    ],
+    [
+      "/lexikon/ransomware-angriff",
+      "lexikon",
+      "lx-ransomware",
+      "",
+      "Langer Lexikon-Artikel, bei Google gefunden und von anderen Seiten verlinkt; führt jetzt zum Begriff"
+    ],
+    [
+      "/lexikon/telematikinfrastruktur-ti",
+      "lexikon",
+      "lx-ti",
+      "",
+      "Langer Lexikon-Artikel, bei Google gefunden und von anderen Seiten verlinkt; führt jetzt zum Begriff"
+    ],
+    [
+      "/lexikon/ti-gateway",
+      "lexikon",
+      "lx-tigateway",
+      "",
+      "Langer Lexikon-Artikel, bei Google gefunden und von anderen Seiten verlinkt; führt jetzt zum Begriff"
+    ],
+    [
+      "/lexikon/ti-konnektor",
+      "lexikon",
+      "lx-konnektor",
+      "",
+      "Langer Lexikon-Artikel, bei Google gefunden und von anderen Seiten verlinkt; führt jetzt zum Begriff"
+    ],
+    [
+      "/lexikon/vpn",
+      "lexikon",
+      "lx-vpn",
+      "",
+      "Langer Lexikon-Artikel, bei Google gefunden und von anderen Seiten verlinkt; führt jetzt zum Begriff"
+    ],
+    [
+      "/lexikon/erp-software",
+      "lexikon",
+      "lx-erp",
+      "Begriff neu im Lexikon (aus der alten Seite übernommen)",
+      "Langer Lexikon-Artikel, bei Google gefunden und von anderen Seiten verlinkt; führt jetzt zum Begriff"
+    ],
+    [
+      "/lexikon/hosting",
+      "lexikon",
+      "lx-hosting",
+      "Begriff neu im Lexikon (aus der alten Seite übernommen)",
+      "Langer Lexikon-Artikel, bei Google gefunden und von anderen Seiten verlinkt; führt jetzt zum Begriff"
+    ],
+    [
+      "/lexikon/patch",
+      "lexikon",
+      "lx-patch",
+      "Begriff neu im Lexikon (aus der alten Seite übernommen)",
+      "Langer Lexikon-Artikel, bei Google gefunden und von anderen Seiten verlinkt; führt jetzt zum Begriff"
+    ]
   ],
-  [
-   "/it-fuer-arztpraxen",
-   "arztpraxen",
-   "",
-   "",
-   "Bisherige Seite mit Google-Ranking und Links aus Angeboten und Mails; ohne Weiterleitung ginge beides verloren"
+  "bleiben": [
+    [
+      "/",
+      "Startseite, gleiche Adresse"
+    ],
+    [
+      "/impressum",
+      "gleiche Adresse"
+    ],
+    [
+      "/datenschutz",
+      "gleiche Adresse"
+    ],
+    [
+      "/lexikon",
+      "gleiche Adresse"
+    ],
+    [
+      "/ueber-uns",
+      "gleiche Adresse"
+    ],
+    [
+      "/fernwartung/cloudvibe-quicksupport.exe",
+      "Fernwartungs-Download: Datei muss unter dieser Adresse weiter laden (Kunden haben Verknüpfungen), oder auf die neue Download-Datei umleiten"
+    ],
+    [
+      "/website/info",
+      "Odoo-Systemseite (noindex), keine Weiterleitung nötig"
+    ]
   ],
-  [
-   "/ti-anbindung-arztpraxis",
-   "ti",
-   "",
-   "",
-   "Bisherige Seite mit Google-Ranking und Links aus Angeboten und Mails; ohne Weiterleitung ginge beides verloren"
-  ],
-  [
-   "/telematikinfrastruktur",
-   "ti",
-   "",
-   "",
-   "Bisherige Seite mit Google-Ranking und Links aus Angeboten und Mails; ohne Weiterleitung ginge beides verloren"
-  ],
-  [
-   "/ti-fuer-apotheken",
-   "apotheken",
-   "",
-   "",
-   "Bisherige Seite mit Google-Ranking und Links aus Angeboten und Mails; ohne Weiterleitung ginge beides verloren"
-  ],
-  [
-   "/ti-fuer-pflegeeinrichtungen",
-   "pflege",
-   "",
-   "",
-   "Bisherige Seite mit Google-Ranking und Links aus Angeboten und Mails; ohne Weiterleitung ginge beides verloren"
-  ],
-  [
-   "/datev-support",
-   "datev",
-   "",
-   "",
-   "Bisherige Seite mit Google-Ranking und Links aus Angeboten und Mails; ohne Weiterleitung ginge beides verloren"
-  ],
-  [
-   "/selectline-software",
-   "selectline",
-   "",
-   "",
-   "Bisherige Seite mit Google-Ranking und Links aus Angeboten und Mails; ohne Weiterleitung ginge beides verloren"
-  ],
-  [
-   "/managed-backup",
-   "backup",
-   "",
-   "",
-   "Bisherige Seite mit Google-Ranking und Links aus Angeboten und Mails; ohne Weiterleitung ginge beides verloren"
-  ],
-  [
-   "/managed-firewall",
-   "firewall",
-   "",
-   "",
-   "Bisherige Seite mit Google-Ranking und Links aus Angeboten und Mails; ohne Weiterleitung ginge beides verloren"
-  ],
-  [
-   "/managed-security",
-   "firewall",
-   "",
-   "",
-   "Bisherige Seite mit Google-Ranking und Links aus Angeboten und Mails; ohne Weiterleitung ginge beides verloren"
-  ],
-  [
-   "/managed-phone-service",
-   "telefonie",
-   "",
-   "",
-   "Bisherige Seite mit Google-Ranking und Links aus Angeboten und Mails; ohne Weiterleitung ginge beides verloren"
-  ],
-  [
-   "/managed-infrastructure",
-   "managed",
-   "",
-   "keine eigene neue Seite",
-   "Bisherige Seite mit Google-Ranking und Links aus Angeboten und Mails; ohne Weiterleitung ginge beides verloren"
-  ],
-  [
-   "/managed-server",
-   "managed",
-   "",
-   "keine eigene neue Seite",
-   "Bisherige Seite mit Google-Ranking und Links aus Angeboten und Mails; ohne Weiterleitung ginge beides verloren"
-  ],
-  [
-   "/referenzen",
-   "referenzen",
-   "",
-   "",
-   "Bisherige Seite mit Google-Ranking und Links aus Angeboten und Mails; ohne Weiterleitung ginge beides verloren"
-  ],
-  [
-   "/kontakt",
-   "termin",
-   "",
-   "neue Seite hat kein /kontakt; Termin und Kontaktwege",
-   "Häufig verlinkte und gesuchte Adresse; die neue Seite hat kein /kontakt"
-  ],
-  [
-   "/appointment",
-   "termin",
-   "",
-   "Odoo-Terminbuchung",
-   "Terminlink aus Mails, Signaturen und Angeboten; sonst landen Interessenten auf einer Fehlerseite"
-  ],
-  [
-   "/appointment/5",
-   "termin",
-   "",
-   "Kostenlose IT-Erstberatung",
-   "Terminlink aus Mails, Signaturen und Angeboten; sonst landen Interessenten auf einer Fehlerseite"
-  ],
-  [
-   "/appointment/6",
-   "termin",
-   "",
-   "Technikgespräch (30 Minuten)",
-   "Terminlink aus Mails, Signaturen und Angeboten; sonst landen Interessenten auf einer Fehlerseite"
-  ],
-  [
-   "/calendar",
-   "termin",
-   "",
-   "leitet heute schon auf /appointment",
-   "Terminlink aus Mails, Signaturen und Angeboten; sonst landen Interessenten auf einer Fehlerseite"
-  ],
-  [
-   "/events",
-   "schulungen",
-   "",
-   "Odoo-Veranstaltungen",
-   "Link zu Veranstaltungen aus Einladungen und Newslettern"
-  ],
-  [
-   "/event",
-   "schulungen",
-   "",
-   "Odoo-Veranstaltungen",
-   "Link zu Veranstaltungen aus Einladungen und Newslettern"
-  ],
-  [
-   "/helpdesk",
-   "ticket",
-   "",
-   "",
-   "Supportlink, den Kunden als Lesezeichen und aus Ticket-Mails kennen"
-  ],
-  [
-   "/helpdesk/support-team-1",
-   "ticket",
-   "",
-   "",
-   "Supportlink, den Kunden als Lesezeichen und aus Ticket-Mails kennen"
-  ],
-  [
-   "/helpdesk/support-team-1/knowledgebase",
-   "support",
-   "",
-   "",
-   "Supportlink, den Kunden als Lesezeichen und aus Ticket-Mails kennen"
-  ],
-  [
-   "/datenschutz",
-   "recht",
-   "datenschutz",
-   "",
-   "Pflichtseite, auf die Formulare, Mails und Cookie-Hinweise verweisen"
-  ],
-  [
-   "/einsatzgebiet",
-   "niederrhein",
-   "",
-   "",
-   "Bisherige Seite zum Einsatzgebiet, bei Google gefunden"
-  ],
-  [
-   "/it-dienstleister-goch",
-   "goch",
-   "",
-   "",
-   "Ortsseite für die Suche nach IT-Dienstleister vor Ort; führt zur neuen Ortsseite"
-  ],
-  [
-   "/it-dienstleister-kleve",
-   "kleve",
-   "",
-   "",
-   "Ortsseite für die Suche nach IT-Dienstleister vor Ort; führt zur neuen Ortsseite"
-  ],
-  [
-   "/it-dienstleister-kreis-kleve",
-   "niederrhein",
-   "",
-   "",
-   "Ortsseite für die Suche nach IT-Dienstleister in der Region; ohne eigene neue Seite führt sie zur Niederrhein-Seite"
-  ],
-  [
-   "/it-dienstleister-kreis-wesel",
-   "niederrhein",
-   "",
-   "keine eigene neue Seite",
-   "Ortsseite für die Suche nach IT-Dienstleister in der Region; ohne eigene neue Seite führt sie zur Niederrhein-Seite"
-  ],
-  [
-   "/it-dienstleister-kreis-borken",
-   "niederrhein",
-   "",
-   "keine eigene neue Seite",
-   "Ortsseite für die Suche nach IT-Dienstleister in der Region; ohne eigene neue Seite führt sie zur Niederrhein-Seite"
-  ],
-  [
-   "/it-dienstleister-kreis-viersen",
-   "niederrhein",
-   "",
-   "keine eigene neue Seite",
-   "Ortsseite für die Suche nach IT-Dienstleister in der Region; ohne eigene neue Seite führt sie zur Niederrhein-Seite"
-  ],
-  [
-   "/it-dienstleister-krefeld",
-   "niederrhein",
-   "",
-   "keine eigene neue Seite",
-   "Ortsseite für die Suche nach IT-Dienstleister in der Region; ohne eigene neue Seite führt sie zur Niederrhein-Seite"
-  ],
-  [
-   "/it-dienstleister-duisburg",
-   "niederrhein",
-   "",
-   "keine eigene neue Seite",
-   "Ortsseite für die Suche nach IT-Dienstleister in der Region; ohne eigene neue Seite führt sie zur Niederrhein-Seite"
-  ],
-  [
-   "/it-dienstleister-duesseldorf",
-   "niederrhein",
-   "",
-   "keine eigene neue Seite",
-   "Ortsseite für die Suche nach IT-Dienstleister in der Region; ohne eigene neue Seite führt sie zur Niederrhein-Seite"
-  ],
-  [
-   "/it-dienstleister-moenchengladbach",
-   "niederrhein",
-   "",
-   "keine eigene neue Seite",
-   "Ortsseite für die Suche nach IT-Dienstleister in der Region; ohne eigene neue Seite führt sie zur Niederrhein-Seite"
-  ],
-  [
-   "/it-dienstleister-rhein-kreis-neuss",
-   "niederrhein",
-   "",
-   "keine eigene neue Seite",
-   "Ortsseite für die Suche nach IT-Dienstleister in der Region; ohne eigene neue Seite führt sie zur Niederrhein-Seite"
-  ],
-  [
-   "/lexikon/backup",
-   "lexikon",
-   "lx-backup",
-   "",
-   "Langer Lexikon-Artikel, bei Google gefunden und von anderen Seiten verlinkt; führt jetzt zum Begriff"
-  ],
-  [
-   "/lexikon/cloud-backup",
-   "lexikon",
-   "lx-backup",
-   "",
-   "Langer Lexikon-Artikel, bei Google gefunden und von anderen Seiten verlinkt; führt jetzt zum Begriff"
-  ],
-  [
-   "/lexikon/kim",
-   "lexikon",
-   "lx-kim",
-   "",
-   "Langer Lexikon-Artikel, bei Google gefunden und von anderen Seiten verlinkt; führt jetzt zum Begriff"
-  ],
-  [
-   "/lexikon/ransomware-angriff",
-   "lexikon",
-   "lx-ransomware",
-   "",
-   "Langer Lexikon-Artikel, bei Google gefunden und von anderen Seiten verlinkt; führt jetzt zum Begriff"
-  ],
-  [
-   "/lexikon/telematikinfrastruktur-ti",
-   "lexikon",
-   "lx-ti",
-   "",
-   "Langer Lexikon-Artikel, bei Google gefunden und von anderen Seiten verlinkt; führt jetzt zum Begriff"
-  ],
-  [
-   "/lexikon/ti-gateway",
-   "lexikon",
-   "lx-tigateway",
-   "",
-   "Langer Lexikon-Artikel, bei Google gefunden und von anderen Seiten verlinkt; führt jetzt zum Begriff"
-  ],
-  [
-   "/lexikon/ti-konnektor",
-   "lexikon",
-   "lx-konnektor",
-   "",
-   "Langer Lexikon-Artikel, bei Google gefunden und von anderen Seiten verlinkt; führt jetzt zum Begriff"
-  ],
-  [
-   "/lexikon/vpn",
-   "lexikon",
-   "lx-vpn",
-   "",
-   "Langer Lexikon-Artikel, bei Google gefunden und von anderen Seiten verlinkt; führt jetzt zum Begriff"
-  ],
-  [
-   "/lexikon/erp-software",
-   "lexikon",
-   "lx-erp",
-   "Begriff neu im Lexikon (aus der alten Seite übernommen)",
-   "Langer Lexikon-Artikel, bei Google gefunden und von anderen Seiten verlinkt; führt jetzt zum Begriff"
-  ],
-  [
-   "/lexikon/hosting",
-   "lexikon",
-   "lx-hosting",
-   "Begriff neu im Lexikon (aus der alten Seite übernommen)",
-   "Langer Lexikon-Artikel, bei Google gefunden und von anderen Seiten verlinkt; führt jetzt zum Begriff"
-  ],
-  [
-   "/lexikon/patch",
-   "lexikon",
-   "lx-patch",
-   "Begriff neu im Lexikon (aus der alten Seite übernommen)",
-   "Langer Lexikon-Artikel, bei Google gefunden und von anderen Seiten verlinkt; führt jetzt zum Begriff"
-  ]
- ],
- "bleiben": [
-  [
-   "/",
-   "Startseite, gleiche Adresse"
-  ],
-  [
-   "/impressum",
-   "gleiche Adresse"
-  ],
-  [
-   "/lexikon",
-   "gleiche Adresse"
-  ],
-  [
-   "/ueber-uns",
-   "gleiche Adresse"
-  ],
-  [
-   "/fernwartung/cloudvibe-quicksupport.exe",
-   "Fernwartungs-Download: Datei muss unter dieser Adresse weiter laden (Kunden haben Verknüpfungen), oder auf die neue Download-Datei umleiten"
-  ],
-  [
-   "/website/info",
-   "Odoo-Systemseite (noindex), keine Weiterleitung nötig"
-  ]
- ],
- "warum": "Die neue Website hat neue Adressen. Die alten stehen weiter bei Google, in Lesezeichen, Mails, Angeboten, Flyern und auf anderen Websites. Ohne Weiterleitung landen diese Besucher auf „Seite nicht gefunden“, und das über Jahre aufgebaute Google-Ranking fängt bei null an. Mit einer Weiterleitung (301) kommen Besucher auf die passende neue Seite und Google überträgt das Ranking."
+  "warum": "Die neue Website hat neue Adressen. Die alten stehen weiter bei Google, in Lesezeichen, Mails, Angeboten, Flyern und auf anderen Websites. Ohne Weiterleitung landen diese Besucher auf „Seite nicht gefunden“, und das über Jahre aufgebaute Google-Ranking fängt bei null an. Mit einer Weiterleitung (301) kommen Besucher auf die passende neue Seite und Google überträgt das Ranking."
 }

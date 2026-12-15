@@ -61,4 +61,6 @@
 - [IT-Lexikon: TI, Backup, Firewall einfach erklärt](https://cloudvibe.de/lexikon): IT-Begriffe einfach erklärt: Telematikinfrastruktur, Konnektor, KIM, Managed Backup, Firewall, SLA, DATEV und mehr. Das Lexikon von cloudvibe aus Goch.
 
 ## Weitere Seiten
-- [Impressum, Datenschutz und AGB](https://cloudvibe.de/impressum): Impressum der cloudvibe GmbH aus Goch mit Anbieterangaben, Handelsregister und Umsatzsteuer-ID, dazu Datenschutzerklärung und Allgemeine Geschäftsbedingungen.
+- [Impressum](https://cloudvibe.de/impressum): Impressum der cloudvibe GmbH aus Goch: Anbieter, Handelsregister, Vertretung, Kontakt und Umsatzsteuer-ID.
+- [Datenschutzerklärung](https://cloudvibe.de/datenschutz): Datenschutzerklärung der cloudvibe GmbH: welche Daten wir auf dieser Website erheben, wofür und welche Rechte du hast.
+- [Allgemeine Geschäftsbedingungen](https://cloudvibe.de/agb): Allgemeine Geschäftsbedingungen der cloudvibe GmbH für IT-Dienstleistungen, Managed Services und Projekte.

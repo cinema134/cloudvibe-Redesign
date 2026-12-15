@@ -24,7 +24,6 @@
 /helpdesk;/support/ticket;301;;Supportlink, den Kunden als Lesezeichen und aus Ticket-Mails kennen
 /helpdesk/support-team-1;/support/ticket;301;;Supportlink, den Kunden als Lesezeichen und aus Ticket-Mails kennen
 /helpdesk/support-team-1/knowledgebase;/support;301;;Supportlink, den Kunden als Lesezeichen und aus Ticket-Mails kennen
-/datenschutz;/impressum#datenschutz;301;;Pflichtseite, auf die Formulare, Mails und Cookie-Hinweise verweisen
 /einsatzgebiet;/it-service-niederrhein;301;;Bisherige Seite zum Einsatzgebiet, bei Google gefunden
 /it-dienstleister-goch;/it-service-goch;301;;"Ortsseite für die Suche nach IT-Dienstleister vor Ort; führt zur neuen Ortsseite"
 /it-dienstleister-kleve;/it-service-kleve;301;;"Ortsseite für die Suche nach IT-Dienstleister vor Ort; führt zur neuen Ortsseite"
@@ -50,6 +49,7 @@
 /lexikon/patch;/lexikon#lx-patch;301;Begriff neu im Lexikon (aus der alten Seite übernommen);"Langer Lexikon-Artikel, bei Google gefunden und von anderen Seiten verlinkt; führt jetzt zum Begriff"
 /;/;bleibt;Startseite, gleiche Adresse;
 /impressum;/impressum;bleibt;gleiche Adresse;
+/datenschutz;/datenschutz;bleibt;gleiche Adresse;
 /lexikon;/lexikon;bleibt;gleiche Adresse;
 /ueber-uns;/ueber-uns;bleibt;gleiche Adresse;
 /fernwartung/cloudvibe-quicksupport.exe;/fernwartung/cloudvibe-quicksupport.exe;bleibt;Fernwartungs-Download: Datei muss unter dieser Adresse weiter laden (Kunden haben Verknüpfungen), oder auf die neue Download-Datei umleiten;

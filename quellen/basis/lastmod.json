@@ -24,8 +24,8 @@
   "datum": "2026-12-14"
  },
  "/sicherheits-check": {
-  "hash": "516106ab152a",
-  "datum": "2026-12-14"
+  "hash": "b3caf320a5a4",
+  "datum": "2026-12-15"
  },
  "/kanzleien": {
   "hash": "85bb46b72b01",
@@ -128,15 +128,15 @@
   "datum": "2026-12-14"
  },
  "/news/newsletter": {
-  "hash": "d8dbb4653ae1",
-  "datum": "2026-12-14"
+  "hash": "29b2bfe85084",
+  "datum": "2026-12-15"
  },
  "/news/datensicherung-in-der-praxis": {
   "hash": "557343ea563b",
   "datum": "2026-12-14"
  },
  "/impressum": {
-  "hash": "ecc108db8631",
+  "hash": "8034b0402618",
   "datum": "2026-12-15"
  },
  "/lexikon": {
@@ -157,6 +157,14 @@
  },
  "/support/ticket": {
   "hash": "9b5e3041f21a",
+  "datum": "2026-12-15"
+ },
+ "/datenschutz": {
+  "hash": "be10575c8390",
+  "datum": "2026-12-15"
+ },
+ "/agb": {
+  "hash": "3be46c2838ec",
   "datum": "2026-12-15"
  }
 }

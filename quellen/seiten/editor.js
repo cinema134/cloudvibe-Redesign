@@ -581,7 +581,7 @@
     },
     recht() {
       const T = [['impressum', 'Impressum'], ['datenschutz', 'Datenschutz'], ['agb', 'AGB']];
-      haupt.innerHTML = kopf('Rechtliches', '', '', Z.recht) + `<div class="ed-recht">${T.map(([k, t]) => { const r = D.recht[k]; return `<section class="ed-form ed-rk"><div class="ed-rk-k"><h3 class="ed-h3 ed-h3-f">${t}</h3><a class="btn zw ed-bearb" href="${esc(Z.recht)}?bearbeiten=1&amp;vom=editor#${k}">Text bearbeiten</a></div>
+      haupt.innerHTML = kopf('Rechtliches', '', '', Z.recht) + `<div class="ed-recht">${T.map(([k, t]) => { const r = D.recht[k]; return `<section class="ed-form ed-rk"><div class="ed-rk-k"><h3 class="ed-h3 ed-h3-f">${t}</h3><a class="btn zw ed-bearb" href="${esc(Z[k] || Z.recht)}?bearbeiten=1&amp;vom=editor#${k}">Text bearbeiten</a></div>
         <div class="ed-felder"><div class="ed-feld"><label for="ed-st-${k}">Stand</label><input id="ed-st-${k}" type="date" data-k="${k}" value="${esc(r.stand)}"></div><div class="ed-feld"><label for="ed-no-${k}">Notiz zur Fassung</label><input id="ed-no-${k}" type="text" data-n="${k}" placeholder="z. B. Newsletter ergänzt"></div></div>
         <div class="ed-fb"><label class="ed-rk-neu"><input type="checkbox" data-nf="${k}"${r.stand ? '' : ' disabled'}> Neue Fassung: bisherigen Stand unter „Frühere Fassungen“ aufheben</label><button type="button" class="btn" data-a="rspeichern" data-k="${k}">Speichern</button></div>
         ${r.fassungen.length ? `<div class="ed-fass"><span class="ed-lab">Frühere Fassungen</span>${r.fassungen.map((x) => `<div><b>${esc(datKurz(x.stand))}</b><span class="ed-leise">${esc(x.notiz || '')}</span></div>`).join('')}</div>` : ''}</section>`; }).join('')}</div>` + fuss('recht');
@@ -796,7 +796,7 @@
     { id: 'inhalte', gr: 'vor', t: 'Offene Inhalte liefern', d: 'Partner-Logos, Inhalte der SLA, Umfang des Praxis-Checks und die offenen Fragen zu Backup, Microsoft-365-Backup, WLAN und Telefonie.', wo: ['seiten'], q: 'Uebergabe_Coding/README.md „Noch offen“, Startprompt Chat 29 Punkt 5' },
     { id: 'fakten', gr: 'vor', t: 'Fristen und Zahlen prüfen', d: 'TI-Fristen, BSI-Zahlen und die unsicheren Angaben im Lexikon mit aktuellen, möglichst amtlichen Quellen prüfen.', wo: ['lexikon', 'seiten'], q: 'README „Noch offen“, Startprompt Chat 29 Punkt 7' },
     { id: 'recht', gr: 'vor', t: 'Rechtstexte fertigstellen', d: 'Datenschutzerklärung von der bisherigen Website übernommen; vor dem Livegang auf neue Formulare (Termin, Ticket) prüfen. AGB eingepflegt (Stand 01.12.2026, Version 3.5). Ladungsfähige Anschrift im Impressum klären.', wo: ['recht'],
-      info: () => `${['impressum', 'datenschutz', 'agb'].filter((k) => D.recht[k].stand).length} von 3 mit Stand`, q: 'seiten/recht.html' },
+      info: () => `${['impressum', 'datenschutz', 'agb'].filter((k) => D.recht[k].stand).length} von 3 mit Stand`, q: 'seiten/impressum.html, datenschutz.html, agb.html' },
     { id: 'notfall', gr: 'vor', t: 'Echte Notfallnummer eintragen', d: 'Die Notfallnummer mit der Endung -99 ist ein Platzhalter. Die echte Nummer unter Kontakt und Zeiten eintragen.', wo: ['kontakt'],
       info: () => (D.kontakt.notfall === I.START_TEL.notfall ? 'noch Platzhalter' : 'eingetragen: ' + D.kontakt.notfall), q: 'seiten.json → notfall, OPTIONEN.md „Support-Menü und Notfallnummer“' },
     { id: 'kontakt', gr: 'vor', t: 'Kontaktdaten bestätigen', d: 'Beratungsnummer, support@ und die Bürozeiten bestätigen.', wo: ['kontakt'], q: 'README „Noch offen“ (Bestätigung Sales-Nummer, support@)' },

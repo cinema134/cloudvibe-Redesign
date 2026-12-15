@@ -211,7 +211,7 @@ const CV_INHALT = (function () {
     ['impressum', 'datenschutz', 'agb'].forEach((k) => {
       const r = d.recht[k], sec = document.getElementById(k);
       if (!r || !r.stand || !sec || !sec.classList.contains('recht')) return;
-      const h = sec.querySelector('h2'); if (!h) return;
+      const h = sec.querySelector('h2'); // Einzelseiten (15.12.2026) haben die Überschrift als h1 im Kopf
       let p = sec.querySelector('.recht-stand');
       // im Textblock oben einsetzen (neben h2 würde die Zeile die rechte Spalte belegen und den Text nach links schieben)
       if (!p) { p = document.createElement('p'); p.className = 'leise recht-stand'; const tx = sec.querySelector('.recht-text'); if (tx) tx.prepend(p); else h.after(p); }

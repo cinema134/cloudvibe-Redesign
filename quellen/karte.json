@@ -176,8 +176,16 @@
       "t": "Aktuelle Störungen"
     },
     {
-      "id": "recht",
-      "t": "Impressum, Datenschutz, AGB"
+      "id": "impressum",
+      "t": "Impressum"
+    },
+    {
+      "id": "datenschutz",
+      "t": "Datenschutz"
+    },
+    {
+      "id": "agb",
+      "t": "AGB"
     }
   ],
   "offen": [

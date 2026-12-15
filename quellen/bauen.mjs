@@ -325,7 +325,7 @@ function seoKopf(id, seite, html) {
 const WELT = { gesundheitswesen: 'gesundheit', arztpraxen: 'arztpraxis', apotheken: 'apotheke', pflege: 'pflege', ti: 'gesundheit',
   kanzleien: 'kanzlei', unternehmen: 'unternehmen', selectline: 'unternehmen', datev: 'kanzlei' };
 const GESUNDHEIT = ['gesundheit', 'arztpraxis', 'apotheke', 'pflege'];
-const OHNE_MODULE = ['startseite', 'konzepte', 'welten', 'wellen', 'ticket', 'termin', 'recht', 'lexikon', 'login', 'sicherheitscheck', 'stoerungen']; // Werkzeug-, Formular- und Rechtsseiten; Aktuelle Störungen (Konzept 49) wie Lexikon ohne Zusatzmodule
+const OHNE_MODULE = ['startseite', 'konzepte', 'welten', 'wellen', 'ticket', 'termin', 'impressum', 'datenschutz', 'agb', 'lexikon', 'login', 'sicherheitscheck', 'stoerungen']; // Werkzeug-, Formular- und Rechtsseiten; Aktuelle Störungen (Konzept 49) wie Lexikon ohne Zusatzmodule
 function mitZusatz(id, seite, html) {
   if (OHNE_MODULE.includes(id) || seite.noindex) return html;
   const welt = WELT[id] || 'allgemein', gesund = GESUNDHEIT.includes(welt);
