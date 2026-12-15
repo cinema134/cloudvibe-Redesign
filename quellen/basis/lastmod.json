@@ -32,8 +32,8 @@
   "datum": "2026-12-14"
  },
  "/unternehmen": {
-  "hash": "66d86f31f517",
-  "datum": "2026-12-14"
+  "hash": "290a624636bc",
+  "datum": "2026-12-15"
  },
  "/leistungen/datev": {
   "hash": "eea770babf0e",
@@ -152,7 +152,7 @@
   "datum": "2026-12-14"
  },
  "/support": {
-  "hash": "b3c2d62bf841",
+  "hash": "84d58a55868f",
   "datum": "2026-12-15"
  },
  "/support/ticket": {

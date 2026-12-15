@@ -10,7 +10,7 @@
  --hi:inset 0 1px 0 rgba(255,255,255,.7);
  --phbg:#FFF4E0;--phtx:#8A5A00;--phln:#E9B860;
  /* Logo frei links: EIN Wert für alle Seiten, Maßstab ist die Startseite (Leon, 20.11.2026: 90 px hoch, 70 px Abstand) */
- --lgh:90px;--lga:70px;
+ --lgh:64px;--lga:70px;/* Leon 15.12.2026: Logo bündig mit der Leiste (vorher 90px) */
  --gut:28px;
 }
 body.dark{
@@ -138,8 +138,8 @@ body.lgB:not(.stuck) .kopf .logo{display:none}
 body.lgB:not(.stuck) .kopf .w{max-width:none;margin:0 var(--gk) 0 auto;width:calc(100% - var(--gk)*2 - var(--lgh)*2.2436 - var(--lga));padding-left:34px}
 body.stuck .kopf{top:12px;animation:kopfRein .45s ease both}
 @keyframes kopfRein{from{transform:translateY(-130%)}to{transform:none}}
-@media(max-width:1280px){:root{--lgh:72px;--lga:40px}}
-@media(max-width:1180px){:root{--lgh:56px;--lga:20px}.kopf nav{gap:14px;margin:0 6px;font-size:14.5px}.kopf .w{gap:12px}body.lgB:not(.stuck) .kopf .w{padding-left:24px}.kopf .cta{padding:12px 20px;font-size:14.5px}}
+@media(max-width:1280px){:root{--lgh:60px;--lga:40px}}
+@media(max-width:1180px){:root{--lgh:52px;--lga:20px}.kopf nav{gap:14px;margin:0 6px;font-size:14.5px}.kopf .w{gap:12px}body.lgB:not(.stuck) .kopf .w{padding-left:24px}.kopf .cta{padding:12px 20px;font-size:14.5px}}
 @media(max-width:1040px){
  .kopf nav{display:none}
  body.lgB .lgOut{display:none!important}
@@ -159,6 +159,7 @@ body.dark .kopf .dd-m{background:color-mix(in srgb,#121A27 92%,transparent);box-
 .kopf .dd:hover>a .chev,.kopf .dd.auf>a .chev,.kopf .dd:hover>.sup .chev{transform:rotate(180deg);opacity:.9}
 .kopf .chev{transition:transform .25s}
 .kopf .dd-2{grid-template-columns:1fr 1fr;min-width:560px}
+.kopf .dd-2 hr{grid-column:1/-1}/* Leon 15.12.2026: „Aktuelle Störungen“ abgesetzt unter dem Gesundheitswesen-Menü */
 .kopf nav .dd-m a,.kopf .dd-m a{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:12px 14px;border-radius:14px;color:var(--text);transition:background .2s}
 .kopf nav .dd-m a:after{display:none}
 .kopf .dd-m b{font:700 15px 'Mozilla Text',sans-serif;transition:color .2s}
