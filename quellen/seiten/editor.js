@@ -53,7 +53,11 @@
     banner: [],
     social: { linkedin: '', facebook: '', instagram: '', youtube: 'https://www.youtube.com/@cloudvibegmbh' }, // Xing entfernt; YouTube-Kanal bekannt (Leon 14.12.2026, Chat 29)
     werbung: { ga: '', ads: '', gtm: '', meta: '' },
-    dateien: { fw: { name: '', version: '', datum: '', url: '', daten: '' } },
+    dateien: {
+      fw: { art: 'datei', link: '', name: '', version: '', datum: '', url: '', daten: '' },
+      // Dokumente (Leon 15.12.2026): k = Schlüssel für data-dok an den Knöpfen, datei = Name unter /dokumente/, fest = nicht entfernbar
+      dok: [{ k: 'kurzanleitung', name: 'Kurzanleitung für dein Team', datei: 'kurzanleitung-team.pdf', wo: 'Support-Seite und Menü Support', daten: '', datum: '', sichtbar: true, fest: true }],
+    },
     recht: { impressum: { stand: '', fassungen: [] }, datenschutz: { stand: '', fassungen: [] }, agb: { stand: '', fassungen: [] } },
     seo: {},
     alt: {},
@@ -73,12 +77,25 @@
   Object.keys(STANDARD).forEach((k) => (D[k] = kopie(gespeichert[k] || STANDARD[k])));
   try { D.stellen = JSON.parse(localStorage.getItem(SKEY)) || kopie(START.stellen || []); } catch (e) { D.stellen = kopie(START.stellen || []); }
 
-  function sichern(liste) {
+  /* ---- Änderungsprotokoll (Leon 15.12.2026: „damit man nachvollziehen kann, was gemacht wurde“) ----
+     Jede Speicherung schreibt einen Eintrag { z: Zeitpunkt, wer, b: Bereich, was } nach localStorage 'cloudvibe-protokoll' (neueste zuerst, max. 500).
+     Live: serverseitig in Odoo (mail.tracking / Chatter des Website-Datensatzes), Benutzer aus der Anmeldung. */
+  const PKEY = 'cloudvibe-protokoll';
+  const wer = () => { try { return sessionStorage.getItem('cloudvibe-editor-name') || 'admin'; } catch (e) { return 'admin'; } };
+  const protokoll = (bereich, was) => {
+    try { const l = JSON.parse(localStorage.getItem(PKEY) || '[]'); l.unshift({ z: new Date().toISOString(), wer: wer(), b: bereich, was }); localStorage.setItem(PKEY, JSON.stringify(l.slice(0, 500))); } catch (e) {}
+  };
+  const eTitel = (x) => (x && (x.titel || x.name || x.frage || x.t || x.alt || x.k || x.datum)) || 'Eintrag';
+  const eTitelE = (id) => { const p = (typeof EINRICHTUNG !== 'undefined' ? EINRICHTUNG : []).concat(typeof NS !== 'undefined' ? NS : []).find((x) => x.id === id); return p ? p.t : id; };
+  const navTitel = (v) => { const a = document.querySelector(`#edNav a[data-v="${v}"]`); return a ? a.textContent.trim() : v; };
+  function sichern(liste, was) {
+    protokoll(navTitel(liste), was || 'Gespeichert');
     if (liste === 'stellen') { try { localStorage.setItem(SKEY, JSON.stringify(D.stellen)); } catch (e) {} return; }
     gespeichert[liste] = D[liste];
     I.speichern(gespeichert);
   }
   function zuruecksetzen(liste) {
+    protokoll(navTitel(liste), 'Ausgangsstand wiederhergestellt');
     if (liste === 'stellen') { try { localStorage.removeItem(SKEY); } catch (e) {} D.stellen = kopie(START.stellen || []); }
     else { delete gespeichert[liste]; I.speichern(gespeichert); D[liste] = kopie(STANDARD[liste]); }
   }
@@ -180,6 +197,24 @@
     leer: () => ({ text: '', linktext: '', link: '', von: heuteIso, bis: '', art: 'Hinweis', sichtbar: true }),
     felder: [['text', 'Text', 'textarea', 'voll'], ['von', 'Sichtbar ab', 'date'], ['bis', 'Sichtbar bis', 'date'], ['linktext', 'Linktext (optional)', 'text'], ['link', 'Link (optional)', 'text'], ['art', 'Art', 'seg:Hinweis|Wichtig'], ['sichtbar', 'Auf der Website zeigen', 'schalter']],
   };
+
+  /* ---- Vorschau beim Bearbeiten (Leon 15.12.2026: „beim Infobanner würde ich sehen, was ich da erstelle, bevor es auftaucht“) ----
+     vorschau(w) liefert die Darstellung wie auf der Website; sie aktualisiert sich bei jeder Eingabe. */
+  const dLang = (iso) => (iso ? I.datumLang(iso) : '');
+  LISTEN.banner.vorschau = (b) => {
+    const h = heuteIso, aktivJetzt = b.sichtbar !== false && b.text && (!b.von || b.von <= h) && (!b.bis || b.bis >= h);
+    const andere = D.banner.find((x, i) => (!form || i !== form.i) && x.sichtbar !== false && x.text && (!x.von || x.von <= h) && (!x.bis || x.bis >= h));
+    const wann = b.sichtbar === false ? 'Ausgeschaltet: erscheint nicht.' : !b.text ? 'Ohne Text erscheint nichts.' : aktivJetzt ? (b.bis ? `Sofort sichtbar, bis ${dLang(b.bis)}.` : 'Sofort sichtbar, ohne Ende.') : b.von > h ? `Erscheint ab ${dLang(b.von)}${b.bis ? ' bis ' + dLang(b.bis) : ''}.` : 'Zeitraum ist vorbei: erscheint nicht.';
+    return `<div class="ed-vb-seite"><div class="ed-vb${b.art === 'Wichtig' ? ' wichtig' : ''}"><span>${esc(b.text) || '<i>Dein Hinweistext</i>'}${b.link || b.linktext ? ` <u>${esc(b.linktext || 'Mehr')}</u>` : ''}</span><b aria-hidden="true">×</b></div>
+      <div class="ed-vb-kopf"><i class="ed-vb-logo"></i><i></i><i></i><i></i><i class="ed-vb-knopf"></i></div><div class="ed-vb-inhalt"><i></i><i></i><i class="k"></i></div></div>
+      <p class="ed-vb-info">${esc(wann)}</p>${andere && aktivJetzt && D.banner.indexOf(andere) < (form ? form.i : D.banner.length) ? `<p class="ed-vb-info warn">Es ist schon ein anderer Hinweis aktiv. Gezeigt wird immer nur der oberste aktive.</p>` : ''}
+      <p class="ed-vb-info">Oben über jeder Seite, auf dem Handy linksbündig. Besucher können ihn schließen.</p>`;
+  };
+  LISTEN.news.vorschau = (n) => `<article class="ed-vn"><span class="ed-vn-bild"></span><div><span class="ed-k-meta">${esc(n.rubrik)} · ${esc(dLang(n.datum))}</span><b>${esc(n.titel) || '<i>Titel</i>'}</b><p>${esc(n.text) || '<i>Kurztext</i>'}</p><span class="ed-anf">Weiterlesen →</span></div></article><p class="ed-vb-info">Karte auf der News-Seite und in „Aktuelles“ auf der Startseite.</p>`;
+  LISTEN.team.vorschau = (p) => `<div class="ed-vt"><span class="ed-vt-foto${p.foto ? ' mit' : ''}"${p.foto ? ` style="background-image:url(${p.foto})"` : ''}>${p.foto ? '' : esc((p.name || '?').split(' ').map((x) => x[0]).slice(0, 2).join(''))}</span><b>${esc(p.name) || '<i>Name</i>'}</b><span>${esc(p.rolle) || '<i>Rolle</i>'}</span></div><p class="ed-vb-info">${p.sichtbar === false ? 'Ausgeblendet: erscheint nicht auf der Team-Seite.' : 'So steht die Person auf der Team-Seite.'}</p>`;
+  LISTEN.stimmen.vorschau = (s) => `<figure class="ed-vs"><blockquote>„${esc(s.zitat) || '<i>Zitat</i>'}“</blockquote><figcaption><b>${esc(s.name) || '<i>Name</i>'}</b><span>${esc([s.rolle, s.betrieb, s.ort].filter(Boolean).join(', '))}</span></figcaption></figure><p class="ed-vb-info">${s.freigabe ? 'Freigabe liegt vor.' : 'Ohne Freigabedatum bitte nicht veröffentlichen.'}</p>`;
+  LISTEN.arten.vorschau = (a) => `<div class="ed-vk"><span class="ed-ic gross">${I.svg(a.icon || 'hut')}</span><div><b>${esc(a.titel) || '<i>Name</i>'}</b><p>${esc(a.text) || '<i>Kurztext</i>'}</p><em>${esc(a.dauer)}</em></div></div>`;
+  LISTEN.stellen.vorschau = (s) => { const pk = (t) => String(t || '').split('\n').map((x) => x.trim()).filter(Boolean); return `<div class="ed-vst"><span class="ed-k-meta">${esc([s.ort, s.art].filter(Boolean).join(' · '))}</span><b>${esc(s.titel) || '<i>Titel</i>'}</b><p>${esc(s.kurz)}</p>${pk(s.aufgaben).length ? `<span class="ed-lab">Aufgaben</span><ul>${pk(s.aufgaben).slice(0, 6).map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}${pk(s.profil).length ? `<span class="ed-lab">Profil</span><ul>${pk(s.profil).slice(0, 6).map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}</div>`; };
 
   /* ---- Weitere Bereiche: Bausteine, SEO, Social Media, Dateien, Rechtliches ---- */
   const SEITEN = START.seiten || {};
@@ -387,28 +422,87 @@
         D.werbung = neu; sichern('werbung'); toast('Gespeichert'); zeige();
       };
     },
+    protokoll() {
+      // Leon 15.12.2026: nachvollziehen, wer wann was geändert hat. Filter nach Bereich und Suche, Export als CSV.
+      let l = []; try { l = JSON.parse(localStorage.getItem(PKEY) || '[]'); } catch (e) {}
+      const bereiche = [...new Set(l.map((x) => x.b))].sort();
+      const zeit = (iso) => { const d = new Date(iso); return isNaN(d) ? '' : `${String(d.getDate()).padStart(2, '0')}.${String(d.getMonth() + 1).padStart(2, '0')}.${d.getFullYear()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
+      haupt.innerHTML = kopf('Änderungsprotokoll', `${l.length} ${l.length === 1 ? 'Eintrag' : 'Einträge'}`, '', '') +
+        `<p class="ed-leise ed-prot-l">Jede gespeicherte Änderung im Editor mit Zeitpunkt, Person und Bereich, die neueste oben.</p>
+        <div class="ed-prot-f"><div class="ed-suche"><input type="search" id="edPSuche" placeholder="Im Protokoll suchen" aria-label="Im Protokoll suchen"></div>
+        <label class="ed-wahl-s"><span class="ed-lab">Bereich</span><select id="edPBer"><option value="">Alle Bereiche</option>${bereiche.map((b) => `<option>${esc(b)}</option>`).join('')}</select></label>
+        ${l.length ? '<button type="button" class="btn zw" id="edPCsv">Als CSV herunterladen</button>' : ''}</div>` +
+        (l.length ? `<div class="ed-liste ed-prot" style="--sp:150px 110px 190px 1fr"><div class="ed-z ed-zk"><span>Zeitpunkt</span><span>Wer</span><span>Bereich</span><span>Was</span></div>${l.map((x) => `<div class="ed-z" data-b="${esc(x.b)}" data-such="${esc((x.b + ' ' + x.was + ' ' + x.wer).toLowerCase())}"><span class="ed-mono">${esc(zeit(x.z))}</span><span>${esc(x.wer)}</span><span>${esc(x.b)}</span><span>${esc(x.was)}</span></div>`).join('')}</div><p class="ed-leer" id="edPLeer" hidden>Keine Einträge zu diesem Filter.</p>`
+          : '<div class="ed-leer">Noch keine Änderungen. Sobald im Editor etwas gespeichert wird, steht es hier.</div>');
+      const filt = () => { const q = $('#edPSuche').value.trim().toLowerCase(), b = $('#edPBer').value; let n = 0; $$('.ed-prot .ed-z:not(.ed-zk)', haupt).forEach((z) => { const zeigen = (!b || z.dataset.b === b) && (!q || z.dataset.such.includes(q)); z.hidden = !zeigen; if (zeigen) n++; }); const leer = $('#edPLeer'); if (leer) leer.hidden = n > 0; };
+      $('#edPSuche').oninput = filt; $('#edPBer').onchange = filt;
+      const csv = $('#edPCsv'); if (csv) csv.onclick = () => {
+        const q = (t) => '"' + String(t).replace(/"/g, '""') + '"';
+        const text = '﻿' + [['Zeitpunkt', 'Wer', 'Bereich', 'Was']].concat(l.map((x) => [zeit(x.z), x.wer, x.b, x.was])).map((r) => r.map(q).join(';')).join('\r\n');
+        const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'text/csv' })); a.download = `cloudvibe-aenderungsprotokoll-${heuteIso}.csv`; a.click();
+      };
+    },
     dateien() {
       /* Fernwartung (Leon 14.12.2026: „ja dann bitte so umstellen“): Adresse fest wie auf der alten cloudvibe.de (START.fwPfad, seiten.json „fernwartung“),
          damit alte Lesezeichen und Verknüpfungen weiter laufen. Kein Adressfeld mehr: „Datei ersetzen“ tauscht nur die Datei hinter derselben Adresse, dazu Version und Stand. */
-      const f = D.dateien.fw, pfad = START.fwPfad || '', dname = pfad.split('/').pop() || 'Datei';
-      haupt.innerHTML = kopf('Dateien', '', '', Z.support) +
-        `<form class="ed-form ed-form-k" id="edDatei" novalidate><h3 class="ed-h3 ed-h3-f">Fernwartung</h3><div class="ed-felder">
-        <div class="ed-feld voll"><span class="ed-lab">Adresse</span><span class="ed-fest ed-mono" id="edFwPfad">cloudvibe.de${esc(pfad)}</span></div>
-        <div class="ed-feld voll ed-feld-foto"><span class="ed-datei">${f.daten ? `<b>${esc(f.name || dname)}</b><small>${Math.max(1, Math.round(f.daten.length * 0.75 / 1024))} KB${f.datum ? ' · ' + esc(datKurz(f.datum)) : ''}</small>` : `<b>${esc(dname)}</b><small>Ausgangsdatei</small>`}</span><label class="btn zw">Datei ersetzen<input type="file" id="edFw" hidden></label></div>
+      // Leon 15.12.2026: Fernwartung wahlweise Datei ODER Link (z. B. RustDesk vom eigenen Server); Dokumente (PDF) mit fester Adresse
+      if (!Array.isArray(D.dateien.dok)) D.dateien.dok = kopie(STANDARD.dateien.dok);
+      STANDARD.dateien.dok.forEach((s) => { if (!D.dateien.dok.some((x) => x.k === s.k)) D.dateien.dok.unshift(kopie(s)); });
+      const f = D.dateien.fw, pfad = START.fwPfad || '', dname = pfad.split('/').pop() || 'Datei', art = f.art === 'link' ? 'link' : 'datei';
+      const kb = (daten) => Math.max(1, Math.round(daten.length * 0.75 / 1024)) + ' KB';
+      const dokPfad = (x) => '/dokumente/' + x.datei;
+      haupt.innerHTML = kopf('Dateien', '', '', Z.support) + `<div class="ed-dat-raster">
+        <form class="ed-form ed-form-k" id="edDatei" novalidate><h3 class="ed-h3 ed-h3-f">Fernwartung</h3>
+        <p class="ed-leise ed-dat-l">Die Knöpfe „Fernwartung“ in der Kopfleiste, auf der Support-Seite und im Kundenportal laden dieses Programm.</p>
+        <div class="ed-seg ed-dat-art" role="group" aria-label="Art">${[['datei', 'Datei hochladen'], ['link', 'Link eintragen']].map(([k, t]) => `<button type="button" data-a="fwart" data-t="${k}" class="${art === k ? 'an' : ''}" aria-pressed="${art === k}">${t}</button>`).join('')}</div>
+        <div class="ed-felder">
+        ${art === 'datei' ? `<div class="ed-feld voll ed-feld-foto"><span class="ed-datei">${f.daten ? `<b>${esc(f.name || dname)}</b><small>${kb(f.daten)}${f.datum ? ' · ' + esc(datKurz(f.datum)) : ''}</small>` : `<b>${esc(dname)}</b><small>Ausgangsdatei</small>`}</span><label class="btn zw">Datei ersetzen<input type="file" id="edFw" hidden></label></div>`
+          : `${feld('link', 'Link zum Programm (https://…)', 'url', f.link || '', 'voll')}<p class="ed-leise ed-dat-l voll">Zum Beispiel der Download von eurem RustDesk-Server. Die alte Adresse leitet live automatisch auf diesen Link weiter.</p>`}
+        <div class="ed-feld voll"><span class="ed-lab">Feste Adresse</span><span class="ed-fest ed-mono" id="edFwPfad">cloudvibe.de${esc(pfad)}</span></div>
         ${feld('version', 'Version', 'text', f.version)}${feld('datum', 'Stand', 'date', f.datum)}
-        </div><div class="ed-fb"><button class="btn" type="submit">Speichern</button>${f.daten ? `<a class="ed-ansehen" href="${esc(f.daten)}" download="${esc(dname)}">Herunterladen testen${IC.raus}</a>` : ''}</div></form>` + fuss('dateien');
+        </div><div class="ed-fb"><button class="btn" type="submit">Speichern</button>${art === 'link' && f.link ? `<a class="ed-ansehen" href="${esc(f.link)}" target="_blank" rel="noopener">Link testen${IC.raus}</a>` : f.daten ? `<a class="ed-ansehen" href="${esc(f.daten)}" download="${esc(dname)}">Herunterladen testen${IC.raus}</a>` : ''}</div></form>
+        <section class="ed-form ed-form-k ed-dok"><div class="ed-dok-k"><h3 class="ed-h3 ed-h3-f">Dokumente (PDF)</h3><label class="btn zw">${IC.plus}PDF hinzufügen<input type="file" accept="application/pdf" id="edDokNeu" hidden></label></div>
+        <p class="ed-leise ed-dat-l">Jedes PDF bekommt eine feste Adresse. Ersetzt du die Datei, bleiben alle Links gültig. Eigene PDFs verlinkst du in „Seiten und Texte“ mit „Link kopieren“.</p>
+        <div class="ed-dok-l">${D.dateien.dok.map((x, i) => `<div class="ed-dok-z${x.sichtbar === false ? ' aus' : ''}">
+          <span class="ed-dok-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7zM14 3v4h4"/></svg></span>
+          <span class="ed-dok-t"><b>${esc(x.name)}</b><small class="ed-mono">cloudvibe.de${esc(dokPfad(x))}</small><small>${x.daten ? `${kb(x.daten)}${x.datum ? ' · ' + esc(datKurz(x.datum)) : ''}` : '<span class="ed-fehlt-t">Noch keine Datei</span>'}${x.wo ? ' · ' + esc(x.wo) : ''}</small></span>
+          <span class="ed-dok-a"><label class="btn zw">${x.daten ? 'Ersetzen' : 'Hochladen'}<input type="file" accept="application/pdf" data-dok="${i}" hidden></label>
+          <button type="button" class="ed-reset" data-a="dokkopie" data-i="${i}">Link kopieren</button>
+          ${x.daten ? `<a class="ed-reset" href="${esc(x.daten)}" target="_blank" rel="noopener">Ansehen</a>` : ''}
+          <button type="button" class="ed-sch${x.sichtbar !== false ? ' an' : ''}" data-a="doksicht" data-i="${i}" aria-pressed="${x.sichtbar !== false}" aria-label="Auf der Website zeigen"><i></i></button>
+          ${x.fest ? '' : `<button type="button" class="ed-reset" data-a="dokweg" data-i="${i}">Entfernen</button>`}</span></div>`).join('')}</div></section></div>` + fuss('dateien');
       const frm = $('#edDatei');
       const lies2 = () => Object.fromEntries($$('[data-f]', frm).map((x) => [x.dataset.f, x.value.trim()]));
-      $('#edFw').onchange = (e) => {
+      const lade = (d, fertig) => { if (d.size > 1.5 * 1024 * 1024) { toast('Im Mockup nur bis 1,5 MB'); return; } const r = new FileReader(); r.onload = () => fertig(r.result); r.readAsDataURL(d); };
+      if ($('#edFw')) $('#edFw').onchange = (e) => {
         const d = e.target.files[0]; if (!d) return;
-        const neu = Object.assign({}, f, lies2(), { name: d.name, datum: heuteIso }); delete neu.url;
-        if (d.size > 1.5 * 1024 * 1024) { toast('Im Mockup nur bis 1,5 MB'); return; }
-        const r = new FileReader(); r.onload = () => { neu.daten = r.result; D.dateien.fw = neu; sichern('dateien'); toast('Datei ersetzt'); zeige(); }; r.readAsDataURL(d);
+        const neu = Object.assign({}, f, lies2(), { name: d.name, datum: heuteIso, art: 'datei' }); delete neu.url;
+        lade(d, (daten) => { neu.daten = daten; D.dateien.fw = neu; sichern('dateien', 'Fernwartung: Datei ersetzt (' + d.name + ')'); toast('Datei ersetzt'); zeige(); });
       };
       frm.onsubmit = (e) => {
         e.preventDefault();
-        const neu = Object.assign({}, f, lies2()); delete neu.url;
-        D.dateien.fw = neu; sichern('dateien'); toast('Gespeichert'); zeige();
+        const w = lies2();
+        if (art === 'link' && !/^https:\/\/\S+$/.test(w.link || '')) { const fe = $('#ed-link'); fe && fe.closest('.ed-feld').classList.add('fehlt'); toast('Bitte einen Link mit https:// eintragen'); return; }
+        const neu = Object.assign({}, f, w, { art }); delete neu.url;
+        D.dateien.fw = neu; sichern('dateien', art === 'link' ? 'Fernwartung: Link gespeichert' : 'Fernwartung gespeichert'); toast('Gespeichert'); zeige();
+      };
+      haupt.querySelector('.ed-dat-art').onclick = (e) => { const b = e.target.closest('[data-t]'); if (!b) return; D.dateien.fw = Object.assign({}, f, lies2(), { art: b.dataset.t }); zeige(); };
+      $('#edDokNeu').onchange = (e) => {
+        const d = e.target.files[0]; if (!d) return;
+        const name = d.name.replace(/\.pdf$/i, '');
+        let slug = name.toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'dokument';
+        while (D.dateien.dok.some((x) => x.datei === slug + '.pdf')) slug += '-2';
+        lade(d, (daten) => { D.dateien.dok.push({ k: slug, name, datei: slug + '.pdf', daten, datum: heuteIso, sichtbar: true }); sichern('dateien', 'Dokument hinzugefügt: ' + name); toast('PDF hinzugefügt'); zeige(); });
+      };
+      $$('input[data-dok]', haupt).forEach((inp) => (inp.onchange = (e) => {
+        const d = e.target.files[0]; if (!d) return; const x = D.dateien.dok[+inp.dataset.dok];
+        lade(d, (daten) => { Object.assign(x, { daten, datum: heuteIso }); sichern('dateien', 'Dokument ersetzt: ' + x.name); toast('PDF gespeichert'); zeige(); });
+      }));
+      haupt.querySelector('.ed-dok-l').onclick = (e) => {
+        const b = e.target.closest('[data-a]'); if (!b) return; const x = D.dateien.dok[+b.dataset.i];
+        if (b.dataset.a === 'dokkopie') { const u = 'https://cloudvibe.de' + dokPfad(x); (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => toast('Link kopiert'), () => toast(u)); }
+        if (b.dataset.a === 'doksicht') { x.sichtbar = x.sichtbar === false; sichern('dateien', `Dokument ${x.sichtbar ? 'eingeblendet' : 'ausgeblendet'}: ${x.name}`); zeige(); }
+        if (b.dataset.a === 'dokweg' && confirm(`„${x.name}“ entfernen? Links darauf funktionieren dann nicht mehr.`)) { D.dateien.dok.splice(+b.dataset.i, 1); sichern('dateien', 'Dokument entfernt: ' + x.name); toast('Entfernt'); zeige(); }
       };
     },
     recht() {
@@ -478,7 +572,7 @@
       const j = jetzt();
       if (!j.seo) { $('#ed-seo').closest('.ed-feld').classList.add('fehlt'); $('#ed-seo').focus(); return; }
       D.seo[id] = { seo: j.seo, b: j.b, fokus: j.fokus, ni: !$('#edNi').classList.contains('an'), bild: (D.seo[id] || {}).bild || '' };
-      sichern('seo'); seoForm = null; toast('Gespeichert'); zeige();
+      sichern('seo', 'Geändert: ' + ((SEITEN[id] || {}).t || id)); seoForm = null; toast('Gespeichert'); zeige();
     };
   }
 
@@ -580,7 +674,7 @@
         const x = st.o.indexOf(m), y = st.o.indexOf(an[k]); st.o[x] = an[k]; st.o[y] = m; bsZuletzt = m;
       }
       st.neu.forEach((x) => delete x._n);
-      modSichern(bsSeite, st); toast(txt); zeige(); return true;
+      modSichern(bsSeite, st); protokoll(navTitel('bausteine'), `${SEITEN[bsSeite].t}: ${txt || 'Reihenfolge geändert'}`); toast(txt); zeige(); return true;
     }
     if (a === 'seobearb') { seoForm = b.dataset.s; zeige(); scrollTo(0, 0); return true; }
     if (a === 'seozur') { seoForm = null; zeige(); return true; }
@@ -741,13 +835,13 @@
       }
       // alle Felder gefüllt → Punkt gilt als erledigt (lässt sich wieder öffnen)
       const voll = Object.values(neu).every(Boolean);
-      if (voll && !eErl(id)) { D.einrichtung[id] = heuteIso; sichern('einrichtung'); }
+      if (voll && !eErl(id)) { D.einrichtung[id] = heuteIso; sichern('einrichtung', 'Erledigt: ' + eTitelE(id)); }
       EIN_AUF.delete(id); toast(voll ? 'Gespeichert und abgehakt' : 'Gespeichert'); zeige();
     }));
   };
   function eKlick(a, b) {
     const id = b.dataset.id;
-    if (a === 'eck') { if (eErl(id)) delete D.einrichtung[id]; else D.einrichtung[id] = heuteIso; sichern('einrichtung'); zeige(); const z = $(`[data-eid="${id}"] .ed-e-ck`, haupt); if (z) z.focus({ preventScroll: true }); return true; }
+    if (a === 'eck') { const warErl = eErl(id); if (warErl) delete D.einrichtung[id]; else D.einrichtung[id] = heuteIso; sichern('einrichtung', (warErl ? 'Wieder offen: ' : 'Erledigt: ') + eTitelE(id)); zeige(); const z = $(`[data-eid="${id}"] .ed-e-ck`, haupt); if (z) z.focus({ preventScroll: true }); return true; }
     if (a === 'eauf') { if (EIN_AUF.has(id)) EIN_AUF.delete(id); else EIN_AUF.add(id); zeige(); const x = $(`[data-eid="${id}"] input`, haupt); if (x) x.focus({ preventScroll: true }); return true; }
     if (a === 'etab') { eTab = b.dataset.t; zeige(); if (location.hash !== '#einrichtung') location.hash = 'einrichtung'; else scrollTo(0, 0); return true; }
     if (a === 'egr') { const s = $('#ein-' + b.dataset.g); if (s) s.scrollIntoView({ behavior: 'smooth', block: 'start' }); return true; }
@@ -866,12 +960,14 @@
     const vorschau = () => {
       if (!L.vorschau) return;
       lies();
+      if (typeof L.vorschau === 'function') { $('#edVor').innerHTML = L.vorschau(w); return; }
       const a = artVon(w.art), d = w.datum ? new Date(w.datum + 'T12:00') : null;
       const dat = d && !isNaN(d) ? `${['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'][d.getDay()]}, ${d.getDate()}. ${I.datumLang(w.datum).split(' ')[1]}` : 'Datum fehlt';
       $('#edVor').innerHTML = `<div class="ed-vk"><span class="ed-ic gross">${I.svg(a.icon)}</span><div><b>${esc(a.titel)}</b><p>${esc(a.text)}</p><em>${dat}</em><em>${esc(w.zeit)} Uhr · ${esc(w.dauer)}</em><em>${esc(w.ort)}${w.hinweis ? ' · ' + esc(w.hinweis) : ''}</em><span class="ed-anf">Anfragen →</span></div></div>`;
       $('#edArtIc').innerHTML = I.svg(a.icon);
     };
     f.addEventListener('input', vorschau);
+    f.addEventListener('click', (e) => { if (e.target.closest('.ed-sch, .ed-seg button, .ed-icon')) setTimeout(vorschau); });
     f.addEventListener('change', (e) => {
       if (e.target.id === 'ed-art') { const a = artVon(e.target.value); const du = $('#ed-dauer'); if (du && a.dauer) du.value = a.dauer; }
       vorschau();
@@ -907,7 +1003,7 @@
       }
       if (form.liste === 'stimmen' && w.freigabe) w.beispiel = false;
       if (form.i < 0) D[form.liste].push(w); else D[form.liste][form.i] = w;
-      sichern(form.liste); form = null; toast('Gespeichert'); zeige();
+      sichern(form.liste, (form.i < 0 ? 'Neu: ' : 'Geändert: ') + eTitel(w)); form = null; toast('Gespeichert'); zeige();
     };
     vorschau();
     const zl = $('#edZL');
@@ -925,24 +1021,32 @@
     if (a === 'bearb') { form = { liste, i, wert: kopie(D[liste][i]) }; zeige(); return; }
     if (a === 'abbr') { form = null; zeige(); return; }
     if (a === 'sicht') {
-      const x = D[liste][i], an = () => { x.sichtbar = x.sichtbar === false; sichern(liste); zeige(); };
+      const x = D[liste][i], an = () => { x.sichtbar = x.sichtbar === false; sichern(liste, (x.sichtbar ? 'Eingeblendet: ' : 'Ausgeblendet: ') + eTitel(x)); zeige(); };
       const st = L.stellen && x.sichtbar !== false ? L.stellen(x) : [];
       if (st.length) { warnen(stellenTitel(x, st.length), st, 'Trotzdem ausblenden', () => { an(); toast('Ausgeblendet'); }); return; }
       an(); return;
     }
-    if (a === 'hoch' && i > 0) { D[liste].splice(i - 1, 0, D[liste].splice(i, 1)[0]); sichern(liste); zeige(); return; }
+    if (a === 'hoch' && i > 0) { D[liste].splice(i - 1, 0, D[liste].splice(i, 1)[0]); sichern(liste, 'Nach oben: ' + eTitel(D[liste][i - 1])); zeige(); return; }
     if (a === 'weg') {
       const sperre = L.vorEntfernen && L.vorEntfernen(D[liste][i]); if (sperre) { toast(sperre); return; }
       const st = L.stellen ? L.stellen(D[liste][i]) : [];
-      if (st.length) { warnen(stellenTitel(D[liste][i], st.length), st, 'Trotzdem entfernen', () => { D[liste].splice(i, 1); sichern(liste); form = null; toast('Entfernt'); zeige(); }); return; }
+      if (st.length) { warnen(stellenTitel(D[liste][i], st.length), st, 'Trotzdem entfernen', () => { const t = eTitel(D[liste][i]); D[liste].splice(i, 1); sichern(liste, 'Entfernt: ' + t); form = null; toast('Entfernt'); zeige(); }); return; }
       if (wegBest !== b) { wegBest = b; b.classList.add('frage'); b.title = 'Nochmal klicken zum Entfernen'; if (b.classList.contains('ed-weg-t')) b.textContent = 'Wirklich entfernen?'; else toast('Nochmal klicken zum Entfernen'); setTimeout(() => { if (wegBest === b) { wegBest = null; b.classList.remove('frage'); if (b.classList.contains('ed-weg-t')) b.textContent = 'Entfernen'; } }, 3000); return; }
-      wegBest = null; D[liste].splice(i, 1); sichern(liste); form = null; toast('Entfernt'); zeige(); return;
+      wegBest = null; const wt = eTitel(D[liste][i]); D[liste].splice(i, 1); sichern(liste, 'Entfernt: ' + wt); form = null; toast('Entfernt'); zeige(); return;
     }
     if (a === 'reset') { zuruecksetzen(ansicht); toast('Ausgangsstand wiederhergestellt'); zeige(); return; }
     if (a === 'txreset') { const sn = decodeURIComponent(b.dataset.f.split('/').pop()).replace(/_v\d+\.html$/, ''); try { localStorage.removeItem('cloudvibe-texte-' + sn); } catch (x) {} toast('Texte der Seite zurückgesetzt'); zeige(); }
   });
   haupt.addEventListener('input', (e) => e.target.closest('.ed-feld')?.classList.remove('fehlt'));
   haupt.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('ed-k-auf')) { e.preventDefault(); e.target.click(); } });
+
+  /* ---- Erweiterungen in eigenen Dateien (Chat 29: seiten/editor_saison.js), angemeldet über window.CV_ED_ERW = [fn(api)] ----
+     liste(name, standard) legt eine gespeicherte Liste an (wie STANDARD/D), danach EXTRA[name] = () => {…} für die Ansicht. */
+  const API = {
+    EXTRA, D, sichern, zuruecksetzen, geaendert, kopf, fuss, esc, $, $$, haupt, toast, IC, kopie, zeige: () => zeige(), START,
+    liste(name, std) { STANDARD[name] = std; D[name] = kopie(gespeichert[name] || std); },
+  };
+  (window.CV_ED_ERW || []).forEach((f) => { try { f(API); } catch (e) { console.error('Editor-Erweiterung', e); } });
 
   /* ---- Navigation per Adresse (#team, #termine …) ---- */
   const route = () => { const h = location.hash.slice(1); ansicht = h === 'kontakt' || h === 'seiten' || LISTEN[h] || EXTRA[h] ? h : 'seiten'; form = null; seoForm = null; zeige(); scrollTo(0, 0); };

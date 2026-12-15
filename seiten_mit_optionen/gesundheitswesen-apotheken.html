@@ -1591,7 +1591,7 @@ body.dark .btr-p{background:color-mix(in srgb,var(--bg) 60%,var(--bg2));box-shad
      <a class="sm sm-not" href="tel:+492823890143499"><i class="sm-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></i><span><em>Notfall</em><b>02823 8901434-99</b><small>Sonst, Mehrkosten möglich</small></span></a>
      <hr>
      <a class="sm sup-ticket" href="support-ticket.html"><i class="sm-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2 2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z"/></svg></i><span><b>Ticket eröffnen</b><small>Geführt, damit wir sofort loslegen können</small></span></a>
-     <a class="sm" href="#"><i class="sm-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7zM14 3v4h4M10 13h5M10 17h5"/></svg></i><span><b>Kurzanleitung fürs Team</b><small>PDF zum Ausdrucken</small></span></a>
+     <a class="sm" href="/dokumente/kurzanleitung-team.pdf" data-dok="kurzanleitung" data-dok-pfad="/dokumente/kurzanleitung-team.pdf" download><i class="sm-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7zM14 3v4h4M10 13h5M10 17h5"/></svg></i><span><b>Kurzanleitung fürs Team</b><small>PDF zum Ausdrucken</small></span></a>
      <a class="sm" href="login.html"><i class="sm-i"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></i><span><b>Kundenportal</b><small>Login und Stand deiner Tickets</small></span></a>
     </div>
    </div>
@@ -2643,6 +2643,13 @@ const CV = (function () {
   const GEAEND = new Set();
   function texteMerken() {
     if (LOKAL || !GEAEND.size) return false;
+    // Änderungsprotokoll im Editor (Leon 15.12.2026): Textänderungen je Seite mit Anfang des neuen Texts
+    try {
+      const pl = JSON.parse(localStorage.getItem('cloudvibe-protokoll') || '[]'), wer = sessionStorage.getItem('cloudvibe-editor-name') || 'admin';
+      const tt = (document.title || SEITE).split('|')[0].trim();
+      GEAEND.forEach((i) => { const t = (TXEL[i].textContent || '').replace(/\s+/g, ' ').trim(); pl.unshift({ z: new Date().toISOString(), wer, b: 'Seiten und Texte', was: `${tt}: „${t.length > 70 ? t.slice(0, 70) + '…' : t}“` }); });
+      localStorage.setItem('cloudvibe-protokoll', JSON.stringify(pl.slice(0, 500)));
+    } catch (e) {}
     GEAEND.forEach((i) => {
       const e = TXEL[i], h = sauber(e);
       if (h === TXHTML[i] && !(EINST.texte && EINST.texte[SEITE] && EINST.texte[SEITE][i])) delete meineTexte[i];
@@ -3712,7 +3719,11 @@ const CV = (function () {
      Kamelle liegend auf Kartenkanten, Luftschlangen über markierten Karten (data-sz-w), am YouTube-Button und unter den Footer-Symbolen;
      Automatik von Weiberfastnacht bis Aschermittwoch (52 bzw. 46 Tage vor Ostersonntag).
      Design → „Saison“ Automatisch | Aus | Karneval | Ostern | Weihnachten, Option saison, ?saison=karneval|weihnachten|ostern|aus|auto.
-     Ostern: Konzept 38 B fest (Leon 02.12.2026: „ohne Zweig“), nur hängende Eier; Nester, Kätzchen-Zweig und Umschalter ?osterdeko entfernt. */
+     Ostern: Konzept 38 B fest (Leon 02.12.2026: „ohne Zweig“), nur hängende Eier; Nester, Kätzchen-Zweig und Umschalter ?osterdeko entfernt.
+     Editor (Chat 30, „Inhalte pflegen“ → Saisonschmuck): Modus, Anlässe, Zeiträume, Logo, Effekte und Farben kommen aus
+     localStorage 'cloudvibe-inhalte'.saison; ohne gespeicherte Werte gilt STANDARD (= Verhalten wie vorher). Jeder Effekt ist einzeln
+     an/aus und wählt seine Gestaltung (weihnachten | karneval | ostern) unabhängig vom Anlass. Vorrang: ?saison=… > Editor > Panel > auto.
+     ?saison=<Anlass>&entwurf=1 zeigt den noch nicht gespeicherten Stand aus dem Editor („Auf der Website ansehen“). */
   {
     const T = $('cv-saison-logos');
     const LOGO = { karneval: { f: 894 / 694 }, weihnachten: { f: 881 / 694 }, ostern: { f: 919 / 694 } }; // Weihnachten: schräge Mütze mit Geweih (Leon 26.11.2026) // Höhe der Saisondatei / Höhe des Originals (oben Platz für Mütze bzw. Ohren)
@@ -3724,14 +3735,44 @@ const CV = (function () {
       return new Date(j, mon - 1, t);
     };
     const ersterAdvent = (j) => { const w = new Date(j, 11, 25), d = w.getDay(); return new Date(j, 11, 25 - (d === 0 ? 7 : d) - 21); };
-    const automatisch = (jetzt = new Date()) => {
-      const t = new Date(jetzt.getFullYear(), jetzt.getMonth(), jetzt.getDate()), j = t.getFullYear();
-      if (t >= ersterAdvent(j) || t <= new Date(j, 0, 6)) return 'weihnachten';
-      const o = ostersonntag(j);
-      if (t >= new Date(j, o.getMonth(), o.getDate() - 52) && t <= new Date(j, o.getMonth(), o.getDate() - 46)) return 'karneval'; // Weiberfastnacht bis Aschermittwoch
-      if (t >= new Date(o - 7 * tag) && t <= new Date(+o + tag)) return 'ostern';
-      return 'aus';
+    /* Anlässe (Chat 30). Zeitpunkt: { bezug: fest | advent1 | ostersonntag | weiberfastnacht | aschermittwoch, tage: ± Tage, tag/monat nur bei fest }.
+       Beide Tage zählen mit; liegt das Ende vor dem Beginn, ist es im folgenden Jahr gemeint (Weihnachten 1. Advent bis 6. Januar).
+       Überschneiden sich Anlässe, gilt der weiter oben in der Liste. Effekt-Gestaltungen gibt es nur, wie sie unten gezeichnet sind:
+       kopf: weihnachten = Schnee, karneval = Konfetti · folge: Kugel, Luftschlange, Osterhase · karten: Tannenzweig, Kamelle, Ostereier (hängend)
+       anhaenger: Kugeln, Luftschlangen, Ostereier · fuss: Kugeln, Luftschlangen, Ostereier. */
+    const FXK = ['kopf', 'folge', 'karten', 'anhaenger', 'fuss'];
+    const fxVon = (o = {}) => Object.fromEntries(FXK.map((k) => [k, { an: !!o[k], art: o[k] || 'weihnachten' }]));
+    const P = (bezug, tage = 0, tg = 1, monat = 1) => (bezug === 'fest' ? { bezug, tag: tg, monat, tage: 0 } : { bezug, tage, tag: 1, monat: 1 });
+    const anlass = (id, name, an, beginn, ende, logo, fx) => ({ id, name, an, beginn, ende, logo, logoBild: '', fx: fxVon(fx), farben: { haupt: '', akzent: '' } });
+    const W = 'weihnachten', K = 'karneval', O = 'ostern';
+    const STANDARD = {
+      modus: 'auto', immer: W,
+      anlaesse: [
+        anlass('silvester', 'Silvester und Neujahr', false, P('fest', 0, 31, 12), P('fest', 0, 1, 1), '', {}),
+        anlass(W, 'Weihnachten', true, P('advent1'), P('fest', 0, 6, 1), W, { kopf: W, folge: W, karten: W, anhaenger: W, fuss: W }),
+        anlass(K, 'Karneval', true, P('weiberfastnacht'), P('aschermittwoch'), K, { kopf: K, folge: K, karten: K, anhaenger: K, fuss: K }),
+        anlass(O, 'Ostern', true, P('ostersonntag', -7), P('ostersonntag', 1), O, { folge: O, karten: O, anhaenger: O, fuss: O }),
+        anlass('elfter', 'Karnevalsauftakt am 11.11.', false, P('fest', 0, 11, 11), P('fest', 0, 11, 11), '', {}),
+      ],
     };
+    // gespeicherte Anlässe vervollständigen (fehlende Felder aus dem Standard bzw. leer)
+    const normal = (a) => {
+      const s = STANDARD.anlaesse.find((x) => x.id === a.id) || anlass(a.id, a.name || a.id, false, P('fest', 0, 1, 1), P('fest', 0, 1, 1), '', {});
+      const fx = {}; FXK.forEach((k) => (fx[k] = Object.assign({}, s.fx[k], (a.fx || {})[k])));
+      return Object.assign({}, s, a, { beginn: Object.assign({}, s.beginn, a.beginn), ende: Object.assign({}, s.ende, a.ende), fx, farben: Object.assign({}, s.farben, a.farben) });
+    };
+    const plus = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+    const bezugTag = (b, j) => (b === 'advent1' ? ersterAdvent(j) : b === 'weiberfastnacht' ? plus(ostersonntag(j), -52) : b === 'aschermittwoch' ? plus(ostersonntag(j), -46) : ostersonntag(j));
+    const punkt = (p, j) => (p.bezug === 'fest' ? new Date(j, (+p.monat || 1) - 1, Math.min(+p.tag || 1, new Date(j, +p.monat || 1, 0).getDate())) : plus(bezugTag(p.bezug, j), +p.tage || 0));
+    const zeitraum = (a, j) => { const b = punkt(a.beginn, j); let e = punkt(a.ende, j); if (e < b) e = punkt(a.ende, j + 1); return [b, e]; };
+    const tag0 = (d = new Date()) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    // läuft gerade (b ≤ heute ≤ e) oder nächstes Mal
+    const termin = (a, jetzt) => { const t = tag0(jetzt), j = t.getFullYear(); for (const y of [j - 1, j, j + 1, j + 2]) { const [b, e] = zeitraum(a, y); if (e >= t) return { b, e, laeuft: b <= t }; } return null; };
+    const gestaltet = (a) => !!(a.logo || FXK.some((k) => a.fx[k].an) || a.farben.haupt || a.farben.akzent);
+    const aktivAm = (S, jetzt) => S.anlaesse.find((a) => a.an !== false && gestaltet(a) && (termin(a, jetzt) || {}).laeuft) || null;
+    const lesen = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
+    const ED = (Q.get('entwurf') === '1' && lesen('cloudvibe-saison-entwurf')) || (lesen('cloudvibe-inhalte') || {}).saison || null;
+    const S = ED && Array.isArray(ED.anlaesse) ? Object.assign({}, STANDARD, ED, { anlaesse: ED.anlaesse.map(normal) }) : STANDARD;
     // Startseiten-Hero: Weihnachten leichter Schnee, Karneval dezent rieselndes Konfetti (Leon 27.11.2026: „wie bei Weihnachten mit dem Schnee“)
     const schnee = (art) => {
       const hero = document.querySelector('main>.hero');
@@ -3822,82 +3863,94 @@ const CV = (function () {
       k2: () => `<svg width="60" height="54" viewBox="0 0 60 54">${hEi(18, 15, 17, 23, 'blau', 0.6, 'punkte')}${hEi(44, 6, 14, 19, 'gruen', 1.8)}</svg>`,
       k3: () => `<svg width="84" height="58" viewBox="0 0 84 58">${hEi(16, 10, 15, 20, 'gruen', 0)}${hEi(42, 18, 17, 23, 'creme', 1.3, 'punkte')}${hEi(68, 6, 14, 19, 'blau', 2.1)}</svg>`
     };
-    // Ostern liegt nichts auf den Kanten (Konzept 38 B, Leon 02.12.2026: „ohne Zweig“), dort hängen Eier
-    const LIEGEN = { weihnachten: () => zweig, karneval: () => kamelle(105) }; // je Karte neu erzeugt (eigene Verlaufs-IDs)
-    const deko = (s) => {
+    // Bilder je Gestaltung, auch für die Vorschau im Editor (window.CV_SAISON.BILD)
+    const FOLGE = {
+      weihnachten: () => `<svg width="24" height="42" viewBox="0 0 24 42">${kugel(12, 16, 9, '#C0392B', '#D4A63A', 0.4)}</svg>`,
+      karneval: () => `<svg width="24" height="42" viewBox="0 0 24 42">${schlange(12, 34, '#D2353D', 0.4, 1.9)/* vorher Breite 2.6 */}${konfetti([[4, 22, '#F2C230', 20], [20, 32, '#2D6CDF']])}</svg>`,
+      ostern: () => `<svg width="40" height="56" viewBox="0 0 40 56"><g class="sz-ohr"><path d="M15 27 C9 18 8 4 12 1 C17 3 19 16 19 26 Z" fill="#B98A5E"/><path d="M15.5 24 C12 17 11.5 7 13 4.5 C15.6 7 17 16 17.2 23 Z" fill="#F4B8C8"/></g><path d="M22 26 C21 16 24 4 29 3 C32 7 29 19 26 27 Z" fill="#A87B52"/><path d="M23.2 23 C23 16 25 8 28 6.5 C29.3 10 27.5 17 25.4 23 Z" fill="#F4B8C8"/><ellipse cx="20" cy="36" rx="13" ry="11.5" fill="#B98A5E"/><circle cx="14.5" cy="34" r="1.7" fill="#2A211A"/><circle cx="14" cy="33.4" r=".5" fill="#fff"/><ellipse cx="10" cy="39" rx="2.2" ry="1.6" fill="#F4A3B6"/><path d="M10 41 L3 40 M10 42 L3.5 43.5" stroke="#E8DCCD" stroke-width=".6" stroke-linecap="round"/><ellipse cx="17" cy="42" rx="4.5" ry="3" fill="#E8DCCD"/></svg>`,
+    };
+    // Fußzeile: je Gestaltung drei Anhänger unter dem 1., 3. und 4. Symbol, [Index, SVG]
+    const FUSS = {
+      weihnachten: () => [[0, 6, 6.5, '#C0392B', 0.2], [2, 14, 7.5, '#D4A63A', 1.4], [3, 9, 6, '#2E7D5B', 2.3]].map(([i, faden, r, farbe, verz]) => [i, `<svg width="20" height="${faden + 4 + 2 * r}" viewBox="0 0 20 ${faden + 4 + 2 * r}">${kugel(10, faden, r, farbe, farbe === '#D4A63A' ? '#B8923A' : '#C9A94B', verz)}</svg>`]),
+      // Karneval (Leon 27.11.2026: wie die Kugeln, Luftschlangen in unterschiedlichen Höhen); vorher Breite 2.4 (Leon 01.12.2026: dezenter)
+      karneval: () => [[0, 18, '#D2353D', 0.2], [2, 32, '#F2C230', 1.4], [3, 24, '#2D6CDF', 2.3]].map(([i, l, farbe, verz]) => [i, `<svg width="20" height="${l + 3}" viewBox="0 0 20 ${l + 3}">${schlange(10, l, farbe, verz, 1.8)}</svg>`]),
+      // Ostern (Konzept 38 B): hängende Eier wie die Kugeln
+      ostern: () => [[0, 6, 10, 13, 'blau', 0.2], [2, 14, 11, 15, 'creme', 1.4, 'punkte'], [3, 9, 10, 13, 'gruen', 2.3]].map(([i, faden, w, h, farbe, verz, m]) => [i, `<svg width="20" height="${faden + 3 + h}" viewBox="0 0 20 ${faden + 3 + h}">${hEi(10, faden, w, h, farbe, verz, m)}</svg>`]),
+    };
+    const KARTE = { weihnachten: () => zweig, karneval: () => kamelle(105), ostern: () => EIER.k3() };
+    const ANH = { weihnachten: () => KUGELN.k3, karneval: () => SCHLANGEN.k3, ostern: () => EIER.k3() };
+    // Lage der liegenden Deko je Gestaltung (vorher über body.saison-karneval in basis.css; jetzt unabhängig vom Logo)
+    const LAGE = { weihnachten: ['calc(100% - 4px)', '58px'], karneval: ['calc(100% - 6px)', '50px'] };
+    const deko = (G) => {
       document.querySelectorAll('.sz-deko, .sz-folge, .sz-fuss').forEach((x) => x.remove());
-      if (s === 'aus') return;
-      const ostHaengt = s === 'ostern';
-      document.querySelectorAll('main .uhero .hk-karte, main .kontakt-in, [data-sz-l]').forEach((k) => {
+      if (!G) return;
+      const L = G.karten, H = G.anhaenger;
+      if (L) document.querySelectorAll('main .uhero .hk-karte, main .kontakt-in, [data-sz-l]').forEach((k) => {
         // Karneval: keine Kamelle im Hero (Leon 27.11.2026: Logo, Kamelle und Luftschlange zusammen zu viel), nur auf dem Kontaktblock
-        if (s === 'karneval' && k.matches('.hk-karte')) return;
+        if (L === 'karneval' && k.matches('.hk-karte')) return;
         const z = document.createElement('span');
         z.setAttribute('aria-hidden', 'true');
-        // Ostern: statt Liegendem hängen Eier oben rechts in der Karte (nicht doppelt, wenn die Karte schon data-sz-w hat)
-        if (ostHaengt) { if (k.dataset.szW) return; z.className = 'sz-deko sz-oben'; z.innerHTML = EIER.k3(); }
-        else { z.className = 'sz-deko sz-liegt'; z.innerHTML = LIEGEN[s](); }
+        // Ostern: statt Liegendem hängen Eier oben rechts in der Karte (nicht doppelt, wenn dort schon Anhänger hängen)
+        if (L === 'ostern') {
+          if (k.dataset.szW && H) return;
+          z.className = 'sz-deko sz-oben'; z.innerHTML = KARTE.ostern();
+          if (k.matches('.kontakt-in')) z.style.right = 'var(--sz-r,72px)'; else if (k.matches('.hk-karte')) z.style.right = 'var(--sz-r,44px)';
+        } else {
+          z.className = 'sz-deko sz-liegt'; z.innerHTML = KARTE[L]();
+          z.style.bottom = LAGE[L][0]; z.firstChild.style.height = LAGE[L][1];
+        }
         k.appendChild(z);
       });
-      // markierte Karten (data-sz-w, oben): Weihnachten Kugeln, Karneval Luftschlangen, Ostern hängende Eier
-      document.querySelectorAll('[data-sz-w]').forEach((k) => {
+      // markierte Karten (data-sz-w, oben): Kugeln, Luftschlangen oder hängende Eier
+      if (H) document.querySelectorAll('[data-sz-w]').forEach((k) => {
         // Ostern: auf Hero-Kacheln drei Eier statt zwei
-        const v = k.dataset.szW, ev = ostHaengt && k.matches('.hk-karte') ? 'k3' : v;
-        const html = s === 'weihnachten' ? KUGELN[v] : s === 'karneval' ? SCHLANGEN[v] : EIER[ev] && EIER[ev]();
+        const v = k.dataset.szW, ev = H === 'ostern' && k.matches('.hk-karte') ? 'k3' : v;
+        const html = H === 'weihnachten' ? KUGELN[v] : H === 'karneval' ? SCHLANGEN[v] : EIER[ev] && EIER[ev]();
         if (!html) return;
         const z = document.createElement('span');
         z.className = 'sz-deko sz-oben'; z.setAttribute('aria-hidden', 'true'); z.innerHTML = html;
+        if (H === 'ostern' && k.matches('.hk-karte')) z.style.right = 'var(--sz-r,44px)';
         k.appendChild(z);
       });
-      // Fußzeile „Folge uns“ (Leon 26.11.2026: „darf auch etwas mehr“): Weihnachten drei Kugeln unter LinkedIn, Instagram, YouTube; Ostern Nest rechts neben den Symbolen
-      document.querySelectorAll('.fuss .sozial-r').forEach((reihe) => {
+      // Fußzeile „Folge uns“ (Leon 26.11.2026: „darf auch etwas mehr“): drei Anhänger unter dem 1., 3. und 4. Symbol
+      if (G.fuss) document.querySelectorAll('.fuss .sozial-r').forEach((reihe) => {
         const a = [...reihe.querySelectorAll('a')];
         if (!a.length) return;
-        const span = (cls, html) => { const z = document.createElement('span'); z.className = 'sz-fuss ' + cls; z.setAttribute('aria-hidden', 'true'); z.innerHTML = html; return z; };
-        if (s === 'weihnachten') {
-          [[0, 6, 6.5, '#C0392B', 0.2], [2, 14, 7.5, '#D4A63A', 1.4], [3, 9, 6, '#2E7D5B', 2.3]].forEach(([i, faden, r, farbe, verz]) => {
-            if (a[i]) a[i].appendChild(span('sz-fk', `<svg width="20" height="${faden + 4 + 2 * r}" viewBox="0 0 20 ${faden + 4 + 2 * r}">${kugel(10, faden, r, farbe, farbe === '#D4A63A' ? '#B8923A' : '#C9A94B', verz)}</svg>`));
-          });
-        }
-        // Karneval (Leon 27.11.2026: wie die Kugeln, Luftschlangen in unterschiedlichen Höhen)
-        if (s === 'karneval') {
-          [[0, 18, '#D2353D', 0.2], [2, 32, '#F2C230', 1.4], [3, 24, '#2D6CDF', 2.3]].forEach(([i, l, farbe, verz]) => {
-            if (a[i]) a[i].appendChild(span('sz-fk', `<svg width="20" height="${l + 3}" viewBox="0 0 20 ${l + 3}">${schlange(10, l, farbe, verz, 1.8)}</svg>`)); // vorher Breite 2.4 (Leon 01.12.2026: dezenter)
-          });
-        }
-        // Ostern (Konzept 38 B): hängende Eier wie die Kugeln
-        if (s === 'ostern') {
-          [[0, 6, 10, 13, 'blau', 0.2], [2, 14, 11, 15, 'creme', 1.4, 'punkte'], [3, 9, 10, 13, 'gruen', 2.3]].forEach(([i, faden, w, h, farbe, verz, m]) => {
-            if (a[i]) a[i].appendChild(span('sz-fk', `<svg width="20" height="${faden + 3 + h}" viewBox="0 0 20 ${faden + 3 + h}">${hEi(10, faden, w, h, farbe, verz, m)}</svg>`));
-          });
-        }
+        FUSS[G.fuss]().forEach(([i, svg]) => {
+          if (!a[i]) return;
+          const z = document.createElement('span'); z.className = 'sz-fuss sz-fk'; z.setAttribute('aria-hidden', 'true'); z.innerHTML = svg;
+          a[i].appendChild(z);
+        });
       });
-      const sh = document.querySelector('.sozial-hero'), yt = sh && sh.querySelector('a[aria-label="YouTube"]');
+      const sh = G.folge && document.querySelector('.sozial-hero'), yt = sh && sh.querySelector('a[aria-label="YouTube"]');
       if (!yt) return;
       const z = document.createElement('span');
-      const haengt = s !== 'ostern'; // Weihnachten Kugel, Karneval Luftschlange unter dem Button; Ostern Hase dahinter
+      const haengt = G.folge !== 'ostern'; // Kugel oder Luftschlange unter dem Button; Osterhase dahinter
       z.className = 'sz-folge ' + (haengt ? 'sz-kugel' : 'sz-hase'); z.setAttribute('aria-hidden', 'true');
       // Kugel hängt unter dem Button (Leon 26.11.2026: nicht seitlich); Platz dafür schafft die höher gesetzte Spalte (startseite.css .sozial-hero)
       z.style.top = (yt.offsetTop + (haengt ? yt.offsetHeight : -22)) + 'px';
-      z.innerHTML = s === 'weihnachten'
-        ? `<svg width="24" height="42" viewBox="0 0 24 42">${kugel(12, 16, 9, '#C0392B', '#D4A63A', 0.4)}</svg>`
-        : s === 'karneval'
-        ? `<svg width="24" height="42" viewBox="0 0 24 42">${schlange(12, 34, '#D2353D', 0.4, 1.9)/* vorher Breite 2.6 */}${konfetti([[4, 22, '#F2C230', 20], [20, 32, '#2D6CDF']])}</svg>`
-        : `<svg width="40" height="56" viewBox="0 0 40 56"><g class="sz-ohr"><path d="M15 27 C9 18 8 4 12 1 C17 3 19 16 19 26 Z" fill="#B98A5E"/><path d="M15.5 24 C12 17 11.5 7 13 4.5 C15.6 7 17 16 17.2 23 Z" fill="#F4B8C8"/></g><path d="M22 26 C21 16 24 4 29 3 C32 7 29 19 26 27 Z" fill="#A87B52"/><path d="M23.2 23 C23 16 25 8 28 6.5 C29.3 10 27.5 17 25.4 23 Z" fill="#F4B8C8"/><ellipse cx="20" cy="36" rx="13" ry="11.5" fill="#B98A5E"/><circle cx="14.5" cy="34" r="1.7" fill="#2A211A"/><circle cx="14" cy="33.4" r=".5" fill="#fff"/><ellipse cx="10" cy="39" rx="2.2" ry="1.6" fill="#F4A3B6"/><path d="M10 41 L3 40 M10 42 L3.5 43.5" stroke="#E8DCCD" stroke-width=".6" stroke-linecap="round"/><ellipse cx="17" cy="42" rx="4.5" ry="3" fill="#E8DCCD"/></svg>`;
+      z.innerHTML = FOLGE[G.folge]();
       sh.appendChild(z);
     };
-    let aktiv = 'aus';
-    const logosSetzen = (s) => {
+    let aktiv = 'aus', G = null;
+    const logosSetzen = (G) => {
       document.querySelectorAll('.sz-logo').forEach((x) => x.remove());
       document.querySelectorAll('.lgOut, .kopf .logo').forEach((a) => a.style.removeProperty('--sz-dy'));
-      if (s === 'aus' || !T || !T.dataset[s]) return;
+      const src = logoSrc(G);
+      if (!src) return;
       document.querySelectorAll('.lgOut img.lg, .kopf .logo img.lg').forEach((img) => {
         const z = document.createElement('img');
-        z.className = 'sz-logo'; z.src = T.dataset[s]; z.alt = ''; z.setAttribute('aria-hidden', 'true');
-        z.style.setProperty('--sz-f', LOGO[s].f);
+        z.className = 'sz-logo'; z.src = src; z.alt = ''; z.setAttribute('aria-hidden', 'true');
+        if (G.logo === 'eigen') {
+          // eigenes Bild aus dem Editor: gleiche Breite wie das Logo, Schmuck darüber; Höhe aus dem Seitenverhältnis
+          const f = () => { if (z.naturalWidth && img.naturalWidth) { z.style.setProperty('--sz-f', (z.naturalHeight / z.naturalWidth) / (img.naturalHeight / img.naturalWidth)); ruecken(); } };
+          z.onload = f; if (z.complete) f();
+        } else z.style.setProperty('--sz-f', LOGO[G.logo].f);
         img.after(z);
       });
       ruecken();
     };
+    const logoSrc = (G) => (!G || !G.logo ? '' : G.logo === 'eigen' ? G.bild || '' : T && LOGO[G.logo] ? T.dataset[G.logo] || '' : '');
     // ragt die Deko über den oberen Rand, das Logo so weit nach unten setzen, dass sie ganz sichtbar ist
     const ruecken = () => {
       document.querySelectorAll('.lgOut, .kopf .logo').forEach((a) => {
@@ -3912,28 +3965,42 @@ const CV = (function () {
         if (oben < 2) a.style.setProperty('--sz-dy', Math.ceil(2 - oben) + 'px');
       });
     };
+    const design = (a) => (a ? Object.assign({ id: a.id, logo: a.logo || '', bild: a.logoBild || '', farben: a.farben || {} }, Object.fromEntries(FXK.map((k) => [k, a.fx[k] && a.fx[k].an ? a.fx[k].art : '']))) : null);
+    const ED_SEITE = B.classList.contains('edseite'); // im Editor selbst nichts anwenden (eigene Farben würden sonst den Editor einfärben)
     function setSaison(v, merken) {
-      const s = v === 'auto' ? automatisch() : v;
-      aktiv = ['weihnachten', 'ostern', 'karneval'].includes(s) ? s : 'aus';
-      B.classList.remove('saison-weihnachten', 'saison-ostern', 'saison-karneval');
-      if (aktiv !== 'aus') B.classList.add('saison-' + aktiv);
-      logosSetzen(aktiv);
-      schnee(aktiv);
-      deko(aktiv);
+      const a = v === 'aus' ? null : v === 'auto' ? aktivAm(S) : S.anlaesse.find((x) => x.id === v) || null;
+      G = design(a); aktiv = a ? a.id : 'aus';
+      if (!ED_SEITE) {
+        B.classList.remove('saison-weihnachten', 'saison-ostern', 'saison-karneval', 'saison-fx');
+        // Logo-Regeln in basis.css hängen an body.saison-<logo>; ein eigenes Bild nutzt dieselbe Regel (saison-weihnachten hat sonst keine Sonderregeln)
+        if (logoSrc(G)) B.classList.add('saison-' + (G.logo === 'eigen' ? 'weihnachten' : G.logo));
+        if (G && G.fuss) B.classList.add('saison-fx'); // Platz unter den Footer-Symbolen (basis.css body[class*="saison-"])
+        const f = (G && G.farben) || {};
+        ['--blue', '--blau-t'].forEach((p) => (f.haupt ? B.style.setProperty(p, f.haupt) : B.style.removeProperty(p)));
+        if (f.akzent) B.style.setProperty('--accent', f.akzent); else B.style.removeProperty('--accent');
+        logosSetzen(G);
+        schnee(G ? G.kopf : '');
+        deko(G);
+      }
       document.querySelectorAll('[data-saison]').forEach((b) => b.classList.toggle('on', b.dataset.saison === v));
       if (merken) merke('saison', v);
     }
+    // für den Editor: Standard, Datumsrechnung und Bilder aus einer Quelle
+    window.CV_SAISON = { STANDARD, FXK, normal, zeitraum, termin, gestaltet, aktivAm, ostersonntag, ersterAdvent, punkt,
+      BILD: { folge: FOLGE, fuss: FUSS, karten: KARTE, anhaenger: ANH }, logo: (k) => (T && LOGO[k] ? T.dataset[k] : '') };
     if (inhSp) {
       const g = document.createElement('section');
       g.className = 'stg-gr'; g.dataset.tab = 'design'; g.dataset.ziel = '#kopf';
-      g.innerHTML = '<h5>Saison</h5><div class="stg-tipp">Automatisch: Karneval von Weiberfastnacht bis Aschermittwoch, Ostern eine Woche vor Ostersonntag bis Ostermontag, Weihnachten vom 1. Advent bis 6. Januar.</div>' +
+      g.innerHTML = '<h5>Saison</h5><div class="stg-tipp">Automatisch nach den Anlässen und Zeiträumen im Editor (Inhalte pflegen → Saisonschmuck). Standard: Karneval von Weiberfastnacht bis Aschermittwoch, Ostern eine Woche vor Ostersonntag bis Ostermontag, Weihnachten vom 1. Advent bis 6. Januar.</div>' +
         '<div class="stg-z sz-stg"><span>Saison</span><div class="seg"><button type="button" data-saison="auto" title="Automatisch nach Datum">Auto</button><button type="button" data-saison="aus">Aus</button><button type="button" data-saison="karneval">Karneval</button><button type="button" data-saison="ostern">Ostern</button><button type="button" data-saison="weihnachten">Weihnachten</button></div></div>';
       inhSp.appendChild(g);
       g.querySelectorAll('[data-saison]').forEach((b) => (b.onclick = () => setSaison(b.dataset.saison, true)));
     }
-    setSaison(wert('saison', Q.get('saison'), 'auto'), false);
-    addEventListener('resize', () => { if (aktiv !== 'aus') { ruecken(); schnee(aktiv); } });
-    addEventListener('load', () => { if (aktiv !== 'aus') ruecken(); });
+    // Vorrang: Adresse (?saison=…) > Editor (Modus) > Panel bzw. „für alle festgelegt“ > automatisch
+    const vomEditor = ED && ED.modus ? (ED.modus === 'immer' ? ED.immer || 'aus' : ED.modus) : null;
+    setSaison(Q.get('saison') || vomEditor || wert('saison', null, 'auto'), false);
+    addEventListener('resize', () => { if (G && !ED_SEITE) { ruecken(); schnee(G.kopf); } });
+    addEventListener('load', () => { if (G && !ED_SEITE) ruecken(); });
   }
   /* Konzept 47 Links im Fließtext: C fest (Leon 07.12.2026), reines CSS in basis/k47_linkstil.css, kein Umschalter mehr. */
   bereit = true;
@@ -4117,9 +4184,24 @@ const CV_INHALT = (function () {
   /* ---- Fernwartung: eine Datei für alle Download-Links (Kopfleiste, Support, Kundenportal) ----
      Adresse fest (data-fw-pfad, /fernwartung/cloudvibe-quicksupport.exe, Leon 14.12.2026); der Editor ersetzt nur die Datei dahinter.
      Nur Mockup: eine hochgeladene Datei wirkt als data-URL, Dateiname wie die feste Adresse. Ein früher gespeichertes freies Adressfeld (fw.url) zählt nicht mehr. */
-  if (d.dateien && d.dateien.fw && d.dateien.fw.daten) {
-    const fw = d.dateien.fw;
+  const fw = d.dateien && d.dateien.fw;
+  // Leon 15.12.2026: „Datei oder Link“ – bei Link zeigen alle Knöpfe direkt auf den Link (z. B. Download vom eigenen RustDesk-Server);
+  // live leitet die feste Adresse /fernwartung/cloudvibe-quicksupport.exe per 302 dorthin weiter, damit alte Lesezeichen laufen.
+  if (fw && fw.art === 'link' && /^https:\/\//.test(fw.link || '')) {
+    $$('a[data-fw]').forEach((a) => { a.href = fw.link; a.removeAttribute('download'); a.target = '_blank'; a.rel = 'noopener'; });
+  } else if (fw && fw.daten) {
     $$('a[data-fw]').forEach((a) => { a.href = fw.daten; a.setAttribute('download', (a.dataset.fwPfad || '').split('/').pop() || fw.name || ''); });
+  }
+
+  /* ---- Dokumente (PDF, Leon 15.12.2026): feste Adresse /dokumente/<name>.pdf je Dokument; Knöpfe mit data-dok="<schlüssel>".
+     Nur Mockup: hochgeladene Datei wirkt als data-URL. Ausgeblendete Dokumente blenden ihre Knöpfe aus. */
+  if (d.dateien && Array.isArray(d.dateien.dok)) {
+    d.dateien.dok.forEach((x) => {
+      $$(`a[data-dok="${x.k}"]`).forEach((a) => {
+        if (x.sichtbar === false) { a.style.display = 'none'; return; }
+        if (x.daten) { a.href = x.daten; a.setAttribute('download', (a.dataset.dokPfad || '').split('/').pop() || x.datei || ''); }
+      });
+    });
   }
 
   /* ---- Rechtliches: Stand je Rechtstext unter der Überschrift ---- */

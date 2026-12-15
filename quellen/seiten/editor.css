@@ -373,3 +373,69 @@ body.dark .ed-e-hinweis{background:color-mix(in srgb,#D99A1E 13%,var(--bg));bord
 .ed-e-wer{background:color-mix(in srgb,var(--blue) 9%,var(--bg));color:var(--blau-t,var(--blue))}
 button.ed-e-zu{font:inherit;font-size:13.5px;background:var(--bg);cursor:pointer}
 @media(max-width:900px){.ed-e-tabs{max-width:none}.ed-e-tabs button{white-space:normal;font-size:13.5px;line-height:1.25}}
+/* ==== Chat 29 (15.12.2026): Seiten voller ausfüllen, Vorschauen, Dateien und Dokumente, Änderungsprotokoll ==== */
+/* Leon: „Bitte schauen ob wir die Seiten voller ausfüllen können“ → breitere Arbeitsfläche, Formulare mit Vorschau rechts */
+.ed-haupt{max-width:1440px}
+.ed-form,.ed-form-k,.ed-recht{max-width:1080px}
+.ed-form.mit-vorschau{grid-template-columns:minmax(0,1fr) 380px;max-width:1240px}
+.ed-form.mit-vorschau .ed-vor{position:sticky;top:84px}
+@media(max-width:1100px){.ed-form.mit-vorschau{grid-template-columns:1fr}.ed-form.mit-vorschau .ed-vor{position:static}}
+/* Textknöpfe in Zeilen (z. B. „Auswählen“ bei Bausteine je Seite) nicht auf 34 px quetschen */
+.ed-akt button.ed-bearb{width:auto;height:auto;display:inline-flex;align-items:center;border-radius:999px;padding:8px 16px;white-space:nowrap;color:var(--text)}
+/* Vorschau Hinweisbanner: Mini-Seite mit Banner, Kopfleiste und Inhalt */
+.ed-vb-seite{background:var(--bg);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.ed-vb{position:relative;display:flex;align-items:center;justify-content:center;min-height:34px;padding:7px 34px;background:#2D6CDF;color:#fff;font-size:13px;line-height:1.35;text-align:center}
+.ed-vb.wichtig{background:#C0392B}
+.ed-vb u{font-weight:700;text-underline-offset:3px}
+.ed-vb i{opacity:.75}
+.ed-vb b{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:14px;font-weight:400;line-height:1}
+.ed-vb-kopf{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.ed-vb-kopf i{display:block;height:6px;width:28px;border-radius:3px;background:var(--line)}
+.ed-vb-kopf .ed-vb-logo{width:46px;height:12px;background:#9BC23C;opacity:.7;margin-right:auto}
+.ed-vb-kopf .ed-vb-knopf{width:40px;height:14px;border-radius:7px;background:var(--blue);opacity:.8}
+.ed-vb-inhalt{display:grid;gap:7px;padding:16px 12px 20px}
+.ed-vb-inhalt i{display:block;height:9px;width:70%;border-radius:5px;background:var(--line)}
+.ed-vb-inhalt i:nth-child(2){width:50%;height:7px}
+.ed-vb-inhalt .k{width:60px;height:16px;border-radius:8px;background:var(--blue);opacity:.8;margin-top:4px}
+.ed-vb-info{margin:0;font-size:13.5px;color:var(--muted);line-height:1.45}
+.ed-vb-info.warn{color:#B0452F;font-weight:700}
+/* Vorschau News, Team, Kundenstimme, Stelle */
+.ed-vn{background:var(--bg);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.ed-vn-bild{display:block;height:92px;background:linear-gradient(135deg,var(--bg2),var(--line))}
+.ed-vn>div{padding:14px 16px 16px;display:grid;gap:6px}
+.ed-vn b{font-size:16px;line-height:1.3}
+.ed-vn p{margin:0;font-size:14px;color:var(--muted);line-height:1.45}
+.ed-vn i,.ed-vt i,.ed-vs i,.ed-vst i,.ed-vk i{color:var(--muted);font-weight:400}
+.ed-vt{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;justify-items:center;gap:4px;text-align:center}
+.ed-vt-foto{width:120px;height:120px;border-radius:50%;background:var(--bg2) center/cover;display:grid;place-items:center;font-size:30px;font-weight:700;color:var(--muted);margin-bottom:8px}
+.ed-vt b{font-size:16px}.ed-vt span{font-size:14px;color:var(--muted)}
+.ed-vs{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:12px}
+.ed-vs blockquote{margin:0;font-size:15px;line-height:1.5}
+.ed-vs figcaption{display:grid;gap:2px}.ed-vs figcaption span{font-size:13.5px;color:var(--muted)}
+.ed-vst{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:6px}
+.ed-vst b{font-size:16px}.ed-vst p{margin:0;font-size:14px;color:var(--muted)}
+.ed-vst ul{margin:0 0 4px;padding-left:18px;font-size:14px;line-height:1.45}
+/* Dateien: Fernwartung und Dokumente nebeneinander */
+.ed-dat-raster{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px;align-items:start;max-width:1320px}
+.ed-dat-raster .ed-form{max-width:none}
+@media(max-width:1200px){.ed-dat-raster{grid-template-columns:1fr}}
+.ed-dat-l{margin:-8px 0 0;font-size:14px;line-height:1.45}
+.ed-dat-art{justify-self:start}
+.ed-dok-k{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.ed-dok-l{display:grid;gap:10px}
+.ed-dok-z{display:grid;grid-template-columns:40px minmax(0,1fr);gap:4px 14px;align-items:start;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.ed-dok-z.aus{opacity:.6}
+.ed-dok-ic{width:40px;height:40px;border-radius:10px;background:var(--bg2);display:grid;place-items:center;color:#C0392B}
+.ed-dok-ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.ed-dok-t{display:grid;gap:2px;min-width:0}.ed-dok-t small{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+.ed-fehlt-t{color:#B0452F;font-weight:700}
+.ed-dok-a{grid-column:2;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:6px}
+/* Änderungsprotokoll */
+.ed-prot-l{margin:-6px 0 14px;font-size:14px}
+.ed-prot-f{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px;margin-bottom:12px}
+.ed-prot-f .ed-suche{margin:0;flex:1 1 260px}
+.ed-prot .ed-z{font-size:14px}
+.ed-prot .ed-z>span{min-width:0;overflow-wrap:anywhere}
+@media(max-width:900px){.ed-prot .ed-z:not(.ed-zk){display:flex!important;flex-wrap:wrap;gap:2px 10px}.ed-prot .ed-zk{display:none}.ed-prot .ed-z>span{grid-column:auto!important}.ed-prot .ed-z>span:nth-child(1),.ed-prot .ed-z>span:nth-child(2){color:var(--muted);font-size:13px}.ed-prot .ed-z>span:nth-child(3){font-weight:700;flex-basis:100%}.ed-prot .ed-z>span:nth-child(4){flex-basis:100%}}
+/* Handy: auf kurzen Seiten nicht die Navigation strecken (Raster sonst mit leerem Band oben) */
+@media(max-width:900px){.ed-app{grid-template-rows:auto auto 1fr;align-content:start}}

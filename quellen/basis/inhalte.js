@@ -147,9 +147,24 @@ const CV_INHALT = (function () {
   /* ---- Fernwartung: eine Datei für alle Download-Links (Kopfleiste, Support, Kundenportal) ----
      Adresse fest (data-fw-pfad, /fernwartung/cloudvibe-quicksupport.exe, Leon 14.12.2026); der Editor ersetzt nur die Datei dahinter.
      Nur Mockup: eine hochgeladene Datei wirkt als data-URL, Dateiname wie die feste Adresse. Ein früher gespeichertes freies Adressfeld (fw.url) zählt nicht mehr. */
-  if (d.dateien && d.dateien.fw && d.dateien.fw.daten) {
-    const fw = d.dateien.fw;
+  const fw = d.dateien && d.dateien.fw;
+  // Leon 15.12.2026: „Datei oder Link“ – bei Link zeigen alle Knöpfe direkt auf den Link (z. B. Download vom eigenen RustDesk-Server);
+  // live leitet die feste Adresse /fernwartung/cloudvibe-quicksupport.exe per 302 dorthin weiter, damit alte Lesezeichen laufen.
+  if (fw && fw.art === 'link' && /^https:\/\//.test(fw.link || '')) {
+    $$('a[data-fw]').forEach((a) => { a.href = fw.link; a.removeAttribute('download'); a.target = '_blank'; a.rel = 'noopener'; });
+  } else if (fw && fw.daten) {
     $$('a[data-fw]').forEach((a) => { a.href = fw.daten; a.setAttribute('download', (a.dataset.fwPfad || '').split('/').pop() || fw.name || ''); });
+  }
+
+  /* ---- Dokumente (PDF, Leon 15.12.2026): feste Adresse /dokumente/<name>.pdf je Dokument; Knöpfe mit data-dok="<schlüssel>".
+     Nur Mockup: hochgeladene Datei wirkt als data-URL. Ausgeblendete Dokumente blenden ihre Knöpfe aus. */
+  if (d.dateien && Array.isArray(d.dateien.dok)) {
+    d.dateien.dok.forEach((x) => {
+      $$(`a[data-dok="${x.k}"]`).forEach((a) => {
+        if (x.sichtbar === false) { a.style.display = 'none'; return; }
+        if (x.daten) { a.href = x.daten; a.setAttribute('download', (a.dataset.dokPfad || '').split('/').pop() || x.datei || ''); }
+      });
+    });
   }
 
   /* ---- Rechtliches: Stand je Rechtstext unter der Überschrift ---- */

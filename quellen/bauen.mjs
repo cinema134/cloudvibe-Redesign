@@ -561,7 +561,8 @@ function editorSeiten() {
   for (const [id, s] of Object.entries(cfg.seiten)) {
     if (!s.pfad || ['editor', 'login', 'konzepte', 'wellen'].includes(id)) continue;
     const e = { t: s.titel, seo: s.seoTitel || '', b: s.beschreibung || '', ni: !!s.noindex, pfad: s.pfad, m: [] };
-    const f = path.join(ZIEL, dateiVon(id));
+    // immer die gebaute Mockup-Datei lesen (auch bei --uebergabe; dateiVon liefert dort den Übergabe-Namen, den es in ZIEL nicht gibt → Bausteine-Liste war auf GitHub leer, Leon 15.12.2026)
+    const f = path.join(ZIEL, `cloudvibe_${s.datei}_v${String(s.version).padStart(2, '0')}.html`);
     if (fs.existsSync(f)) {
       const h = fs.readFileSync(f, 'utf8');
       const a = h.indexOf('<main'), z = h.lastIndexOf('</main>');
