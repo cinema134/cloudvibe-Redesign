@@ -21,6 +21,13 @@
 .recht-ds h3{scroll-margin-top:100px;margin-top:48px;padding-top:24px;border-top:1px solid var(--edge)}
 .recht-ds h4{font:700 17px 'Mozilla Text',sans-serif;margin-top:28px}
 .recht-ds{overflow-wrap:anywhere}
+/* AGB (15.12.2026): nummerierte Ziffern je Paragraph, Aufzählungen darin */
+.recht-agb .agb-ziff{list-style:decimal;padding-left:26px}
+.recht-agb .agb-ziff>li+li{margin-top:12px}
+.recht-agb .agb-ziff>li>*+*{margin-top:8px}
+.recht-agb .agb-pkt{list-style:disc;padding-left:22px}
+.recht-agb .agb-abc{list-style:none;padding-left:0}
+.recht-agb .agb-pkt li+li,.recht-agb .agb-abc li+li{margin-top:4px}
 @media(max-width:800px){
  .recht-in{grid-template-columns:minmax(0,1fr)}
  .angaben{grid-template-columns:1fr}

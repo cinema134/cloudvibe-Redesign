@@ -58,7 +58,7 @@
       // Dokumente (Leon 15.12.2026): k = Schlüssel für data-dok an den Knöpfen, datei = Name unter /dokumente/, fest = nicht entfernbar
       dok: [{ k: 'kurzanleitung', name: 'Kurzanleitung für dein Team', datei: 'kurzanleitung-team.pdf', wo: 'Support-Seite und Menü Support', daten: '', datum: '', sichtbar: true, fest: true }],
     },
-    recht: { impressum: { stand: '', fassungen: [] }, datenschutz: { stand: '', fassungen: [] }, agb: { stand: '', fassungen: [] } },
+    recht: { impressum: { stand: '', fassungen: [] }, datenschutz: { stand: '', fassungen: [] }, agb: { stand: '2026-12-01', notiz: 'Version 3.5', fassungen: [] } }, // AGB eingepflegt 15.12.2026 (Stand 01.12.2026, Version 3.5)
     seo: {},
     alt: {},
     // Alle Adressen der bisherigen cloudvibe.de (erfasst 14.12.2026, basis/weiterleitungen.json über START.weiter); anker = Abschnitt auf der Zielseite, z. B. ein Lexikon-Begriff
@@ -726,8 +726,8 @@
       info: () => zahl(D.termine.filter((t) => t.sichtbar !== false && t.datum >= heuteIso).length, 'kommender Termin', 'kommende Termine'), q: 'seiten/termin.html .t36-kursdaten' },
     { id: 'inhalte', gr: 'vor', t: 'Offene Inhalte liefern', d: 'Partner-Logos, Inhalte der SLA, Umfang des Praxis-Checks und die offenen Fragen zu Backup, Microsoft-365-Backup, WLAN und Telefonie.', wo: ['seiten'], q: 'Uebergabe_Coding/README.md „Noch offen“, Startprompt Chat 29 Punkt 5' },
     { id: 'fakten', gr: 'vor', t: 'Fristen und Zahlen prüfen', d: 'TI-Fristen, BSI-Zahlen und die unsicheren Angaben im Lexikon mit aktuellen, möglichst amtlichen Quellen prüfen.', wo: ['lexikon', 'seiten'], q: 'README „Noch offen“, Startprompt Chat 29 Punkt 7' },
-    { id: 'recht', gr: 'vor', t: 'Rechtstexte fertigstellen', d: 'Datenschutzerklärung von der bisherigen Website übernommen; vor dem Livegang auf neue Formulare (Termin, Ticket) prüfen. AGB liefert cloudvibe selbst. Ladungsfähige Anschrift im Impressum klären.', wo: ['recht'],
-      info: () => `${['impressum', 'datenschutz', 'agb'].filter((k) => D.recht[k].stand).length} von 3 mit Stand`, q: 'seiten/recht.html, AGB-Abschnitt ([[Platzhalter …]])' },
+    { id: 'recht', gr: 'vor', t: 'Rechtstexte fertigstellen', d: 'Datenschutzerklärung von der bisherigen Website übernommen; vor dem Livegang auf neue Formulare (Termin, Ticket) prüfen. AGB eingepflegt (Stand 01.12.2026, Version 3.5). Ladungsfähige Anschrift im Impressum klären.', wo: ['recht'],
+      info: () => `${['impressum', 'datenschutz', 'agb'].filter((k) => D.recht[k].stand).length} von 3 mit Stand`, q: 'seiten/recht.html' },
     { id: 'notfall', gr: 'vor', t: 'Echte Notfallnummer eintragen', d: 'Die Notfallnummer mit der Endung -99 ist ein Platzhalter. Die echte Nummer unter Kontakt und Zeiten eintragen.', wo: ['kontakt'],
       info: () => (D.kontakt.notfall === I.START_TEL.notfall ? 'noch Platzhalter' : 'eingetragen: ' + D.kontakt.notfall), q: 'seiten.json → notfall, OPTIONEN.md „Support-Menü und Notfallnummer“' },
     { id: 'kontakt', gr: 'vor', t: 'Kontaktdaten bestätigen', d: 'Beratungsnummer, support@ und die Servicezeiten bestätigen.', wo: ['kontakt'], q: 'README „Noch offen“ (Bestätigung Sales-Nummer, support@)' },

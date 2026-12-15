@@ -3985,7 +3985,8 @@ const CV_INHALT = (function () {
       if (!r || !r.stand || !sec || !sec.classList.contains('recht')) return;
       const h = sec.querySelector('h2'); if (!h) return;
       let p = sec.querySelector('.recht-stand');
-      if (!p) { p = document.createElement('p'); p.className = 'leise recht-stand'; h.after(p); }
+      // im Textblock oben einsetzen (neben h2 würde die Zeile die rechte Spalte belegen und den Text nach links schieben)
+      if (!p) { p = document.createElement('p'); p.className = 'leise recht-stand'; const tx = sec.querySelector('.recht-text'); if (tx) tx.prepend(p); else h.after(p); }
       p.textContent = 'Stand: ' + datumLang(r.stand);
     });
   }
