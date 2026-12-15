@@ -119,13 +119,13 @@
       <div class="sn-status-r">${a ? allesLink(a, 'Auf der Website ansehen') + `<button type="button" class="ssm-link" data-s="bearbeiten" data-id="${esc(a.id)}">${esc(a.name)} bearbeiten</button>` : ''}${rechts}</div></section>`;
   };
 
-  // Jahresleiste: nächste 12 Monate ab dem 1. des laufenden Monats, je Anlass eine Zeile
+  // Jahresleiste: immer Januar bis Dezember des laufenden Jahres (Leon 15.12.2026: „sauber im Januar starten, nur heute bewegt sich“), je Anlass eine Zeile
   const jahresleiste = (aktiv) => {
-    const h = new Date(), start = new Date(h.getFullYear(), h.getMonth(), 1), ende = new Date(h.getFullYear(), h.getMonth() + 12, 1);
+    const h = new Date(), J = h.getFullYear(), start = new Date(J, 0, 1), ende = new Date(J + 1, 0, 1), heute0 = new Date(J, h.getMonth(), h.getDate());
     const gesamt = (ende - start) / 864e5, pct = (d) => Math.max(0, Math.min(100, ((d - start) / 864e5 / gesamt) * 100));
-    const mon = Array.from({ length: 12 }, (_, i) => new Date(start.getFullYear(), start.getMonth() + i, 1));
-    const spalten = mon.map((m) => new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate() + 'fr').join(' ');
-    const kopf = mon.map((m, i) => (m.getMonth() === 0 && i ? `<span class="j">Jan ${m.getFullYear()}</span>` : `<span>${MONK[m.getMonth()]}</span>`)).join('');
+    const mon = Array.from({ length: 12 }, (_, i) => new Date(J, i, 1));
+    const spalten = mon.map((m) => new Date(J, m.getMonth() + 1, 0).getDate() + 'fr').join(' ');
+    const kopf = mon.map((m) => `<span${m.getMonth() === h.getMonth() ? ' class="j"' : ''}>${MONK[m.getMonth()]}</span>`).join('');
     const raster = '<span></span>'.repeat(12);
     const zeilen = E.anlaesse.map((a, i) => {
       const segs = [];
@@ -133,25 +133,32 @@
       const an = a.an !== false && E.modus !== 'aus', ist = aktiv === a;
       const balken = segs.map((s, k) => {
         const l = pct(s.b), r = pct(s.e1), w = Math.max(r - l, 0.6), abgeschn = s.b < start, offen = s.e1 > ende;
+        const vorbei = s.e < heute0, laeuft = s.b <= heute0 && s.e >= heute0;
         const txt = abgeschn ? `bis ${tagK(s.e)}` : offen ? `ab ${tagK(s.b)}` : bereichK(s.b, s.e);
-        const vr = !k && !abgeschn && !offen ? vorrang(a) : '';
-        const lab = r < 68 ? `<span class="jl-t" style="left:calc(${r}% + 8px)">${ist && s.b <= h ? '<b>läuft</b> ' : ''}${txt}${vr ? `, ${esc(vr)}` : ''}</span>` : `<span class="jl-t r" style="right:calc(${100 - l}% + 8px)">${txt}</span>`;
-        return `<i class="jl-b" style="left:${l}%;width:${w}%;border-radius:${abgeschn ? '0 6px 6px 0' : offen ? '6px 0 0 6px' : '6px'}"></i>${lab}`;
+        const vr = !vorbei && !abgeschn && !offen ? vorrang(a) : '';
+        const inhalt = `${laeuft && ist ? '<b>läuft</b> ' : ''}${txt}${vr ? `, ${esc(vr)}` : ''}`;
+        // rechts liegende Zeiträume: Datum links vom Balken; liegt die Heute-Linie knapp davor, links von der Linie, damit sie nichts überdeckt
+        const hp = pct(heute0), rechtsBis = l > hp && l - hp < 14 ? hp : l;
+        const lab = r < 70 ? `<span class="jl-t${vorbei ? ' vorbei' : ''}" style="left:calc(${r}% + 8px)">${inhalt}</span>` : `<span class="jl-t r${vorbei ? ' vorbei' : ''}" style="right:calc(${100 - rechtsBis}% + 8px)">${inhalt}</span>`;
+        return `<i class="jl-b${vorbei ? ' vorbei' : ''}" style="left:${l}%;width:${w}%;border-radius:${abgeschn ? '0 6px 6px 0' : offen ? '6px 0 0 6px' : '6px'}"></i>${lab}`;
       }).join('');
       return `<div class="jl-zeile${ist ? ' akt' : ''}${an ? '' : ' aus'}" style="--f:${farbeVon(a, i)}"><span class="jl-name${ist ? ' akt' : ''}" title="${esc(a.name)}"><i></i><span class="jl-n-l">${esc(a.name)}</span><span class="jl-n-k">${esc(a.name.split(' ')[0])}</span></span><div class="jl-spur" style="grid-template-columns:${spalten}">${raster}${balken}</div></div>`;
     }).join('');
-    return `<section class="sn-jahr" aria-label="Die nächsten 12 Monate"><div class="sn-jahr-t"><b>Die nächsten 12 Monate</b><span>Karneval und Ostern wandern mit dem Kalender, das rechnet der Editor selbst aus.</span></div>
-      <div class="jl"><span></span><div class="jl-mon" style="grid-template-columns:${spalten}">${kopf}</div>${zeilen}<div class="jl-rahmen"><span class="jl-heute" style="left:${pct(new Date(h.getFullYear(), h.getMonth(), h.getDate(), 12))}%"><b>heute</b></span></div></div></section>`;
+    return `<section class="sn-jahr" aria-label="Jahr ${J}"><div class="sn-jahr-t"><b>Jahr ${J}</b><span>Karneval und Ostern wandern mit dem Kalender, das rechnet der Editor selbst aus.</span></div>
+      <div class="jl"><span></span><div class="jl-mon" style="grid-template-columns:${spalten}">${kopf}</div>${zeilen}<div class="jl-rahmen"><span class="jl-heute${pct(heute0) > 94 ? ' spaet' : pct(heute0) < 4 ? ' frueh' : ''}" style="left:${pct(new Date(J, h.getMonth(), h.getDate(), 12))}%"><b>heute</b></span></div></div></section>`;
   };
 
   const karte = (a, aktiv, i) => {
     const t = SZ.termin(a), ges = SZ.gestaltet(a), n = t ? tageBis(t.b) : 0;
     const mark = aktiv === a ? 'Läuft gerade' : a.an === false ? 'Ausgeschaltet' : !ges ? 'Nicht gestaltet' : !t ? '' : n === 1 ? 'morgen' : n <= 31 ? `in ${n} Tagen` : MON[t.b.getMonth()];
     const vr = vorrang(a);
-    return `<article class="sn-k${aktiv === a ? ' akt' : ''}${a.an === false ? ' aus' : ''}" data-id="${esc(a.id)}" style="--f:${farbeVon(a, i)}">
-      <div class="sn-k-bild">${mark ? `<span class="sn-k-mark">${mark}</span>` : ''}<img src="${esc(logoVon(a))}" alt=""></div>
-      <div class="sn-k-in"><h3>${esc(a.name)}</h3><span class="sn-k-wann">${esc(regel(a))}</span>${t ? `<span class="sn-k-dat">${kurz(t.b)} bis ${kurz(t.e)}${vr ? ` · ${esc(vr)}` : ''}</span>` : ''}<span class="sn-k-was">${esc(wasZeigt(a))}</span></div>
-      <div class="sn-k-fuss">${sch(a.an !== false, `data-s="an" title="${esc(a.name)}: kommt jedes Jahr ${a.an !== false ? 'an' : 'aus'}"`, 'Kommt jedes Jahr')}<button type="button" class="btn zw" data-s="bearbeiten">Bearbeiten</button></div></article>`;
+    // eine Zeile in der gemeinsamen Karte „Anlässe“ (Leon 15.12.2026: „sauber in einer Karte zusammengefasst“)
+    return `<article class="sn-z${aktiv === a ? ' akt' : ''}${a.an === false ? ' aus' : ''}" data-id="${esc(a.id)}" style="--f:${farbeVon(a, i)}">
+      <span class="sn-z-logo"><img src="${esc(logoVon(a))}" alt=""></span>
+      <div class="sn-z-name"><h4>${esc(a.name)}${mark ? ` <em class="sn-z-mark">${mark}</em>` : ''}</h4><span>${esc(regel(a))}</span></div>
+      <div class="sn-z-dat">${t ? `<b>${kurz(t.b)} bis ${kurz(t.e)}</b>${vr ? `<span>${esc(vr)}</span>` : ''}` : ''}</div>
+      <div class="sn-z-was">${esc(wasZeigt(a))}</div>
+      <div class="sn-z-akt">${sch(a.an !== false, `data-s="an" title="${esc(a.name)}: kommt jedes Jahr ${a.an !== false ? 'an' : 'aus'}"`, 'Kommt jedes Jahr')}<button type="button" class="btn zw" data-s="bearbeiten">Bearbeiten</button></div></article>`;
   };
 
   const speicherLeiste = (d) => `<div class="sn-sp${d ? ' offen' : ''}"><span class="ssm-stand${d ? ' offen' : ''}" role="status">${d ? 'Nicht gespeicherte Änderungen' : 'Alles gespeichert'}</span><button type="button" class="btn zw" data-s="verwerfen"${d ? '' : ' disabled'}>Verwerfen</button><button type="button" class="btn" data-s="speichern"${d ? '' : ' disabled'}>Speichern</button></div>`;
@@ -256,9 +263,10 @@
       : `<div class="ssm sn">
       <div class="ed-kopf sn-kopf"><h2>Saisonschmuck <small>${E.anlaesse.length} ${E.anlaesse.length === 1 ? 'Anlass' : 'Anlässe'} im Jahr</small></h2><div class="ed-kopf-r">${sch(E.modus !== 'aus', 'data-s="kalender" title="Aus: nirgends Saisonschmuck, normales Logo und normale Farben"', 'Saisonschmuck nach Kalender')}</div></div>
       ${statusKarte(aktiv)}${jahresleiste(aktiv)}
-      <div class="sn-ab"><h3>Anlässe</h3><span>Jeder Anlass bringt seine Gestaltung mit. Du legst nur fest, wann er kommt und was davon erscheint.</span></div>
-      ${formAnsicht ? formular() : `<div class="sn-karten">${E.anlaesse.map((x, i) => karte(x, aktiv, i)).join('')}</div>`}
-      <div class="sn-unten">${fassungen()}${formAnsicht ? '' : '<button type="button" class="ssm-link" data-s="form">Anlässe hinzufügen, entfernen oder umsortieren</button>'}</div>
+      ${formAnsicht ? formular() : `<section class="sn-anl" aria-label="Anlässe"><div class="sn-jahr-t"><b>Anlässe</b><span>Jeder Anlass bringt seine Gestaltung mit. Du legst nur fest, wann er kommt und was davon erscheint.</span></div>
+        <div class="sn-zeilen">${E.anlaesse.map((x, i) => karte(x, aktiv, i)).join('')}</div>
+        <div class="sn-anl-f"><button type="button" class="ssm-link" data-s="form">Anlässe hinzufügen, entfernen oder umsortieren</button></div></section>`}
+      <div class="sn-unten">${fassungen()}</div>
       ${d ? speicherLeiste(d) : ''}${api.fuss('saison')}</div>`;
     gAuf.forEach((g) => { const x = $(`details[data-g="${g}"]`, haupt); if (x) x.open = true; });
     if (fassAuf) { const x = $('.ssm-fass', haupt); if (x) x.open = true; }

@@ -359,3 +359,48 @@ body.dark .sn-k-bild img{filter:brightness(1.45) saturate(1.15)}
  .sn-sp{bottom:8px;padding:10px 12px;flex-wrap:wrap;gap:8px}
  .sn-sp .ssm-stand{flex-basis:100%}
 }
+
+/* Nachbesserung (Leon 15.12.2026): Jahresleiste fest Januar bis Dezember, Vergangenes blasser; Anlässe als Zeilen in einer gemeinsamen Karte */
+.jl-b.vorbei{opacity:.35}
+.jl-t.vorbei{opacity:.6}
+.jl-mon span.j{color:var(--blau-t,var(--blue))}
+.sn-anl{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:18px 24px 6px}
+.sn-anl>.sn-jahr-t{margin-bottom:8px}
+.sn-zeilen{display:grid}
+.sn-z{display:grid;grid-template-columns:124px minmax(180px,1.1fr) minmax(170px,.9fr) minmax(0,1.3fr) auto;gap:20px;align-items:center;padding:14px 12px 14px 14px;border-top:1px solid var(--line);position:relative}
+.sn-z:before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:4px;background:var(--f)}
+.sn-z.akt{background:color-mix(in srgb,var(--accent) 6%,var(--bg))}
+.sn-z.aus .sn-z-logo img,.sn-z.aus .sn-z-name,.sn-z.aus .sn-z-dat,.sn-z.aus .sn-z-was{opacity:.5}
+.sn-z-logo{width:112px;height:60px;border-radius:12px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;padding:6px;margin-left:12px}
+.sn-z-logo img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+.sn-z-name h4{margin:0 0 3px;font:700 16.5px/1.3 'Mozilla Text',sans-serif;display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px}
+.sn-z-name>span{font-size:14px;color:var(--muted)}
+.sn-z-mark{font-style:normal;font-size:12px;font-weight:700;padding:3px 9px;border-radius:100px;background:var(--bg2);color:var(--muted);white-space:nowrap}
+.sn-z.akt .sn-z-mark{background:var(--accent);color:#fff}
+.sn-z-dat{display:grid;gap:2px;font-size:14px}
+.sn-z-dat b{font-weight:700}
+.sn-z-dat span{font-size:13px;color:var(--muted)}
+.sn-z-was{font-size:13.5px;color:var(--muted);line-height:1.45}
+.sn-z-akt{display:flex;align-items:center;gap:16px;justify-content:flex-end}
+.sn-z-akt .ed-sch span{color:var(--text);font-size:14px;white-space:nowrap}
+.sn-z-akt .btn{padding:7px 16px;font-size:13.5px}
+.sn-anl-f{border-top:1px solid var(--line);padding:12px 0 10px}
+.sn-anl-f .ssm-link{font-size:14px}
+@media(max-width:1500px){
+ .sn-z{grid-template-columns:124px minmax(0,1fr) minmax(0,1fr) auto;row-gap:6px}
+ .sn-z-was{grid-column:2/4;grid-row:2;margin-top:-2px}
+ .sn-z-logo{grid-row:1/3}
+ .sn-z-akt{grid-row:1/3;grid-column:4}
+}
+@media(max-width:900px){
+ .sn-anl{padding:16px 14px 4px}
+ .sn-z{grid-template-columns:84px minmax(0,1fr);gap:8px 12px;padding:14px 4px 14px 12px}
+ .sn-z:before{top:14px;bottom:14px}
+ .sn-z-logo{width:76px;height:44px;margin-left:0;grid-row:1}
+ .sn-z-name{grid-column:2;grid-row:1}
+ .sn-z-dat,.sn-z-was{grid-column:1/-1;grid-row:auto;margin:0}
+ .sn-z-akt{grid-column:1/-1;grid-row:auto;justify-content:space-between}
+ .jl-mon span.j{font-weight:700}
+}
+.jl-heute.spaet b{left:auto;right:-2px;transform:none}
+.jl-heute.frueh b{left:-2px;transform:none}
