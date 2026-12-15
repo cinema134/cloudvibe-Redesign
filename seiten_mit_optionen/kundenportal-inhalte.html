@@ -1907,7 +1907,6 @@ body.dark .ed-marke img{filter:brightness(1.45) saturate(1.15)}
 /* Bausteine, SEO, Dateien, Rechtliches */
 .ed-h3{font:700 13px/1.2 'Mozilla Text',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:22px 0 10px}
 .ed-h3-f{margin:0 0 4px;font-size:15px;letter-spacing:0;text-transform:none;color:var(--text)}
-.ed-werkzeug{display:flex;gap:12px;align-items:end;margin-bottom:4px}
 .ed-wahl-s{display:grid;gap:6px;min-width:300px}
 .ed-wahl-s select{font:inherit;font-size:15px;border:1px solid color-mix(in srgb,var(--text) 18%,transparent);border-radius:11px;padding:10px 12px;background:var(--bg);color:var(--text);min-height:44px}
 /* Bausteine je Seite (Chat 27): links die Abschnitte der Seite, rechts die Bibliothek aller Baustein-Arten mit Vorschaubild */
@@ -1987,7 +1986,7 @@ body.dark .ed-google b{color:#8AB4F8}body.dark .ed-google small,body.dark .ed-go
 .ed-bs.platzieren .ed-bs-l .ed-z:not(.aus) .ed-akt{opacity:.35;pointer-events:none}
 @media(max-width:600px){.ed-schritte li{font-size:13px;padding:6px 12px 6px 6px}.ed-bs-wahl{flex-wrap:wrap}}
 @media(max-width:600px){.ed-bs-l .ed-z:not(.aus){grid-template-columns:minmax(0,1fr)!important;gap:8px}.ed-bs-l .ed-z:not(.aus)>.ed-akt{grid-column:1;grid-row:auto;justify-content:flex-start;padding-left:40px}.ed-bs-n b{white-space:normal}}
-@media(max-width:900px){.ed-bs{grid-template-columns:1fr}.ed-wahl-s{min-width:0;width:100%}.ed-werkzeug{display:block}}
+@media(max-width:900px){.ed-bs{grid-template-columns:1fr}.ed-wahl-s{min-width:0;width:100%}}
 /* SEO-Check, Bilder, Weiterleitungen */
 .ed-lab-c{margin-top:16px}
 .ed-check{list-style:none;margin:0;padding:0;display:grid;gap:7px}
@@ -2024,7 +2023,6 @@ body.dark .ed-google b{color:#8AB4F8}body.dark .ed-google small,body.dark .ed-go
 .ed-k-meta .ed-bsp{margin-left:0;white-space:nowrap}
 .ed-karten-team .ed-sch span{display:none}
 .ed-karten-team .ed-k-fuss{padding-left:12px}
-.ed-k-zitat{margin:2px 0 4px;font-size:15px;line-height:1.5;-webkit-line-clamp:4}
 .ed-k-ohne{font-style:normal;color:var(--muted)}
 .ed-fehlt{background:#FFF3D6;color:#8A5A00}
 .ed-k-fuss{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px 12px 16px;border-top:1px solid var(--line);min-height:56px}
@@ -2247,7 +2245,6 @@ button.ed-e-zu{font:inherit;font-size:13.5px;background:var(--bg);cursor:pointer
 .ed-karten{grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:18px}
 .ed-karten-team{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
 .ed-k .ed-kurz{-webkit-line-clamp:3}
-.ed-k .ed-k-zitat{-webkit-line-clamp:8}
 @media(max-width:900px){.ed-karten{grid-template-columns:1fr}.ed-karten-team{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
 /* Karteninhalt wie auf der Website (Leon 15.12.2026): Schrift und Anordnung aus basis.css .st, .nk und karriere.css .kr-st, etwas kleiner */
 .ed-k-web{padding:20px 22px 18px;gap:8px}
@@ -2283,6 +2280,10 @@ button.ed-e-zu{font:inherit;font-size:13.5px;background:var(--bg);cursor:pointer
  .ed-karten-team .ed-k-in{padding:10px 14px;overflow-wrap:break-word}
  .ed-karten-team .ed-k-fuss{flex-wrap:nowrap;min-height:0}
 }
+/* Rechtliches: ein Speichern-Knopf, neue Fassung als Häkchen (15.12.2026) */
+.ed-rk-neu{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ed-leise,#5b6472);margin-right:auto;cursor:pointer}
+.ed-rk-neu input{width:18px;height:18px;margin:0;accent-color:var(--blue,#2D6CDF)}
+.ed-rk-neu:has(input:disabled){opacity:.55;cursor:default}
 </style><script src="../einstellungen.js"></script>
 </head>
 <body class="lgB edseite" data-welt="allgemein">
@@ -3989,11 +3990,11 @@ const CV = (function () {
      Karneval (Leon 27.11.2026, Skizze assets/saison/skizze_karneval.html, A + 2 + 3): Elferratskappe am Logo (ausgerichtet wie die Weihnachtsmütze),
      Kamelle liegend auf Kartenkanten, Luftschlangen über markierten Karten (data-sz-w), am YouTube-Button und unter den Footer-Symbolen;
      Automatik von Weiberfastnacht bis Aschermittwoch (52 bzw. 46 Tage vor Ostersonntag).
-     Design → „Saison“ Automatisch | Aus | Karneval | Ostern | Weihnachten, Option saison, ?saison=karneval|weihnachten|ostern|aus|auto.
+     ?saison=karneval|weihnachten|ostern|silvester|aus|auto zum Ansehen (früher auch Panel „Saison“, seit 15.12.2026 entfernt).
      Ostern: Konzept 38 B fest (Leon 02.12.2026: „ohne Zweig“), nur hängende Eier; Nester, Kätzchen-Zweig und Umschalter ?osterdeko entfernt.
      Editor (Chat 30, „Inhalte pflegen“ → Saisonschmuck): Modus, Anlässe, Zeiträume, Logo, Effekte und Farben kommen aus
      localStorage 'cloudvibe-inhalte'.saison; ohne gespeicherte Werte gilt STANDARD (= Verhalten wie vorher). Jeder Effekt ist einzeln
-     an/aus und wählt seine Gestaltung (weihnachten | karneval | ostern) unabhängig vom Anlass. Vorrang: ?saison=… > Editor > Panel > auto.
+     an/aus und wählt seine Gestaltung (weihnachten | karneval | ostern) unabhängig vom Anlass. Vorrang: ?saison=… > Editor > auto.
      ?saison=<Anlass>&entwurf=1 zeigt den noch nicht gespeicherten Stand aus dem Editor („Auf der Website ansehen“). */
   {
     const T = $('cv-saison-logos');
@@ -4283,17 +4284,10 @@ const CV = (function () {
     // für den Editor: Standard, Datumsrechnung und Bilder aus einer Quelle
     window.CV_SAISON = { STANDARD, FXK, normal, zeitraum, termin, gestaltet, aktivAm, ostersonntag, ersterAdvent, punkt,
       BILD: { folge: FOLGE, fuss: FUSS, karten: KARTE, anhaenger: ANH }, logo: (k) => (T && LOGO[k] ? T.dataset[k] : '') };
-    if (inhSp) {
-      const g = document.createElement('section');
-      g.className = 'stg-gr'; g.dataset.tab = 'design'; g.dataset.ziel = '#kopf';
-      g.innerHTML = '<h5>Saison</h5><div class="stg-tipp">Automatisch nach den Anlässen und Zeiträumen im Editor (Inhalte pflegen → Saisonschmuck). Standard: Karneval von Weiberfastnacht bis Aschermittwoch, Ostern eine Woche vor Ostersonntag bis Ostermontag, Weihnachten vom 1. Advent bis 6. Januar.</div>' +
-        '<div class="stg-z sz-stg"><span>Saison</span><div class="seg"><button type="button" data-saison="auto" title="Automatisch nach Datum">Auto</button><button type="button" data-saison="aus">Aus</button><button type="button" data-saison="karneval">Karneval</button><button type="button" data-saison="ostern">Ostern</button><button type="button" data-saison="weihnachten">Weihnachten</button></div></div>';
-      inhSp.appendChild(g);
-      g.querySelectorAll('[data-saison]').forEach((b) => (b.onclick = () => setSaison(b.dataset.saison, true)));
-    }
-    // Vorrang: Adresse (?saison=…) > Editor (Modus) > Panel bzw. „für alle festgelegt“ > automatisch
+    // Saison nur noch im Editor (Leon 15.12.2026: der Editor gilt); die frühere Zeile „Saison“ im Einstellungs-Panel ist entfernt.
+    // Vorrang: Adresse (?saison=…) > Editor (Modus) > automatisch
     const vomEditor = ED && ED.modus ? (ED.modus === 'immer' ? ED.immer || 'aus' : ED.modus) : null;
-    setSaison(Q.get('saison') || vomEditor || wert('saison', null, 'auto'), false);
+    setSaison(Q.get('saison') || vomEditor || 'auto', false);
     addEventListener('resize', () => { if (G && !ED_SEITE) { ruecken(); schnee(G.kopf); } });
     addEventListener('load', () => { if (G && !ED_SEITE) ruecken(); });
   }
@@ -4626,7 +4620,6 @@ const CV_INHALT = (function () {
   const lang = (d) => `${d.getDate()}. ${MON[d.getMonth()]} ${d.getFullYear()}`;
   const mitTag = (d) => `${WT[d.getDay()]}, ${lang(d)}`;
   const kurz = (d) => `${z2(d.getDate())}.${z2(d.getMonth() + 1)}.${d.getFullYear()}`;
-  const spanne = (b, e) => (+b === +e ? kurz(b) : b.getFullYear() === e.getFullYear() ? `${z2(b.getDate())}.${z2(b.getMonth() + 1)}.–${kurz(e)}` : `${kurz(b)} – ${kurz(e)}`);
   const BEZUG = [['fest', 'einem festen Datum'], ['advent1', 'dem 1. Advent'], ['ostersonntag', 'dem Ostersonntag'], ['weiberfastnacht', 'Weiberfastnacht'], ['aschermittwoch', 'Aschermittwoch']];
   const NAME = { advent1: '1. Advent', ostersonntag: 'Ostersonntag', weiberfastnacht: 'Weiberfastnacht', aschermittwoch: 'Aschermittwoch' };
   const NACH = { advent1: 'dem 1. Advent', ostersonntag: 'Ostersonntag', weiberfastnacht: 'Weiberfastnacht', aschermittwoch: 'Aschermittwoch' };
@@ -4718,7 +4711,7 @@ const CV_INHALT = (function () {
     const rechts = E.modus === 'immer' ? `<button type="button" class="btn zw" data-s="kalender-zurueck">Zurück zum Kalender</button>` : '';
     return `<section class="sn-status${a ? ' akt' : ''}${E.modus === 'aus' ? ' aus' : ''}"><span class="sn-status-logo"><img src="${esc(a ? logoVon(a) : grundLogo())}" alt=""></span>
       <div><h3><span class="sn-punkt"></span>${titel}</h3><p>${text}</p></div>
-      <div class="sn-status-r">${a ? allesLink(a, 'Auf der Website ansehen') + `<button type="button" class="ssm-link" data-s="bearbeiten" data-id="${esc(a.id)}">${esc(a.name)} bearbeiten</button>` : ''}${rechts}</div></section>`;
+      <div class="sn-status-r">${a ? allesLink(a, 'Auf der Website ansehen') : ''}${rechts}</div></section>`;
   };
 
   // Jahresleiste: immer Januar bis Dezember des laufenden Jahres (Leon 15.12.2026: „sauber im Januar starten, nur heute bewegt sich“), je Anlass eine Zeile
@@ -4738,7 +4731,7 @@ const CV_INHALT = (function () {
         const vorbei = s.e < heute0, laeuft = s.b <= heute0 && s.e >= heute0;
         const txt = abgeschn ? `bis ${tagK(s.e)}` : offen ? `ab ${tagK(s.b)}` : bereichK(s.b, s.e);
         const vr = !vorbei && !abgeschn && !offen ? vorrang(a) : '';
-        const inhalt = `${laeuft && ist ? '<b>läuft</b> ' : ''}${txt}${vr ? `, ${esc(vr)}` : ''}`;
+        const inhalt = `${txt}${vr ? `, ${esc(vr)}` : ''}`;
         // rechts liegende Zeiträume: Datum links vom Balken; liegt die Heute-Linie knapp davor, links von der Linie, damit sie nichts überdeckt
         const hp = pct(heute0), rechtsBis = l > hp && l - hp < 14 ? hp : l;
         const lab = r < 70 ? `<span class="jl-t${vorbei ? ' vorbei' : ''}" style="left:calc(${r}% + 8px)">${inhalt}</span>` : `<span class="jl-t r${vorbei ? ' vorbei' : ''}" style="right:calc(${100 - rechtsBis}% + 8px)">${inhalt}</span>`;
@@ -4809,7 +4802,8 @@ const CV_INHALT = (function () {
     const teil = (bild, titel, text, an, attr) => `<div class="sn-teil${an ? '' : ' aus'}"><span class="sn-teil-b">${bild}</span><div><b>${titel}</b><span>${text}</span></div>${sch(an, `${attr} title="${esc(titel)}: ${an ? 'an' : 'aus'}"`, an ? 'An' : 'Aus')}</div>`;
     const logoTeil = teil(`<img src="${esc(a.logo ? logoVon(a) : SZ.logo(LOGOMERK[a.id] || stdLogo(a)) || grundLogo())}" alt="">`, a.logo === 'eigen' ? 'Eigenes Logo' : 'Logo zum Anlass', 'Oben links auf jeder Seite', !!a.logo, 'data-s="logo-an"');
     const fxTeile = FX.map(([k]) => teil(fxBild(k, a.fx[k].art), TEIL[k][0](artN(k, a.fx[k].art)), TEIL[k][1], a.fx[k].an, `data-s="fx" data-k="${k}"`)).join('');
-    const logos = LOGOS.concat(a.logoBild ? [['eigen', 'Eigenes Bild']] : []);
+    // „Kein Saisonlogo“ steht nicht in der Motivwahl: ein- und ausgeschaltet wird das Logo nur über den Schalter in Schritt 2
+    const logos = LOGOS.filter(([v]) => v).concat(a.logoBild ? [['eigen', 'Eigenes Bild']] : []);
     const motive = `<h4 class="ssm-h">Logo</h4><div class="ssm-wahl ssm-wahl-logo" role="radiogroup" aria-label="Logo">${logos.map(([v, n]) => `<button type="button" class="ssm-w${(a.logo || '') === v ? ' an' : ''}" role="radio" aria-checked="${(a.logo || '') === v}" data-s="logo" data-v="${v}"><span class="ssm-w-b"><img src="${esc(v === 'eigen' ? a.logoBild : v ? SZ.logo(v) : grundLogo())}" alt=""></span><span class="ssm-w-n">${n}</span></button>`).join('')}</div>
       <label class="ssm-medien">Eigenes Logo hochladen …<input type="file" accept="image/png,image/webp,image/svg+xml" data-s="medien" hidden></label>
       ${FX.map(([k, tt, , arten]) => `<h4 class="ssm-h">${esc(tt)}</h4><div class="ssm-wahl" role="radiogroup" aria-label="${esc(tt)}">${arten.map(([v, n]) => `<button type="button" class="ssm-w${a.fx[k].art === v ? ' an' : ''}" role="radio" aria-checked="${a.fx[k].art === v}" data-s="art" data-k="${k}" data-v="${v}"><span class="ssm-w-b">${fxBild(k, v)}</span><span class="ssm-w-n">${n}</span></button>`).join('')}</div>`).join('')}`;
@@ -5085,7 +5079,7 @@ const CV_INHALT = (function () {
   const RUNTER = '<svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg>';
   const knoepfe = (i, n) => `<span class="ed-akt"><button type="button" data-a="hoch" data-i="${i}" title="Nach oben"${i ? '' : ' disabled'}>${IC.hoch}</button>${n ? `<button type="button" data-a="runter" data-i="${i}" title="Nach unten"${i < n - 1 ? '' : ' disabled'}>${RUNTER}</button>` : ''}<button type="button" data-a="bearb" data-i="${i}" title="Bearbeiten">${IC.stift}</button><button type="button" class="weg" data-a="weg" data-i="${i}" title="Entfernen">${IC.weg}</button></span>`;
   const kopf = (titel, zusatz, neu, ziel) => `<div class="ed-kopf"><h2>${titel}${zusatz ? ` <small>${zusatz}</small>` : ''}</h2><div class="ed-kopf-r">${ziel ? `<a class="ed-ansehen" href="${ziel}" target="_blank" rel="noopener">Auf der Website${IC.raus}</a>` : ''}${neu ? `<button type="button" class="btn ed-neu" data-a="neu">${IC.plus}${neu}</button>` : ''}</div></div>`;
-  const fuss = (liste) => (geaendert(liste) ? `<p class="ed-fuss"><button type="button" class="ed-reset" data-a="reset">Ausgangsstand wiederherstellen</button></p>` : '');
+  const fuss = (liste) => (geaendert(liste) ? `<p class="ed-fuss"><button type="button" class="ed-reset" data-a="reset" data-l="${liste}">Ausgangsstand wiederherstellen</button></p>` : '');
   const artVon = (id) => D.arten.find((a) => a.id === id) || { titel: 'Schulung', icon: 'hut', text: '', dauer: '' };
   const WT = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
   const datKurz = (iso) => { const d = new Date(iso + 'T12:00'); return isNaN(d) ? '' : `${WT[d.getDay()]}, ${String(d.getDate()).padStart(2, '0')}.${String(d.getMonth() + 1).padStart(2, '0')}.${d.getFullYear()}`; };
@@ -5226,7 +5220,6 @@ const CV_INHALT = (function () {
     if (such) such.oninput = neu;
     neu();
   };
-  const seitenWahl = (aktiv, gruppe) => { const ids = Object.keys(SEITEN).filter((id) => !gruppe || SEITEN[id].m.length > 1); return `<label class="ed-wahl-s"><span class="ed-lab">Seite</span><select id="edSeite">${gruppen(ids).map((g) => `<optgroup label="${esc(g.n)}">${g.ids.map((id) => `<option value="${id}"${id === aktiv ? ' selected' : ''}>${esc(SEITEN[id].t)}</option>`).join('')}</optgroup>`).join('')}</select></label>`; };
   let bsSeite = null, bsWahl = '', seoForm = null, bsZuletzt = ''; // Bausteine: bsSeite null = Schritt 1 Seite wählen, bsWahl = gewählte Art (Schritt 3 Platz)
   // Stand wie basis.js → „Module je Seite“; neu = im Editor hinzugefügte Bausteine [{id, art, t}] (Chat 27)
   const modStand = (id) => {
@@ -5304,7 +5297,7 @@ const CV_INHALT = (function () {
       const an = zeigbar.filter((x) => M.st.an.includes(x)), aus = zeigbar.filter((x) => !M.st.an.includes(x) && !neu[x]);
       const bg = bgFolge(S, M, an, neu);
       const BGT = { h: 'Hintergrund hell', f: 'Hintergrund Fläche', e: 'eigener Hintergrund' };
-      const runter = IC.hoch.replace('M12 19V5M6 11l6-6 6 6', 'M12 5v14M6 13l6 6 6-6');
+      const runter = RUNTER;
       const bearbLink = (id) => `${esc(DATEI[bsSeite])}?bearbeiten=1&amp;vom=editor#${esc(id)}`;
       const platz = (i) => (bsWahl ? `<button type="button" class="ed-bs-platz" data-a="bsplatz" data-pos="${i}">${IC.plus}<span>${esc(ART[bsWahl].n)} hier einfügen</span></button>` : '');
       const zeile = (id, i) => platz(i) + `<div class="ed-z${neu[id] ? ' ed-bs-neu' : ''}" data-bs="${esc(id)}"><span class="ed-bs-n"><i>${i + 1}</i><em class="ed-bs-bg ${bg[id]}" title="${BGT[bg[id]]}"></em><b>${esc(name(id))}</b>${neu[id] ? '<em class="ed-bs-tag">neu</em>' : ''}</span><span class="ed-akt"><button type="button" data-a="bshoch" data-m="${esc(id)}" title="Nach oben"${i ? '' : ' disabled'}>${IC.hoch}</button><button type="button" data-a="bsrunter" data-m="${esc(id)}" title="Nach unten"${i < an.length - 1 ? '' : ' disabled'}>${runter}</button><a class="ed-akt-a" href="${bearbLink(id)}" title="Texte auf der Seite bearbeiten">${IC.stift}</a>${neu[id] ? `<button type="button" class="weg" data-a="bsweg" data-m="${esc(id)}" title="Baustein entfernen">${IC.weg}</button>` : `<button type="button" data-a="bsaus" data-m="${esc(id)}" title="Ausblenden">${IC.auge}</button>`}</span></div>`;
@@ -5338,7 +5331,7 @@ const CV_INHALT = (function () {
       const fehlt = zeilen.filter((z) => !z.wert && !z.auto).length;
       haupt.innerHTML = kopf('Bilder und Alt-Texte', zeilen.length ? `${zeilen.length} Bilder${fehlt ? `, ${fehlt} ohne Beschreibung` : ', alle beschrieben'}` : 'keine Bilder', '', '') +
         `<form id="edBilder" novalidate><div class="ed-liste ed-bilder ed-gr" style="--sp:150px 64px 1fr 120px"><div class="ed-z ed-zk"><span>Seite</span><span>Bild</span><span>Beschreibung für Google und Screenreader</span><span></span></div>` +
-        (bGr.map((g) => { const f = g.z.filter(([z]) => !z.wert && !z.auto).length; return grKopf(g, `${g.z.length} ${g.z.length === 1 ? 'Bild' : 'Bilder'}${f ? ` · <em class="ed-rot">${f} ohne Beschreibung</em>` : ''}`) + g.z.map(([z, k]) => `<div class="ed-z" data-gr="${g.k}"><b>${esc(z.seite)}</b><span class="ed-bild-v${z.foto ? ' mit' : ''}"${z.foto ? ` style="background-image:url(${z.foto})"` : ''} title="${esc(z.datei || z.art)}">${z.foto ? '' : esc(z.art)}</span><input type="text" aria-label="Beschreibung Bild ${k + 1}" data-k="${k}" value="${esc(z.wert)}" placeholder="${esc(z.auto || 'Was ist zu sehen?')}"><span class="ed-ampel ${z.wert ? 'gruen' : z.auto ? 'gelb' : 'rot'}">${z.wert ? 'beschrieben' : z.auto ? 'automatisch' : 'fehlt'}</span></div>`).join(''); }).join('') || '<p class="ed-leer">Noch keine Bilder auf der Website.</p>') +
+        (bGr.map((g) => { const f = g.z.filter(([z]) => !z.wert && !z.auto).length; return grKopf(g, `${g.z.length} ${g.z.length === 1 ? 'Bild' : 'Bilder'}${f ? ` · <em class="ed-rot">${f} ohne Beschreibung</em>` : ''}`) + g.z.map(([z, k]) => `<div class="ed-z" data-gr="${g.k}"><b>${esc(z.seite)}</b><span class="ed-bild-v${z.foto ? ' mit' : ''}"${z.foto ? ` style="background-image:url(${z.foto})"` : ''} title="${esc(z.datei || z.art)}">${z.foto ? '' : esc(z.art)}</span>${z.id === 'team' ? `<span class="ed-leise">${esc(z.wert || z.auto)} <a href="#team">Im Team bearbeiten</a></span>` : `<input type="text" aria-label="Beschreibung Bild ${k + 1}" data-k="${k}" value="${esc(z.wert)}" placeholder="${esc(z.auto || 'Was ist zu sehen?')}">`}<span class="ed-ampel ${z.wert ? 'gruen' : z.auto ? 'gelb' : 'rot'}">${z.wert ? 'beschrieben' : z.auto ? 'automatisch' : 'fehlt'}</span></div>`).join(''); }).join('') || '<p class="ed-leer">Noch keine Bilder auf der Website.</p>') +
         `</div>${zeilen.length ? '<div class="ed-fb ed-fb-l"><button class="btn" type="submit">Speichern</button></div>' : ''}</form>` + fuss('alt');
       const f = $('#edBilder');
       // offen: Hauptseiten und jede Gruppe, in der eine Beschreibung fehlt
@@ -5477,7 +5470,7 @@ const CV_INHALT = (function () {
       const T = [['impressum', 'Impressum'], ['datenschutz', 'Datenschutz'], ['agb', 'AGB']];
       haupt.innerHTML = kopf('Rechtliches', '', '', Z.recht) + `<div class="ed-recht">${T.map(([k, t]) => { const r = D.recht[k]; return `<section class="ed-form ed-rk"><div class="ed-rk-k"><h3 class="ed-h3 ed-h3-f">${t}</h3><a class="btn zw ed-bearb" href="${esc(Z.recht)}?bearbeiten=1&amp;vom=editor#${k}">Text bearbeiten</a></div>
         <div class="ed-felder"><div class="ed-feld"><label for="ed-st-${k}">Stand</label><input id="ed-st-${k}" type="date" data-k="${k}" value="${esc(r.stand)}"></div><div class="ed-feld"><label for="ed-no-${k}">Notiz zur Fassung</label><input id="ed-no-${k}" type="text" data-n="${k}" placeholder="z. B. Newsletter ergänzt"></div></div>
-        <div class="ed-fb"><button type="button" class="btn" data-a="rspeichern" data-k="${k}">Stand speichern</button><button type="button" class="btn zw" data-a="rfassung" data-k="${k}">Als neue Fassung festlegen</button></div>
+        <div class="ed-fb"><label class="ed-rk-neu"><input type="checkbox" data-nf="${k}"${r.stand ? '' : ' disabled'}> Neue Fassung: bisherigen Stand unter „Frühere Fassungen“ aufheben</label><button type="button" class="btn" data-a="rspeichern" data-k="${k}">Speichern</button></div>
         ${r.fassungen.length ? `<div class="ed-fass"><span class="ed-lab">Frühere Fassungen</span>${r.fassungen.map((x) => `<div><b>${esc(datKurz(x.stand))}</b><span class="ed-leise">${esc(x.notiz || '')}</span></div>`).join('')}</div>` : ''}</section>`; }).join('')}</div>` + fuss('recht');
     },
   };
@@ -5646,12 +5639,13 @@ const CV_INHALT = (function () {
     }
     if (a === 'seobearb') { seoForm = b.dataset.s; zeige(); scrollTo(0, 0); return true; }
     if (a === 'seozur') { seoForm = null; zeige(); return true; }
-    if (a === 'rspeichern' || a === 'rfassung') {
+    if (a === 'rspeichern') {
       const k = b.dataset.k, r = D.recht[k], neu = $(`[data-k="${k}"]`, haupt).value, notiz = $(`[data-n="${k}"]`, haupt).value.trim();
+      const nf = $(`[data-nf="${k}"]`, haupt), fass = !!(nf && nf.checked);
       if (!neu) { toast('Bitte ein Datum wählen'); return true; }
-      if (a === 'rfassung' && r.stand && r.stand !== neu) r.fassungen.unshift({ stand: r.stand, notiz: r.notiz || '' });
+      if (fass && r.stand && r.stand !== neu) r.fassungen.unshift({ stand: r.stand, notiz: r.notiz || '' });
       r.stand = neu; if (notiz) r.notiz = notiz;
-      sichern('recht'); toast(a === 'rfassung' ? 'Neue Fassung festgelegt' : 'Gespeichert'); zeige(); return true;
+      sichern('recht'); toast(fass ? 'Neue Fassung festgelegt' : 'Gespeichert'); zeige(); return true;
     }
     return false;
   }
@@ -5664,7 +5658,7 @@ const CV_INHALT = (function () {
        t, d  Titel und ein bis zwei Sätze (du, ohne Gedankenstriche)
        wo    Liste: Editor-Bereich (data-v aus der Navigation, z. B. 'team', 'weiter') wird zum Sprung-Knopf,
              alles andere ist ein Hinweis, wer es macht ('Programmierer', 'Odoo-Einstellungen', 'Intern klären')
-       feld  optional 'firma' | 'social': Eingabe direkt im Punkt, schreibt in dieselben Daten wie der Editor (D.firma, D.social)
+       feld  optional 'firma': Eingabe direkt im Punkt (Gründungsjahr und Kundenzahl gibt es nur hier). Alles, was einen eigenen Bereich hat, nur per Sprung (keine doppelten Felder).
        info  optional: kurzer Stand aus den Editor-Daten
        q     Fundstelle im Projekt (nur für Programmierer, wird nicht angezeigt)
      Status: D.einrichtung = { id: Datum erledigt } im Browser (CV_INHALT, Schlüssel einrichtung). In Odoo: kleine Checkliste im Backend oder als Aufgabenliste im Projekt. */
@@ -5673,7 +5667,7 @@ const CV_INHALT = (function () {
     // ---- Vor dem Livegang: Beispiele und Platzhalter ersetzen, Entscheidungen und Technik vorbereiten
     { id: 'firma', gr: 'vor', t: 'Gründungsjahr und Kundenzahl eintragen', d: 'Belegbare Zahlen für Über uns und die Firmendaten in Google. Nur eintragen, was ihr nachweisen könnt.', feld: 'firma', wo: [],
       info: () => [D.firma.gruendung && 'Gegründet ' + D.firma.gruendung, D.firma.kunden && D.firma.kunden + ' Kunden'].filter(Boolean).join(' · ') || 'noch leer', q: 'Projektstand „Von Leon nachzureichen“, SEO_GEO_Luecken.md (foundingDate)' },
-    { id: 'social', gr: 'vor', t: 'Social-Media-Adressen eintragen', d: 'LinkedIn, Facebook, Instagram und YouTube. Ein leeres Feld blendet das Symbol aus. Die Adressen gehen auch als sameAs in die Firmendaten.', feld: 'social', wo: ['social'],
+    { id: 'social', gr: 'vor', t: 'Social-Media-Adressen eintragen', d: 'LinkedIn, Facebook, Instagram und YouTube. Ein leeres Feld blendet das Symbol aus. Die Adressen gehen auch als sameAs in die Firmendaten.', wo: ['social'],
       info: () => `${['linkedin', 'facebook', 'instagram', 'youtube'].filter((k) => D.social[k]).length} von 4 eingetragen`, q: 'basis/fuss.html, seiten/startseite.html, niederrhein.html und Ortsseiten: href="#"' },
     { id: 'team', gr: 'vor', t: 'Team vervollständigen', d: 'Rollen von Oliver Wachter und Maurice Hau eintragen, dazu Namen und Rollen der drei weiteren Personen. Einzelfotos nur mit schriftlicher Einwilligung.', wo: ['team'],
       info: () => zahl(D.team.length, 'Person', 'Personen') + (D.team.filter((p) => !p.rolle).length ? `, ${D.team.filter((p) => !p.rolle).length} ohne Rolle` : ''), q: 'seiten/team.html (Kommentar Z. 32 f.), Dokumente/Alte_Website/README.md' },
@@ -5690,12 +5684,13 @@ const CV_INHALT = (function () {
     { id: 'fakten', gr: 'vor', t: 'Fristen und Zahlen prüfen', d: 'TI-Fristen, BSI-Zahlen und die unsicheren Angaben im Lexikon mit aktuellen, möglichst amtlichen Quellen prüfen.', wo: ['lexikon', 'seiten'], q: 'README „Noch offen“, Startprompt Chat 29 Punkt 7' },
     { id: 'recht', gr: 'vor', t: 'Rechtstexte fertigstellen', d: 'Datenschutzerklärung von der bisherigen Website übernommen; vor dem Livegang auf neue Formulare (Termin, Ticket) prüfen. AGB liefert cloudvibe selbst. Ladungsfähige Anschrift im Impressum klären.', wo: ['recht'],
       info: () => `${['impressum', 'datenschutz', 'agb'].filter((k) => D.recht[k].stand).length} von 3 mit Stand`, q: 'seiten/recht.html, AGB-Abschnitt ([[Platzhalter …]])' },
-    { id: 'notfall', gr: 'vor', t: 'Echte Notfallnummer eintragen', d: 'Die Notfallnummer mit der Endung -99 ist ein Platzhalter. Die echte Nummer hier oder unter Kontakt und Zeiten eintragen.', feld: 'notfall', wo: ['kontakt'],
+    { id: 'notfall', gr: 'vor', t: 'Echte Notfallnummer eintragen', d: 'Die Notfallnummer mit der Endung -99 ist ein Platzhalter. Die echte Nummer unter Kontakt und Zeiten eintragen.', wo: ['kontakt'],
       info: () => (D.kontakt.notfall === I.START_TEL.notfall ? 'noch Platzhalter' : 'eingetragen: ' + D.kontakt.notfall), q: 'seiten.json → notfall, OPTIONEN.md „Support-Menü und Notfallnummer“' },
     { id: 'kontakt', gr: 'vor', t: 'Kontaktdaten bestätigen', d: 'Beratungsnummer, support@ und die Servicezeiten bestätigen.', wo: ['kontakt'], q: 'README „Noch offen“ (Bestätigung Sales-Nummer, support@)' },
     { id: 'fw', gr: 'vor', t: 'Fernwartungsdatei prüfen und hinterlegen', d: 'Die heutige Datei unter /fernwartung/cloudvibe-quicksupport.exe hat nur rund 183 KB, für RustDesk ungewöhnlich klein. Versionsangaben und Signatur lesen, ohne sie zu starten. Dann die neue Datei hinterlegen, die Adresse bleibt.', wo: ['dateien'],
-      info: () => (D.dateien.fw.daten ? 'neue Datei hinterlegt' : 'noch keine neue Datei'), q: 'Dokumente/Alte_Website/README.md „Fernwartung“, seiten.json fernwartung, basis.js data-fw-pfad' },
-    { id: 'pdf', gr: 'vor', t: 'Kurzanleitung als PDF bereitstellen', d: 'Die Knöpfe „PDF herunterladen“ auf der Support-Seite und der Eintrag im Support-Menü haben noch kein Ziel.', wo: ['Programmierer'], q: 'seiten/support.html Z. 124 und 155, basis/kopf.html Z. 59 (href="#")' },
+      info: () => (D.dateien.fw.art === 'link' && D.dateien.fw.link ? 'Link eingetragen' : D.dateien.fw.daten ? 'neue Datei hinterlegt' : 'noch keine neue Datei'), q: 'Dokumente/Alte_Website/README.md „Fernwartung“, seiten.json fernwartung, basis.js data-fw-pfad' },
+    { id: 'pdf', gr: 'vor', t: 'Kurzanleitung als PDF bereitstellen', d: 'Die Knöpfe „PDF herunterladen“ auf der Support-Seite und im Support-Menü holen die Datei aus Dateien, Dokumente. Dort die fertige Kurzanleitung hochladen.', wo: ['dateien'],
+      info: () => { const k = ((D.dateien && D.dateien.dok) || []).find((x) => x.k === 'kurzanleitung'); return k && k.daten ? 'hochgeladen' : 'noch nicht hochgeladen'; }, q: 'seiten/support.html Z. 124 und 155, basis/kopf.html Z. 59 (href="#")' },
     { id: 'login', gr: 'vor', t: 'Ziele nach dem Login festlegen', d: 'Adressen der Kundenplattform und von „Tickets und Belege“ (Odoo /my) eintragen. Ein Konto für beides (Single Sign-on) mit dem Anbieter klären.', wo: ['Programmierer'], q: 'seiten/login.html (href="#" data-zu), OPTIONEN.md „Kundenlogin“' },
     { id: 'demo', gr: 'vor', t: 'Beispielangaben aus Ticket und Termin entfernen', d: 'Zum Testen stehen dort „Anna Beispiel“, anna@beispiel.de, „Praxis am Markt“, die Ticketnummer CV-48217 und ein Beispiel-Inventar. Live kommen Nummer und Geräte aus Odoo.', wo: ['Programmierer'], q: 'seiten/ticket.js (INVENTAR, Z. 511, 535, 553), support.js Z. 81 und 104 f., termin.js Z. 453, newsletter.html Z. 186' },
     { id: 'anbindung', gr: 'vor', t: 'Formulare und Termine anbinden', d: 'Ticket an Odoo Helpdesk, freie Zeiten an den echten Kalender mit Video-Tool, Newsletter an den Versand mit Bestätigungsmail. Die Mail je Bereich prüfen.', wo: ['Programmierer'], q: 'seiten/termin.js Z. 51 (Beispiel-Slots), README „Noch offen“ (Buchungssystem und Video-Tool)' },
@@ -5755,22 +5750,17 @@ const CV_INHALT = (function () {
   ];
   let eTab = 'liste'; // 'liste' = Checkliste Livegang, 'ns' = Ablauf News und Social Media
   const EGR = [['vor', 'Vor dem Livegang', 'Muss erledigt sein, bevor die neue Seite öffentlich wird.'], ['beim', 'Beim Livegang', 'Am Tag der Umstellung.'], ['nach', 'Nach dem Livegang', 'In den ersten Wochen danach.']];
-  const SOC = [['linkedin', 'LinkedIn'], ['facebook', 'Facebook'], ['instagram', 'Instagram'], ['youtube', 'YouTube']];
   const eErl = (id) => !!(D.einrichtung || {})[id];
   const eOffen = (gr) => EINRICHTUNG.filter((p) => (!gr || p.gr === gr) && !eErl(p.id));
   const istBereich = (w) => w !== 'ns' && !!(LISTEN[w] || EXTRA[w] || w === 'kontakt' || w === 'seiten');
-  const navName = (v) => { const a = $(`#edNav a[data-v="${v}"]`); return a ? a.textContent.trim() : v; };
   const EIN_AUF = new Set(); // Punkte mit geöffnetem Eingabefeld
   const eFeld = (p) => {
-    const F = p.feld === 'notfall' ? [['notfall', 'Telefon Notfall', D.kontakt.notfall === I.START_TEL.notfall ? '' : D.kontakt.notfall, 'national, z. B. 02823 …', ' type="tel"']]
-      : p.feld === 'firma'
-      ? [['gruendung', 'Gründungsjahr', D.firma.gruendung, 'vierstellig', ' inputmode="numeric" maxlength="4"'], ['kunden', 'Anzahl Kunden', D.firma.kunden, 'nur belegbare Zahl', '']]
-      : SOC.map(([k, t]) => [k, t, D.social[k], `https://www.${k}.com/…`, ' type="url"']);
+    const F = [['gruendung', 'Gründungsjahr', D.firma.gruendung, 'vierstellig', ' inputmode="numeric" maxlength="4"'], ['kunden', 'Anzahl Kunden', D.firma.kunden, 'nur belegbare Zahl', '']];
     return `<form class="ed-e-form" data-ef="${p.feld}" data-id="${p.id}" novalidate><div class="ed-felder">${F.map(([k, t, w, ph, x]) => `<div class="ed-feld"><label for="ed-e-${k}">${t}</label><input id="ed-e-${k}" data-f="${k}" value="${esc(w)}" placeholder="${esc(ph)}"${x || ' type="text"'} autocomplete="off"></div>`).join('')}</div><div class="ed-fb"><button class="btn" type="submit">Speichern</button></div></form>`;
   };
   EXTRA.einrichtung = () => {
     const L0 = eTab === 'ns' ? NS : EINRICHTUNG, n = L0.length, ok = L0.filter((p) => eErl(p.id)).length;
-    const wo = (p) => (p.wo || []).map((w) => (w === 'ns' ? `<button type="button" class="ed-e-zu" data-a="etab" data-t="ns">Ablaufplan${IC.pfeil}</button>` : istBereich(w) ? `<a class="ed-e-zu" href="#${w}">${esc(navName(w))}${IC.pfeil}</a>` : `<span class="ed-e-tag">${esc(w)}</span>`)).join('')
+    const wo = (p) => (p.wo || []).map((w) => (w === 'ns' ? `<button type="button" class="ed-e-zu" data-a="etab" data-t="ns">Ablaufplan${IC.pfeil}</button>` : istBereich(w) ? `<a class="ed-e-zu" href="#${w}">${esc(navTitel(w))}${IC.pfeil}</a>` : `<span class="ed-e-tag">${esc(w)}</span>`)).join('')
       + (p.wer || []).map((w) => `<span class="ed-e-tag ed-e-wer">${esc(w)}</span>`).join('');
     const L = eTab === 'ns' ? NS : EINRICHTUNG, nr = (p) => (eTab === 'ns' ? `<i class="ed-e-nr">${NS.indexOf(p) + 1}</i>` : '');
     const zeile = (p) => {
@@ -5789,18 +5779,9 @@ const CV_INHALT = (function () {
       ev.preventDefault();
       const id = f.dataset.id, neu = Object.fromEntries($$('[data-f]', f).map((x) => [x.dataset.f, x.value.trim()]));
       const fehler = (k, t) => { const x = $(`[data-f="${k}"]`, f); x.closest('.ed-feld').classList.add('fehlt'); x.focus(); toast(t); };
-      if (f.dataset.ef === 'notfall') {
-        if (!/^0\d[\d\s-]{5,}$/.test(neu.notfall)) return fehler('notfall', 'Telefon bitte national, z. B. 02823 8901434-00');
-        D.kontakt = Object.assign({}, D.kontakt, neu); sichern('kontakt');
-      } else if (f.dataset.ef === 'firma') {
-        if (neu.gruendung && (!/^(19|20)\d\d$/.test(neu.gruendung) || +neu.gruendung > new Date().getFullYear())) return fehler('gruendung', 'Gründungsjahr bitte vierstellig');
-        if (neu.kunden && !/\d/.test(neu.kunden)) return fehler('kunden', 'Anzahl Kunden bitte als Zahl');
-        D.firma = neu; sichern('firma');
-      } else {
-        const falsch = Object.entries(neu).find(([, v]) => v && !/^https:\/\/[^\s.]+\.[^\s]+$/.test(v));
-        if (falsch) return fehler(falsch[0], 'Adresse bitte mit https:// beginnen');
-        D.social = Object.assign({}, D.social, neu); sichern('social');
-      }
+      if (neu.gruendung && (!/^(19|20)\d\d$/.test(neu.gruendung) || +neu.gruendung > new Date().getFullYear())) return fehler('gruendung', 'Gründungsjahr bitte vierstellig');
+      if (neu.kunden && !/\d/.test(neu.kunden)) return fehler('kunden', 'Anzahl Kunden bitte als Zahl');
+      D.firma = neu; sichern('firma');
       // alle Felder gefüllt → Punkt gilt als erledigt (lässt sich wieder öffnen)
       const voll = Object.values(neu).every(Boolean);
       if (voll && !eErl(id)) { D.einrichtung[id] = heuteIso; sichern('einrichtung', 'Erledigt: ' + eTitelE(id)); }
@@ -5815,8 +5796,6 @@ const CV_INHALT = (function () {
     if (a === 'egr') { const s = $('#ein-' + b.dataset.g); if (s) s.scrollIntoView({ behavior: 'smooth', block: 'start' }); return true; }
     return false;
   }
-  // Hinweis im Editor-Start, solange Punkte „Vor dem Livegang“ offen sind
-  const eHinweis = () => { const o = eOffen('vor').length; return o ? `<div class="ed-e-hinweis" role="status"><div><b>Vor dem Livegang ${o === 1 ? 'ist noch 1 Punkt' : `sind noch ${o} Punkte`} offen.</b><span>Beispiele, Platzhalter und Technik, die vor der Freischaltung erledigt sein müssen.</span></div><a class="btn" href="#einrichtung">Zur Ersteinrichtung</a></div>` : ''; };
   const eNavZahl = () => { const z = $('#edNavZ'); if (!z) return; const o = eOffen('vor').length; z.textContent = o; z.hidden = !o; z.setAttribute('aria-label', `${o} offen vor dem Livegang`); };
 
   /* ---- Ansichten ---- */
@@ -5868,7 +5847,7 @@ const CV_INHALT = (function () {
     const titel = Object.fromEntries(CV_SEITEN.map((s) => [s.id, s.t]));
     const l = [{ id: 'startseite', t: 'Startseite', f: Z.startseite }].concat(CV_SEITEN.filter((s) => !['editor', 'login', 'konzepte', 'wellen', 'ticket'].includes(s.id)));
     const gesamt = l.reduce((a, s) => a + n(s.f), 0);
-    haupt.innerHTML = eHinweis() + kopf('Seiten und Texte', gesamt ? `${gesamt} ${gesamt === 1 ? 'Text' : 'Texte'} geändert` : `${l.length} Seiten`, '', '') +
+    haupt.innerHTML = kopf('Seiten und Texte', gesamt ? `${gesamt} ${gesamt === 1 ? 'Text' : 'Texte'} geändert` : `${l.length} Seiten`, '', '') +
       `<div class="ed-suche"><input type="search" id="edSuche" placeholder="Seite oder Bereich suchen" aria-label="Seite oder Bereich suchen"></div>` +
       `<div class="ed-liste ed-gr" style="--sp:1.6fr 110px 290px"><div class="ed-z ed-zk"><span>Seite</span><span>Geändert</span><span></span></div>` +
       gruppen(l.map((s) => s.id)).map((g) => { const ss = g.ids.map((id) => l.find((s) => s.id === id)), ge = ss.reduce((a, s) => a + n(s.f), 0); return grKopf(g, `${ss.length} ${ss.length === 1 ? 'Seite' : 'Seiten'}${ge ? ` · ${ge} ${ge === 1 ? 'Text' : 'Texte'} geändert` : ''}`) + ss.map((s) => { const c = n(s.f); return `<div class="ed-z" data-gr="${g.k}" data-such="${esc((s.t + ' ' + g.n + ' ' + (titel[s.e] || '')).toLowerCase())}"><b>${esc(s.t)}</b><span class="ed-leise">${c ? `${c} ${c === 1 ? 'Text' : 'Texte'}` : '–'}</span><span class="ed-akt ed-akt-s">${c ? `<button type="button" class="ed-reset" data-a="txreset" data-f="${esc(s.f)}">Zurücksetzen</button>` : ''}<a class="btn zw ed-bearb" href="${esc(s.f)}?bearbeiten=1&amp;vom=editor">Seite bearbeiten</a></span></div>`; }).join(''); }).join('') + '</div>';
@@ -6003,7 +5982,7 @@ const CV_INHALT = (function () {
       if (wegBest !== b) { wegBest = b; b.classList.add('frage'); b.title = 'Nochmal klicken zum Entfernen'; if (b.classList.contains('ed-weg-t')) b.textContent = 'Wirklich entfernen?'; else toast('Nochmal klicken zum Entfernen'); setTimeout(() => { if (wegBest === b) { wegBest = null; b.classList.remove('frage'); if (b.classList.contains('ed-weg-t')) b.textContent = 'Entfernen'; } }, 3000); return; }
       wegBest = null; const wt = eTitel(D[liste][i]); D[liste].splice(i, 1); sichern(liste, 'Entfernt: ' + wt); form = null; toast('Entfernt'); zeige(); return;
     }
-    if (a === 'reset') { zuruecksetzen(ansicht); toast('Ausgangsstand wiederhergestellt'); zeige(); return; }
+    if (a === 'reset') { zuruecksetzen(b.dataset.l || ansicht); toast('Ausgangsstand wiederhergestellt'); zeige(); return; }
     if (a === 'txreset') { const sn = decodeURIComponent(b.dataset.f.split('/').pop()).replace(/_v\d+\.html$/, ''); try { localStorage.removeItem('cloudvibe-texte-' + sn); } catch (x) {} toast('Texte der Seite zurückgesetzt'); zeige(); }
   });
   haupt.addEventListener('input', (e) => e.target.closest('.ed-feld')?.classList.remove('fehlt'));

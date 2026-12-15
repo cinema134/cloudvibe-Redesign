@@ -130,7 +130,6 @@ body.dark .ed-marke img{filter:brightness(1.45) saturate(1.15)}
 /* Bausteine, SEO, Dateien, Rechtliches */
 .ed-h3{font:700 13px/1.2 'Mozilla Text',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:22px 0 10px}
 .ed-h3-f{margin:0 0 4px;font-size:15px;letter-spacing:0;text-transform:none;color:var(--text)}
-.ed-werkzeug{display:flex;gap:12px;align-items:end;margin-bottom:4px}
 .ed-wahl-s{display:grid;gap:6px;min-width:300px}
 .ed-wahl-s select{font:inherit;font-size:15px;border:1px solid color-mix(in srgb,var(--text) 18%,transparent);border-radius:11px;padding:10px 12px;background:var(--bg);color:var(--text);min-height:44px}
 /* Bausteine je Seite (Chat 27): links die Abschnitte der Seite, rechts die Bibliothek aller Baustein-Arten mit Vorschaubild */
@@ -210,7 +209,7 @@ body.dark .ed-google b{color:#8AB4F8}body.dark .ed-google small,body.dark .ed-go
 .ed-bs.platzieren .ed-bs-l .ed-z:not(.aus) .ed-akt{opacity:.35;pointer-events:none}
 @media(max-width:600px){.ed-schritte li{font-size:13px;padding:6px 12px 6px 6px}.ed-bs-wahl{flex-wrap:wrap}}
 @media(max-width:600px){.ed-bs-l .ed-z:not(.aus){grid-template-columns:minmax(0,1fr)!important;gap:8px}.ed-bs-l .ed-z:not(.aus)>.ed-akt{grid-column:1;grid-row:auto;justify-content:flex-start;padding-left:40px}.ed-bs-n b{white-space:normal}}
-@media(max-width:900px){.ed-bs{grid-template-columns:1fr}.ed-wahl-s{min-width:0;width:100%}.ed-werkzeug{display:block}}
+@media(max-width:900px){.ed-bs{grid-template-columns:1fr}.ed-wahl-s{min-width:0;width:100%}}
 /* SEO-Check, Bilder, Weiterleitungen */
 .ed-lab-c{margin-top:16px}
 .ed-check{list-style:none;margin:0;padding:0;display:grid;gap:7px}
@@ -247,7 +246,6 @@ body.dark .ed-google b{color:#8AB4F8}body.dark .ed-google small,body.dark .ed-go
 .ed-k-meta .ed-bsp{margin-left:0;white-space:nowrap}
 .ed-karten-team .ed-sch span{display:none}
 .ed-karten-team .ed-k-fuss{padding-left:12px}
-.ed-k-zitat{margin:2px 0 4px;font-size:15px;line-height:1.5;-webkit-line-clamp:4}
 .ed-k-ohne{font-style:normal;color:var(--muted)}
 .ed-fehlt{background:#FFF3D6;color:#8A5A00}
 .ed-k-fuss{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px 12px 16px;border-top:1px solid var(--line);min-height:56px}
@@ -470,7 +468,6 @@ button.ed-e-zu{font:inherit;font-size:13.5px;background:var(--bg);cursor:pointer
 .ed-karten{grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:18px}
 .ed-karten-team{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
 .ed-k .ed-kurz{-webkit-line-clamp:3}
-.ed-k .ed-k-zitat{-webkit-line-clamp:8}
 @media(max-width:900px){.ed-karten{grid-template-columns:1fr}.ed-karten-team{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
 /* Karteninhalt wie auf der Website (Leon 15.12.2026): Schrift und Anordnung aus basis.css .st, .nk und karriere.css .kr-st, etwas kleiner */
 .ed-k-web{padding:20px 22px 18px;gap:8px}
@@ -506,3 +503,7 @@ button.ed-e-zu{font:inherit;font-size:13.5px;background:var(--bg);cursor:pointer
  .ed-karten-team .ed-k-in{padding:10px 14px;overflow-wrap:break-word}
  .ed-karten-team .ed-k-fuss{flex-wrap:nowrap;min-height:0}
 }
+/* Rechtliches: ein Speichern-Knopf, neue Fassung als Häkchen (15.12.2026) */
+.ed-rk-neu{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ed-leise,#5b6472);margin-right:auto;cursor:pointer}
+.ed-rk-neu input{width:18px;height:18px;margin:0;accent-color:var(--blue,#2D6CDF)}
+.ed-rk-neu:has(input:disabled){opacity:.55;cursor:default}

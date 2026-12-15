@@ -24,7 +24,6 @@
   const lang = (d) => `${d.getDate()}. ${MON[d.getMonth()]} ${d.getFullYear()}`;
   const mitTag = (d) => `${WT[d.getDay()]}, ${lang(d)}`;
   const kurz = (d) => `${z2(d.getDate())}.${z2(d.getMonth() + 1)}.${d.getFullYear()}`;
-  const spanne = (b, e) => (+b === +e ? kurz(b) : b.getFullYear() === e.getFullYear() ? `${z2(b.getDate())}.${z2(b.getMonth() + 1)}.–${kurz(e)}` : `${kurz(b)} – ${kurz(e)}`);
   const BEZUG = [['fest', 'einem festen Datum'], ['advent1', 'dem 1. Advent'], ['ostersonntag', 'dem Ostersonntag'], ['weiberfastnacht', 'Weiberfastnacht'], ['aschermittwoch', 'Aschermittwoch']];
   const NAME = { advent1: '1. Advent', ostersonntag: 'Ostersonntag', weiberfastnacht: 'Weiberfastnacht', aschermittwoch: 'Aschermittwoch' };
   const NACH = { advent1: 'dem 1. Advent', ostersonntag: 'Ostersonntag', weiberfastnacht: 'Weiberfastnacht', aschermittwoch: 'Aschermittwoch' };
@@ -116,7 +115,7 @@
     const rechts = E.modus === 'immer' ? `<button type="button" class="btn zw" data-s="kalender-zurueck">Zurück zum Kalender</button>` : '';
     return `<section class="sn-status${a ? ' akt' : ''}${E.modus === 'aus' ? ' aus' : ''}"><span class="sn-status-logo"><img src="${esc(a ? logoVon(a) : grundLogo())}" alt=""></span>
       <div><h3><span class="sn-punkt"></span>${titel}</h3><p>${text}</p></div>
-      <div class="sn-status-r">${a ? allesLink(a, 'Auf der Website ansehen') + `<button type="button" class="ssm-link" data-s="bearbeiten" data-id="${esc(a.id)}">${esc(a.name)} bearbeiten</button>` : ''}${rechts}</div></section>`;
+      <div class="sn-status-r">${a ? allesLink(a, 'Auf der Website ansehen') : ''}${rechts}</div></section>`;
   };
 
   // Jahresleiste: immer Januar bis Dezember des laufenden Jahres (Leon 15.12.2026: „sauber im Januar starten, nur heute bewegt sich“), je Anlass eine Zeile
@@ -136,7 +135,7 @@
         const vorbei = s.e < heute0, laeuft = s.b <= heute0 && s.e >= heute0;
         const txt = abgeschn ? `bis ${tagK(s.e)}` : offen ? `ab ${tagK(s.b)}` : bereichK(s.b, s.e);
         const vr = !vorbei && !abgeschn && !offen ? vorrang(a) : '';
-        const inhalt = `${laeuft && ist ? '<b>läuft</b> ' : ''}${txt}${vr ? `, ${esc(vr)}` : ''}`;
+        const inhalt = `${txt}${vr ? `, ${esc(vr)}` : ''}`;
         // rechts liegende Zeiträume: Datum links vom Balken; liegt die Heute-Linie knapp davor, links von der Linie, damit sie nichts überdeckt
         const hp = pct(heute0), rechtsBis = l > hp && l - hp < 14 ? hp : l;
         const lab = r < 70 ? `<span class="jl-t${vorbei ? ' vorbei' : ''}" style="left:calc(${r}% + 8px)">${inhalt}</span>` : `<span class="jl-t r${vorbei ? ' vorbei' : ''}" style="right:calc(${100 - rechtsBis}% + 8px)">${inhalt}</span>`;
@@ -207,7 +206,8 @@
     const teil = (bild, titel, text, an, attr) => `<div class="sn-teil${an ? '' : ' aus'}"><span class="sn-teil-b">${bild}</span><div><b>${titel}</b><span>${text}</span></div>${sch(an, `${attr} title="${esc(titel)}: ${an ? 'an' : 'aus'}"`, an ? 'An' : 'Aus')}</div>`;
     const logoTeil = teil(`<img src="${esc(a.logo ? logoVon(a) : SZ.logo(LOGOMERK[a.id] || stdLogo(a)) || grundLogo())}" alt="">`, a.logo === 'eigen' ? 'Eigenes Logo' : 'Logo zum Anlass', 'Oben links auf jeder Seite', !!a.logo, 'data-s="logo-an"');
     const fxTeile = FX.map(([k]) => teil(fxBild(k, a.fx[k].art), TEIL[k][0](artN(k, a.fx[k].art)), TEIL[k][1], a.fx[k].an, `data-s="fx" data-k="${k}"`)).join('');
-    const logos = LOGOS.concat(a.logoBild ? [['eigen', 'Eigenes Bild']] : []);
+    // „Kein Saisonlogo“ steht nicht in der Motivwahl: ein- und ausgeschaltet wird das Logo nur über den Schalter in Schritt 2
+    const logos = LOGOS.filter(([v]) => v).concat(a.logoBild ? [['eigen', 'Eigenes Bild']] : []);
     const motive = `<h4 class="ssm-h">Logo</h4><div class="ssm-wahl ssm-wahl-logo" role="radiogroup" aria-label="Logo">${logos.map(([v, n]) => `<button type="button" class="ssm-w${(a.logo || '') === v ? ' an' : ''}" role="radio" aria-checked="${(a.logo || '') === v}" data-s="logo" data-v="${v}"><span class="ssm-w-b"><img src="${esc(v === 'eigen' ? a.logoBild : v ? SZ.logo(v) : grundLogo())}" alt=""></span><span class="ssm-w-n">${n}</span></button>`).join('')}</div>
       <label class="ssm-medien">Eigenes Logo hochladen …<input type="file" accept="image/png,image/webp,image/svg+xml" data-s="medien" hidden></label>
       ${FX.map(([k, tt, , arten]) => `<h4 class="ssm-h">${esc(tt)}</h4><div class="ssm-wahl" role="radiogroup" aria-label="${esc(tt)}">${arten.map(([v, n]) => `<button type="button" class="ssm-w${a.fx[k].art === v ? ' an' : ''}" role="radio" aria-checked="${a.fx[k].art === v}" data-s="art" data-k="${k}" data-v="${v}"><span class="ssm-w-b">${fxBild(k, v)}</span><span class="ssm-w-n">${n}</span></button>`).join('')}</div>`).join('')}`;

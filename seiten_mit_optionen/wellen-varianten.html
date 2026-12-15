@@ -3079,11 +3079,11 @@ const CV = (function () {
      Karneval (Leon 27.11.2026, Skizze assets/saison/skizze_karneval.html, A + 2 + 3): Elferratskappe am Logo (ausgerichtet wie die Weihnachtsmütze),
      Kamelle liegend auf Kartenkanten, Luftschlangen über markierten Karten (data-sz-w), am YouTube-Button und unter den Footer-Symbolen;
      Automatik von Weiberfastnacht bis Aschermittwoch (52 bzw. 46 Tage vor Ostersonntag).
-     Design → „Saison“ Automatisch | Aus | Karneval | Ostern | Weihnachten, Option saison, ?saison=karneval|weihnachten|ostern|aus|auto.
+     ?saison=karneval|weihnachten|ostern|silvester|aus|auto zum Ansehen (früher auch Panel „Saison“, seit 15.12.2026 entfernt).
      Ostern: Konzept 38 B fest (Leon 02.12.2026: „ohne Zweig“), nur hängende Eier; Nester, Kätzchen-Zweig und Umschalter ?osterdeko entfernt.
      Editor (Chat 30, „Inhalte pflegen“ → Saisonschmuck): Modus, Anlässe, Zeiträume, Logo, Effekte und Farben kommen aus
      localStorage 'cloudvibe-inhalte'.saison; ohne gespeicherte Werte gilt STANDARD (= Verhalten wie vorher). Jeder Effekt ist einzeln
-     an/aus und wählt seine Gestaltung (weihnachten | karneval | ostern) unabhängig vom Anlass. Vorrang: ?saison=… > Editor > Panel > auto.
+     an/aus und wählt seine Gestaltung (weihnachten | karneval | ostern) unabhängig vom Anlass. Vorrang: ?saison=… > Editor > auto.
      ?saison=<Anlass>&entwurf=1 zeigt den noch nicht gespeicherten Stand aus dem Editor („Auf der Website ansehen“). */
   {
     const T = $('cv-saison-logos');
@@ -3373,17 +3373,10 @@ const CV = (function () {
     // für den Editor: Standard, Datumsrechnung und Bilder aus einer Quelle
     window.CV_SAISON = { STANDARD, FXK, normal, zeitraum, termin, gestaltet, aktivAm, ostersonntag, ersterAdvent, punkt,
       BILD: { folge: FOLGE, fuss: FUSS, karten: KARTE, anhaenger: ANH }, logo: (k) => (T && LOGO[k] ? T.dataset[k] : '') };
-    if (inhSp) {
-      const g = document.createElement('section');
-      g.className = 'stg-gr'; g.dataset.tab = 'design'; g.dataset.ziel = '#kopf';
-      g.innerHTML = '<h5>Saison</h5><div class="stg-tipp">Automatisch nach den Anlässen und Zeiträumen im Editor (Inhalte pflegen → Saisonschmuck). Standard: Karneval von Weiberfastnacht bis Aschermittwoch, Ostern eine Woche vor Ostersonntag bis Ostermontag, Weihnachten vom 1. Advent bis 6. Januar.</div>' +
-        '<div class="stg-z sz-stg"><span>Saison</span><div class="seg"><button type="button" data-saison="auto" title="Automatisch nach Datum">Auto</button><button type="button" data-saison="aus">Aus</button><button type="button" data-saison="karneval">Karneval</button><button type="button" data-saison="ostern">Ostern</button><button type="button" data-saison="weihnachten">Weihnachten</button></div></div>';
-      inhSp.appendChild(g);
-      g.querySelectorAll('[data-saison]').forEach((b) => (b.onclick = () => setSaison(b.dataset.saison, true)));
-    }
-    // Vorrang: Adresse (?saison=…) > Editor (Modus) > Panel bzw. „für alle festgelegt“ > automatisch
+    // Saison nur noch im Editor (Leon 15.12.2026: der Editor gilt); die frühere Zeile „Saison“ im Einstellungs-Panel ist entfernt.
+    // Vorrang: Adresse (?saison=…) > Editor (Modus) > automatisch
     const vomEditor = ED && ED.modus ? (ED.modus === 'immer' ? ED.immer || 'aus' : ED.modus) : null;
-    setSaison(Q.get('saison') || vomEditor || wert('saison', null, 'auto'), false);
+    setSaison(Q.get('saison') || vomEditor || 'auto', false);
     addEventListener('resize', () => { if (G && !ED_SEITE) { ruecken(); schnee(G.kopf); } });
     addEventListener('load', () => { if (G && !ED_SEITE) ruecken(); });
   }
