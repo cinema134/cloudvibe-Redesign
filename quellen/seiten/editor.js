@@ -119,7 +119,9 @@
     el.textContent = t; el.classList.add('an'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('an'), 2600);
   };
   const schalter = (an, i, txt = true) => `<button type="button" class="ed-sch${an ? ' an' : ''}" data-a="sicht" data-i="${i}" aria-pressed="${an}"><i></i>${txt ? `<span>${an ? 'sichtbar' : 'versteckt'}</span>` : ''}</button>`;
-  const knoepfe = (i, n) => `<span class="ed-akt"><button type="button" data-a="hoch" data-i="${i}" title="Nach oben"${i ? '' : ' disabled'}>${IC.hoch}</button><button type="button" data-a="bearb" data-i="${i}" title="Bearbeiten">${IC.stift}</button><button type="button" class="weg" data-a="weg" data-i="${i}" title="Entfernen">${IC.weg}</button></span>`;
+  // Leon 15.12.2026: nicht nur nach vorne, auch wieder zurück schieben
+  const RUNTER = '<svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg>';
+  const knoepfe = (i, n) => `<span class="ed-akt"><button type="button" data-a="hoch" data-i="${i}" title="Nach oben"${i ? '' : ' disabled'}>${IC.hoch}</button>${n ? `<button type="button" data-a="runter" data-i="${i}" title="Nach unten"${i < n - 1 ? '' : ' disabled'}>${RUNTER}</button>` : ''}<button type="button" data-a="bearb" data-i="${i}" title="Bearbeiten">${IC.stift}</button><button type="button" class="weg" data-a="weg" data-i="${i}" title="Entfernen">${IC.weg}</button></span>`;
   const kopf = (titel, zusatz, neu, ziel) => `<div class="ed-kopf"><h2>${titel}${zusatz ? ` <small>${zusatz}</small>` : ''}</h2><div class="ed-kopf-r">${ziel ? `<a class="ed-ansehen" href="${ziel}" target="_blank" rel="noopener">Auf der Website${IC.raus}</a>` : ''}${neu ? `<button type="button" class="btn ed-neu" data-a="neu">${IC.plus}${neu}</button>` : ''}</div></div>`;
   const fuss = (liste) => (geaendert(liste) ? `<p class="ed-fuss"><button type="button" class="ed-reset" data-a="reset">Ausgangsstand wiederherstellen</button></p>` : '');
   const artVon = (id) => D.arten.find((a) => a.id === id) || { titel: 'Schulung', icon: 'hut', text: '', dauer: '' };
@@ -886,7 +888,7 @@
       return;
     }
     if (L.karte) {
-      const kn = (i) => (L.sortiert ? knoepfe(i).replace(/<button type="button" data-a="hoch"[\s\S]*?<\/button>/, '') : knoepfe(i).replace('title="Nach oben"', 'title="Nach vorne"'));
+      const kn = (i) => (L.sortiert ? knoepfe(i).replace(/<button type="button" data-a="hoch"[\s\S]*?<\/button>/, '') : knoepfe(i, D[liste].length).replace('title="Nach oben"', 'title="Nach vorne"').replace('title="Nach unten"', 'title="Nach hinten"'));
       const sch = (x, i) => schalter(x.sichtbar !== false, i).replace('<button ', `<button title="${x.sichtbar !== false ? 'Sichtbar, zum Verstecken klicken' : 'Versteckt, zum Zeigen klicken'}" `);
       haupt.innerHTML = kopf(L.titel, L.zusatz(), L.neu, L.ziel) +
         (idx.length ? `<div class="ed-karten ed-karten-${liste}">${idx.map((i) => { const x = D[liste][i]; return `<article class="ed-k${x.sichtbar === false ? ' aus' : ''}"><div class="ed-k-auf" role="button" tabindex="0" data-a="bearb" data-i="${i}" title="Bearbeiten">${L.karte(x, i)}</div><div class="ed-k-fuss">${L.fussText ? `<span class="ed-leise">${L.fussText(x)}</span>` : sch(x, i)}${kn(i)}</div></article>`; }).join('')}</div>`
@@ -894,8 +896,8 @@
       return;
     }
     haupt.innerHTML = kopf(L.titel, L.zusatz(), L.neu, L.ziel) + (L.oben ? L.oben() : '') +
-      `<div class="ed-liste" style="--sp:${L.spalten.replace(/^28px /, '')}"><div class="ed-z ed-zk">${L.kopf.slice(1).map((k) => `<span>${k}</span>`).join('')}</div>` +
-      (idx.length ? idx.map((i) => `<div class="ed-z${D[liste][i].sichtbar === false ? ' aus' : ''}">${L.zeile(D[liste][i], i).replace(/^<span><\/span>/, '')}${L.sortiert ? knoepfe(i).replace(/<button type="button" data-a="hoch"[\s\S]*?<\/button>/, '') : knoepfe(i)}</div>`).join('')
+      `<div class="ed-liste" style="--sp:${L.spalten.replace(/^28px /, '').replace(/116px$/, L.sortiert ? '116px' : '156px')}"><div class="ed-z ed-zk">${L.kopf.slice(1).map((k) => `<span>${k}</span>`).join('')}</div>` +
+      (idx.length ? idx.map((i) => `<div class="ed-z${D[liste][i].sichtbar === false ? ' aus' : ''}">${L.zeile(D[liste][i], i).replace(/^<span><\/span>/, '')}${L.sortiert ? knoepfe(i).replace(/<button type="button" data-a="hoch"[\s\S]*?<\/button>/, '') : knoepfe(i, D[liste].length)}</div>`).join('')
         : '<p class="ed-leer">Noch keine Einträge.</p>') + '</div>' + fuss(liste);
   }
   function zeigeSeiten() {
@@ -1031,6 +1033,7 @@
       an(); return;
     }
     if (a === 'hoch' && i > 0) { D[liste].splice(i - 1, 0, D[liste].splice(i, 1)[0]); sichern(liste, 'Nach oben: ' + eTitel(D[liste][i - 1])); zeige(); return; }
+    if (a === 'runter' && i < D[liste].length - 1) { D[liste].splice(i + 1, 0, D[liste].splice(i, 1)[0]); sichern(liste, 'Nach unten: ' + eTitel(D[liste][i + 1])); zeige(); return; }
     if (a === 'weg') {
       const sperre = L.vorEntfernen && L.vorEntfernen(D[liste][i]); if (sperre) { toast(sperre); return; }
       const st = L.stellen ? L.stellen(D[liste][i]) : [];

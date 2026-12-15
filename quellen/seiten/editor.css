@@ -492,3 +492,9 @@ button.ed-e-zu{font:inherit;font-size:13.5px;background:var(--bg);cursor:pointer
  .ed-haupt:has(>.ed-form-k)>.ed-kopf,.ed-haupt:has(>.ed-recht)>.ed-kopf{max-width:1080px}
  .ed-haupt:has(>.ed-dat-raster)>.ed-kopf{max-width:1320px}
 }
+
+/* Team-Karten: vor und zurueck schieben, fuenf Bedienelemente im Fuss (Leon 15.12.2026) */
+.ed-karten-team{grid-template-columns:repeat(auto-fill,minmax(224px,1fr))}
+.ed-karten-team .ed-akt{gap:4px}
+.ed-karten-team .ed-akt button{width:32px;height:32px}
+@media(max-width:900px){.ed-karten-team{grid-template-columns:repeat(2,minmax(0,1fr))}.ed-karten-team .ed-akt button{width:30px;height:30px}}
