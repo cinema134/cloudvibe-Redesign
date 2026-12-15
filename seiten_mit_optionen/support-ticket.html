@@ -5238,6 +5238,12 @@ const CV_INHALT = (function () {
   /* ---- Prüfhilfe über Adress-Parameter: ?schritt=1|2|3|fertig&dringend=betrieb, ?anfrage=1 (Anfrage „Neues Gerät“) ---- */
   const ziel = Q.get('schritt');
   const setze = (id, v) => { $(id).value = v; };
+  // Leon 15.12.2026: Kunden von support@ lösen. Login verlinkt aufs Ticket mit vorgewähltem Anliegen (?anliegen=zugang|passwort), ohne Beispieldaten
+  const ANLIEGEN = { zugang: 'Zugang oder Berechtigung', passwort: 'Passwort vergessen oder gesperrt' }[Q.get('anliegen')];
+  if (ANLIEGEN) {
+    $('input[name="tk-art"][value="anfrage"]').checked = true; anliegen();
+    const r = $(`input[name="tk-anf"][value="${ANLIEGEN}"]`); if (r) { r.checked = true; anliegen(); zeigeAnsicht('det'); } // gleich bei „Details“, zurück geht über den Zurück-Knopf
+  }
   if (Q.get('anfrage') === '1') {
     $('input[name="tk-art"][value="anfrage"]').checked = true; anliegen();
     $('input[name="tk-anf"][value="Neues Gerät"]').checked = true; anliegen();

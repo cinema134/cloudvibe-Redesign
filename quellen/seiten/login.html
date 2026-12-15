@@ -25,7 +25,8 @@
     </div>
     <button type="submit" class="btn lg-btn">Anmelden</button>
     <a id="lgEditor" href="{{LINK:editor}}" hidden></a><!-- Konzept 51, nur Mockup: Ziel für admin/admin -->
-    <p class="lg-neu">Noch keinen Zugang? Den richten wir für dich ein. Schreib kurz an <a href="mailto:support@cloudvibe.de">support@cloudvibe.de</a>.</p>
+    <!-- Leon 15.12.2026: statt support@ aufs geführte Ticket (Kunden von support@ lösen), Anliegen ist dort vorgewählt -->
+    <p class="lg-neu">Noch keinen Zugang? Den richten wir für dich ein. <a href="{{LINK:ticket}}?anliegen=zugang">Eröffne dafür kurz ein Ticket</a>.</p>
    </form>
 
    <!-- Passwort vergessen -->
@@ -41,7 +42,7 @@
    <div class="lg-form" data-lg="gesendet" hidden tabindex="-1">
     <span class="tk-haken" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
     <h2 class="lg-t">Schau in dein <b>Postfach</b>.</h2>
-    <p class="lg-text">Wenn es zu dieser Adresse einen Zugang gibt, ist der Link gleich bei dir. Nichts angekommen? Sieh im Spam-Ordner nach oder schreib an <a href="mailto:support@cloudvibe.de">support@cloudvibe.de</a>.</p>
+    <p class="lg-text">Wenn es zu dieser Adresse einen Zugang gibt, ist der Link gleich bei dir. Nichts angekommen? Sieh im Spam-Ordner nach oder <a href="{{LINK:ticket}}?anliegen=passwort">eröffne ein Ticket</a>.</p>
     <a class="lg-link lg-zurueck" href="#" data-zu="an">Zurück zur Anmeldung</a>
    </div>
 

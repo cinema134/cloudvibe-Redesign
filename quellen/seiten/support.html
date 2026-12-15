@@ -50,7 +50,7 @@
    </div>
    <div class="sp-hilfe-fuss">
     <span class="sp-zeit"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg>Bürozeiten: Montag bis Freitag von 8:00 bis 17:00 Uhr</span>
-    <span class="sp-mail">Es eilt nicht? Schreib an <a href="mailto:support@cloudvibe.de">support@cloudvibe.de</a></span>
+    <span class="sp-mail">Es eilt nicht? <a href="{{LINK:ticket}}">Eröffne ein Ticket</a></span><!-- Leon 15.12.2026: Kunden von support@ lösen, support@ bleibt nur im Footer und auf der Kontaktseite -->
    </div>
   </div>
   <p class="sp-stoer">Probleme mit TI, DATEV oder Microsoft&nbsp;365? <a class="link-t" href="{{LINK:stoerungen}}">Aktuelle Störungen</a></p><!-- Leon 14.12.2026: ein Link, kein Abschnitt; 15.12.2026: „Gestört bei …“ klang komisch, umformuliert -->
@@ -80,11 +80,12 @@
     <a class="btn" href="{{LINK:ticket}}">Ticket eröffnen</a>
    </div>
    <div class="sp-weg">
-    <span class="sp-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7.5l8 5.5 8-5.5"/></svg></span>
-    <span class="sp-hin">Wenn es nicht eilt</span>
-    <h3>E-Mail an den Support</h3>
-    <p>Schreib uns, wer du bist, wie wir dich zurückrufen können, welches Gerät betroffen ist und was genau passiert. Ein Screenshot hilft.</p>
-    <a class="link" href="mailto:support@cloudvibe.de">support@cloudvibe.de{{PFEIL}}</a>
+    <!-- Leon 15.12.2026: statt „E-Mail an den Support“ das Kundenportal (Kunden von support@ lösen) -->
+    <span class="sp-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
+    <span class="sp-hin">Schon ein Ticket offen?</span>
+    <h3>Kundenportal</h3>
+    <p>Dort siehst du alle deine Tickets mit ihrem aktuellen Stand. So musst du nicht nachfragen, wie weit wir sind.</p>
+    <a class="link" href="{{LINK:login}}">Zum Kundenportal{{PFEIL}}</a>
    </div>
    <div class="sp-weg" id="fernwartung">
     <span class="sp-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12.5" rx="2.5"/><path d="M8.5 20h7M12 16.5V20M9.5 10.2l2 2 3.5-3.7"/></svg></span>
@@ -183,12 +184,12 @@
   <div class="faq-kopf">
    <div class="eb">Häufige Fragen</div>
    <h2>Rund um den <b>Support</b>.</h2>
-   <p class="lead">Deine Frage ist nicht dabei? Schreib uns kurz, wir melden uns.</p>
-   <a class="link" href="mailto:support@cloudvibe.de">support@cloudvibe.de{{PFEIL}}</a>
+   <p class="lead">Deine Frage ist nicht dabei? Eröffne kurz ein Ticket, wir melden uns.</p>
+   <a class="link" href="{{LINK:ticket}}">Ticket eröffnen{{PFEIL}}</a>
   </div>
   <div class="faq-liste">
    <details name="faq"><summary>Wie schnell meldet ihr euch?</summary><div class="faq-a"><p>Das hängt davon ab, wie dringend es ist und was in deinem <span class="lx" data-lx="sla">SLA</span> vereinbart ist. Dort steht schwarz auf weiß, wie schnell wir reagieren. Steht der ganze Betrieb still, ruf bitte direkt an: in der Bürozeit {{SUPPORT}}, außerhalb die Notfallnummer {{NOTFALL}}. Außerhalb der Bürozeit können Mehrkosten entstehen.</p></div></details>
-   <details name="faq"><summary>Was mache ich außerhalb der Bürozeiten?</summary><div class="faq-a"><p>Eröffne ein Ticket oder schreib eine E-Mail an support@cloudvibe.de. So liegt dein Anliegen gleich bei uns, und wir kümmern uns ab Beginn der nächsten Bürozeit darum. Steht dein Betrieb still oder kann es nicht warten, wähl die Notfallnummer {{NOTFALL}}. Dabei können Mehrkosten entstehen. Ist in deinem Vertrag etwas anderes vereinbart, gilt das.</p></div></details>
+   <details name="faq"><summary>Was mache ich außerhalb der Bürozeiten?</summary><div class="faq-a"><p>Eröffne ein Ticket. So liegt dein Anliegen gleich bei uns, und wir kümmern uns ab Beginn der nächsten Bürozeit darum. Steht dein Betrieb still oder kann es nicht warten, wähl die Notfallnummer {{NOTFALL}}. Dabei können Mehrkosten entstehen. Ist in deinem Vertrag etwas anderes vereinbart, gilt das.</p></div></details>
    <details name="faq"><summary>Wo sehe ich, wie weit mein Ticket ist?</summary><div class="faq-a"><p>Im Kundenportal. Dort stehen alle deine Tickets mit ihrem aktuellen Stand. Außerdem bekommst du nach dem Absenden eine Bestätigung mit deiner Ticketnummer per E-Mail.</p></div></details>
    <details name="faq"><summary>Wie starte ich die Fernwartung?</summary><div class="faq-a"><p>Klick oben auf dieser Seite auf „RustDesk herunterladen“ oder oben rechts auf den blauen Knopf „Fernwartung“. Damit lädst du RustDesk herunter. Öffne die Datei, sie zeigt dir eine ID und ein Passwort. Ruf uns an und nenn uns beides, dann schalten wir uns auf deinen Bildschirm. Du siehst die ganze Zeit, was wir tun.</p></div></details>
   </div>
