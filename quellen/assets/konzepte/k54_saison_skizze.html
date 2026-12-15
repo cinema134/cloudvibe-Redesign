@@ -49,18 +49,34 @@ h1 small{font-size:15px;font-weight:400;color:var(--muted)}
 .status .rechts{display:grid;gap:10px;justify-items:end}
 /* Jahresleiste */
 .jahr{margin:22px 0 0;background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:18px 26px 20px}
-.jahr-t{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
-.jahr-t b{font-size:15px}
-.leiste{position:relative;height:46px;border-radius:12px;background:var(--bg2);overflow:hidden}
-.band{position:absolute;top:8px;bottom:8px;border-radius:8px;display:flex;align-items:center;padding:0 10px;font-size:12.5px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden}
-.band.w{background:#C8382F}.band.s{background:#B8892A}.band.k{background:#D2353D;background:linear-gradient(90deg,#D2353D,#F2C230 60%,#2D6CDF)}.band.o{background:#7CB342}
-.band.aus{opacity:.35}
-.heute{position:absolute;top:0;bottom:0;width:2px;background:var(--text)}
-.heute::before{content:'heute';position:absolute;top:-1px;left:6px;font-size:11px;font-weight:700;color:var(--text);background:var(--bg2);padding:0 4px;border-radius:4px}
-.namen{position:relative;height:20px;margin-top:6px;font-size:12.5px;font-weight:700}
-.namen span{position:absolute;white-space:nowrap}
-.monate{display:grid;grid-template-columns:repeat(12,1fr);margin-top:6px;font-size:12px;color:var(--muted)}
-.monate span{padding-left:4px;border-left:1px solid var(--line)}
+.jahr-t{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}
+.jahr-t b{font-size:16px}
+/* Jahresleiste v2: eine Zeile je Anlass, Monate als Raster (nächste 12 Monate ab Dezember, Breite je Monat nach Tagen), heute als Linie */
+.jl{display:grid;grid-template-columns:170px minmax(0,1fr);--m:31fr 31fr 28fr 31fr 30fr 31fr 30fr 31fr 31fr 30fr 31fr 30fr}
+.jl-kopf,.jl-zeile{display:contents}
+.jl-name{display:flex;align-items:center;gap:10px;font-size:14.5px;padding-right:14px;height:44px;border-top:1px solid var(--line)}
+.jl-name i{width:10px;height:10px;border-radius:50%;flex:none}
+.jl-name.akt{font-weight:700}
+.jl-spur{position:relative;height:44px;border-top:1px solid var(--line);display:grid;grid-template-columns:var(--m)}
+.jl-spur>span{border-left:1px solid var(--line)}
+.jl-spur>span:nth-child(odd){background:color-mix(in srgb,var(--bg2) 60%,transparent)}
+.jl-mon{display:grid;grid-template-columns:var(--m);font-size:12.5px;color:var(--muted);padding-bottom:6px}
+.jl-mon span{padding-left:6px;min-width:0;white-space:nowrap}
+.jl-mon span.j{color:var(--text);font-weight:700}
+.jl-b{position:absolute;top:12px;height:20px;border-radius:6px;min-width:8px}
+.jl-t{position:absolute;top:0;height:44px;display:flex;align-items:center;font-size:13px;color:var(--muted);white-space:nowrap}
+.jl-t.r{justify-content:flex-end}
+.jl-t.in{color:#fff;font-weight:700;padding-left:10px}
+.w{--f:#C0392B}.s{--f:#C99A2E}.k{--f:#E0662A}.o{--f:#5FA83A}
+.jl-b,.jl-name i{background:var(--f)}
+.jl-zeile.akt .jl-b{box-shadow:0 0 0 3px color-mix(in srgb,var(--f) 25%,transparent)}
+.jl-heute{position:absolute;top:0;z-index:2;bottom:0;width:2px;background:var(--blue);pointer-events:none}
+.jl{padding-bottom:30px}
+.jl-heute{bottom:30px!important;top:24px!important}
+.jl-heute b{position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);font-size:11.5px;color:#fff;background:var(--blue);padding:2px 7px;border-radius:100px;white-space:nowrap}
+.jl{position:relative}
+.jl-rahmen{position:absolute;top:0;bottom:0;left:170px;right:0;pointer-events:none}
+.jl-fuss{margin:12px 0 0 170px;font-size:13px;color:var(--muted)}
 /* Anlass-Karten */
 .ab-t{display:flex;align-items:baseline;justify-content:space-between;margin:34px 0 12px}
 .ab-t h3{margin:0;font-size:19px}
@@ -145,7 +161,7 @@ h1 small{font-size:15px;font-weight:400;color:var(--muted)}
  .teil{grid-template-columns:48px minmax(0,1fr) auto}.teil .tb{width:48px;height:40px}
  .leiste-sp{padding:10px 14px;flex-wrap:wrap}
  .jahr{padding:16px}.jahr-t,.ab-t{display:grid;gap:4px}.jahr-t span,.ab-t span{font-size:13.5px}
- .namen{display:none}.monate span{font-size:10.5px;padding-left:2px}.anlaesse{grid-template-columns:1fr}
+ .jl{grid-template-columns:112px minmax(0,1fr)}.jl-rahmen{left:112px}.jl-name.akt{font-weight:700}.jl-mon span:nth-child(even){visibility:hidden}.jl-mon span{font-size:11.5px!important}.jl-name{font-size:13px;gap:7px}.jl-t:not(.in){display:none}.jl-mon{font-size:10px}.jl-mon span{padding-left:2px}.jl-mon span.j{font-size:0}.jl-mon span.j::after{content:'Jan';font-size:10px}.jl-fuss{margin-left:0}.anlaesse{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -180,19 +196,22 @@ h1 small{font-size:15px;font-weight:400;color:var(--muted)}
   </div>
 
   <div class="jahr">
-   <div class="jahr-t"><b>Dein Jahr</b><span class="leise">Karneval und Ostern wandern mit dem Kalender, das rechnet der Editor selbst aus.</span></div>
-   <div class="leiste">
-    <!-- 2027, Tag im Jahr / 365 -->
-    <div class="band k" style="left:9.6%;width:1.9%" title="Karneval 4.–10. Februar"></div>
-    <div class="band o" style="left:21.9%;width:2.5%" title="Ostern 21.–29. März"></div>
-    <div class="band w" style="left:90.7%;width:8.4%"></div>
-    <div class="band s" style="left:99.5%;width:.5%" title="Silvester"></div>
-    <div class="band s" style="left:0;width:.4%" title="Neujahr"></div>
-    <div class="band w" style="left:0;width:1.6%;border-radius:0 8px 8px 0" title="Weihnachten bis 6. Januar"></div>
-    <div class="heute" style="left:95.6%"></div>
+   <div class="jahr-t"><b>Die nächsten 12 Monate</b><span class="leise">Karneval und Ostern wandern mit dem Kalender, das rechnet der Editor selbst aus.</span></div>
+   <!-- Zeitachse 1.12.2026 bis 30.11.2027 (365 Tage), Lage = Tag / 365 -->
+   <div class="jl" style="grid-template-rows:auto repeat(4,44px)">
+    <span></span>
+    <div class="jl-mon"><span>Dez</span><span class="j">Jan 2027</span><span>Feb</span><span>Mär</span><span>Apr</span><span>Mai</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Okt</span><span>Nov</span></div>
+    <div class="jl-zeile w akt"><span class="jl-name akt"><i></i>Weihnachten</span><div class="jl-spur"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+     <i class="jl-b" style="left:0;width:10.1%;border-radius:0 6px 6px 0"></i><span class="jl-t" style="left:10.9%"><b style="color:var(--text);margin-right:6px">läuft</b>29. Nov bis 6. Jan</span>
+     <i class="jl-b" style="left:99.2%;width:.8%;border-radius:6px 0 0 6px"></i><span class="jl-t r" style="right:1.6%">ab 28. Nov</span></div></div>
+    <div class="jl-zeile s"><span class="jl-name"><i></i>Silvester</span><div class="jl-spur"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+     <i class="jl-b" style="left:8.2%;width:.8%"></i><span class="jl-t" style="left:9.8%">31. Dez bis 1. Jan, hat Vorrang vor Weihnachten</span></div></div>
+    <div class="jl-zeile k"><span class="jl-name"><i></i>Karneval</span><div class="jl-spur"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+     <i class="jl-b" style="left:17.8%;width:1.9%"></i><span class="jl-t" style="left:20.4%">4. bis 10. Feb</span></div></div>
+    <div class="jl-zeile o"><span class="jl-name"><i></i>Ostern</span><div class="jl-spur"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+     <i class="jl-b" style="left:30.1%;width:2.5%"></i><span class="jl-t" style="left:33.3%">21. bis 29. März</span></div></div>
+    <div class="jl-rahmen"><span class="jl-heute" style="left:3.9%"><b>heute</b></span></div>
    </div>
-   <div class="namen"><span style="left:8.6%">Karneval</span><span style="left:21.2%">Ostern</span><span style="left:85.5%">Weihnachten</span><span style="right:0">Silvester</span></div>
-   <div class="monate"><span>Jan</span><span>Feb</span><span>Mär</span><span>Apr</span><span>Mai</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Okt</span><span>Nov</span><span>Dez</span></div>
   </div>
 
   <div class="ab-t"><h3>Anlässe</h3><span class="leise">Jeder Anlass bringt seine Gestaltung mit. Du legst nur fest, wann er kommt und was davon erscheint.</span></div>

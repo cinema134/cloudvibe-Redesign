@@ -2063,6 +2063,21 @@ button.ed-e-zu{font:inherit;font-size:13.5px;background:var(--bg);cursor:pointer
 .ed-k .ed-kurz{-webkit-line-clamp:3}
 .ed-k .ed-k-zitat{-webkit-line-clamp:8}
 @media(max-width:900px){.ed-karten{grid-template-columns:1fr}.ed-karten-team{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+/* Karteninhalt wie auf der Website (Leon 15.12.2026): Schrift und Anordnung aus basis.css .st, .nk und karriere.css .kr-st, etwas kleiner */
+.ed-k-web{padding:20px 22px 18px;gap:8px}
+.ed-k-gross{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font:700 11.5px/1.3 'Mozilla Text',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.ed-k-gross:empty{display:none}
+.ed-k-gross .ed-bsp{text-transform:none;letter-spacing:0;margin:0}
+.ed-k-web .ed-k-h{font:700 18px/1.25 Comfortaa,'Mozilla Text',sans-serif;letter-spacing:-.005em;margin:2px 0 0;color:var(--text)}
+.ed-k-web .ed-k-p{margin:0;font-size:14.5px;line-height:1.55;color:var(--muted)}
+.ed-k-zeile{font-size:14px;color:var(--muted)}
+.ed-karten-arten .ed-k-zeile{color:var(--blau-t,var(--blue));font-weight:700;font-size:13px}
+.ed .ed-k-q{width:28px;height:21px;fill:var(--blue);stroke:none;opacity:.55;margin:4px 0 2px;flex:none}
+.ed-k-zit{margin:0;font:300 17.5px/1.45 Comfortaa,'Mozilla Text',sans-serif;color:var(--text);letter-spacing:-.005em;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:10;overflow:hidden}
+.ed-k-wer{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;font-size:14.5px;margin-top:6px}
+.ed-k-wer b{font-weight:700}
+.ed-k-wer span{color:var(--muted)}
+.ed-k-nkbild{display:block;height:64px;flex:none;background:radial-gradient(80% 140% at 15% 100%,color-mix(in srgb,var(--accent) 16%,transparent),transparent 70%),radial-gradient(80% 140% at 90% 0%,color-mix(in srgb,var(--blue) 18%,transparent),transparent 70%),var(--bg2)}
 /* Formularseiten: Kopf mit „Auf der Website“ endet bündig mit dem Formular statt am rechten Rand */
 @media(min-width:901px) and (max-width:1599px){
  .ed-haupt:has(>.ed-form-k)>.ed-kopf,.ed-haupt:has(>.ed-recht)>.ed-kopf{max-width:1080px}
@@ -4782,12 +4797,16 @@ const CV_INHALT = (function () {
      karte(eintrag) liefert den Inhalt, unten im Kartenfuß stehen Schalter bzw. Angabe und die Knöpfe */
   const ohne = (t) => `<em class="ed-k-ohne">${t}</em>`;
   LISTEN.team.karte = (p) => `<div class="ed-k-bild ed-k-person${p.foto ? ' mit' : ''}"${p.foto ? ` style="background-image:url(${p.foto})"` : ''}>${p.foto ? '' : `<span>${esc((p.name || '?').split(' ').map((w) => w[0]).slice(0, 2).join(''))}</span>`}</div><div class="ed-k-in"><b>${esc(p.name) || ohne('Ohne Namen')}</b><span class="ed-leise">${esc(p.rolle)}</span></div>`;
-  LISTEN.arten.karte = (a) => `<div class="ed-k-in"><span class="ed-ic gross">${I.svg(a.icon)}</span><b>${esc(a.titel) || ohne('Ohne Namen')}</b><p class="ed-leise ed-kurz">${esc(a.text)}</p><span class="ed-k-meta">${esc(a.dauer)}</span></div>`;
+  /* Chat 30 (Leon 15.12.2026: „Texte in den Karten so zeigen, wie sie auf den Seiten ausgegeben werden“): Schulungsarten, News, Stellen und
+     Kundenstimmen nutzen die Schrift und Anordnung der Website (Comfortaa-Titel, Zitat mit Anführungszeichen, Kategoriezeile in Großbuchstaben),
+     Text ungekürzt bzw. bei Zitaten bis 10 Zeilen. Hinweise „Beispiel“ und „Angaben fehlen“ stehen in der Zeile darüber. */
+  const QZ = '<svg class="ed-k-q" viewBox="0 0 32 24" aria-hidden="true"><path d="M0 24V13.6C0 5.9 4.3 1.2 12 0l1.3 3.4C8.6 4.6 6.6 7.3 6.4 11H12v13H0zm19 0V13.6C19 5.9 23.3 1.2 31 0l1 3.4c-4.7 1.2-6.7 3.9-6.9 7.6H31v13H19z"/></svg>';
+  LISTEN.arten.karte = (a) => `<div class="ed-k-in ed-k-web"><span class="ed-ic gross">${I.svg(a.icon)}</span><h3 class="ed-k-h">${esc(a.titel) || ohne('Ohne Namen')}</h3><p class="ed-k-p">${esc(a.text)}</p><span class="ed-k-zeile">${esc(a.dauer)}</span></div>`;
   LISTEN.arten.fussText = (a) => { const n = D.termine.filter((t) => t.art === a.id && t.datum >= heuteIso).length; return n ? `${n} ${n === 1 ? 'Termin' : 'Termine'}` : 'keine Termine'; };
-  LISTEN.news.karte = (n) => `<div class="ed-k-in"><span class="ed-k-meta">${esc(n.rubrik)} · ${esc(I.datumLang(n.datum))}${n.beispiel ? ' <em class="ed-bsp">Beispiel</em>' : ''}</span><b class="ed-kurz">${esc(n.titel) || ohne('Ohne Titel')}</b><p class="ed-leise ed-kurz">${esc(n.text)}</p></div>`;
-  LISTEN.stellen.karte = (s) => `<div class="ed-k-in"><span class="ed-k-meta">${esc([s.ort, s.art].filter(Boolean).join(' · '))}${s.beispiel ? ' <em class="ed-bsp">Beispiel</em>' : ''}</span><b>${esc(s.titel) || ohne('Ohne Titel')}</b><p class="ed-leise ed-kurz">${esc(s.kurz)}</p></div>`;
+  LISTEN.news.karte = (n) => `<span class="ed-k-nkbild" aria-hidden="true"></span><div class="ed-k-in ed-k-web"><span class="ed-k-gross"><span>${esc(n.rubrik)}</span><span>${esc(I.datumLang(n.datum))}</span>${n.beispiel ? '<em class="ed-bsp">Beispiel</em>' : ''}</span><h3 class="ed-k-h">${esc(n.titel) || ohne('Ohne Titel')}</h3><p class="ed-k-p">${esc(n.text)}</p></div>`;
+  LISTEN.stellen.karte = (s) => `<div class="ed-k-in ed-k-web">${s.beispiel ? '<span class="ed-k-gross"><em class="ed-bsp">Beispiel</em></span>' : ''}<h3 class="ed-k-h">${esc(s.titel) || ohne('Ohne Titel')}</h3><span class="ed-k-zeile">${esc([s.ort, s.art].filter(Boolean).join(' · '))}</span><p class="ed-k-p">${esc(s.kurz)}</p></div>`;
   LISTEN.stellen.fussText = () => '';
-  LISTEN.stimmen.karte = (s) => { const br = (BRANCHE.find((b) => b[0] === s.branche) || ['', ''])[1], un = (UNTER.find((b) => b[0] === s.unterbereich) || ['', ''])[1]; const fehlt = !s.rolle || !s.ort || (s.offen && !s.freigabe); return `<div class="ed-k-in"><span class="ed-k-meta">${esc([br, s.unterbereich ? un : ''].filter(Boolean).join(' · '))}${s.beispiel ? ' <em class="ed-bsp">Beispiel</em>' : ''}${fehlt && !s.beispiel ? ' <em class="ed-bsp ed-fehlt">Angaben fehlen</em>' : ''}</span><blockquote class="ed-kurz ed-k-zitat">„${esc(s.zitat)}“</blockquote><b>${esc(s.name) || ohne('Ohne Namen')}</b><span class="ed-leise">${esc([s.rolle, s.betrieb, s.ort].filter(Boolean).join(', '))}</span></div>`; };
+  LISTEN.stimmen.karte = (s) => { const br = (BRANCHE.find((b) => b[0] === s.branche) || ['', ''])[1], un = (UNTER.find((b) => b[0] === s.unterbereich) || ['', ''])[1]; const fehlt = !s.rolle || !s.ort || (s.offen && !s.freigabe); return `<div class="ed-k-in ed-k-web"><span class="ed-k-gross"><span>${esc([br, s.unterbereich ? un : ''].filter(Boolean).join(' · '))}</span>${s.beispiel ? '<em class="ed-bsp">Beispiel</em>' : ''}${fehlt && !s.beispiel ? '<em class="ed-bsp ed-fehlt">Angaben fehlen</em>' : ''}</span>${QZ}<blockquote class="ed-k-zit">„${esc(s.zitat)}“</blockquote><span class="ed-k-wer"><b>${esc(s.name) || ohne('Ohne Namen')}</b>${[s.rolle, s.betrieb, s.ort].some(Boolean) ? `<span>${esc([s.rolle, s.betrieb, s.ort].filter(Boolean).join(', '))}</span>` : ''}</span></div>`; };
 
   LISTEN.banner = {
     titel: 'Hinweisbanner', neu: 'Hinweis hinzufügen', ziel: Z.startseite, zusatz: () => { const h = new Date().toISOString().slice(0, 10); const a = D.banner.filter((b) => b.sichtbar !== false && (!b.von || b.von <= h) && (!b.bis || b.bis >= h)); return a.length ? '1 aktiv auf der Website' : 'keiner aktiv'; },
