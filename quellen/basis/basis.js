@@ -1369,7 +1369,7 @@ const CV = (function () {
      ?saison=<Anlass>&entwurf=1 zeigt den noch nicht gespeicherten Stand aus dem Editor („Auf der Website ansehen“). */
   {
     const T = $('cv-saison-logos');
-    const LOGO = { karneval: { f: 894 / 694 }, weihnachten: { f: 881 / 694 }, ostern: { f: 919 / 694 } }; // Weihnachten: schräge Mütze mit Geweih (Leon 26.11.2026) // Höhe der Saisondatei / Höhe des Originals (oben Platz für Mütze bzw. Ohren)
+    const LOGO = { silvester: { f: 954 / 694 }, karneval: { f: 894 / 694 }, weihnachten: { f: 881 / 694 }, ostern: { f: 919 / 694 } }; // Weihnachten: schräge Mütze mit Geweih (Leon 26.11.2026) // Höhe der Saisondatei / Höhe des Originals (oben Platz für Mütze bzw. Ohren)
     const tag = 864e5;
     const ostersonntag = (j) => { // Gauß/Meeus, gregorianisch
       const a = j % 19, b = Math.floor(j / 100), c = j % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3);
@@ -1381,17 +1381,19 @@ const CV = (function () {
     /* Anlässe (Chat 30). Zeitpunkt: { bezug: fest | advent1 | ostersonntag | weiberfastnacht | aschermittwoch, tage: ± Tage, tag/monat nur bei fest }.
        Beide Tage zählen mit; liegt das Ende vor dem Beginn, ist es im folgenden Jahr gemeint (Weihnachten 1. Advent bis 6. Januar).
        Überschneiden sich Anlässe, gilt der weiter oben in der Liste. Effekt-Gestaltungen gibt es nur, wie sie unten gezeichnet sind:
-       kopf: weihnachten = Schnee, karneval = Konfetti · folge: Kugel, Luftschlange, Osterhase · karten: Tannenzweig, Kamelle, Ostereier (hängend)
-       anhaenger: Kugeln, Luftschlangen, Ostereier · fuss: Kugeln, Luftschlangen, Ostereier. */
+       kopf: weihnachten = Schnee, karneval = Konfetti, silvester = Raketen · folge: Kugel, Luftschlange, Osterhase, Stern · karten: Tannenzweig, Kamelle,
+       Ostereier (hängend), Sterne (hängend) · anhaenger: Kugeln, Luftschlangen, Ostereier, Sterne · fuss: Kugeln, Luftschlangen, Ostereier, Sterne.
+       Silvester (Leon 15.12.2026, Skizze assets/saison/skizze_silvester.html): Logo C Feuerwerk, Deko Goldsterne hängend, im Hero Raketen. */
     const FXK = ['kopf', 'folge', 'karten', 'anhaenger', 'fuss'];
     const fxVon = (o = {}) => Object.fromEntries(FXK.map((k) => [k, { an: !!o[k], art: o[k] || 'weihnachten' }]));
     const P = (bezug, tage = 0, tg = 1, monat = 1) => (bezug === 'fest' ? { bezug, tag: tg, monat, tage: 0 } : { bezug, tage, tag: 1, monat: 1 });
     const anlass = (id, name, an, beginn, ende, logo, fx) => ({ id, name, an, beginn, ende, logo, logoBild: '', fx: fxVon(fx), farben: { haupt: '', akzent: '' } });
-    const W = 'weihnachten', K = 'karneval', O = 'ostern';
+    const W = 'weihnachten', K = 'karneval', O = 'ostern', S0 = 'silvester';
     const STANDARD = {
       modus: 'auto', immer: W,
       anlaesse: [
-        anlass('silvester', 'Silvester und Neujahr', false, P('fest', 0, 31, 12), P('fest', 0, 1, 1), '', {}),
+        // steht über Weihnachten: gilt am 31.12. und 1.1., obwohl Weihnachten bis 6.1. läuft
+        anlass(S0, 'Silvester und Neujahr', true, P('fest', 0, 31, 12), P('fest', 0, 1, 1), S0, { kopf: S0, folge: S0, karten: S0, anhaenger: S0, fuss: S0 }),
         anlass(W, 'Weihnachten', true, P('advent1'), P('fest', 0, 6, 1), W, { kopf: W, folge: W, karten: W, anhaenger: W, fuss: W }),
         anlass(K, 'Karneval', true, P('weiberfastnacht'), P('aschermittwoch'), K, { kopf: K, folge: K, karten: K, anhaenger: K, fuss: K }),
         anlass(O, 'Ostern', true, P('ostersonntag', -7), P('ostersonntag', 1), O, { folge: O, karten: O, anhaenger: O, fuss: O }),
@@ -1420,12 +1422,18 @@ const CV = (function () {
     const schnee = (art) => {
       const hero = document.querySelector('main>.hero');
       const alt = document.querySelector('.sz-schnee');
-      const an = art === 'weihnachten' || art === 'karneval';
+      const an = art === 'weihnachten' || art === 'karneval' || art === 'silvester';
       if (alt && alt.dataset.art !== art) alt.remove(); else if (alt && an) return;
       if (!an || !hero || innerWidth <= 700 || matchMedia('(prefers-reduced-motion: reduce)').matches) { const a = document.querySelector('.sz-schnee'); if (a) a.remove(); return; }
-      const s = document.createElement('div'); s.className = 'sz-schnee' + (art === 'karneval' ? ' sz-konf' : ''); s.dataset.art = art; s.setAttribute('aria-hidden', 'true');
+      const s = document.createElement('div'); s.className = 'sz-schnee' + (art === 'karneval' ? ' sz-konf' : art === 'silvester' ? ' sz-rak' : ''); s.dataset.art = art; s.setAttribute('aria-hidden', 'true');
       let h = '';
-      if (art === 'karneval') {
+      if (art === 'silvester') {
+        // Raketen (Leon 15.12.2026): 6 Stück, nur rechte Hälfte (Überschrift bleibt frei), versetzt, Zyklus 14 bis 22 s; Funkenkranz aus zwei Ringen per box-shadow
+        // kein Blau: auf den blauen Wellen der Startseite sonst unsichtbar (Sichtprüfung 15.12.2026)
+        const F = ['#D4A63A', '#3FAE3A', '#E9C45A', '#C9D0DB', '#F2C230'];
+        const kranz = (r, c) => [[r, 12, '-.4px', 0], [r * 0.55, 8, '-1px', 0.5]].flatMap(([q, n, sp, v]) => Array.from({ length: n }, (_, k) => { const a = (k + v) * 2 * Math.PI / n; return `${(Math.cos(a) * q).toFixed(1)}px ${(Math.sin(a) * q).toFixed(1)}px 0 ${sp} ${c}`; })).join(',');
+        for (let i = 0; i < 6; i++) { const c = F[i % F.length], dauer = 14 + ((i * 7) % 9); h += `<i style="left:${58 + (i * 29) % 36}%;--f:${c};--h:${Math.round(Math.min(330 + (i * 53) % 200, hero.offsetHeight * 0.8))}px;--dx:${(i % 2 ? 1 : -1) * (6 + (i * 5) % 14)}px;animation-duration:${dauer}s;animation-delay:-${((i * 4.3) % dauer).toFixed(1)}s"><b></b><s style="--k:${kranz(22 + (i * 3) % 10, c)}"></s></i>`; }
+      } else if (art === 'karneval') {
         const F = ['#D2353D', '#F2C230', '#2D6CDF', '#3FAE3A', '#E5484F', '#F7CF45'];
         for (let i = 0; i < 22; i++) { const rund = i % 3 === 0, w = rund ? 4 : 3 + (i % 2), hh = rund ? 4 : 6 + (i % 3); h += `<i style="left:${(i * 53) % 100}%;width:${w}px;height:${hh}px;background:${F[i % F.length]};${rund ? 'border-radius:50%;' : ''}animation-duration:${15 + ((i * 7) % 11)}s;animation-delay:-${(i * 3.9) % 24}s;opacity:${0.5 + ((i * 7) % 4) / 10};--dreh:${(i % 2 ? 1 : -1) * (300 + (i * 47) % 360)}deg"></i>`; }
       } else {
@@ -1506,22 +1514,37 @@ const CV = (function () {
       k2: () => `<svg width="60" height="54" viewBox="0 0 60 54">${hEi(18, 15, 17, 23, 'blau', 0.6, 'punkte')}${hEi(44, 6, 14, 19, 'gruen', 1.8)}</svg>`,
       k3: () => `<svg width="84" height="58" viewBox="0 0 84 58">${hEi(16, 10, 15, 20, 'gruen', 0)}${hEi(42, 18, 17, 23, 'creme', 1.3, 'punkte')}${hEi(68, 6, 14, 19, 'blau', 2.1)}</svg>`
     };
+    // Silvester: hängender Stern am Faden (wie die Kugeln), Gold oder Silber, facettiert; schwingt mit .sz-pendel
+    const SG = { gold: ['#F3DB8C', '#D4A63A', '#A87F22'], silber: ['#FFFFFF', '#C9D0DB', '#8F98A8'] };
+    const sternPfad = (r, z = 5, inn = 0.45) => { let d = ''; for (let i = 0; i < z * 2; i++) { const a = -Math.PI / 2 + i * Math.PI / z, q = i % 2 ? r * inn : r; d += (i ? 'L' : 'M') + (Math.cos(a) * q).toFixed(1) + ',' + (Math.sin(a) * q).toFixed(1); } return d + 'Z'; };
+    const hStern = (x, faden, r, farbe, verz) => {
+      const [h, g, d] = SG[farbe]; let fac = '';
+      for (let i = 0; i < 5; i++) { const a = -Math.PI / 2 + i * 2 * Math.PI / 5, b = a + Math.PI / 5, q = r * 0.45; fac += `<path d="M0 0L${(Math.cos(a) * r).toFixed(1)} ${(Math.sin(a) * r).toFixed(1)}L${(Math.cos(b) * q).toFixed(1)} ${(Math.sin(b) * q).toFixed(1)}Z" fill="${d}" opacity=".3"/>`; }
+      return `<g class="sz-pendel" style="animation-delay:-${verz}s"><path d="M${x} 0V${faden}" stroke="#B8BFCB" stroke-width="1"/><g transform="translate(${x} ${(faden + r * 0.95).toFixed(1)})"><path d="${sternPfad(r)}" fill="${g}"/>${fac}<path d="${sternPfad(r * 0.32)}" fill="${h}" opacity=".7"/></g></g>`;
+    };
+    const STERNE = {
+      k2: `<svg width="60" height="54" viewBox="0 0 60 54">${hStern(18, 16, 11, 'gold', 0.6)}${hStern(44, 6, 9, 'silber', 1.8)}</svg>`,
+      k3: `<svg width="84" height="58" viewBox="0 0 84 58">${hStern(16, 12, 10, 'gold', 0)}${hStern(42, 22, 12, 'silber', 1.3)}${hStern(68, 6, 9, 'gold', 2.1)}</svg>`
+    };
     // Bilder je Gestaltung, auch für die Vorschau im Editor (window.CV_SAISON.BILD)
     const FOLGE = {
+      silvester: () => `<svg width="24" height="42" viewBox="0 0 24 42">${hStern(12, 16, 10, 'gold', 0.4)}</svg>`,
       weihnachten: () => `<svg width="24" height="42" viewBox="0 0 24 42">${kugel(12, 16, 9, '#C0392B', '#D4A63A', 0.4)}</svg>`,
       karneval: () => `<svg width="24" height="42" viewBox="0 0 24 42">${schlange(12, 34, '#D2353D', 0.4, 1.9)/* vorher Breite 2.6 */}${konfetti([[4, 22, '#F2C230', 20], [20, 32, '#2D6CDF']])}</svg>`,
       ostern: () => `<svg width="40" height="56" viewBox="0 0 40 56"><g class="sz-ohr"><path d="M15 27 C9 18 8 4 12 1 C17 3 19 16 19 26 Z" fill="#B98A5E"/><path d="M15.5 24 C12 17 11.5 7 13 4.5 C15.6 7 17 16 17.2 23 Z" fill="#F4B8C8"/></g><path d="M22 26 C21 16 24 4 29 3 C32 7 29 19 26 27 Z" fill="#A87B52"/><path d="M23.2 23 C23 16 25 8 28 6.5 C29.3 10 27.5 17 25.4 23 Z" fill="#F4B8C8"/><ellipse cx="20" cy="36" rx="13" ry="11.5" fill="#B98A5E"/><circle cx="14.5" cy="34" r="1.7" fill="#2A211A"/><circle cx="14" cy="33.4" r=".5" fill="#fff"/><ellipse cx="10" cy="39" rx="2.2" ry="1.6" fill="#F4A3B6"/><path d="M10 41 L3 40 M10 42 L3.5 43.5" stroke="#E8DCCD" stroke-width=".6" stroke-linecap="round"/><ellipse cx="17" cy="42" rx="4.5" ry="3" fill="#E8DCCD"/></svg>`,
     };
     // Fußzeile: je Gestaltung drei Anhänger unter dem 1., 3. und 4. Symbol, [Index, SVG]
     const FUSS = {
+      silvester: () => [[0, 6, 6.5, 'gold', 0.2], [2, 14, 7.5, 'silber', 1.4], [3, 9, 6, 'gold', 2.3]].map(([i, faden, r, farbe, verz]) => [i, `<svg width="20" height="${Math.ceil(faden + 2 * r)}" viewBox="0 0 20 ${Math.ceil(faden + 2 * r)}">${hStern(10, faden, r, farbe, verz)}</svg>`]),
       weihnachten: () => [[0, 6, 6.5, '#C0392B', 0.2], [2, 14, 7.5, '#D4A63A', 1.4], [3, 9, 6, '#2E7D5B', 2.3]].map(([i, faden, r, farbe, verz]) => [i, `<svg width="20" height="${faden + 4 + 2 * r}" viewBox="0 0 20 ${faden + 4 + 2 * r}">${kugel(10, faden, r, farbe, farbe === '#D4A63A' ? '#B8923A' : '#C9A94B', verz)}</svg>`]),
       // Karneval (Leon 27.11.2026: wie die Kugeln, Luftschlangen in unterschiedlichen Höhen); vorher Breite 2.4 (Leon 01.12.2026: dezenter)
       karneval: () => [[0, 18, '#D2353D', 0.2], [2, 32, '#F2C230', 1.4], [3, 24, '#2D6CDF', 2.3]].map(([i, l, farbe, verz]) => [i, `<svg width="20" height="${l + 3}" viewBox="0 0 20 ${l + 3}">${schlange(10, l, farbe, verz, 1.8)}</svg>`]),
       // Ostern (Konzept 38 B): hängende Eier wie die Kugeln
       ostern: () => [[0, 6, 10, 13, 'blau', 0.2], [2, 14, 11, 15, 'creme', 1.4, 'punkte'], [3, 9, 10, 13, 'gruen', 2.3]].map(([i, faden, w, h, farbe, verz, m]) => [i, `<svg width="20" height="${faden + 3 + h}" viewBox="0 0 20 ${faden + 3 + h}">${hEi(10, faden, w, h, farbe, verz, m)}</svg>`]),
     };
-    const KARTE = { weihnachten: () => zweig, karneval: () => kamelle(105), ostern: () => EIER.k3() };
-    const ANH = { weihnachten: () => KUGELN.k3, karneval: () => SCHLANGEN.k3, ostern: () => EIER.k3() };
+    const KARTE = { weihnachten: () => zweig, karneval: () => kamelle(105), ostern: () => EIER.k3(), silvester: () => STERNE.k3 };
+    const ANH = { weihnachten: () => KUGELN.k3, karneval: () => SCHLANGEN.k3, ostern: () => EIER.k3(), silvester: () => STERNE.k3 };
+    const HAENGEND = { ostern: 1, silvester: 1 }; // Karten-Deko hängt oben rechts in der Karte statt auf der Kante zu liegen
     // Lage der liegenden Deko je Gestaltung (vorher über body.saison-karneval in basis.css; jetzt unabhängig vom Logo)
     const LAGE = { weihnachten: ['calc(100% - 4px)', '58px'], karneval: ['calc(100% - 6px)', '50px'] };
     const deko = (G) => {
@@ -1534,9 +1557,9 @@ const CV = (function () {
         const z = document.createElement('span');
         z.setAttribute('aria-hidden', 'true');
         // Ostern: statt Liegendem hängen Eier oben rechts in der Karte (nicht doppelt, wenn dort schon Anhänger hängen)
-        if (L === 'ostern') {
+        if (HAENGEND[L]) {
           if (k.dataset.szW && H) return;
-          z.className = 'sz-deko sz-oben'; z.innerHTML = KARTE.ostern();
+          z.className = 'sz-deko sz-oben'; z.innerHTML = KARTE[L]();
           if (k.matches('.kontakt-in')) z.style.right = 'var(--sz-r,72px)'; else if (k.matches('.hk-karte')) z.style.right = 'var(--sz-r,44px)';
         } else {
           z.className = 'sz-deko sz-liegt'; z.innerHTML = KARTE[L]();
@@ -1547,12 +1570,12 @@ const CV = (function () {
       // markierte Karten (data-sz-w, oben): Kugeln, Luftschlangen oder hängende Eier
       if (H) document.querySelectorAll('[data-sz-w]').forEach((k) => {
         // Ostern: auf Hero-Kacheln drei Eier statt zwei
-        const v = k.dataset.szW, ev = H === 'ostern' && k.matches('.hk-karte') ? 'k3' : v;
-        const html = H === 'weihnachten' ? KUGELN[v] : H === 'karneval' ? SCHLANGEN[v] : EIER[ev] && EIER[ev]();
+        const v = k.dataset.szW, ev = HAENGEND[H] && k.matches('.hk-karte') ? 'k3' : v;
+        const html = H === 'weihnachten' ? KUGELN[v] : H === 'karneval' ? SCHLANGEN[v] : H === 'silvester' ? STERNE[ev] : EIER[ev] && EIER[ev]();
         if (!html) return;
         const z = document.createElement('span');
         z.className = 'sz-deko sz-oben'; z.setAttribute('aria-hidden', 'true'); z.innerHTML = html;
-        if (H === 'ostern' && k.matches('.hk-karte')) z.style.right = 'var(--sz-r,44px)';
+        if (HAENGEND[H] && k.matches('.hk-karte')) z.style.right = 'var(--sz-r,44px)';
         k.appendChild(z);
       });
       // Fußzeile „Folge uns“ (Leon 26.11.2026: „darf auch etwas mehr“): drei Anhänger unter dem 1., 3. und 4. Symbol
@@ -1614,7 +1637,7 @@ const CV = (function () {
       const a = v === 'aus' ? null : v === 'auto' ? aktivAm(S) : S.anlaesse.find((x) => x.id === v) || null;
       G = design(a); aktiv = a ? a.id : 'aus';
       if (!ED_SEITE) {
-        B.classList.remove('saison-weihnachten', 'saison-ostern', 'saison-karneval', 'saison-fx');
+        B.classList.remove('saison-weihnachten', 'saison-ostern', 'saison-karneval', 'saison-silvester', 'saison-fx');
         // Logo-Regeln in basis.css hängen an body.saison-<logo>; ein eigenes Bild nutzt dieselbe Regel (saison-weihnachten hat sonst keine Sonderregeln)
         if (logoSrc(G)) B.classList.add('saison-' + (G.logo === 'eigen' ? 'weihnachten' : G.logo));
         if (G && G.fuss) B.classList.add('saison-fx'); // Platz unter den Footer-Symbolen (basis.css body[class*="saison-"])

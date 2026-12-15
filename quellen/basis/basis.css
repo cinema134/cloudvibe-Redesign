@@ -1204,9 +1204,9 @@ body.ccL .cc-einst .cc-btns{justify-content:flex-end}
 @media(max-width:700px){.k39-zwei{grid-template-columns:1fr}.k39-karte{padding:22px 20px;gap:16px;align-items:flex-start}.k39-karte .go{display:none}.k39-ic{width:44px;height:44px;border-radius:14px}.k39-ort{border-radius:28px}}
 /* ---- Saison (Leon 26.11.2026): Logo mit Mütze bzw. Ohren deckungsgleich und unten bündig über dem Original (basis.js setSaison);
    ragt die Deko über den oberen Rand, schiebt basis.js das Logo per --sz-dy nach unten. Schnee nur im Startseiten-Hero. ---- */
-body:is(.saison-weihnachten,.saison-ostern,.saison-karneval) :is(.lgOut,.kopf .logo){line-height:0;translate:0 var(--sz-dy,0px)}
-body:is(.saison-weihnachten,.saison-ostern,.saison-karneval) .kopf .logo{position:relative}
-body:is(.saison-weihnachten,.saison-ostern,.saison-karneval) :is(.lgOut,.kopf .logo) img.lg{display:block;visibility:hidden}
+body:is(.saison-weihnachten,.saison-ostern,.saison-karneval,.saison-silvester) :is(.lgOut,.kopf .logo){line-height:0;translate:0 var(--sz-dy,0px)}
+body:is(.saison-weihnachten,.saison-ostern,.saison-karneval,.saison-silvester) .kopf .logo{position:relative}
+body:is(.saison-weihnachten,.saison-ostern,.saison-karneval,.saison-silvester) :is(.lgOut,.kopf .logo) img.lg{display:block;visibility:hidden}
 :is(.lgOut,.kopf .logo) img.sz-logo{position:absolute;left:0;bottom:0;height:calc(100% * var(--sz-f,1))!important;width:auto;max-width:none;pointer-events:none} /* !important: .lgOut img / .kopf .logo img setzen sonst die Höhe des Originals */
 body.dark .sz-logo{filter:brightness(1.45) saturate(1.15)}
 .sz-schnee{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
@@ -1215,6 +1215,15 @@ body.dark .sz-logo{filter:brightness(1.45) saturate(1.15)}
 /* Karneval: Konfetti statt Schnee, Schnipsel drehen sich beim Fallen */
 .sz-konf i{border-radius:1px;box-shadow:none;animation-name:szKonf}
 @keyframes szKonf{from{transform:translate3d(0,-20px,0) rotate(0)}50%{transform:translate3d(-14px,52vh,0) rotate(calc(var(--dreh) / 2))}to{transform:translate3d(22px,105vh,0) rotate(var(--dreh))}}
+/* Silvester (Leon 15.12.2026: „leichte Raketen … so dezent wie der Schnee oder das Konfetti“, Test assets/saison/skizze_raketen.html):
+   wenige Raketen steigen in der rechten Hälfte auf (34 % des Zyklus), dünne Spur, dann kleiner Funkenkranz (box-shadow), der verblasst */
+.sz-rak i{top:auto;bottom:0;width:0;height:0;border-radius:0;background:none;box-shadow:none;opacity:.7;animation-name:szRak}
+body.dark .sz-rak i{opacity:.85;filter:brightness(1.4)}
+.sz-rak i b{position:absolute;left:-1px;top:0;width:2px;height:46px;border-radius:2px;background:linear-gradient(var(--f),transparent);box-shadow:0 -1px 0 1px var(--f);animation:inherit;animation-name:szRakSpur}
+.sz-rak i s{position:absolute;left:-2px;top:-2px;width:4px;height:4px;border-radius:50%;background:var(--f);box-shadow:var(--k);opacity:0;animation:inherit;animation-name:szRakKnall}
+@keyframes szRak{0%{transform:translate3d(0,0,0)}34%,100%{transform:translate3d(var(--dx),calc(var(--h) * -1),0)}}
+@keyframes szRakSpur{0%{opacity:0}4%,30%{opacity:1}34%,100%{opacity:0}}
+@keyframes szRakKnall{0%,33%{opacity:0;transform:scale(.2)}37%{opacity:1;transform:scale(.8)}58%,100%{opacity:0;transform:scale(1.1) translateY(10px)}}
 @media(prefers-reduced-motion:reduce),(max-width:700px){.sz-schnee{display:none}}
 /* Telekonnekt im Fließtext: Wort (Standard) oder Logo (Option, Leon 27.11.2026), Umschalter „Telekonnekt im Text“ */
 .tk-l{display:none}
@@ -1240,10 +1249,7 @@ body.dark.tkLogo .tk-l .logo-maske{background:#fff}
 .stg-z.sz-stg{flex-wrap:wrap;row-gap:6px} /* Panel-Zeile Saison: Knöpfe rutschen bei Platzmangel unter die Beschriftung (vorher lief „Weihnachten“ aus dem Panel) */
 /* Osterdeko (Konzept 38 B fest, Leon 02.12.2026): hängende Eier im Kontaktblock und auf der Hero-Kachel etwas weg von der Rundung.
    Nest- und Zweig-Regeln (.oDeko-nest, .oDeko-a, .sz-ast, .sz-fn, .sz-fnest, .sz-unten) entfernt. */
-.saison-ostern .kontakt-in>.sz-oben{right:var(--sz-r,72px)}
-.saison-ostern .hk-karte>.sz-oben{right:var(--sz-r,44px)}
-.saison-karneval .sz-liegt{bottom:calc(100% - 6px)}
-.saison-karneval .sz-liegt svg{height:50px}
+/* Lage von .sz-oben (Kontaktblock, Hero-Kachel) und .sz-liegt setzt basis.js je Gestaltung (LAGE, style.right); frühere Regeln an body.saison-* entfernt (Chat 30) */
 .sz-ns{opacity:.16}
 body.dark .sz-ns{opacity:.5}
 .sz-fk{top:100%;left:50%;margin-left:-10px}

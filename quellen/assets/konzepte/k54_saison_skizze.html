@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Konzept 54 · Saisonschmuck im Editor neu geordnet (Skizze)</title>
+<!-- Konzept 54 (Chat 30, 15.12.2026). Leon: „Saisonschmuck noch etwas unübersichtlich, gern neu konzeptionieren, auch wenn es vom Original abweicht.“
+     Nur Skizze, nicht eingebunden. Ansichten: ?a=1 Übersicht (Standard), ?a=2 Anlass bearbeiten, &dunkel=1.
+     Grundgedanke: Übersicht zeigt nur das Jahr und vier Anlässe. Jeder Anlass bringt seine Gestaltung fest mit; bearbeitet wird in drei Schritten
+     (Wann, Was erscheint, Farben) mit großer Vorschau daneben. Karnevalsauftakt am 11.11. entfällt (Leon 15.12.2026). -->
+<style>
+:root{--bg:#fff;--bg2:#F4F7FC;--bg3:#E6EDF8;--text:#14171C;--muted:#4F5663;--line:#E3E8F0;--blue:#2D6CDF;--accent:#2EB329;--gt:#1E8A1A}
+body.dark{--bg:#0B0D10;--bg2:#121A27;--bg3:#142033;--text:#fff;--muted:#AEB5C2;--line:#252A33;--gt:#4BD545}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg2);color:var(--text);font:15px/1.45 'Mozilla Text','Segoe UI',system-ui,sans-serif}
+button{font:inherit;color:inherit}
+.app{display:grid;grid-template-columns:296px minmax(0,1fr);min-height:100vh}
+.top{grid-column:1/-1;height:72px;display:flex;align-items:center;gap:22px;padding:0 28px;background:var(--bg);border-bottom:1px solid var(--line)}
+.top img{height:50px}
+body.dark .top img{filter:brightness(1.45) saturate(1.15)}
+.top span{color:var(--muted);padding-left:20px;border-left:1px solid var(--line)}
+.nav{background:var(--bg);border-right:1px solid var(--line);padding:22px 16px}
+.nav a{display:flex;align-items:center;gap:13px;padding:10px 14px;border-radius:12px;color:var(--text);text-decoration:none;font-size:16px}
+.nav a.on{background:color-mix(in srgb,var(--blue) 10%,var(--bg));font-weight:700}
+.nav i{width:20px;height:20px;border-radius:6px;background:var(--bg3)}
+.nav small{display:block;font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);padding:18px 14px 7px}
+.haupt{padding:34px 48px 120px;max-width:1760px;width:100%;margin:0 auto}
+.kopf{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+h1{font:700 28px/1.2 inherit;margin:0;display:flex;align-items:baseline;gap:12px}
+h1 small{font-size:15px;font-weight:400;color:var(--muted)}
+.leise{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--bg);border-radius:100px;padding:9px 18px;font-size:14.5px;cursor:pointer;text-decoration:none;color:var(--text);white-space:nowrap}
+.btn.blau{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
+.btn.klein{padding:7px 14px;font-size:13.5px}
+.link{color:var(--blue);text-decoration:none;font-size:14px;cursor:pointer;background:none;border:0;padding:0}
+/* Schalter */
+.sch{display:inline-flex;align-items:center;gap:10px;cursor:pointer;font-size:14.5px;user-select:none}
+.sch b{width:44px;height:26px;border-radius:100px;background:color-mix(in srgb,var(--text) 22%,transparent);position:relative;flex:none;transition:.2s}
+.sch b::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}
+.sch.an b{background:var(--accent)}
+.sch.an b::after{left:21px}
+/* ===== Ansicht 1: Übersicht ===== */
+.status{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:24px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:22px 26px}
+.status .logo{width:150px;height:86px;border-radius:14px;background:var(--bg2);display:grid;place-items:center}
+.status .logo img{max-width:126px;max-height:70px}
+.status h2{margin:0 0 4px;font-size:21px;font-weight:700}
+.status p{margin:0}
+.punkt{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--accent);margin-right:8px;vertical-align:1px}
+.status .rechts{display:grid;gap:10px;justify-items:end}
+/* Jahresleiste */
+.jahr{margin:22px 0 0;background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:18px 26px 20px}
+.jahr-t{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.jahr-t b{font-size:15px}
+.leiste{position:relative;height:46px;border-radius:12px;background:var(--bg2);overflow:hidden}
+.band{position:absolute;top:8px;bottom:8px;border-radius:8px;display:flex;align-items:center;padding:0 10px;font-size:12.5px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden}
+.band.w{background:#C8382F}.band.s{background:#B8892A}.band.k{background:#D2353D;background:linear-gradient(90deg,#D2353D,#F2C230 60%,#2D6CDF)}.band.o{background:#7CB342}
+.band.aus{opacity:.35}
+.heute{position:absolute;top:0;bottom:0;width:2px;background:var(--text)}
+.heute::before{content:'heute';position:absolute;top:-1px;left:6px;font-size:11px;font-weight:700;color:var(--text);background:var(--bg2);padding:0 4px;border-radius:4px}
+.namen{position:relative;height:20px;margin-top:6px;font-size:12.5px;font-weight:700}
+.namen span{position:absolute;white-space:nowrap}
+.monate{display:grid;grid-template-columns:repeat(12,1fr);margin-top:6px;font-size:12px;color:var(--muted)}
+.monate span{padding-left:4px;border-left:1px solid var(--line)}
+/* Anlass-Karten */
+.ab-t{display:flex;align-items:baseline;justify-content:space-between;margin:34px 0 12px}
+.ab-t h3{margin:0;font-size:19px}
+.anlaesse{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:18px}
+.anl{background:var(--bg);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.anl.akt{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.an-bild{height:150px;display:grid;place-items:center;background:var(--bg2);position:relative}
+.an-bild img{max-height:96px;max-width:70%}
+.an-mark{position:absolute;top:12px;left:12px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:100px;background:var(--bg);color:var(--muted)}
+.anl.akt .an-mark{background:var(--accent);color:#fff}
+.an-deko{position:absolute;right:14px;bottom:10px;display:flex;gap:6px}
+.an-deko i{width:12px;height:12px;border-radius:50%}
+.an-in{padding:16px 18px 14px;display:grid;gap:4px;flex:1}
+.an-in b{font-size:18px}
+.an-in .wann{font-size:14.5px}
+.an-in .naechst{font-size:13.5px;color:var(--muted)}
+.an-in .was{font-size:13.5px;color:var(--muted);margin-top:6px}
+.an-fuss{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px 14px 18px;border-top:1px solid var(--line)}
+.unten{margin-top:30px;display:flex;gap:26px;flex-wrap:wrap;align-items:center}
+/* ===== Ansicht 2: Anlass bearbeiten ===== */
+.zurueck{display:inline-flex;align-items:center;gap:6px;margin-bottom:14px}
+.bearb{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:24px;align-items:start}
+.schritt{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:22px 24px;margin-bottom:18px}
+.schritt-k{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.nr{width:28px;height:28px;border-radius:9px;background:color-mix(in srgb,var(--blue) 12%,var(--bg));color:var(--blue);display:grid;place-items:center;font-weight:700;font-size:14px;flex:none}
+.schritt-k h3{margin:0;font-size:18px}
+.schritt-k .rechts{margin-left:auto}
+.schritt>p{margin:0 0 16px 40px;color:var(--muted);font-size:14.5px}
+.wahl2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 16px 40px}
+.wahl2 button{text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:12px 16px;cursor:pointer}
+.wahl2 button b{display:block}
+.wahl2 button span{font-size:13.5px;color:var(--muted)}
+.wahl2 button.on{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue);background:color-mix(in srgb,var(--blue) 5%,var(--bg))}
+.satz{margin-left:40px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:16px}
+.sel{border:1px solid var(--line);border-radius:12px;padding:10px 38px 10px 14px;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%234F5663' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center;font-weight:700;min-width:170px}
+.ergebnis{margin:14px 0 0 40px;padding:12px 16px;border-radius:12px;background:var(--bg2);font-size:14.5px;display:flex;gap:18px;flex-wrap:wrap}
+.genauer{margin:12px 0 0 40px}
+.teile{margin-left:40px;display:grid;gap:8px}
+.teil{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:16px;align-items:center;padding:10px 14px 10px 10px;border:1px solid var(--line);border-radius:14px}
+.teil.aus{opacity:.5}
+.teil .tb{width:64px;height:48px;border-radius:10px;background:var(--bg2);display:grid;place-items:center;overflow:hidden}
+.teil .tb img{max-width:56px;max-height:40px}
+.teil b{display:block;font-size:15.5px}
+.teil span{font-size:13.5px;color:var(--muted)}
+.alle{display:flex;gap:16px}
+.farben{margin-left:40px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.farbe{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.farbe i{width:30px;height:30px;border-radius:50%;flex:none}
+.farbe span{font-size:13.5px;color:var(--muted);display:block}
+/* Vorschau */
+.vor{position:sticky;top:24px;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:12px}
+.vor-k{display:flex;justify-content:space-between;align-items:center}
+.vor-k b{font-size:13px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.vor-hl{display:flex;border:1px solid var(--line);border-radius:100px;padding:3px;font-size:13px}
+.vor-hl span{padding:4px 12px;border-radius:100px}
+.vor-hl span.on{background:var(--bg2);font-weight:700}
+.seite{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;color:#14171C}
+.s-kopf{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid #E3E8F0}
+.s-kopf img{height:38px;margin-right:auto}
+.s-kopf i{width:34px;height:7px;border-radius:4px;background:#E3E8F0}
+.s-kopf .k{width:58px;height:22px;border-radius:11px;background:#2D6CDF}
+.s-hero{position:relative;height:150px;background:linear-gradient(160deg,#EEF4FF,#fff 70%);padding:22px 18px;overflow:hidden}
+.s-hero h4{margin:0 0 8px;font-size:18px;line-height:1.2;max-width:70%}
+.s-hero h4 em{font-style:normal;color:#2D6CDF}
+.s-hero .z{height:7px;width:55%;border-radius:4px;background:#E3E8F0;margin-bottom:6px}
+.flocke{position:absolute;width:6px;height:6px;border-radius:50%;border:1.5px solid #9FB7DA}
+.s-karte{margin:-26px 18px 0;position:relative;background:#fff;border:1px solid #E3E8F0;border-radius:12px;padding:16px 14px 12px}
+.zweig{position:absolute;top:-14px;right:16px}
+.kugeln{display:flex;gap:16px;padding:0 16px}
+.s-fuss{margin-top:14px;background:#F4F7FC;padding:12px 16px 18px;display:flex;gap:14px}
+.s-fuss span{position:relative;width:22px;height:22px;border-radius:50%;background:#DCE3EE}
+.s-fuss span.k::after{content:'';position:absolute;left:8px;top:26px;width:7px;height:9px;border-radius:50%;background:#C8382F}
+.vor-l{font-size:13.5px;color:var(--muted);margin:0}
+.leiste-sp{position:sticky;bottom:12px;margin-top:6px;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:12px 20px;display:flex;justify-content:flex-end;align-items:center;gap:12px;box-shadow:0 -10px 30px -20px rgba(0,0,0,.25)}
+.leiste-sp .leise{margin-right:auto}
+[hidden]{display:none!important}
+@media(max-width:1300px){.bearb{grid-template-columns:1fr}.vor{position:static}}
+@media(max-width:900px){
+ .app{grid-template-columns:1fr}.nav{display:none}.top{height:56px;padding:0 14px}.top img{height:34px}
+ .haupt{padding:20px 14px 110px}.status{grid-template-columns:1fr;gap:14px}.status .rechts{justify-items:start}
+ .wahl2,.farben{grid-template-columns:1fr;margin-left:0}.schritt>p,.satz,.ergebnis,.genauer,.teile{margin-left:0}
+ .teil{grid-template-columns:48px minmax(0,1fr) auto}.teil .tb{width:48px;height:40px}
+ .leiste-sp{padding:10px 14px;flex-wrap:wrap}.anlaesse{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="app">
+ <header class="top"><img src="../saison/logo_weihnachten_web.png" alt="cloudvibe"><span>Inhalte pflegen</span></header>
+ <nav class="nav">
+  <a href="#"><i></i>Ersteinrichtung</a><a href="#"><i></i>Änderungsprotokoll</a>
+  <small>Firma</small>
+  <a href="#"><i></i>Kontakt und Zeiten</a><a href="#"><i></i>Social Media</a><a href="#"><i></i>Werbung und Statistik</a><a href="#"><i></i>Hinweisbanner</a>
+  <a href="#" class="on"><i></i>Saisonschmuck</a><a href="#"><i></i>Dateien</a><a href="#"><i></i>Rechtliches</a>
+ </nav>
+
+ <main class="haupt">
+ <!-- ================= Ansicht 1: Übersicht ================= -->
+ <section id="a1">
+  <div class="kopf">
+   <h1>Saisonschmuck <small>4 Anlässe im Jahr</small></h1>
+   <span class="sch an" title="Aus: nirgends Saisonschmuck, normales Logo und normale Farben"><b></b>Saisonschmuck nach Kalender</span>
+  </div>
+
+  <div class="status">
+   <div class="logo"><img src="../saison/logo_weihnachten_web.png" alt=""></div>
+   <div>
+    <h2><span class="punkt"></span>Gerade zu sehen: Weihnachten</h2>
+    <p class="leise">Seit 29. November, noch bis 6. Januar 2027. Danach Silvester und Neujahr am 31. Dezember.</p>
+   </div>
+   <div class="rechts">
+    <a class="btn" href="#">Auf der Website ansehen ↗</a>
+    <button class="link" type="button">Weihnachten bearbeiten</button>
+   </div>
+  </div>
+
+  <div class="jahr">
+   <div class="jahr-t"><b>Dein Jahr</b><span class="leise">Karneval und Ostern wandern mit dem Kalender, das rechnet der Editor selbst aus.</span></div>
+   <div class="leiste">
+    <!-- 2027, Tag im Jahr / 365 -->
+    <div class="band k" style="left:9.6%;width:1.9%" title="Karneval 4.–10. Februar"></div>
+    <div class="band o" style="left:21.9%;width:2.5%" title="Ostern 21.–29. März"></div>
+    <div class="band w" style="left:90.7%;width:8.4%"></div>
+    <div class="band s" style="left:99.5%;width:.5%" title="Silvester"></div>
+    <div class="band s" style="left:0;width:.4%" title="Neujahr"></div>
+    <div class="band w" style="left:0;width:1.6%;border-radius:0 8px 8px 0" title="Weihnachten bis 6. Januar"></div>
+    <div class="heute" style="left:95.6%"></div>
+   </div>
+   <div class="namen"><span style="left:8.6%">Karneval</span><span style="left:21.2%">Ostern</span><span style="left:85.5%">Weihnachten</span><span style="right:0">Silvester</span></div>
+   <div class="monate"><span>Jan</span><span>Feb</span><span>Mär</span><span>Apr</span><span>Mai</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Okt</span><span>Nov</span><span>Dez</span></div>
+  </div>
+
+  <div class="ab-t"><h3>Anlässe</h3><span class="leise">Jeder Anlass bringt seine Gestaltung mit. Du legst nur fest, wann er kommt und was davon erscheint.</span></div>
+  <div class="anlaesse">
+   <article class="anl akt">
+    <div class="an-bild"><span class="an-mark">Läuft gerade</span><img src="../saison/logo_weihnachten_web.png" alt=""><span class="an-deko"><i style="background:#C8382F"></i><i style="background:#E0A82E"></i><i style="background:#2E8B3E"></i></span></div>
+    <div class="an-in"><b>Weihnachten</b><span class="wann">1. Advent bis 6. Januar</span><span class="naechst">29.11.2026 bis 06.01.2027</span><span class="was">Logo, Schnee, Kugeln an Karten und im Footer, Tannenzweig</span></div>
+    <div class="an-fuss"><span class="sch an"><b></b>Kommt jedes Jahr</span><button class="btn klein" type="button" data-zu="2">Bearbeiten</button></div>
+   </article>
+   <article class="anl">
+    <div class="an-bild"><span class="an-mark">in 16 Tagen</span><img src="../saison/logo_silvester_web.png" alt=""><span class="an-deko"><i style="background:#E0A82E"></i><i style="background:#B8892A"></i></span></div>
+    <div class="an-in"><b>Silvester und Neujahr</b><span class="wann">31. Dezember bis 1. Januar</span><span class="naechst">31.12.2026 bis 01.01.2027 · hat Vorrang vor Weihnachten</span><span class="was">Logo mit Feuerwerk, Raketen, Goldsterne</span></div>
+    <div class="an-fuss"><span class="sch an"><b></b>Kommt jedes Jahr</span><button class="btn klein" type="button" data-zu="2">Bearbeiten</button></div>
+   </article>
+   <article class="anl">
+    <div class="an-bild"><span class="an-mark">Februar</span><img src="../saison/logo_karneval_web.png" alt=""><span class="an-deko"><i style="background:#D2353D"></i><i style="background:#F2C230"></i><i style="background:#2D6CDF"></i></span></div>
+    <div class="an-in"><b>Karneval</b><span class="wann">Weiberfastnacht bis Aschermittwoch</span><span class="naechst">04.02. bis 10.02.2027</span><span class="was">Logo mit Kappe, Konfetti, Luftschlangen, Kamelle</span></div>
+    <div class="an-fuss"><span class="sch an"><b></b>Kommt jedes Jahr</span><button class="btn klein" type="button" data-zu="2">Bearbeiten</button></div>
+   </article>
+   <article class="anl">
+    <div class="an-bild"><span class="an-mark">März</span><img src="../saison/logo_ostern_web.png" alt=""><span class="an-deko"><i style="background:#7CB342"></i><i style="background:#F2C230"></i><i style="background:#8EC5F0"></i></span></div>
+    <div class="an-in"><b>Ostern</b><span class="wann">Palmsonntag bis Ostermontag</span><span class="naechst">21.03. bis 29.03.2027</span><span class="was">Logo mit Ohren, Osterhase, Ostereier</span></div>
+    <div class="an-fuss"><span class="sch an"><b></b>Kommt jedes Jahr</span><button class="btn klein" type="button" data-zu="2">Bearbeiten</button></div>
+   </article>
+  </div>
+  <div class="unten"><button class="link" type="button">Frühere Fassungen</button></div>
+ </section>
+
+ <!-- ================= Ansicht 2: Anlass bearbeiten ================= -->
+ <section id="a2" hidden>
+  <button class="link zurueck" type="button" data-zu="1">← Alle Anlässe</button>
+  <div class="kopf">
+   <h1>Weihnachten <small>läuft gerade</small></h1>
+   <a class="btn" href="#">Auf der Website ansehen ↗</a>
+  </div>
+  <div class="bearb">
+   <div>
+    <div class="schritt">
+     <div class="schritt-k"><span class="nr">1</span><h3>Wann</h3></div>
+     <p>Wann der Schmuck auf der Website erscheint.</p>
+     <div class="wahl2">
+      <button type="button" class="on"><b>Jedes Jahr zur gleichen Zeit</b><span>Kommt und geht von selbst</span></button>
+      <button type="button"><b>Ab sofort, bis ich ausschalte</b><span>Zum Testen oder für einen Sonderfall</span></button>
+     </div>
+     <div class="satz">Von <span class="sel">1. Advent</span> bis <span class="sel">6. Januar</span></div>
+     <div class="ergebnis"><span>Dieses Jahr: <b>So, 29.11.2026 bis Mi, 06.01.2027</b></span><span class="leise">Beide Tage zählen mit.</span></div>
+     <button class="link genauer" type="button">Ein paar Tage früher oder später …</button>
+    </div>
+
+    <div class="schritt">
+     <div class="schritt-k"><span class="nr">2</span><h3>Was erscheint</h3><span class="alle rechts"><button class="link" type="button">Alles an</button><button class="link" type="button">Alles aus</button></span></div>
+     <p>Die Gestaltung gehört zu Weihnachten. Schalte nur ab, was nicht erscheinen soll.</p>
+     <div class="teile">
+      <div class="teil"><span class="tb"><img src="../saison/logo_weihnachten_web.png" alt=""></span><div><b>Logo mit Mütze</b><span>Oben links auf jeder Seite</span></div><span class="sch an"><b></b></span></div>
+      <div class="teil"><span class="tb"><svg width="44" height="30"><circle cx="8" cy="8" r="3" fill="none" stroke="#9FB7DA" stroke-width="1.5"/><circle cx="26" cy="5" r="2.5" fill="none" stroke="#9FB7DA" stroke-width="1.5"/><circle cx="36" cy="18" r="3" fill="none" stroke="#9FB7DA" stroke-width="1.5"/><circle cx="16" cy="22" r="2.5" fill="none" stroke="#9FB7DA" stroke-width="1.5"/></svg></span><div><b>Leichter Schnee</b><span>Im Kopfbereich der Startseite und der Standortseiten</span></div><span class="sch an"><b></b></span></div>
+      <div class="teil"><span class="tb"><svg width="40" height="30"><path d="M4 18h32" stroke="#2E7D32" stroke-width="3" stroke-dasharray="2 2"/><circle cx="16" cy="19" r="5" fill="#C8382F"/><circle cx="27" cy="20" r="4.5" fill="#E0A82E"/></svg></span><div><b>Tannenzweig auf den Karten</b><span>Karte im Kopfbereich der Unterseiten und Kontaktkarte</span></div><span class="sch an"><b></b></span></div>
+      <div class="teil"><span class="tb"><svg width="40" height="34"><path d="M8 0v14M20 0v22M32 0v10" stroke="#8A8F98"/><circle cx="8" cy="18" r="5" fill="#C8382F"/><circle cx="20" cy="26" r="5" fill="#E0A82E"/><circle cx="32" cy="14" r="5" fill="#2E8B3E"/></svg></span><div><b>Kugeln an den Karten</b><span>Hängen an markierten Karten und den Kacheln der Startseite</span></div><span class="sch an"><b></b></span></div>
+      <div class="teil"><span class="tb"><svg width="40" height="30"><circle cx="20" cy="9" r="7" fill="#DCE3EE"/><path d="M20 16v5" stroke="#8A8F98"/><circle cx="20" cy="25" r="4" fill="#C8382F"/></svg></span><div><b>Kugel bei „Folge uns“</b><span>Am YouTube-Knopf auf der Startseite</span></div><span class="sch an"><b></b></span></div>
+      <div class="teil aus"><span class="tb"><svg width="44" height="30"><circle cx="8" cy="8" r="5" fill="#DCE3EE"/><circle cx="22" cy="8" r="5" fill="#DCE3EE"/><circle cx="36" cy="8" r="5" fill="#DCE3EE"/><circle cx="8" cy="22" r="3.5" fill="#C8382F"/><circle cx="36" cy="22" r="3.5" fill="#2E8B3E"/></svg></span><div><b>Kugeln unter den Social-Icons</b><span>Im Footer jeder Seite</span></div><span class="sch"><b></b></span></div>
+     </div>
+     <button class="link genauer" type="button">Eigenes Logo statt Mütze hochladen …</button>
+    </div>
+
+    <div class="schritt">
+     <div class="schritt-k"><span class="nr">3</span><h3>Farben</h3><span class="rechts sch"><b></b>Eigene Farben</span></div>
+     <p>Meist nicht nötig. Eingeschaltet färbt der Anlass Knöpfe und Akzente um, die Wellen bleiben cloudvibe-blau.</p>
+     <div class="farben">
+      <div class="farbe"><i style="background:#2D6CDF"></i><div><b>Hauptfarbe</b><span>Standard · Knöpfe, Links, hervorgehobene Wörter</span></div></div>
+      <div class="farbe"><i style="background:#2EB329"></i><div><b>Akzentfarbe</b><span>Standard · Häkchen und Hinweise</span></div></div>
+     </div>
+    </div>
+   </div>
+
+   <aside class="vor">
+    <div class="vor-k"><b>So sieht es aus</b><span class="vor-hl"><span class="on">Hell</span><span>Dunkel</span></span></div>
+    <div class="seite">
+     <div class="s-kopf"><img src="../saison/logo_weihnachten_web.png" alt=""><i></i><i></i><span class="k"></span></div>
+     <div class="s-hero">
+      <h4>IT, die <em>einfach läuft</em>.</h4><div class="z"></div><div class="z" style="width:40%"></div>
+      <span class="flocke" style="left:72%;top:18%"></span><span class="flocke" style="left:84%;top:40%"></span><span class="flocke" style="left:64%;top:58%"></span><span class="flocke" style="left:92%;top:72%"></span><span class="flocke" style="left:78%;top:80%"></span>
+     </div>
+     <div class="s-karte">
+      <svg class="zweig" width="96" height="28"><path d="M2 12h90" stroke="#2E7D32" stroke-width="3.5" stroke-dasharray="3 2"/><circle cx="40" cy="14" r="7" fill="#C8382F"/><circle cx="56" cy="15" r="6" fill="#E0A82E"/><circle cx="70" cy="13" r="5" fill="#2E8B3E"/></svg>
+      <div class="z" style="height:8px;width:60%;border-radius:4px;background:#E3E8F0;margin-bottom:8px"></div><div class="z" style="height:6px;width:80%;border-radius:4px;background:#EEF1F6"></div>
+     </div>
+     <div class="kugeln"><svg width="120" height="40"><path d="M14 0v18M40 0v26M66 0v12" stroke="#8A8F98"/><circle cx="14" cy="22" r="6" fill="#C8382F"/><circle cx="40" cy="31" r="6" fill="#E0A82E"/><circle cx="66" cy="17" r="6" fill="#2E8B3E"/></svg></div>
+     <div class="s-fuss"><span></span><span></span><span></span><span></span></div>
+    </div>
+    <p class="vor-l">Ändert sich sofort, wenn du links etwas umschaltest. Im Footer fehlen die Kugeln, weil sie ausgeschaltet sind.</p>
+   </aside>
+  </div>
+  <div class="leiste-sp" id="sp"><span class="leise">1 Änderung nicht gespeichert</span><button class="btn" type="button">Verwerfen</button><button class="btn blau" type="button">Speichern</button></div>
+ </section>
+ </main>
+</div>
+<script>
+const q = new URLSearchParams(location.search);
+if (q.get('dunkel')) document.body.classList.add('dark');
+const zeige = (n) => { document.getElementById('a1').hidden = n !== '1'; document.getElementById('a2').hidden = n !== '2'; scrollTo(0, 0); };
+zeige(q.get('a') || '1');
+document.addEventListener('click', (e) => { const z = e.target.closest('[data-zu]'); if (z) zeige(z.dataset.zu); const s = e.target.closest('.sch'); if (s) s.classList.toggle('an'); });
+</script>
+</body>
+</html>

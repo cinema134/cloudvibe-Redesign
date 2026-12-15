@@ -32,13 +32,13 @@
 
   /* ---- Effekte und Logos (nur, was basis.js zeichnet) ---- */
   const FX = [
-    ['kopf', 'Schnee oder Konfetti im Kopfbereich', 'Fällt durch den Kopfbereich der Startseite und der Standortseiten (nur auf größeren Bildschirmen, nicht bei „Bewegung reduzieren“).', [['weihnachten', 'Schnee'], ['karneval', 'Konfetti']]],
-    ['folge', 'Figur bei „Folge uns“', 'Am YouTube-Knopf der Spalte „Folge uns“ auf der Startseite und den Standortseiten: hängt darunter oder schaut dahinter hervor.', [['weihnachten', 'Christbaumkugel'], ['karneval', 'Luftschlange'], ['ostern', 'Osterhase']]],
-    ['karten', 'Deko auf den großen Karten', 'Auf der Karte im Kopfbereich der Unterseiten und auf der Kontaktkarte. Bonbons nur auf der Kontaktkarte, Ostereier hängen in der Karte.', [['weihnachten', 'Tannenzweig'], ['karneval', 'Bonbons'], ['ostern', 'Ostereier']]],
-    ['anhaenger', 'Anhänger an den Karten', 'Hängen an der oberen Kante markierter Karten und der Einstiegskacheln der Startseite.', [['weihnachten', 'Christbaumkugeln'], ['karneval', 'Luftschlangen'], ['ostern', 'Ostereier']]],
-    ['fuss', 'Anhänger unter den Social-Icons im Footer', 'Unter dem ersten, dritten und vierten Symbol im Footer jeder Seite.', [['weihnachten', 'Christbaumkugeln'], ['karneval', 'Luftschlangen'], ['ostern', 'Ostereier']]],
+    ['kopf', 'Schnee, Konfetti oder Raketen im Kopfbereich', 'Im Kopfbereich der Startseite und der Standortseiten (nur auf größeren Bildschirmen, nicht bei „Bewegung reduzieren“).', [['weihnachten', 'Schnee'], ['karneval', 'Konfetti'], ['silvester', 'Raketen']]],
+    ['folge', 'Figur bei „Folge uns“', 'Am YouTube-Knopf der Spalte „Folge uns“ auf der Startseite und den Standortseiten: hängt darunter oder schaut dahinter hervor.', [['weihnachten', 'Christbaumkugel'], ['karneval', 'Luftschlange'], ['ostern', 'Osterhase'], ['silvester', 'Goldstern']]],
+    ['karten', 'Deko auf den großen Karten', 'Auf der Karte im Kopfbereich der Unterseiten und auf der Kontaktkarte. Bonbons nur auf der Kontaktkarte, Ostereier und Sterne hängen in der Karte.', [['weihnachten', 'Tannenzweig'], ['karneval', 'Bonbons'], ['ostern', 'Ostereier'], ['silvester', 'Sterne']]],
+    ['anhaenger', 'Anhänger an den Karten', 'Hängen an der oberen Kante markierter Karten und der Einstiegskacheln der Startseite.', [['weihnachten', 'Christbaumkugeln'], ['karneval', 'Luftschlangen'], ['ostern', 'Ostereier'], ['silvester', 'Sterne']]],
+    ['fuss', 'Anhänger unter den Social-Icons im Footer', 'Unter dem ersten, dritten und vierten Symbol im Footer jeder Seite.', [['weihnachten', 'Christbaumkugeln'], ['karneval', 'Luftschlangen'], ['ostern', 'Ostereier'], ['silvester', 'Sterne']]],
   ];
-  const LOGOS = [['', 'Kein Saisonlogo'], ['weihnachten', 'Weihnachten'], ['karneval', 'Karneval'], ['ostern', 'Ostern']];
+  const LOGOS = [['', 'Kein Saisonlogo'], ['weihnachten', 'Weihnachten'], ['karneval', 'Karneval'], ['ostern', 'Ostern'], ['silvester', 'Silvester']];
   const grundLogo = () => { const i = $('.ed-marke img') || $('img.lg'); return i ? i.src : ''; };
   const logoVon = (a) => (a.logo === 'eigen' ? a.logoBild : a.logo ? SZ.logo(a.logo) : '') || grundLogo();
   const STDFARBE = { haupt: '#2D6CDF', akzent: '#2EB329' };
@@ -48,7 +48,8 @@
     let h = '';
     for (let i = 0; i < n; i++) {
       const x = (i * 37 + 11) % 96, y = (i * 53 + 7) % 88;
-      h += art === 'karneval' ? `<i style="left:${x}%;top:${y}%;background:${F[i % 4]};transform:rotate(${(i * 47) % 180}deg)" class="k"></i>` : `<i style="left:${x}%;top:${y}%"></i>`;
+      if (art === 'silvester') { const c = ['#D4A63A', '#2D6CDF', '#3FAE3A'][i % 3]; h += i % 2 ? `<i class="rk" style="left:${x}%;top:${y}%;--f:${c}"></i>` : `<i class="r" style="left:${x}%;top:${y}%;--f:${c}"></i>`; continue; }
+      h += art === 'karneval' ?`<i style="left:${x}%;top:${y}%;background:${F[i % 4]};transform:rotate(${(i * 47) % 180}deg)" class="k"></i>` : `<i style="left:${x}%;top:${y}%"></i>`;
     }
     return `<span class="ssm-fl" aria-hidden="true">${h}</span>`;
   };

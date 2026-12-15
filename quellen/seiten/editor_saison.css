@@ -112,6 +112,9 @@
 .ssm-fl{position:absolute;inset:0;pointer-events:none}
 .ssm-fl i{position:absolute;width:5px;height:5px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(45,108,223,.28)}
 .ssm-fl i.k{width:3px;height:7px;border-radius:1px;box-shadow:none}
+/* Silvester-Raketen im Auswahlbild: Spur nach oben, darüber ein kleiner Funkenkranz */
+.ssm-fl i.r{width:2px;height:12px;border-radius:2px;box-shadow:none;background:linear-gradient(var(--f),transparent)}
+.ssm-fl i.rk{width:12px;height:12px;background:none;box-shadow:none;border:2px dotted var(--f);margin:-6px 0 0 -5px}
 .ssm-fu{display:flex;gap:9px;justify-content:center;align-self:start;padding-top:8px}
 .ssm-fu>span{position:relative;width:13px}
 .ssm-fu>span>i{display:block;width:13px;height:13px;border-radius:50%;background:color-mix(in srgb,var(--text) 22%,var(--bg))}

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<title>Skizze Silvester</title>
+<!-- Skizze (Chat 30, Leon 15.12.2026: „eigene Grafik nur für Silvester“). Stil wie Karneval und Weihnachten: flach, weicher Verlauf, wenig Kleinteile.
+     Logo-Koordinaten wie logo_saison.html (Original 1496 × 694, großer Bogen um 412/144,5). Nur Vergleich, nicht eingebunden. -->
+<style>
+  body{margin:0;font:14px/1.4 "Segoe UI",sans-serif;background:#fff;color:#14171C}
+  .reihe{display:grid;border-bottom:1px solid #E3E8F0}
+  .feld{padding:18px 18px 24px;border-right:1px solid #E3E8F0;position:relative}
+  .feld:last-child{border-right:0}
+  .dunkel{background:#0B0D10;color:#fff}
+  .dunkel .feld{border-color:#252A33}
+  h2{margin:0;padding:18px 18px 0;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#4F5663}
+  .dunkel h2{color:#AEB5C2}
+  h3{margin:0 0 4px;font-size:16px}
+  p{margin:0 0 12px;font-size:13px;color:#4F5663;min-height:36px}
+  .dunkel p{color:#AEB5C2}
+  .logo{position:relative;width:320px;margin:0 auto}
+  .logo img{position:absolute;left:0;bottom:0;width:100%}
+  .logo svg{position:absolute;left:0;bottom:0;width:100%;height:auto;overflow:visible}
+  .klein{display:flex;gap:18px;align-items:flex-end;justify-content:center;margin-top:14px;font-size:12px;color:#4F5663}
+  .karte{position:relative;margin:64px 6px 0;height:78px;border-radius:30px;border:1px solid #E3E8F0;background:linear-gradient(#fff,#F4F7FC)}
+  .dunkel .karte{border-color:#252A33;background:linear-gradient(#121A27,#0E131C)}
+  .karte .lieg{position:absolute;bottom:calc(100% - 6px);left:34px;line-height:0}
+  .karte .lieg svg{height:56px;width:auto;overflow:visible}
+  .karte .ecke{position:absolute;top:-1px;right:30px;line-height:0}
+  .karte .ecke svg{overflow:visible}
+  .karte span{position:absolute;left:24px;bottom:16px;font-size:13px;color:#4F5663}
+  .dunkel .karte span{color:#AEB5C2}
+  .yt{position:relative;width:44px;height:44px;border-radius:50%;background:#fff;border:1px solid #E3E8F0;margin:26px auto 62px;display:grid;place-items:center;font-size:11px}
+  .dunkel .yt{background:#121A27;border-color:#252A33}
+  .yt svg{position:absolute;top:100%;left:50%;transform:translateX(-50%);overflow:visible}
+  .hero{position:relative;height:190px;border-radius:22px;overflow:hidden;background:linear-gradient(160deg,#F4F7FC,#E9F0FC);border:1px solid #E3E8F0}
+  .dunkel .hero{background:linear-gradient(160deg,#121A27,#0B0F17);border-color:#252A33}
+  .hero b{position:absolute;left:24px;bottom:22px;font:700 22px/1.2 "Segoe UI";color:#14171C;max-width:60%}
+  .dunkel .hero b{color:#fff}
+  .hero svg{position:absolute;inset:0;width:100%;height:100%}
+</style></head><body>
+<h2>1 Logo (wählt eins)</h2>
+<div class="reihe" id="logos" style="grid-template-columns:repeat(3,1fr)"></div>
+<h2>2 Deko an Karten und „Folge uns“, hell</h2>
+<div class="reihe" id="hell" style="grid-template-columns:repeat(3,1fr)"></div>
+<div class="dunkel"><h2>Dunkel</h2><div class="reihe" id="dunkel" style="grid-template-columns:repeat(3,1fr)"></div></div>
+<h2>3 Startseiten-Hero (statt Schnee bzw. Konfetti)</h2>
+<div class="reihe" id="hero" style="grid-template-columns:repeat(2,1fr)"></div>
+<div class="dunkel"><div class="reihe" id="hero2" style="grid-template-columns:repeat(2,1fr)"></div></div>
+<script>
+const LOGO = '../../../../cloudvibe_logo.svg';
+let gid = 0;
+const GOLD = ['#F3DB8C', '#D4A63A', '#A87F22'], SILBER = ['#FFFFFF', '#C9D0DB', '#8F98A8'], BLAU = ['#8DB2F5', '#2D6CDF', '#1E4FA8'], GRUEN = '#3FAE3A';
+const verlauf = ([h, g, d]) => { const id = 'v' + (++gid); return [id, `<radialGradient id="${id}" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="${h}"/><stop offset=".5" stop-color="${g}"/><stop offset="1" stop-color="${d}"/></radialGradient>`]; };
+const sternPfad = (r, z = 5, innen = 0.45) => { let d = ''; for (let i = 0; i < z * 2; i++) { const a = -Math.PI / 2 + i * Math.PI / z, q = i % 2 ? r * innen : r; d += (i ? 'L' : 'M') + (Math.cos(a) * q).toFixed(1) + ',' + (Math.sin(a) * q).toFixed(1); } return d + 'Z'; };
+const funke = (x, y, r, c, op = 1) => `<path d="M${x} ${y - r}Q${x + r * .16} ${y - r * .16} ${x + r} ${y}Q${x + r * .16} ${y + r * .16} ${x} ${y + r}Q${x - r * .16} ${y + r * .16} ${x - r} ${y}Q${x - r * .16} ${y - r * .16} ${x} ${y - r}Z" fill="${c}" opacity="${op}"/>`;
+
+/* ---------- Logo (Bogen von der linken Spitze 283/128 bis ins Tal 522/67, wie die Narrenkappe) ---------- */
+// A Zylinder: schwarz mit Goldband und kleinem Kleeblatt, sitzt schräg auf dem Bogen
+function zylinder() {
+  const SCH = ['#4A5263', '#262B35', '#12151B'], [v, d] = verlauf(SCH);
+  const klee = [0, 90, 180, 270].map((w) => `<path d="M0 0C-14 -10 -16 -30 -4 -34C2 -36 6 -30 0 -24C-6 -30 -2 -36 4 -34C16 -30 14 -10 0 0Z" transform="rotate(${w})" fill="${GRUEN}"/>`).join('');
+  return `<defs>${d}<linearGradient id="zb" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#F3DB8C"/><stop offset=".5" stop-color="#D4A63A"/><stop offset="1" stop-color="#B08E3A"/></linearGradient></defs>
+  <g transform="translate(400 94) rotate(-11) scale(1.08)">
+    <path d="M-124 -14 L-134 -236 Q0 -252 134 -236 L124 -14 Z" fill="url(#${v})"/>
+    <ellipse cx="0" cy="-238" rx="134" ry="16" fill="#3A414F"/>
+    <path d="M-60 -220 Q-40 -150 -46 -40" stroke="#fff" stroke-opacity=".12" stroke-width="16" fill="none" stroke-linecap="round"/>
+    <path d="M-126 -66 Q0 -76 126 -66 L125 -18 Q0 -26 -125 -18 Z" fill="url(#zb)"/>
+    <g transform="translate(78 -44) scale(.62)">${klee}<path d="M0 0 Q8 16 4 30" stroke="#2A7D27" stroke-width="5" fill="none" stroke-linecap="round"/></g>
+    <path d="M-168 -4 Q-160 -30 -120 -24 Q0 -36 120 -24 Q160 -30 168 -4 Q150 26 0 22 Q-150 26 -168 -4 Z" fill="#1B1F27"/>
+    <path d="M-160 -8 Q0 -28 160 -8" stroke="#fff" stroke-opacity=".14" stroke-width="5" fill="none"/>
+  </g>`;
+}
+// B Partyhütchen: Goldkegel mit blauen Streifen, Lametta-Puschel oben, Lametta-Rand unten
+function partyhut() {
+  const [v, d] = verlauf(GOLD), id = 'ph' + (++gid);
+  const kegel = 'M-128 -10 L36 -300 L128 -10 Q0 4 -128 -10 Z';
+  const streifen = [-90, -30, 30, 90].map((x) => `<path d="M${x - 26} 10 L${36 + (x - 26) * 0.02} -320 L${36 + (x + 4) * 0.02} -320 L${x + 4} 10 Z" fill="${BLAU[1]}"/>`).join('');
+  let fransen = ''; for (let i = 0; i < 15; i++) { const x = -132 + i * 19; fransen += `<path d="M${x} -16 L${x + 6} 22 L${x + 12} -16" fill="none" stroke="${i % 2 ? '#C9D0DB' : '#D4A63A'}" stroke-width="7" stroke-linejoin="round"/>`; }
+  let puschel = ''; for (let i = 0; i < 14; i++) { const a = i * 360 / 14; puschel += `<path d="M0 0 L0 -44" transform="rotate(${a})" stroke="${i % 2 ? '#C9D0DB' : '#E9C45A'}" stroke-width="7" stroke-linecap="round"/>`; }
+  return `<defs>${d}<clipPath id="${id}"><path d="${kegel}"/></clipPath></defs>
+  <g transform="translate(400 92) rotate(-14)">
+    <path d="${kegel}" fill="url(#${v})"/><g clip-path="url(#${id})" opacity=".9">${streifen}</g>
+    <path d="M-40 -60 L10 -250" stroke="#fff" stroke-opacity=".25" stroke-width="10" stroke-linecap="round"/>
+    ${fransen}
+    <g transform="translate(36 -306)">${puschel}<circle r="14" fill="#D4A63A"/></g>
+  </g>`;
+}
+// C Feuerwerk: keine Kopfbedeckung, drei kleine Feuerwerke über der Wolke in Markenfarben und Gold
+function feuerwerk() {
+  const burst = (cx, cy, r, c, n = 14) => { let s = ''; for (let i = 0; i < n; i++) { const a = i * 2 * Math.PI / n, x0 = cx + Math.cos(a) * r * .38, y0 = cy + Math.sin(a) * r * .38, x1 = cx + Math.cos(a) * r, y1 = cy + Math.sin(a) * r; s += `<path d="M${x0.toFixed(1)} ${y0.toFixed(1)}L${x1.toFixed(1)} ${y1.toFixed(1)}" stroke="${c}" stroke-width="9" stroke-linecap="round"/><circle cx="${(cx + Math.cos(a) * r * 1.16).toFixed(1)}" cy="${(cy + Math.sin(a) * r * 1.16).toFixed(1)}" r="6" fill="${c}"/>`; } return s; };
+  return `${burst(462, -150, 80, '#D4A63A', 14)}${burst(296, -78, 50, BLAU[1], 10)}${burst(640, -62, 44, GRUEN, 10)}
+  ${funke(372, -210, 18, '#D4A63A')}${funke(570, -200, 13, BLAU[1])}${funke(214, -140, 11, '#D4A63A')}${funke(720, -130, 11, '#D4A63A')}`;
+}
+const LOGOS = {
+  A: { t: 'A Zylinder', p: 'Schwarzer Zylinder mit Goldband und kleinem Kleeblatt (Glücksbringer), sitzt auf dem Bogen wie die anderen Mützen.', oben: 250, f: zylinder },
+  B: { t: 'B Partyhütchen', p: 'Goldener Partyhut mit blauen Streifen, Lametta oben und am Rand. Fröhlicher, eher Feier als Jahreswechsel.', oben: 330, f: partyhut },
+  C: { t: 'C Feuerwerk', p: 'Keine Mütze: drei kleine Feuerwerke über der Wolke in Gold, Blau und Grün. Am ruhigsten, Logo bleibt frei.', oben: 260, f: feuerwerk }
+};
+const logoMit = (k, w) => { const L = LOGOS[k], h = Math.round(w * (694 + L.oben) / 1496); return `<div class="logo" style="width:${w}px;height:${h}px"><img src="${LOGO}" alt=""><svg viewBox="0 -${L.oben} 1496 ${694 + L.oben}">${L.f()}</svg></div>`; };
+document.getElementById('logos').innerHTML = Object.keys(LOGOS).map((k) => `<div class="feld"><h3>${LOGOS[k].t}</h3><p>${LOGOS[k].p}</p>${logoMit(k, 320)}
+  <div class="klein">${logoMit(k, 120)}<span>Kopfleiste (ca. 50 px hoch)</span></div></div>`).join('');
+
+/* ---------- Deko ---------- */
+// hängender Stern am Faden (wie die Kugeln), zweifarbig facettiert
+const hStern = (x, faden, r, farbe, verz = 0) => {
+  const [h, g, d] = farbe; let fac = '';
+  for (let i = 0; i < 5; i++) { const a = -Math.PI / 2 + i * 2 * Math.PI / 5, b = a + Math.PI / 5, q = r * .45; fac += `<path d="M0 0L${(Math.cos(a) * r).toFixed(1)} ${(Math.sin(a) * r).toFixed(1)}L${(Math.cos(b) * q).toFixed(1)} ${(Math.sin(b) * q).toFixed(1)}Z" fill="${d}" opacity=".45"/>`; }
+  return `<g><path d="M${x} 0V${faden}" stroke="#B8BFCB" stroke-width="1"/><g transform="translate(${x} ${faden + r * .95})"><path d="${sternPfad(r)}" fill="${g}"/>${fac}<path d="${sternPfad(r * .32)}" fill="${h}" opacity=".7"/></g></g>`;
+};
+const STERNE3 = () => `<svg width="84" height="62" viewBox="0 0 84 62">${hStern(16, 12, 10, GOLD)}${hStern(42, 22, 12, SILBER)}${hStern(68, 6, 9, GOLD)}</svg>`;
+// Kleeblatt hängend
+const kleeblatt = (x, y, r) => [0, 90, 180, 270].map((w) => `<path d="M0 0C${-r * .4} ${-r * .3} ${-r * .46} ${-r * .86} ${-r * .12} ${-r}C${r * .06} ${-r * 1.04} ${r * .17} ${-r * .86} 0 ${-r * .7}C${-r * .17} ${-r * .86} ${-r * .06} ${-r * 1.04} ${r * .12} ${-r}C${r * .46} ${-r * .86} ${r * .4} ${-r * .3} 0 0Z" transform="translate(${x} ${y}) rotate(${w + 45})" fill="${GRUEN}"/>`).join('') + `<path d="M${x} ${y}q${r * .3} ${r * .5} ${r * .15} ${r * .9}" stroke="#2A7D27" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
+const hKlee = (x, faden, r) => `<g><path d="M${x} 0V${faden}" stroke="#B8BFCB" stroke-width="1"/>${kleeblatt(x, faden + r, r)}</g>`;
+const KLEE3 = () => `<svg width="84" height="62" viewBox="0 0 84 62">${hKlee(16, 12, 10)}${hStern(42, 20, 12, GOLD)}${hKlee(68, 6, 9)}</svg>`;
+// liegend: Glücksbringer (Kleeblatt, Hufeisen, Goldmünze)
+const hufeisen = (x, y, dreh) => `<g transform="translate(${x} ${y}) rotate(${dreh})"><path d="M-13 12 L-14 -2 A14 14 0 0 1 14 -2 L13 12" fill="none" stroke="#8F98A8" stroke-width="7" stroke-linecap="round"/><path d="M-13 12 L-14 -2 A14 14 0 0 1 14 -2 L13 12" fill="none" stroke="#C9D0DB" stroke-width="3" stroke-linecap="round"/>${[-12, -8, 0, 8, 12].map((a, i) => `<circle cx="${[-13.5, -9, 0, 9, 13.5][i]}" cy="${[4, -10, -14, -10, 4][i]}" r="1.2" fill="#5B6372"/>`).join('')}</g>`;
+const muenze = (x, y) => { const [v, d] = verlauf(GOLD); return `<defs>${d}</defs><ellipse cx="${x}" cy="${y}" rx="11" ry="10" fill="url(#${v})"/><ellipse cx="${x}" cy="${y}" rx="7" ry="6.3" fill="none" stroke="#A87F22" stroke-width="1.2"/>`; };
+const schatten = (cx, rx) => `<ellipse cx="${cx}" cy="58" rx="${rx}" ry="3" fill="#1B2230" opacity=".14"/>`;
+const GLUECK = () => `<svg viewBox="0 0 128 64">${schatten(62, 44)}${hufeisen(40, 44, -18)}${kleeblatt(72, 42, 13)}${muenze(96, 50)}</svg>`;
+// liegend: zwei Sektgläser, angestoßen, ein paar Perlen
+const glas = (x, dreh, spiegel) => `<g transform="translate(${x} 58) rotate(${dreh}) scale(${spiegel} 1)"><path d="M-2 0H10" stroke="#B8BFCB" stroke-width="2.4" stroke-linecap="round"/><path d="M4 0V-16" stroke="#C9D0DB" stroke-width="2"/><path d="M-3 -16 Q-5 -36 -2 -48 H10 Q13 -36 11 -16 Z" fill="#E9EEF5" opacity=".75" stroke="#B8BFCB" stroke-width="1.2"/><path d="M-3.2 -19 Q-4.6 -32 -2.8 -40 H10.8 Q12.6 -32 11.2 -19 Z" fill="#F2CF63" opacity=".85"/><circle cx="2" cy="-28" r="1" fill="#fff"/><circle cx="6" cy="-33" r=".9" fill="#fff"/><circle cx="4" cy="-24" r=".8" fill="#fff"/></g>`;
+const SEKT = () => `<svg viewBox="0 0 128 64">${schatten(64, 30)}${glas(52, -12, 1)}${glas(76, 12, -1)}${funke(64, 6, 5, '#D4A63A')}${funke(56, 14, 3, '#D4A63A', .7)}${funke(73, 12, 3, '#D4A63A', .7)}</svg>`;
+// Folge uns: ein Stern am YouTube-Knopf
+const YT = () => `<svg width="30" height="44" viewBox="0 0 30 44">${hStern(15, 14, 11, GOLD)}</svg>`;
+const DEKO = {
+  1: { t: '1 Goldsterne und Glücksbringer', p: 'Über markierten Karten hängen Sterne in Gold und Silber, auf dem Kontaktblock liegen Hufeisen, Kleeblatt und Goldmünze.', ecke: STERNE3, lieg: GLUECK },
+  2: { t: '2 Goldsterne und Sektgläser', p: 'Sterne wie 1, auf dem Kontaktblock zwei angestoßene Sektgläser mit Funken.', ecke: STERNE3, lieg: SEKT },
+  3: { t: '3 Kleeblätter und Stern', p: 'Hängend zwei Kleeblätter und ein Goldstern, liegend die Glücksbringer. Mehr „Prosit Neujahr“ als Party.', ecke: KLEE3, lieg: GLUECK }
+};
+const zelle = (k) => `<div class="feld"><h3>${DEKO[k].t}</h3><p>${DEKO[k].p}</p>
+  <div class="karte"><div class="lieg">${DEKO[k].lieg()}</div><span>Kontaktblock: liegend</span></div>
+  <div class="karte"><div class="ecke">${DEKO[k].ecke()}</div><span>markierte Karte: hängend</span></div>
+  <div class="yt">YT${YT()}</div><p style="text-align:center;min-height:0">„Folge uns“ und Footer: Goldsterne statt Kugeln</p></div>`;
+for (const id of ['hell', 'dunkel']) document.getElementById(id).innerHTML = ['1', '2', '3'].map(zelle).join('');
+
+/* ---------- Hero ---------- */
+const FUNKELN = () => { let s = ''; const r = (i, m) => ((i * 9301 + 49297) % 233280) / 233280 * m; for (let i = 0; i < 24; i++) s += funke(40 + r(i * 3, 520), 14 + r(i * 7, 120), 3 + r(i * 5, 6), i % 3 ? '#D4A63A' : '#C9D0DB', .45 + r(i * 11, .5)); return `<svg viewBox="0 0 600 190" preserveAspectRatio="xMidYMid slice">${s}</svg>`; };
+const FW = () => { const b = (cx, cy, r, c) => { let s = ''; for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6; s += `<circle cx="${(cx + Math.cos(a) * r).toFixed(1)}" cy="${(cy + Math.sin(a) * r).toFixed(1)}" r="1.8" fill="${c}"/><path d="M${(cx + Math.cos(a) * r * .45).toFixed(1)} ${(cy + Math.sin(a) * r * .45).toFixed(1)}L${(cx + Math.cos(a) * r * .8).toFixed(1)} ${(cy + Math.sin(a) * r * .8).toFixed(1)}" stroke="${c}" stroke-width="1.6" stroke-linecap="round" opacity=".7"/>`; } return s; };
+  return `<svg viewBox="0 0 600 190" preserveAspectRatio="xMidYMid slice">${b(420, 52, 30, '#D4A63A')}${b(520, 92, 22, BLAU[1])}${b(330, 30, 16, GRUEN)}${funke(470, 140, 4, '#D4A63A')}${funke(560, 30, 3, '#D4A63A')}</svg>`; };
+const HERO = [['Funkeln', 'Kleine Funken in Gold und Silber blinken leise auf und verblassen, nichts fällt. Wie Schnee: nicht mobil, nicht bei reduzierter Bewegung.', FUNKELN],
+  ['Feuerwerk', 'Oben rechts öffnen sich nacheinander drei kleine Feuerwerke und verblassen, alle paar Sekunden neu.', FW]];
+const heroZ = ([t, p, f]) => `<div class="feld"><h3>${t}</h3><p>${p}</p><div class="hero">${f()}<b>Deine IT. Unser Job.</b></div></div>`;
+document.getElementById('hero').innerHTML = HERO.map(heroZ).join('');
+document.getElementById('hero2').innerHTML = HERO.map(([t, , f]) => heroZ([t + ' (dunkel)', '', f])).join('');
+</script>
+</body></html>
