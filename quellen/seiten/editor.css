@@ -498,3 +498,11 @@ button.ed-e-zu{font:inherit;font-size:13.5px;background:var(--bg);cursor:pointer
 .ed-karten-team .ed-akt{gap:4px}
 .ed-karten-team .ed-akt button{width:32px;height:32px}
 @media(max-width:900px){.ed-karten-team{grid-template-columns:repeat(2,minmax(0,1fr))}.ed-karten-team .ed-akt button{width:30px;height:30px}}
+/* Team-Karte: lange Rollen wie Datenschutzbeauftragter mit Silbentrennung statt hartem Umbruch (Leon 15.12.2026) */
+@media(max-width:600px){
+ .ed-karten-team{grid-template-columns:1fr}
+ .ed-karten-team .ed-k-auf{flex-direction:row;align-items:center}
+ .ed-karten-team .ed-k-bild{flex:0 0 72px;width:72px;aspect-ratio:4/5;font-size:20px;border-radius:0}
+ .ed-karten-team .ed-k-in{padding:10px 14px;overflow-wrap:break-word}
+ .ed-karten-team .ed-k-fuss{flex-wrap:nowrap;min-height:0}
+}
