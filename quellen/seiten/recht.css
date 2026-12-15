@@ -15,8 +15,14 @@
 .angaben dt{font:700 15px 'Mozilla Text',sans-serif;color:var(--muted);padding-right:20px}
 .gliederung{padding-left:22px}
 .gliederung li+li{margin-top:6px}
+/* Datenschutz-Volltext: Abschnitte (h3) mit Sprungmarke, Unterüberschriften (h4), lange Links umbrechen */
+.recht-ds{font-size:16px}
+.recht-ds>*+*{margin-top:14px}
+.recht-ds h3{scroll-margin-top:100px;margin-top:48px;padding-top:24px;border-top:1px solid var(--edge)}
+.recht-ds h4{font:700 17px 'Mozilla Text',sans-serif;margin-top:28px}
+.recht-ds{overflow-wrap:anywhere}
 @media(max-width:800px){
- .recht-in{grid-template-columns:1fr}
+ .recht-in{grid-template-columns:minmax(0,1fr)}
  .angaben{grid-template-columns:1fr}
  .angaben dt{border-bottom:0;padding-bottom:0}
  .angaben dd{padding-top:4px}
