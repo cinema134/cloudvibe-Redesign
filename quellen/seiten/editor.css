@@ -507,3 +507,55 @@ button.ed-e-zu{font:inherit;font-size:13.5px;background:var(--bg);cursor:pointer
 .ed-rk-neu{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ed-leise,#5b6472);margin-right:auto;cursor:pointer}
 .ed-rk-neu input{width:18px;height:18px;margin:0;accent-color:var(--blue,#2D6CDF)}
 .ed-rk-neu:has(input:disabled){opacity:.55;cursor:default}
+
+/* Fernwartungs-Programme (Leon 15.12.2026, Vorlage sichtpruefung/Fernwartung/vorlage_leon.png): volle Breite über den Dokumenten,
+   links Programme mit System und Prozessor, Hochladen und Ziehfläche, rechts „Wer bekommt welche Datei?“ */
+.ed-dat-raster{grid-template-columns:minmax(0,1fr)}
+.ed-dok-l{grid-template-columns:repeat(auto-fill,minmax(440px,1fr))}
+@media(max-width:600px){.ed-dok-l{grid-template-columns:1fr}}
+.ed-fwp{gap:18px}
+.ed-fwp-raster{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px 36px;align-items:start}
+@media(max-width:1100px){.ed-fwp-raster{grid-template-columns:1fr}}
+.ed-fwp-links{display:grid;gap:14px;align-content:start}
+.ed-fwp-l{display:grid;gap:10px}
+.ed-fwp-z{display:grid;grid-template-columns:auto minmax(0,auto) minmax(0,1fr);align-items:center;gap:8px 14px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.ed-fwp-sys{font-size:15px}
+.ed-fwp-cpu{font:inherit;font-size:14.5px;border:1px solid color-mix(in srgb,var(--text) 18%,transparent);border-radius:11px;padding:8px 10px;background:var(--bg);color:var(--text);min-height:42px;max-width:100%;min-width:0}
+.ed-fwp-cpu:focus{outline:2px solid var(--blue);outline-offset:0;border-color:transparent}
+.ed-fwp-n{display:grid;gap:2px;min-width:0}
+.ed-fwp-n .ed-mono{overflow-wrap:anywhere;color:var(--text)}
+.ed-fwp-n small{font-size:13px;color:var(--muted)}
+.ed-fwp-a{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px}
+.ed-fwp-a .ed-reset{padding:4px 2px}
+.ed-fwp-ers{cursor:pointer}
+.ed-fwp-weg{margin-left:auto}
+.ed-fwp-pf{width:32px;height:32px;border-radius:9px;border:1px solid var(--line);background:var(--bg);display:grid;place-items:center;color:var(--muted);cursor:pointer;padding:0}
+.ed-fwp-pf svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ed-fwp-pf:disabled{opacity:.4;cursor:default}
+.ed-fwp-drop{border:1.5px dashed color-mix(in srgb,var(--text) 22%,transparent);border-radius:14px;padding:14px 16px;display:grid;gap:8px;transition:border-color .15s,background .15s}
+.ed-fwp-drop.ziel{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 6%,var(--bg))}
+.ed-fwp-drop .ed-fb{padding:0;gap:6px 16px}
+.ed-fwp-drop p{margin:0;font-size:13.5px;line-height:1.45}
+.ed-fwp-drop .btn{display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+.ed-fwp-drop .btn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ed-fwp-link{border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:12px;background:var(--bg2)}
+.ed-fwp-link .ed-dat-l{margin:0}
+.ed-fwp-h4{margin:0;font-size:15px}
+.ed-fwp-tab .ed-h3{margin:2px 0 6px}
+.ed-fwp-t>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.4}
+.ed-fwp-t span{color:var(--muted)}
+.ed-fwp-t b{overflow-wrap:anywhere}
+.ed-fwp-t .ed-fwp-keins{font-weight:400;color:var(--muted)}
+.ed-fwp-regel{font-size:13.5px;margin:10px 0 0;line-height:1.45}
+.ed-fwp-fuss{margin:0;padding-top:14px;border-top:1px solid var(--line);font-size:13.5px;line-height:1.45}
+/* Zeile: System links, rechts Prozessor, darunter Datei und Aktionen bündig (Sichtprüfung 15.12.: Dateiname brach neben der Auswahl um) */
+.ed-fwp-z{grid-template-columns:84px minmax(0,1fr);gap:8px 12px}
+.ed-fwp-cpu{justify-self:start}
+.ed-fwp-n,.ed-fwp-a{grid-column:2}
+@media(max-width:600px){
+ .ed-fwp-z{grid-template-columns:minmax(0,1fr);padding:14px}
+ .ed-fwp-cpu{width:100%;font-size:13.5px;padding:8px 6px}
+ .ed-fwp-n,.ed-fwp-a{grid-column:1}
+ .ed-fwp-weg{margin-left:0}
+ .ed-fwp-t>div{grid-template-columns:minmax(0,1fr);gap:2px}
+}

@@ -5,7 +5,7 @@ main [hidden]{display:none!important}
 .sp-ic{display:grid;place-items:center;width:48px;height:48px;border-radius:16px;flex:none;background:color-mix(in srgb,var(--blue) 8%,transparent);color:var(--blau-t)}
 .sp-ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 
-/* ---------- Hero: Notfall-Zeile und Servicezeiten ---------- */
+/* ---------- Hero: Notfall-Zeile und Bürozeiten ---------- */
 .sp-hero .lead{max-width:640px}
 .sp-not{display:flex;align-items:center;gap:18px;max-width:720px;margin-top:40px;padding:16px 16px 16px 20px;border-radius:100px}
 .sp-not-ic{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;flex:none;background:var(--gbg);color:var(--gt)}
@@ -19,7 +19,7 @@ main [hidden]{display:none!important}
 .sp-zeiten svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 
 /* ---------- Neu (Prüfdokument 24.11.2026): drei Wege ganz oben (#hilfe) ----------
-   Notfall und Servicezeiten stecken jetzt im Feld; die bisherige Notfall-Zeile im Hero kommt nur zurück, wenn #hilfe aus ist */
+   Notfall und Bürozeiten stecken jetzt im Feld; die bisherige Notfall-Zeile im Hero kommt nur zurück, wenn #hilfe aus ist */
 body:has(#hilfe:not(.mod-aus)) .sp-hero .sp-not,body:has(#hilfe:not(.mod-aus)) .sp-hero .sp-zeiten{display:none}
 .sp-hilfe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:hidden}
 .sp-h{display:flex;flex-direction:column;align-items:flex-start;padding:clamp(28px,3vw,40px)}

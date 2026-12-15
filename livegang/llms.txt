@@ -47,7 +47,7 @@
 ## Kontakt und Support
 - [Aktuelle Störungen: TI, DATEV und Microsoft 365](https://cloudvibe.de/aktuelle-stoerungen): Läuft die TI gerade? E-Rezept, ePA, KIM, VSDM und TI-Anschluss im Überblick, dazu DATEV und Microsoft 365 und was du bei einer Störung tun kannst.
 - [Termin vereinbaren: Erstberatung und mehr](https://cloudvibe.de/termin): Buche deinen Termin bei cloudvibe aus Goch: Erstberatung, TI-Beratung, Sicherheits-Check, DATEV- oder SelectLine-Termin oder Rückruf. Online oder vor Ort.
-- [Support: Ticket eröffnen und schnelle Hilfe](https://cloudvibe.de/support): Schnelle Hilfe von cloudvibe: Ticket eröffnen, Fernwartung starten oder anrufen. Servicezeiten, Kurzanleitung fürs Team und Zugang zum Kundenportal.
+- [Support: Ticket eröffnen und schnelle Hilfe](https://cloudvibe.de/support): Schnelle Hilfe von cloudvibe: Ticket eröffnen, Fernwartung starten oder anrufen. Bürozeiten, Kurzanleitung fürs Team und Zugang zum Kundenportal.
 - [Ticket: Störung melden oder Anfrage stellen](https://cloudvibe.de/support/ticket): Melde eine Störung oder stell eine Anfrage bei cloudvibe: geführt in wenigen Schritten, mit Hilfen zum Gerät. Steht der Betrieb still, ruf direkt an.
 
 ## Über cloudvibe

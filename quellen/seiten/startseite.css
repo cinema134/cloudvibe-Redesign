@@ -26,7 +26,7 @@ body.dark .ek{background:color-mix(in srgb,var(--bg) 55%,transparent)}
 .uz{max-width:560px}
 .tile .btns{margin-top:32px}
 .tile .ticket{margin-top:18px;padding-top:16px;border-top:1px solid var(--edge)}
-/* Servicezeiten als dezente Info unter "Ticket schreiben" (Variante, Umschalter "Zeiten") */
+/* Bürozeiten als dezente Info unter "Ticket schreiben" (Variante, Umschalter "Zeiten") */
 .tile .zeiten{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:13.5px;color:var(--muted)}
 .tile .zeiten svg{flex:none;opacity:.8}
 

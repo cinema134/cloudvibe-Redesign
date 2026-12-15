@@ -34,7 +34,55 @@ const CV_INHALT = (function () {
 
   let d = null;
   try { d = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+
+  /* ---- Fernwartungs-Programme (Leon 15.12.2026, Vorlage „Fernwartungs-Programme“) ----
+     Liste je Programm { sys: win|mac|linux, cpu: x64|x86|arm64|alle, art: datei|link, name, daten, link, datum, start }.
+     Die Website erkennt System und Prozessor des Besuchers und gibt die erste passende Datei der Liste; passt keine, bittet ein Hinweis um einen Anruf (basis.js).
+     Regeln: Verrät der Browser das System nicht → Windows 64-Bit. 32-Bit (x86) läuft auf jedem Windows. Ohne bekannten Prozessor (Mac in Safari/Firefox) passt nur „jeder Prozessor“.
+     Feste Adresse /fernwartung/cloudvibe-quicksupport.exe (alte Lesezeichen) liefert live die Datei für Windows 64-Bit. Ausgangsstand: nur die mitgebrachte Windows-Datei. */
+  const FW_START = [{ sys: 'win', cpu: 'x86', art: 'datei', name: 'cloudvibe-quicksupport.exe', daten: '', link: '', datum: '', start: true }];
+  const fwListe = (x) => {
+    const dd = x && x.dateien;
+    if (dd && Array.isArray(dd.prog)) return dd.prog;
+    const l = JSON.parse(JSON.stringify(FW_START)), alt = dd && dd.fw; // Stand vor dem 15.12.: eine Datei oder ein Link in dateien.fw
+    if (alt && (alt.daten || (alt.art === 'link' && alt.link))) Object.assign(l[0], alt.art === 'link' ? { art: 'link', link: alt.link } : { name: alt.name || l[0].name, daten: alt.daten }, { datum: alt.datum || '' });
+    return l;
+  };
+  const fwPasst = (e, sys, cpu) => e.sys === sys && (e.cpu === 'alle' || (cpu && e.cpu === cpu) || (sys === 'win' && e.cpu === 'x86'));
+  const fwWahl = (liste, sys, cpu) => (sys === 'mobil' ? null : liste.find((e) => fwPasst(e, sys, cpu) && (e.art === 'link' ? /^https:\/\//.test(e.link || '') : true)) || null);
+  // System des Besuchers: erst aus dem User-Agent (sofort), dann genauer über userAgentData (Chrome, Edge)
+  const ua = navigator.userAgent || '';
+  const fwSys = { sys: 'win', cpu: 'x64', name: 'Windows' };
+  if (/iPhone|iPad|iPod|Android/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) Object.assign(fwSys, { sys: 'mobil', cpu: '', name: 'Handy oder Tablet' });
+  else if (/Macintosh|Mac OS X/.test(ua)) Object.assign(fwSys, { sys: 'mac', cpu: '', name: 'Mac' });
+  else if (/Linux|X11|CrOS/.test(ua)) Object.assign(fwSys, { sys: 'linux', cpu: /aarch64|arm/i.test(ua) ? 'arm64' : 'x64', name: 'Linux' });
+  else if (/Windows/.test(ua)) fwSys.cpu = /ARM64|aarch64/i.test(ua) ? 'arm64' : /WOW64|Win64|x64/i.test(ua) ? 'x64' : 'x86';
+  const prob = new URLSearchParams(location.search).get('fwsys'); // nur Prüfhilfe im Mockup: ?fwsys=mac-arm64 | mac | linux-x64 | win-arm64 | mobil
+  if (prob) { const [s, c] = prob.split('-'); Object.assign(fwSys, { sys: s, cpu: c || '', name: { win: 'Windows', mac: 'Mac', linux: 'Linux', mobil: 'Handy oder Tablet' }[s] || s }); }
+  const fwSetzen = () => {
+    const e = fwWahl(fwListe(d), fwSys.sys, fwSys.cpu);
+    $$a('a[data-fw]').forEach((a) => {
+      a.dataset.fwKeins = e ? '' : '1';
+      if (!e) return;
+      if (e.art === 'link') { a.href = e.link; a.removeAttribute('download'); a.target = '_blank'; a.rel = 'noopener'; return; }
+      a.removeAttribute('target');
+      // Mockup: hochgeladene Datei als data-URL; ohne Upload bleibt href="#" (Übergabe: feste Adresse bzw. /fernwartung/<Dateiname>)
+      const fest = a.dataset.fwPfad || '', ziel = e.start && fest ? fest : '/fernwartung/' + e.name;
+      if (e.daten) { a.href = e.daten; a.setAttribute('download', ziel.split('/').pop()); }
+      else if (a.getAttribute('href') !== '#') { a.href = ziel; a.setAttribute('download', ''); }
+    });
+  };
+  const $$a = (s) => [...document.querySelectorAll(s)];
+  if (!prob && navigator.userAgentData && navigator.userAgentData.getHighEntropyValues && fwSys.sys !== 'mobil') {
+    navigator.userAgentData.getHighEntropyValues(['architecture', 'bitness']).then((h) => {
+      const c = h.architecture === 'arm' ? 'arm64' : h.architecture === 'x86' ? (h.bitness === '32' ? 'x86' : 'x64') : '';
+      if (c && fwSys.sys !== 'mobil') { fwSys.cpu = c; fwSetzen(); }
+    }).catch(() => {});
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fwSetzen); else fwSetzen();
+
   const api = { KEY, ICONS, svg, esc, datumLang, telIntl, telHref, START_TEL, START_ZEIT, START_ADR, daten: d || {},
+    FW_START, fwListe, fwWahl, fwSys,
     speichern(x) { try { localStorage.setItem(KEY, JSON.stringify(x)); } catch (e) { return false; } return true; } };
   if (!d) { leiste(); return api; }
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -78,7 +126,7 @@ const CV_INHALT = (function () {
     });
   }
 
-  /* ---- Kontakt und Zeiten: Nummern, Servicezeiten, Büroadresse überall tauschen (Text und tel:-Links) ---- */
+  /* ---- Kontakt und Zeiten: Nummern, Bürozeiten, Büroadresse überall tauschen (Text und tel:-Links) ---- */
   if (d.kontakt) {
     const k = d.kontakt, paare = [];
     ['sales', 'support', 'notfall'].forEach((n) => {
@@ -144,17 +192,8 @@ const CV_INHALT = (function () {
     });
   }
 
-  /* ---- Fernwartung: eine Datei für alle Download-Links (Kopfleiste, Support, Kundenportal) ----
-     Adresse fest (data-fw-pfad, /fernwartung/cloudvibe-quicksupport.exe, Leon 14.12.2026); der Editor ersetzt nur die Datei dahinter.
-     Nur Mockup: eine hochgeladene Datei wirkt als data-URL, Dateiname wie die feste Adresse. Ein früher gespeichertes freies Adressfeld (fw.url) zählt nicht mehr. */
-  const fw = d.dateien && d.dateien.fw;
-  // Leon 15.12.2026: „Datei oder Link“ – bei Link zeigen alle Knöpfe direkt auf den Link (z. B. Download vom eigenen RustDesk-Server);
-  // live leitet die feste Adresse /fernwartung/cloudvibe-quicksupport.exe per 302 dorthin weiter, damit alte Lesezeichen laufen.
-  if (fw && fw.art === 'link' && /^https:\/\//.test(fw.link || '')) {
-    $$('a[data-fw]').forEach((a) => { a.href = fw.link; a.removeAttribute('download'); a.target = '_blank'; a.rel = 'noopener'; });
-  } else if (fw && fw.daten) {
-    $$('a[data-fw]').forEach((a) => { a.href = fw.daten; a.setAttribute('download', (a.dataset.fwPfad || '').split('/').pop() || fw.name || ''); });
-  }
+  /* Fernwartung: siehe oben „Fernwartungs-Programme“ (fwSetzen). Bei einem Link zeigen die Knöpfe direkt darauf;
+     live leitet die feste Adresse /fernwartung/cloudvibe-quicksupport.exe per 302 auf die Datei für Windows 64-Bit weiter. */
 
   /* ---- Dokumente (PDF, Leon 15.12.2026): feste Adresse /dokumente/<name>.pdf je Dokument; Knöpfe mit data-dok="<schlüssel>".
      Nur Mockup: hochgeladene Datei wirkt als data-URL. Ausgeblendete Dokumente blenden ihre Knöpfe aus. */

@@ -54,7 +54,8 @@
     social: { linkedin: '', facebook: '', instagram: '', youtube: 'https://www.youtube.com/@cloudvibegmbh' }, // Xing entfernt; YouTube-Kanal bekannt (Leon 14.12.2026, Chat 29)
     werbung: { ga: '', ads: '', gtm: '', meta: '' },
     dateien: {
-      fw: { art: 'datei', link: '', name: '', version: '', datum: '', url: '', daten: '' },
+      // Fernwartungs-Programme (Leon 15.12.2026): Liste statt einer Datei, Ausgangsstand nur die mitgebrachte Windows-Datei (basis/inhalte.js FW_START)
+      prog: kopie(I.FW_START),
       // Dokumente (Leon 15.12.2026): k = Schlüssel für data-dok an den Knöpfen, datei = Name unter /dokumente/, fest = nicht entfernbar
       dok: [{ k: 'kurzanleitung', name: 'Kurzanleitung für dein Team', datei: 'kurzanleitung-team.pdf', wo: 'Support-Seite und Menü Support', daten: '', datum: '', sichtbar: true, fest: true }],
     },
@@ -453,19 +454,53 @@
       // Leon 15.12.2026: Fernwartung wahlweise Datei ODER Link (z. B. RustDesk vom eigenen Server); Dokumente (PDF) mit fester Adresse
       if (!Array.isArray(D.dateien.dok)) D.dateien.dok = kopie(STANDARD.dateien.dok);
       STANDARD.dateien.dok.forEach((s) => { if (!D.dateien.dok.some((x) => x.k === s.k)) D.dateien.dok.unshift(kopie(s)); });
-      const f = D.dateien.fw, pfad = START.fwPfad || '', dname = pfad.split('/').pop() || 'Datei', art = f.art === 'link' ? 'link' : 'datei';
+      /* Fernwartungs-Programme (Leon 15.12.2026, Vorlage sichtpruefung/Fernwartung/vorlage_leon.png): volle Breite über den Dokumenten.
+         Links die Programme (System, Prozessor, Datei oder Link), Hochladen und Ziehfläche; rechts „Wer bekommt welche Datei?“ aus derselben Regel wie die Website (CV_INHALT.fwWahl). */
+      if (!Array.isArray(D.dateien.prog)) D.dateien.prog = I.fwListe({ dateien: D.dateien });
+      delete D.dateien.fw;
+      const P = D.dateien.prog, pfad = START.fwPfad || '/fernwartung/cloudvibe-quicksupport.exe';
       const kb = (daten) => Math.max(1, Math.round(daten.length * 0.75 / 1024)) + ' KB';
       const dokPfad = (x) => '/dokumente/' + x.datei;
+      const SYS = { win: 'Windows', mac: 'macOS', linux: 'Linux' };
+      const CPU = { win: [['x64', '64-Bit (x64)'], ['x86', '32-Bit (x86), läuft auf jedem Windows'], ['arm64', 'ARM (arm64)'], ['alle', 'jeder Prozessor']],
+        mac: [['arm64', 'Apple Silicon (arm64)'], ['x64', 'Intel (x64)'], ['alle', 'jeder Prozessor']],
+        linux: [['x64', '64-Bit (x64)'], ['arm64', 'ARM (arm64)'], ['alle', 'jeder Prozessor']] };
+      const ENDUNG = [[/\.(exe|msi)$/i, 'win'], [/\.(dmg|pkg)$/i, 'mac'], [/\.(deb|rpm|appimage)$/i, 'linux']];
+      const sysVon = (n) => (ENDUNG.find(([r]) => r.test(n)) || [])[1];
+      const cpuVon = (n, s) => (/arm64|aarch64/i.test(n) ? 'arm64' : /x86_64|amd64|x64|win64/i.test(n) ? 'x64' : /x86|i386|i686|win32|32bit/i.test(n) ? (s === 'win' ? 'x86' : 'alle') : s === 'win' ? 'x64' : 'alle');
+      const winZahl = P.filter((e) => e.sys === 'win').length;
+      const TAB = [['Windows, 64-Bit', 'win', 'x64'], ['Windows, 32-Bit', 'win', 'x86'], ['Windows auf ARM', 'win', 'arm64'], ['Mac mit Apple Silicon (Chrome, Edge)', 'mac', 'arm64'], ['Mac mit Intel (Chrome, Edge)', 'mac', 'x64'],
+        ['Mac in Safari oder Firefox (sie nennen den Prozessor nicht)', 'mac', ''], ['Linux, 64-Bit', 'linux', 'x64'], ['Linux auf ARM', 'linux', 'arm64'], ['Handy oder Tablet', 'mobil', '']];
+      const pName = (e) => (e.art === 'link' ? e.link.replace(/^https:\/\//, '') : e.name);
+      const progZ = (e, i) => `<div class="ed-fwp-z" data-i="${i}">
+          <b class="ed-fwp-sys">${SYS[e.sys]}</b>
+          <select class="ed-fwp-cpu" data-a="cpu" data-i="${i}" aria-label="Prozessor für ${esc(pName(e))}">${CPU[e.sys].map(([k, t]) => `<option value="${k}"${e.cpu === k ? ' selected' : ''}>${t}</option>`).join('')}</select>
+          <span class="ed-fwp-n"><span class="ed-mono">${esc(pName(e))}</span><small>${e.art === 'link' ? 'Link' : e.daten ? kb(e.daten) + (e.datum ? ' · ' + esc(datKurz(e.datum)) : '') : e.start ? 'von der Website mitgebracht' : ''}</small></span>
+          <span class="ed-fwp-a">${e.art === 'link' ? `<a class="ed-reset" href="${esc(e.link)}" target="_blank" rel="noopener">Link testen</a><button type="button" class="ed-reset" data-a="linkneu" data-i="${i}">Link ändern</button>`
+            : `${e.daten ? `<a class="ed-reset" href="${esc(e.daten)}" download="${esc(e.name)}">Herunterladen</a>` : e.start ? `<a class="ed-reset" href="#" data-a="mitgebracht">Herunterladen</a>` : ''}<label class="ed-reset ed-fwp-ers">Ersetzen<input type="file" data-ers="${i}" accept=".exe,.msi,.dmg,.pkg,.deb,.rpm,.AppImage" hidden></label>`}
+            ${P.length > 1 ? `<button type="button" class="ed-fwp-pf" data-a="hoch" data-i="${i}" title="Nach oben"${i ? '' : ' disabled'}>${IC.hoch}</button>` : ''}
+            ${e.sys === 'win' && winZahl < 2 ? '' : `<button type="button" class="ed-reset ed-fwp-weg" data-a="weg" data-i="${i}">Entfernen</button>`}</span></div>`;
+      const linkForm = (e, i) => `<div class="ed-fwp-link" id="edFwLink" data-i="${i == null ? '' : i}"><h4 class="ed-fwp-h4">${i == null ? 'Link eintragen' : 'Link ändern'}</h4>
+          <div class="ed-felder"><div class="ed-feld"><label for="ed-fwl-sys">System</label><select id="ed-fwl-sys">${Object.entries(SYS).map(([k, t]) => `<option value="${k}"${(e.sys || 'win') === k ? ' selected' : ''}>${t}</option>`).join('')}</select></div>
+          <div class="ed-feld"><label for="ed-fwl-cpu">Prozessor</label><select id="ed-fwl-cpu">${CPU[e.sys || 'win'].map(([k, t]) => `<option value="${k}"${(e.cpu || 'x64') === k ? ' selected' : ''}>${t}</option>`).join('')}</select></div>
+          ${feld('fwlink', 'Link zum Programm (https://…)', 'url', e.link || '', 'voll')}</div>
+          <p class="ed-leise ed-dat-l">Zum Beispiel der Download von eurem RustDesk-Server. Die Knöpfe zeigen dann direkt auf diesen Link.</p>
+          <div class="ed-fb"><button type="button" class="btn" data-a="linkok">Link speichern</button><button type="button" class="ed-reset" data-a="linkab">Abbrechen</button></div></div>`;
       haupt.innerHTML = kopf('Dateien', '', '', Z.support) + `<div class="ed-dat-raster">
-        <form class="ed-form ed-form-k" id="edDatei" novalidate><h3 class="ed-h3 ed-h3-f">Fernwartung</h3>
-        <p class="ed-leise ed-dat-l">Die Knöpfe „Fernwartung“ in der Kopfleiste, auf der Support-Seite und im Kundenportal laden dieses Programm.</p>
-        <div class="ed-seg ed-dat-art" role="group" aria-label="Art">${[['datei', 'Datei hochladen'], ['link', 'Link eintragen']].map(([k, t]) => `<button type="button" data-a="fwart" data-t="${k}" class="${art === k ? 'an' : ''}" aria-pressed="${art === k}">${t}</button>`).join('')}</div>
-        <div class="ed-felder">
-        ${art === 'datei' ? `<div class="ed-feld voll ed-feld-foto"><span class="ed-datei">${f.daten ? `<b>${esc(f.name || dname)}</b><small>${kb(f.daten)}${f.datum ? ' · ' + esc(datKurz(f.datum)) : ''}</small>` : `<b>${esc(dname)}</b><small>Ausgangsdatei</small>`}</span><label class="btn zw">Datei ersetzen<input type="file" id="edFw" hidden></label></div>`
-          : `${feld('link', 'Link zum Programm (https://…)', 'url', f.link || '', 'voll')}<p class="ed-leise ed-dat-l voll">Zum Beispiel der Download von eurem RustDesk-Server. Die alte Adresse leitet live automatisch auf diesen Link weiter.</p>`}
-        <div class="ed-feld voll"><span class="ed-lab">Feste Adresse</span><span class="ed-fest ed-mono" id="edFwPfad">cloudvibe.de${esc(pfad)}</span></div>
-        ${feld('version', 'Version', 'text', f.version)}${feld('datum', 'Stand', 'date', f.datum)}
-        </div><div class="ed-fb"><button class="btn" type="submit">Speichern</button>${art === 'link' && f.link ? `<a class="ed-ansehen" href="${esc(f.link)}" target="_blank" rel="noopener">Link testen${IC.raus}</a>` : f.daten ? `<a class="ed-ansehen" href="${esc(f.daten)}" download="${esc(dname)}">Herunterladen testen${IC.raus}</a>` : ''}</div></form>
+        <section class="ed-form ed-fwp" id="edDatei"><h3 class="ed-h3 ed-h3-f">Fernwartungs-Programme</h3>
+        <p class="ed-leise ed-dat-l">Die Programme hinter „Fernwartung“ in der Kopfleiste, auf der Support-Seite und im Kundenportal. Die Website erkennt das System des Besuchers und gibt ihm das passende; passt keins, bittet ein Hinweis um einen Anruf.</p>
+        <div class="ed-fwp-raster"><div class="ed-fwp-links">
+          <div class="ed-fwp-l">${P.map(progZ).join('')}</div>
+          <div id="edFwLinkOrt"></div>
+          <div class="ed-fwp-drop" id="edFwDrop"><div class="ed-fb"><label class="btn">${IC.hoch}Programm hochladen<input type="file" id="edFwNeu" accept=".exe,.msi,.dmg,.pkg,.deb,.rpm,.AppImage" multiple hidden></label><button type="button" class="ed-reset" data-a="linkneu">Link eintragen</button></div>
+          <p class="ed-leise">oder Dateien hierher ziehen: .exe und .msi (Windows), .dmg und .pkg (macOS), .deb, .rpm und .AppImage (Linux), je höchstens 64 MB. Sie sind sofort gespeichert.</p></div>
+          <div class="ed-feld"><span class="ed-lab">Feste Adresse für Windows (alte Lesezeichen)</span><span class="ed-fest ed-mono" id="edFwPfad">cloudvibe.de${esc(pfad)}</span></div>
+        </div>
+        <div class="ed-fwp-tab"><h4 class="ed-h3">Wer bekommt welche Datei?</h4>
+          <div class="ed-fwp-t">${TAB.map(([t, s, c]) => { const e = I.fwWahl(P, s, c); return `<div><span>${t}</span><b${e ? '' : ' class="ed-fwp-keins"'}>${e ? esc(pName(e)) : 'keine Datei, der Hinweis bittet um einen Anruf'}</b></div>`; }).join('')}</div>
+          <p class="ed-leise ed-fwp-regel">Wo der Browser das System nicht verrät, bekommt der Besucher das Programm für Windows mit 64-Bit. Gibt es für ein System mehrere passende Dateien, gilt die Reihenfolge der Liste.</p>
+        </div></div>
+        <p class="ed-leise ed-fwp-fuss">Besucher führen diese Programme auf ihrem Rechner aus. Lade nur Dateien hoch, die du selbst vom Hersteller bezogen hast. Wer sie wann hochgeladen hat, steht im Protokoll.</p></section>
         <section class="ed-form ed-form-k ed-dok"><div class="ed-dok-k"><h3 class="ed-h3 ed-h3-f">Dokumente (PDF)</h3><label class="btn zw">${IC.plus}PDF hinzufügen<input type="file" accept="application/pdf" id="edDokNeu" hidden></label></div>
         <p class="ed-leise ed-dat-l">Jedes PDF bekommt eine feste Adresse. Ersetzt du die Datei, bleiben alle Links gültig. Eigene PDFs verlinkst du in „Seiten und Texte“ mit „Link kopieren“.</p>
         <div class="ed-dok-l">${D.dateien.dok.map((x, i) => `<div class="ed-dok-z${x.sichtbar === false ? ' aus' : ''}">
@@ -477,21 +512,55 @@
           <button type="button" class="ed-sch${x.sichtbar !== false ? ' an' : ''}" data-a="doksicht" data-i="${i}" aria-pressed="${x.sichtbar !== false}" aria-label="Auf der Website zeigen"><i></i></button>
           ${x.fest ? '' : `<button type="button" class="ed-reset" data-a="dokweg" data-i="${i}">Entfernen</button>`}</span></div>`).join('')}</div></section></div>` + fuss('dateien');
       const frm = $('#edDatei');
-      const lies2 = () => Object.fromEntries($$('[data-f]', frm).map((x) => [x.dataset.f, x.value.trim()]));
+      // Mockup: Speicher im Browser, daher 1,5 MB statt der live geltenden 64 MB
       const lade = (d, fertig) => { if (d.size > 1.5 * 1024 * 1024) { toast('Im Mockup nur bis 1,5 MB'); return; } const r = new FileReader(); r.onload = () => fertig(r.result); r.readAsDataURL(d); };
-      if ($('#edFw')) $('#edFw').onchange = (e) => {
-        const d = e.target.files[0]; if (!d) return;
-        const neu = Object.assign({}, f, lies2(), { name: d.name, datum: heuteIso, art: 'datei' }); delete neu.url;
-        lade(d, (daten) => { neu.daten = daten; D.dateien.fw = neu; sichern('dateien', 'Fernwartung: Datei ersetzt (' + d.name + ')'); toast('Datei ersetzt'); zeige(); });
+      const fwSichern = (was, t) => { sichern('dateien', 'Fernwartung: ' + was); toast(t); zeige(); };
+      const neueDateien = (liste) => {
+        const ok = [...liste].filter((d) => sysVon(d.name));
+        if (!ok.length) { toast('Nur .exe, .msi, .dmg, .pkg, .deb, .rpm oder .AppImage'); return; }
+        ok.forEach((d) => lade(d, (daten) => {
+          const sys = sysVon(d.name);
+          P.push({ sys, cpu: cpuVon(d.name, sys), art: 'datei', name: d.name, daten, link: '', datum: heuteIso });
+          fwSichern(`Programm hochgeladen (${SYS[sys]}, ${d.name})`, 'Programm gespeichert');
+        }));
       };
-      frm.onsubmit = (e) => {
-        e.preventDefault();
-        const w = lies2();
-        if (art === 'link' && !/^https:\/\/\S+$/.test(w.link || '')) { const fe = $('#ed-link'); fe && fe.closest('.ed-feld').classList.add('fehlt'); toast('Bitte einen Link mit https:// eintragen'); return; }
-        const neu = Object.assign({}, f, w, { art }); delete neu.url;
-        D.dateien.fw = neu; sichern('dateien', art === 'link' ? 'Fernwartung: Link gespeichert' : 'Fernwartung gespeichert'); toast('Gespeichert'); zeige();
+      $('#edFwNeu').onchange = (e) => neueDateien(e.target.files);
+      const drop = $('#edFwDrop');
+      ['dragenter', 'dragover'].forEach((n) => drop.addEventListener(n, (e) => { e.preventDefault(); drop.classList.add('ziel'); }));
+      ['dragleave', 'drop'].forEach((n) => drop.addEventListener(n, () => drop.classList.remove('ziel')));
+      drop.addEventListener('drop', (e) => { e.preventDefault(); neueDateien(e.dataTransfer.files); });
+      $$('input[data-ers]', frm).forEach((inp) => (inp.onchange = (e) => {
+        const d = e.target.files[0]; if (!d) return; const x = P[+inp.dataset.ers];
+        if (sysVon(d.name) !== x.sys) { toast(`Für ${SYS[x.sys]} bitte eine passende Datei wählen`); return; }
+        lade(d, (daten) => { Object.assign(x, { art: 'datei', name: x.start ? x.name : d.name, daten, datum: heuteIso, link: '' }); fwSichern(`Datei ersetzt (${SYS[x.sys]}, ${d.name})`, 'Datei ersetzt'); });
+      }));
+      const linkZeigen = (i) => {
+        const ort = $('#edFwLinkOrt'); ort.innerHTML = linkForm(i == null ? {} : P[i], i);
+        const s = $('#ed-fwl-sys'), c = $('#ed-fwl-cpu');
+        s.onchange = () => { c.innerHTML = CPU[s.value].map(([k, t]) => `<option value="${k}">${t}</option>`).join(''); };
+        $('#ed-fwlink').focus();
       };
-      haupt.querySelector('.ed-dat-art').onclick = (e) => { const b = e.target.closest('[data-t]'); if (!b) return; D.dateien.fw = Object.assign({}, f, lies2(), { art: b.dataset.t }); zeige(); };
+      frm.onclick = (e) => {
+        const b = e.target.closest('[data-a]'); if (!b) return;
+        const i = b.dataset.i === undefined || b.dataset.i === '' ? null : +b.dataset.i, x = i == null ? null : P[i];
+        const a = b.dataset.a;
+        if (a === 'mitgebracht') { e.preventDefault(); toast('Im Mockup liegt die mitgebrachte Datei nicht bei'); }
+        if (a === 'linkneu') linkZeigen(i);
+        if (a === 'linkab') $('#edFwLinkOrt').innerHTML = '';
+        if (a === 'linkok') {
+          const box = $('#edFwLink'), j = box.dataset.i === '' ? null : +box.dataset.i, url = $('#ed-fwlink').value.trim();
+          if (!/^https:\/\/\S+$/.test(url)) { $('#ed-fwlink').closest('.ed-feld').classList.add('fehlt'); toast('Bitte einen Link mit https:// eintragen'); return; }
+          const w = { sys: $('#ed-fwl-sys').value, cpu: $('#ed-fwl-cpu').value, art: 'link', link: url, daten: '', datum: heuteIso };
+          if (j == null) P.push(Object.assign({ name: '' }, w)); else Object.assign(P[j], w);
+          fwSichern(`Link ${j == null ? 'eingetragen' : 'geändert'} (${SYS[w.sys]})`, 'Link gespeichert');
+        }
+        if (a === 'hoch' && i) { P.splice(i - 1, 0, P.splice(i, 1)[0]); fwSichern('Reihenfolge geändert', 'Verschoben'); }
+        if (a === 'weg' && confirm(`„${pName(x)}“ entfernen? Besucher mit ${SYS[x.sys]} bekommen dann eine andere Datei oder den Hinweis.`)) { P.splice(i, 1); fwSichern(`Programm entfernt (${SYS[x.sys]}, ${pName(x)})`, 'Entfernt'); }
+      };
+      frm.onchange = (e) => {
+        const s = e.target.closest('select[data-a="cpu"]'); if (!s) return; const x = P[+s.dataset.i];
+        x.cpu = s.value; fwSichern(`Prozessor geändert (${SYS[x.sys]}, ${pName(x)}: ${s.selectedOptions[0].textContent})`, 'Gespeichert');
+      };
       $('#edDokNeu').onchange = (e) => {
         const d = e.target.files[0]; if (!d) return;
         const name = d.name.replace(/\.pdf$/i, '');
@@ -730,9 +799,9 @@
       info: () => `${['impressum', 'datenschutz', 'agb'].filter((k) => D.recht[k].stand).length} von 3 mit Stand`, q: 'seiten/recht.html' },
     { id: 'notfall', gr: 'vor', t: 'Echte Notfallnummer eintragen', d: 'Die Notfallnummer mit der Endung -99 ist ein Platzhalter. Die echte Nummer unter Kontakt und Zeiten eintragen.', wo: ['kontakt'],
       info: () => (D.kontakt.notfall === I.START_TEL.notfall ? 'noch Platzhalter' : 'eingetragen: ' + D.kontakt.notfall), q: 'seiten.json → notfall, OPTIONEN.md „Support-Menü und Notfallnummer“' },
-    { id: 'kontakt', gr: 'vor', t: 'Kontaktdaten bestätigen', d: 'Beratungsnummer, support@ und die Servicezeiten bestätigen.', wo: ['kontakt'], q: 'README „Noch offen“ (Bestätigung Sales-Nummer, support@)' },
+    { id: 'kontakt', gr: 'vor', t: 'Kontaktdaten bestätigen', d: 'Beratungsnummer, support@ und die Bürozeiten bestätigen.', wo: ['kontakt'], q: 'README „Noch offen“ (Bestätigung Sales-Nummer, support@)' },
     { id: 'fw', gr: 'vor', t: 'Fernwartungsdatei prüfen und hinterlegen', d: 'Die heutige Datei unter /fernwartung/cloudvibe-quicksupport.exe hat nur rund 183 KB, für RustDesk ungewöhnlich klein. Versionsangaben und Signatur lesen, ohne sie zu starten. Dann die neue Datei hinterlegen, die Adresse bleibt.', wo: ['dateien'],
-      info: () => (D.dateien.fw.art === 'link' && D.dateien.fw.link ? 'Link eingetragen' : D.dateien.fw.daten ? 'neue Datei hinterlegt' : 'noch keine neue Datei'), q: 'Dokumente/Alte_Website/README.md „Fernwartung“, seiten.json fernwartung, basis.js data-fw-pfad' },
+      info: () => { const l = I.fwListe({ dateien: D.dateien }), neu = l.filter((e) => !e.start || e.daten || e.art === 'link').length; return neu ? (neu === 1 ? '1 Programm hinterlegt' : neu + ' Programme hinterlegt') : 'noch keine neue Datei'; }, q: 'Dokumente/Alte_Website/README.md „Fernwartung“, seiten.json fernwartung, basis.js data-fw-pfad' },
     { id: 'pdf', gr: 'vor', t: 'Kurzanleitung als PDF bereitstellen', d: 'Die Knöpfe „PDF herunterladen“ auf der Support-Seite und im Support-Menü holen die Datei aus Dateien, Dokumente. Dort die fertige Kurzanleitung hochladen.', wo: ['dateien'],
       info: () => { const k = ((D.dateien && D.dateien.dok) || []).find((x) => x.k === 'kurzanleitung'); return k && k.daten ? 'hochgeladen' : 'noch nicht hochgeladen'; }, q: 'seiten/support.html Z. 124 und 155, basis/kopf.html Z. 59 (href="#")' },
     { id: 'login', gr: 'vor', t: 'Ziele nach dem Login festlegen', d: 'Adressen der Kundenplattform und von „Tickets und Belege“ (Odoo /my) eintragen. Ein Konto für beides (Single Sign-on) mit dem Anbieter klären.', wo: ['Programmierer'], q: 'seiten/login.html (href="#" data-zu), OPTIONEN.md „Kundenlogin“' },
@@ -902,7 +971,7 @@
     haupt.innerHTML = kopf('Kontakt und Zeiten', '', '', Z.startseite) +
       `<form class="ed-form ed-form-k" id="edKontakt"><div class="ed-felder">
         ${feld('sales', 'Telefon Beratung', 'text', k.sales)}${feld('support', 'Telefon Support', 'text', k.support)}${feld('notfall', 'Telefon Notfall', 'text', k.notfall)}
-        ${feld('zeiten', 'Servicezeiten', 'text', k.zeiten)}${feld('adresse', 'Büro (Straße)', 'text', k.adresse, 'voll')}
+        ${feld('zeiten', 'Bürozeiten', 'text', k.zeiten)}${feld('adresse', 'Büro (Straße)', 'text', k.adresse, 'voll')}
        </div><div class="ed-fb"><button class="btn" type="submit">Speichern</button></div></form>` + fuss('kontakt');
     $('#edKontakt').onsubmit = (e) => {
       e.preventDefault();

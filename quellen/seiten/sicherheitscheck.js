@@ -181,7 +181,7 @@
         : '<span class="stw-gut">Bei keiner Frage ist etwas offen geblieben.</span>'}</div>
       <div class="stw-k">
        <span class="stw-k-t">Lass uns <b>darüber sprechen</b>.</span>
-       <span class="stw-k-s">Sag uns, wie und wann wir dich am besten erreichen. Wir melden uns zu unseren Servicezeiten, Montag bis Freitag von 8 bis 17 Uhr.</span>
+       <span class="stw-k-s">Sag uns, wie und wann wir dich am besten erreichen. Wir melden uns zu unseren Bürozeiten, Montag bis Freitag von 8 bis 17 Uhr.</span>
        <form class="stw-form" novalidate>
         ${feld('vorname', 'Vorname', 'given-name', true)}${feld('nachname', 'Nachname', 'family-name', true)}
         ${feld('firma', esc(b.betrieb), 'organization', true, 'voll')}

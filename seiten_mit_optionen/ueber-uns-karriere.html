@@ -430,7 +430,7 @@ canvas.welle{position:absolute;inset:0;width:100%;height:100%;pointer-events:non
 @media(max-width:600px){.st-reihe{grid-template-columns:1fr}.st-p,.st-p+.st-p{padding:24px 0 4px;border-left:0}.st-p+.st-p{border-top:1px solid var(--edge);margin-top:20px}}
 @media(max-width:560px){.faq-a{padding-right:0}}
 .f-shop-k{font:700 14px 'Mozilla Text',sans-serif;color:var(--text);margin:26px 0 10px}
-/* Kontakt im Footer: Telefon und E-Mail nebeneinander, Servicezeiten darunter (Leon 23.11.2026) */
+/* Kontakt im Footer: Telefon und E-Mail nebeneinander, Bürozeiten darunter (Leon 23.11.2026) */
 .f-kontakt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px clamp(24px,3vw,48px)}
 .f-kontakt>div:nth-child(3){grid-column:1/-1;padding-top:18px;border-top:1px solid var(--edge)}
 .f-kontakt>div:nth-child(3) p br{display:none}
@@ -519,6 +519,15 @@ body.edit [contenteditable]:not(.btn):not(.cta):not(.link){border-radius:6px}
 body.edit .ek:hover,body.edit .nk:hover{transform:none}
 .cv-toast{position:fixed;z-index:80;left:50%;bottom:86px;transform:translate(-50%,12px);opacity:0;pointer-events:none;max-width:min(560px,calc(100% - 32px));background:var(--text);color:var(--bg);font:700 14px/1.45 'Mozilla Text',sans-serif;padding:12px 20px;border-radius:16px;box-shadow:0 18px 40px -16px rgba(0,0,0,.45);transition:opacity .25s,transform .25s;text-align:center}
 .cv-toast.an{opacity:1;transform:translate(-50%,0)}
+/* Fernwartung ohne passendes Programm (Leon 15.12.2026): ruhiger Hinweis mit Support-Nummer, keine Warnfarbe */
+.cv-fwh{position:fixed;z-index:95;left:50%;bottom:86px;width:min(420px,calc(100% - 32px));transform:translate(-50%,12px);opacity:0;visibility:hidden;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:20px;padding:22px 24px 22px;box-shadow:0 24px 60px -20px rgba(0,0,0,.45);transition:opacity .25s,transform .25s,visibility .25s;display:grid;gap:8px;justify-items:start}
+.cv-fwh.an{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.cv-fwh b{font:700 17px/1.3 Comfortaa,'Mozilla Text',sans-serif;padding-right:36px}
+.cv-fwh p{margin:0 0 8px;font-size:15px;line-height:1.5;color:var(--muted)}
+.cv-fwh .btn{display:inline-flex;align-items:center;gap:9px}
+.cv-fwh .btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cv-fwh-zu{position:absolute;top:12px;right:12px;width:34px;height:34px;border:0;border-radius:50%;background:var(--bg2);color:var(--text);cursor:pointer;display:grid;place-items:center}
+.cv-fwh-zu svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
 /* ---------- Lexikon: Begriffe im Text, Erklärung beim Antippen ---------- */
 /* Lexikon-Begriffe: ohne Unterstreichung, immer im Hover-Blau (Leon, 20.11.2026) */
 .lx{color:var(--blau-t);cursor:help;transition:color .2s,opacity .2s}
@@ -820,7 +829,7 @@ body .fuss.fv-k,body:not(.fussAlt) .fuss.fv-k{padding:44px 0 22px;font-size:14px
 .fk-recht{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--muted)}
 .fk-recht a{color:var(--muted)}
 .fk-recht a:hover,.fk-links a:hover{color:var(--blau-t)}
-/* Footer K aufgeräumt (Leon 30.11.2026): Einsatzgebiet unter Servicezeiten, eigene Zeile für © und Rechtliches */
+/* Footer K aufgeräumt (Leon 30.11.2026): Einsatzgebiet unter Bürozeiten, eigene Zeile für © und Rechtliches */
 .fk-sp .fk-h2{margin-top:22px}
 .fk-gebiet{gap:8px}.fk-gebiet small{display:block;margin:0 0 2px}
 /* Wichtige Seiten unter den Spalten (nicht unter dem Logo), unten eine Zeile; Abstand zum Strich so groß, dass die Saison-Kugeln
@@ -834,7 +843,7 @@ body .fuss.fv-k,body:not(.fussAlt) .fuss.fv-k{padding:44px 0 22px;font-size:14px
 .fv-k .fk-sp .fk-nav{display:flex;flex-direction:column;gap:8px!important}
 .fv-k .fk-sp .fk-nav li{margin:0!important;line-height:1.45}
 .fk-nav a:hover{color:var(--blau-t)}
-/* Tablet: die vier Spalten in einer Reihe, statt Servicezeiten allein in der zweiten */
+/* Tablet: die vier Spalten in einer Reihe, statt Bürozeiten allein in der zweiten */
 @media(max-width:1100px) and (min-width:701px){.fv-k .fk-in{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:1100px){.fk-in{grid-template-columns:repeat(3,minmax(0,1fr))}.fk-marke{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between}}
 @media(max-width:700px){.fk-in{grid-template-columns:1fr 1fr}.fk-unten{flex-direction:column;align-items:flex-start}}
@@ -1832,7 +1841,7 @@ body.stelle-an .stelle-ansicht{display:block}
      </ul>
     </div>
     <div>
-     <h5>Servicezeiten</h5>
+     <h5>Bürozeiten</h5>
      <p>Montag bis Freitag<br> von 8:00 bis 17:00 Uhr</p>
     </div>
    </div>
@@ -1846,8 +1855,8 @@ body.stelle-an .stelle-ansicht{display:block}
 </footer>
 <!-- Footer B bis D und „Bisher“ entfernt (Prüfdokument 24.11.2026: „nur noch K und A bleiben“) -->
 <!-- K Kompakt (Leon 24.11.2026: Footer viel zu hoch, dezenter ohne Infos zu verlieren). Alle Angaben aus A in zwei Zeilen:
-     oben Marke und vier schmale Spalten (Telefon, E-Mail, Adressen, Servicezeiten), unten Links links und Rechtliches rechts. Standard. -->
-<!-- Footer K = Konzept 29 Variante 1 „Mehr-Spalte“ (Leon 30.11.2026): Links als eigene Spalte, Servicezeiten unter Telefon -->
+     oben Marke und vier schmale Spalten (Telefon, E-Mail, Adressen, Bürozeiten), unten Links links und Rechtliches rechts. Standard. -->
+<!-- Footer K = Konzept 29 Variante 1 „Mehr-Spalte“ (Leon 30.11.2026): Links als eigene Spalte, Bürozeiten unter Telefon -->
 <footer class="fuss fv fv-k">
  <div class="wrap fk-in">
   <div class="fk-marke">
@@ -1857,7 +1866,7 @@ body.stelle-an .stelle-ansicht{display:block}
   <div class="fk-sp">
    <h4>Telefon</h4>
    <ul><li><a href="tel:+492823890143460">+49 2823 8901434-60</a> <small>Beratung</small></li><li><a href="tel:+492823890143400">+49 2823 8901434-00</a> <small>Support</small></li></ul>
-   <h4 class="fk-h2">Servicezeiten</h4>
+   <h4 class="fk-h2">Bürozeiten</h4>
    <ul><li>Mo bis Fr, 8 bis 17 Uhr</li></ul>
   </div>
   <div class="fk-sp">
@@ -3208,7 +3217,28 @@ const CV = (function () {
   /* ---- Fernwartung = direkter Download der RustDesk-.exe, keine eigene Seite (Leon 24.11.2026) ----
      Feste Adresse aus seiten.json ("fernwartung", /fernwartung/cloudvibe-quicksupport.exe, data-fw-pfad); im Mockup steht href="#", dann startet kein Download
      (außer im Editor wurde eine Datei hochgeladen, inhalte.js setzt sie dann als data-URL). Danach kurzer Hinweis, was als Nächstes kommt. */
+  // Leon 15.12.2026: passt kein Programm zum System (inhalte.js setzt data-fw-keins), kommt statt des Downloads ein ruhiger Hinweis mit der Support-Nummer (nicht Notfall, nicht rot)
+  const fwHinweis = (nr) => {
+    let el = $('cvFwH');
+    const sys = (typeof CV_INHALT !== 'undefined' && CV_INHALT.fwSys) ? CV_INHALT.fwSys.name : 'dein Gerät';
+    if (!el) {
+      el = document.createElement('div'); el.id = 'cvFwH'; el.className = 'cv-fwh'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-labelledby', 'cvFwHT');
+      B.appendChild(el);
+    }
+    const tel = '+49' + String(nr).replace(/\D/g, '').replace(/^0/, '');
+    el.innerHTML = `<button type="button" class="cv-fwh-zu" aria-label="Hinweis schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><b id="cvFwHT">Fernwartung für ${sys}</b><p>Für dein System haben wir hier kein passendes Programm. Ruf uns kurz an, wir helfen dir direkt weiter.</p><a class="btn" href="tel:${tel}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>${nr}</a>`;
+    el.querySelector('.cv-fwh-zu').onclick = () => el.classList.remove('an');
+    requestAnimationFrame(() => el.classList.add('an'));
+    el.querySelector('a').focus({ preventScroll: true });
+  };
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('cvFwH')) $('cvFwH').classList.remove('an'); });
   document.querySelectorAll('[data-fw]').forEach((a) => a.addEventListener('click', (e) => {
+    if (a.dataset.fwKeins === '1') {
+      e.preventDefault();
+      const k = typeof CV_INHALT !== 'undefined' && CV_INHALT.daten.kontakt && CV_INHALT.daten.kontakt.support;
+      fwHinweis(k || a.dataset.fw || '');
+      return;
+    }
     if (a.getAttribute('href') === '#') e.preventDefault();
     toast('RustDesk wird heruntergeladen. Datei öffnen und uns am Telefon die angezeigte ID und das Passwort nennen: ' + (a.dataset.fw || ''), 7000);
   }));
@@ -4006,7 +4036,55 @@ const CV_INHALT = (function () {
 
   let d = null;
   try { d = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+
+  /* ---- Fernwartungs-Programme (Leon 15.12.2026, Vorlage „Fernwartungs-Programme“) ----
+     Liste je Programm { sys: win|mac|linux, cpu: x64|x86|arm64|alle, art: datei|link, name, daten, link, datum, start }.
+     Die Website erkennt System und Prozessor des Besuchers und gibt die erste passende Datei der Liste; passt keine, bittet ein Hinweis um einen Anruf (basis.js).
+     Regeln: Verrät der Browser das System nicht → Windows 64-Bit. 32-Bit (x86) läuft auf jedem Windows. Ohne bekannten Prozessor (Mac in Safari/Firefox) passt nur „jeder Prozessor“.
+     Feste Adresse /fernwartung/cloudvibe-quicksupport.exe (alte Lesezeichen) liefert live die Datei für Windows 64-Bit. Ausgangsstand: nur die mitgebrachte Windows-Datei. */
+  const FW_START = [{ sys: 'win', cpu: 'x86', art: 'datei', name: 'cloudvibe-quicksupport.exe', daten: '', link: '', datum: '', start: true }];
+  const fwListe = (x) => {
+    const dd = x && x.dateien;
+    if (dd && Array.isArray(dd.prog)) return dd.prog;
+    const l = JSON.parse(JSON.stringify(FW_START)), alt = dd && dd.fw; // Stand vor dem 15.12.: eine Datei oder ein Link in dateien.fw
+    if (alt && (alt.daten || (alt.art === 'link' && alt.link))) Object.assign(l[0], alt.art === 'link' ? { art: 'link', link: alt.link } : { name: alt.name || l[0].name, daten: alt.daten }, { datum: alt.datum || '' });
+    return l;
+  };
+  const fwPasst = (e, sys, cpu) => e.sys === sys && (e.cpu === 'alle' || (cpu && e.cpu === cpu) || (sys === 'win' && e.cpu === 'x86'));
+  const fwWahl = (liste, sys, cpu) => (sys === 'mobil' ? null : liste.find((e) => fwPasst(e, sys, cpu) && (e.art === 'link' ? /^https:\/\//.test(e.link || '') : true)) || null);
+  // System des Besuchers: erst aus dem User-Agent (sofort), dann genauer über userAgentData (Chrome, Edge)
+  const ua = navigator.userAgent || '';
+  const fwSys = { sys: 'win', cpu: 'x64', name: 'Windows' };
+  if (/iPhone|iPad|iPod|Android/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) Object.assign(fwSys, { sys: 'mobil', cpu: '', name: 'Handy oder Tablet' });
+  else if (/Macintosh|Mac OS X/.test(ua)) Object.assign(fwSys, { sys: 'mac', cpu: '', name: 'Mac' });
+  else if (/Linux|X11|CrOS/.test(ua)) Object.assign(fwSys, { sys: 'linux', cpu: /aarch64|arm/i.test(ua) ? 'arm64' : 'x64', name: 'Linux' });
+  else if (/Windows/.test(ua)) fwSys.cpu = /ARM64|aarch64/i.test(ua) ? 'arm64' : /WOW64|Win64|x64/i.test(ua) ? 'x64' : 'x86';
+  const prob = new URLSearchParams(location.search).get('fwsys'); // nur Prüfhilfe im Mockup: ?fwsys=mac-arm64 | mac | linux-x64 | win-arm64 | mobil
+  if (prob) { const [s, c] = prob.split('-'); Object.assign(fwSys, { sys: s, cpu: c || '', name: { win: 'Windows', mac: 'Mac', linux: 'Linux', mobil: 'Handy oder Tablet' }[s] || s }); }
+  const fwSetzen = () => {
+    const e = fwWahl(fwListe(d), fwSys.sys, fwSys.cpu);
+    $$a('a[data-fw]').forEach((a) => {
+      a.dataset.fwKeins = e ? '' : '1';
+      if (!e) return;
+      if (e.art === 'link') { a.href = e.link; a.removeAttribute('download'); a.target = '_blank'; a.rel = 'noopener'; return; }
+      a.removeAttribute('target');
+      // Mockup: hochgeladene Datei als data-URL; ohne Upload bleibt href="#" (Übergabe: feste Adresse bzw. /fernwartung/<Dateiname>)
+      const fest = a.dataset.fwPfad || '', ziel = e.start && fest ? fest : '/fernwartung/' + e.name;
+      if (e.daten) { a.href = e.daten; a.setAttribute('download', ziel.split('/').pop()); }
+      else if (a.getAttribute('href') !== '#') { a.href = ziel; a.setAttribute('download', ''); }
+    });
+  };
+  const $$a = (s) => [...document.querySelectorAll(s)];
+  if (!prob && navigator.userAgentData && navigator.userAgentData.getHighEntropyValues && fwSys.sys !== 'mobil') {
+    navigator.userAgentData.getHighEntropyValues(['architecture', 'bitness']).then((h) => {
+      const c = h.architecture === 'arm' ? 'arm64' : h.architecture === 'x86' ? (h.bitness === '32' ? 'x86' : 'x64') : '';
+      if (c && fwSys.sys !== 'mobil') { fwSys.cpu = c; fwSetzen(); }
+    }).catch(() => {});
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fwSetzen); else fwSetzen();
+
   const api = { KEY, ICONS, svg, esc, datumLang, telIntl, telHref, START_TEL, START_ZEIT, START_ADR, daten: d || {},
+    FW_START, fwListe, fwWahl, fwSys,
     speichern(x) { try { localStorage.setItem(KEY, JSON.stringify(x)); } catch (e) { return false; } return true; } };
   if (!d) { leiste(); return api; }
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -4050,7 +4128,7 @@ const CV_INHALT = (function () {
     });
   }
 
-  /* ---- Kontakt und Zeiten: Nummern, Servicezeiten, Büroadresse überall tauschen (Text und tel:-Links) ---- */
+  /* ---- Kontakt und Zeiten: Nummern, Bürozeiten, Büroadresse überall tauschen (Text und tel:-Links) ---- */
   if (d.kontakt) {
     const k = d.kontakt, paare = [];
     ['sales', 'support', 'notfall'].forEach((n) => {
@@ -4116,17 +4194,8 @@ const CV_INHALT = (function () {
     });
   }
 
-  /* ---- Fernwartung: eine Datei für alle Download-Links (Kopfleiste, Support, Kundenportal) ----
-     Adresse fest (data-fw-pfad, /fernwartung/cloudvibe-quicksupport.exe, Leon 14.12.2026); der Editor ersetzt nur die Datei dahinter.
-     Nur Mockup: eine hochgeladene Datei wirkt als data-URL, Dateiname wie die feste Adresse. Ein früher gespeichertes freies Adressfeld (fw.url) zählt nicht mehr. */
-  const fw = d.dateien && d.dateien.fw;
-  // Leon 15.12.2026: „Datei oder Link“ – bei Link zeigen alle Knöpfe direkt auf den Link (z. B. Download vom eigenen RustDesk-Server);
-  // live leitet die feste Adresse /fernwartung/cloudvibe-quicksupport.exe per 302 dorthin weiter, damit alte Lesezeichen laufen.
-  if (fw && fw.art === 'link' && /^https:\/\//.test(fw.link || '')) {
-    $$('a[data-fw]').forEach((a) => { a.href = fw.link; a.removeAttribute('download'); a.target = '_blank'; a.rel = 'noopener'; });
-  } else if (fw && fw.daten) {
-    $$('a[data-fw]').forEach((a) => { a.href = fw.daten; a.setAttribute('download', (a.dataset.fwPfad || '').split('/').pop() || fw.name || ''); });
-  }
+  /* Fernwartung: siehe oben „Fernwartungs-Programme“ (fwSetzen). Bei einem Link zeigen die Knöpfe direkt darauf;
+     live leitet die feste Adresse /fernwartung/cloudvibe-quicksupport.exe per 302 auf die Datei für Windows 64-Bit weiter. */
 
   /* ---- Dokumente (PDF, Leon 15.12.2026): feste Adresse /dokumente/<name>.pdf je Dokument; Knöpfe mit data-dok="<schlüssel>".
      Nur Mockup: hochgeladene Datei wirkt als data-URL. Ausgeblendete Dokumente blenden ihre Knöpfe aus. */

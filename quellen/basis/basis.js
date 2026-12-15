@@ -933,7 +933,28 @@ const CV = (function () {
   /* ---- Fernwartung = direkter Download der RustDesk-.exe, keine eigene Seite (Leon 24.11.2026) ----
      Feste Adresse aus seiten.json ("fernwartung", /fernwartung/cloudvibe-quicksupport.exe, data-fw-pfad); im Mockup steht href="#", dann startet kein Download
      (außer im Editor wurde eine Datei hochgeladen, inhalte.js setzt sie dann als data-URL). Danach kurzer Hinweis, was als Nächstes kommt. */
+  // Leon 15.12.2026: passt kein Programm zum System (inhalte.js setzt data-fw-keins), kommt statt des Downloads ein ruhiger Hinweis mit der Support-Nummer (nicht Notfall, nicht rot)
+  const fwHinweis = (nr) => {
+    let el = $('cvFwH');
+    const sys = (typeof CV_INHALT !== 'undefined' && CV_INHALT.fwSys) ? CV_INHALT.fwSys.name : 'dein Gerät';
+    if (!el) {
+      el = document.createElement('div'); el.id = 'cvFwH'; el.className = 'cv-fwh'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-labelledby', 'cvFwHT');
+      B.appendChild(el);
+    }
+    const tel = '+49' + String(nr).replace(/\D/g, '').replace(/^0/, '');
+    el.innerHTML = `<button type="button" class="cv-fwh-zu" aria-label="Hinweis schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><b id="cvFwHT">Fernwartung für ${sys}</b><p>Für dein System haben wir hier kein passendes Programm. Ruf uns kurz an, wir helfen dir direkt weiter.</p><a class="btn" href="tel:${tel}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>${nr}</a>`;
+    el.querySelector('.cv-fwh-zu').onclick = () => el.classList.remove('an');
+    requestAnimationFrame(() => el.classList.add('an'));
+    el.querySelector('a').focus({ preventScroll: true });
+  };
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('cvFwH')) $('cvFwH').classList.remove('an'); });
   document.querySelectorAll('[data-fw]').forEach((a) => a.addEventListener('click', (e) => {
+    if (a.dataset.fwKeins === '1') {
+      e.preventDefault();
+      const k = typeof CV_INHALT !== 'undefined' && CV_INHALT.daten.kontakt && CV_INHALT.daten.kontakt.support;
+      fwHinweis(k || a.dataset.fw || '');
+      return;
+    }
     if (a.getAttribute('href') === '#') e.preventDefault();
     toast('RustDesk wird heruntergeladen. Datei öffnen und uns am Telefon die angezeigte ID und das Passwort nennen: ' + (a.dataset.fw || ''), 7000);
   }));

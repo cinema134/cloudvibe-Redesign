@@ -5,7 +5,7 @@ main [hidden]{display:none!important}
 .sp-ic{display:grid;place-items:center;width:48px;height:48px;border-radius:16px;flex:none;background:color-mix(in srgb,var(--blue) 8%,transparent);color:var(--blau-t)}
 .sp-ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 
-/* ---------- Hero: Notfall-Zeile und Servicezeiten ---------- */
+/* ---------- Hero: Notfall-Zeile und Bürozeiten ---------- */
 .sp-hero .lead{max-width:640px}
 .sp-not{display:flex;align-items:center;gap:18px;max-width:720px;margin-top:40px;padding:16px 16px 16px 20px;border-radius:100px}
 .sp-not-ic{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;flex:none;background:var(--gbg);color:var(--gt)}
