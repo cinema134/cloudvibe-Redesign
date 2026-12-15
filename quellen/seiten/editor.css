@@ -439,3 +439,34 @@ button.ed-e-zu{font:inherit;font-size:13.5px;background:var(--bg);cursor:pointer
 @media(max-width:900px){.ed-prot .ed-z:not(.ed-zk){display:flex!important;flex-wrap:wrap;gap:2px 10px}.ed-prot .ed-zk{display:none}.ed-prot .ed-z>span{grid-column:auto!important}.ed-prot .ed-z>span:nth-child(1),.ed-prot .ed-z>span:nth-child(2){color:var(--muted);font-size:13px}.ed-prot .ed-z>span:nth-child(3){font-weight:700;flex-basis:100%}.ed-prot .ed-z>span:nth-child(4){flex-basis:100%}}
 /* Handy: auf kurzen Seiten nicht die Navigation strecken (Raster sonst mit leerem Band oben) */
 @media(max-width:900px){.ed-app{grid-template-rows:auto auto 1fr;align-content:start}}
+/* ==== Chat 30 (15.12.2026), Leon auf 27 Zoll: „linke Leiste recht schmal, Logo klein und verschwommen, rechts viel Luft“ ====
+   Logo jetzt als Vektor (bauen.mjs {{LOGO_SVG}}), das PNG war 700 px breit und wurde auf 90 px heruntergerechnet.
+   Ab 1600 px: Kopf 72 px, Logo 56 px hoch, Navigation 296 px mit größerer Schrift; Hauptbereich bis 1760 px, auf sehr breiten Schirmen mittig.
+   Formulare bleiben gedeckelt (ab 1600 px 1200 bzw. 1400 mit Vorschau), damit Zeilen lesbar bleiben. */
+.ed-marke img{image-rendering:auto}
+@media(min-width:1600px){
+ .ed-app{grid-template-columns:296px minmax(0,1fr)}
+ .ed-top{height:72px;padding:10px 28px;gap:22px}
+ .ed-marke img{height:56px}
+ .ed-top h1{font-size:16px;padding-left:20px}
+ .ed-tl{font-size:15px;padding:8px 16px}
+ .ed-nav{top:72px;height:calc(100vh - 72px);padding:22px 16px;gap:3px}
+ .ed-nav a{font-size:16px;gap:13px;padding:10px 14px;border-radius:12px}
+ .ed-nav a svg{width:20px;height:20px}
+ .ed-nav-t{font-size:12px;padding:18px 14px 7px}
+ .ed-nav-gr summary{font-size:12px;padding:14px 14px 7px}
+ .ed-nav-z{min-width:26px;height:24px;padding:0 9px;font-size:12.5px}
+ .ed-haupt{max-width:1760px;width:100%;margin:0 auto;padding:34px 48px 90px}
+ .ed-e-sek{scroll-margin-top:92px}
+ .ed-form.mit-vorschau .ed-vor{top:92px}
+ .ed-form,.ed-form-k,.ed-recht{max-width:1200px}
+ .ed-form.mit-vorschau{grid-template-columns:minmax(0,1fr) 420px;max-width:1400px}
+ .ed-dat-raster{max-width:1480px}
+ .ed-haupt:has(>.ed-form-k)>.ed-kopf,.ed-haupt:has(>.ed-recht)>.ed-kopf{max-width:1200px}
+ .ed-haupt:has(>.ed-dat-raster)>.ed-kopf{max-width:1480px}
+}
+/* Formularseiten: Kopf mit „Auf der Website“ endet bündig mit dem Formular statt am rechten Rand */
+@media(min-width:901px) and (max-width:1599px){
+ .ed-haupt:has(>.ed-form-k)>.ed-kopf,.ed-haupt:has(>.ed-recht)>.ed-kopf{max-width:1080px}
+ .ed-haupt:has(>.ed-dat-raster)>.ed-kopf{max-width:1320px}
+}
