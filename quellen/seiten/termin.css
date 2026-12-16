@@ -112,6 +112,7 @@ body.dark .seg-w input:checked+span{background:#2A3140}
 #feldOrt{order:-1}
 .feld input::placeholder,.feld textarea::placeholder{color:color-mix(in srgb,var(--muted) 70%,transparent)}
 .feld.fehlt input{border-color:#D14343}
+.bp-pf{margin-top:12px}
 .bp-fehler{font-size:14px;color:#C03A3A;margin-top:12px}
 body.dark .bp-fehler{color:#F08A8A}
 .bp-fuss{display:flex;justify-content:space-between;margin-top:28px}

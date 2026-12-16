@@ -223,6 +223,8 @@ body.dark .tk-fm{color:#FF8D76}
 .tk-stoer>.tk-gruppe,.tk-anf>*,.tk-textfeld,[data-gruppe="dr"]{animation:spRein .25s ease}
 .tk-sym .tk-chips{animation:spRein .25s ease}
 .tk-fuer{margin-bottom:22px}
+.tk-datum[hidden]{display:none}
+@media(min-width:701px){.tk-datum{grid-column:2}}
 .tk-konto .tk-tipp{margin-top:4px}
 .tk-gitter-2{margin-top:22px;align-items:end}
 /* Anhang mit eigener Beschriftung, damit er auf einer Höhe mit „Seit wann?“ steht (Leon 30.11.2026) */

@@ -394,6 +394,16 @@ canvas.welle{position:absolute;inset:0;width:100%;height:100%;pointer-events:non
 .kontakt-form label small{font-weight:400;color:var(--muted)}
 .pf-hinweis{font-size:13px;color:var(--muted);margin-top:-4px}
 .kontakt-form .f-zeit[hidden]{display:none}
+i.pf{font-style:normal;color:var(--blau-t)}
+.kf-fm{font-size:13px;font-weight:700;color:#B8402A}.kf-fm[hidden]{display:none}
+body.dark .kf-fm{color:#FF8D76}
+.kontakt-form .feld.fehlt :is(input,textarea){border-color:#C9543C}
+.kf-ds-fm{margin-top:-8px}
+.kf-ok{display:flex;gap:16px;align-items:flex-start;outline:none}.kf-ok[hidden]{display:none}
+.kf-ok b{display:block;font:700 20px/1.3 Comfortaa,sans-serif;margin-bottom:6px}
+.kf-ok .kf-ok-s{color:var(--muted);line-height:1.55;overflow-wrap:anywhere}
+.kontakt-form.gesendet{align-content:center}
+.kontakt-form.gesendet>:not(.kf-ok){display:none}
 
 /* ---------- Leistungen im Detail (Leon 23.11.2026: Bereichsseiten mit mehr Inhalt, ohne zu überladen) ----------
    Zweistufig: Titel + ein Satz sichtbar, aufgeklappt Ausgangslage, was wir tun, was du davon hast. */
@@ -568,6 +578,7 @@ body.edit .ek:hover,body.edit .nk:hover{transform:none}
 
 /* ---------- Cookie-Karte unten links (Abstimmung 24.11.2026, Variante C) ---------- */
 .cc[hidden],.cc [hidden]{display:none!important}
+.cc .cc-nur-kurz{display:none}
 .cc{position:fixed;left:20px;bottom:20px;z-index:70;width:min(400px,calc(100% - 40px))}
 .cc-box{max-height:calc(100vh - 40px);overflow:auto;border-radius:26px;padding:24px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(24px) saturate(1.3);-webkit-backdrop-filter:blur(24px) saturate(1.3);border:1px solid var(--edge);box-shadow:var(--sh),var(--sh2),var(--hi);animation:ccRein .35s cubic-bezier(.2,.7,.2,1)}
 @keyframes ccRein{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
@@ -630,6 +641,7 @@ body.dark .cc-btn:hover{color:#fff}
 .nlz.gesendet .nlz-text{display:none}
 @media(max-width:900px){.nlb,.nlz{grid-template-columns:1fr}.nlz .nlb-fm,.nlz .nlb-hw{grid-column:1}}
 @media(max-width:520px){.nlb-feld{flex-direction:column}.nlb-feld .btn{width:100%}}
+@media(max-width:345px){form.nlb[data-nlb]{grid-template-columns:minmax(0,1fr)}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* ---------- Baustein kurzer Abschluss (statt Kontaktformular) ---------- */
@@ -665,7 +677,7 @@ body:not(.ldAlt) .ld-liste details[open] summary{padding-bottom:18px}
  body.ldReiter .ld-liste summary:after{display:none}
  body.ldReiter .ld-liste summary h3{font-size:clamp(24px,2vw,30px)}
  body.ldReiter .ld-liste details[open] summary{padding-bottom:26px}
- body.ldReiter .ld-a{display:block;margin:0;padding:0;border:0;border-radius:0;background:none}
+ body.ldReiter .ld-a,body.dark.ldReiter:not(.ldAlt) .ld-a{display:block;margin:0;padding:0;border:0;border-radius:0;background:none} /* zweiter Selektor: sonst gewinnt body.dark:not(.ldAlt) .ld-a mit eigener Fläche */
  body.ldReiter .ld-a>div,body.ldReiter .ld-a>div+div{display:grid;grid-template-columns:170px minmax(0,1fr);gap:20px;padding:18px 0;border-top:1px solid var(--edge)}
  body.ldReiter .ld-a h4{margin:2px 0 0}
  body.ldReiter .ld-a>div:last-child{margin-top:8px;padding:20px 22px;border:0;border-radius:18px;background:color-mix(in srgb,var(--blue) 5%,var(--bg))}
@@ -995,7 +1007,14 @@ body.hkAn .hk-rechts{display:flex;flex-direction:column;padding:22px 18px 14px;a
 .hk-ic svg{width:20px;height:20px;fill:none;stroke:var(--a1,var(--blue));stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .hk-z .pf{width:18px;height:18px;fill:none;stroke:var(--muted);stroke-width:1.8;transition:transform .2s,stroke .2s}
 .hk-z:hover .pf{transform:translateX(3px);stroke:var(--a1,var(--blue))}
-@media(max-width:1000px){body.hkAn .uhero-in.hk{grid-template-columns:1fr}}
+@media(max-width:1000px){body.hkAn .uhero-in.hk{grid-template-columns:minmax(0,1fr)}}
+/* Feste Wortgruppe in Überschriften: zusammen ab 601 px, am Handy darf sie umbrechen (Endabnahme 16.12.2026, Hero war rechts abgeschnitten) */
+.nb{white-space:nowrap}@media(max-width:600px){.nb{white-space:normal}}
+/* sehr schmale Handys: lange Wörter wie „Ansprechpartner“ bleiben in der Karte (Endabnahme 16.12.2026) */
+@media(max-width:385px){body.hkAn .uhero-in.hk .hk-karte h1,body.hkAn .uhero-in.hk:not(.hk-solo) .hk-karte h1{font-size:8.2vw}}
+@media(max-width:385px){header.kopf .w{padding-left:14px;gap:6px}header.kopf .kopf-r{gap:6px}header.kopf .cta.cta-fw{padding-left:12px;padding-right:12px}}
+@media(max-width:355px){header.kopf .kopf-r .kt-ticket{display:none}}
+@media(max-width:345px){main h1{font-size:28px!important}body.hkAn .uhero-in.hk .hk-karte h1{font-size:26px!important}}
 @media(max-width:600px){body.hkAn .hk-karte{padding:26px 22px 24px}body.hkAn .hk-rechts{padding:16px 10px 8px}}
 /* ================= Einstellungsfenster neu (Leon 25.11.2026): Reiter, Abschnitts-Zeilen mit Hintergrund und Welle ================= */
 .stg-reiter{display:flex;gap:4px;margin:12px 18px 2px;padding:4px;border-radius:100px;background:color-mix(in srgb,var(--text) 6%,transparent)}
@@ -1190,8 +1209,20 @@ body.ccL .cc-einst .cc-btns{justify-content:flex-end}
 @media(max-width:560px){
  body.ccL .cc{bottom:10px;width:calc(100% - 20px)}
  body.ccL:has(#stg) .cc{bottom:78px}
- body.ccL .cc-box{padding:16px 18px}
- body.ccL .cc-btns{flex-direction:column}
+ body.ccL .cc-box{padding:14px 16px 10px;border-radius:22px}
+ body.ccL .cc-einst .cc-btns{flex-direction:column}
+ /* Erste Ansicht (Endabnahme 16.12.2026: verdeckte die Hauptknöpfe): kurzer Text, „Alle akzeptieren“ und „Nur notwendige“ gleich groß nebeneinander,
+    darunter Einstellungen, Datenschutz und Impressum in einer Zeile. Die Überschrift bleibt für Screenreader. */
+ body.ccL .cc-start{display:flex;flex-wrap:wrap;gap:10px 8px;align-items:center}
+ body.ccL .cc-start>.cc-t{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
+ body.ccL .cc-start>.cc-text{flex:1 0 100%;font-size:14px;line-height:1.45}
+ body.ccL .cc-start>.cc-nur-kurz{display:block}body.ccL .cc-start>.cc-nur-lang{display:none}
+ body.ccL .cc-start>.cc-btns{display:contents}
+ body.ccL .cc-start .cc-btn{flex:1 1 0;padding:13px 8px}
+ body.ccL .cc-start .cc-btn[data-cc="einst"]{order:2;flex:none;border:0;background:none;padding:8px 0;font-weight:400;font-size:13.5px;text-decoration:underline;text-underline-offset:2px}
+ body.ccL .cc-start .cc-btn[data-cc="einst"]:is(:hover,:focus-visible){color:var(--text)}
+ body.ccL .cc-start>.cc-links{order:3;margin:0 0 0 auto;gap:16px}
+ body.ccL .cc-start>.cc-links a{padding:8px 0}
 }
 /* Logo in der Leiste (Leon 25.11.2026: „wirkt gestaucht“): eigene Größe --lgk (Standard 62 px statt 54 px), Leiste wächst mit,
    damit oben und unten Luft bleibt. Regler „Größe in der Leiste“ im Panel, gilt auf allen Seiten. */
@@ -1269,6 +1300,7 @@ body.dark.tkLogo .tk-l .logo-maske{background:#fff}
 .sz-liegt{bottom:calc(100% - 4px);right:var(--sz-lr,64px)}
 .sz-liegt svg{width:auto;height:58px}
 .hk-karte .sz-liegt{right:auto;left:var(--sz-ll,46px)}
+@media(max-width:700px){.uhero .hk-karte>.sz-oben{display:none}} /* Endabnahme 16.12.2026: hängende Deko lag am Handy auf der Brotkrume */
 .sz-folge{position:absolute;pointer-events:none;line-height:0}
 .sozial-hero .sz-folge svg{display:block;overflow:visible}
 .sozial-hero .sz-kugel svg{width:24px;height:42px}.sozial-hero .sz-hase svg{width:40px;height:56px}
@@ -1726,7 +1758,7 @@ body.dark .lg50[data-s="aus"]{--lg50-f:#FF8D76}
    <a href="kanzleien.html">Kanzleien</a>
    <a href="unternehmen.html">Unternehmen</a>
    <a href="managed-services.html">Managed Services</a>
-   <a href="#">News</a>
+   <a href="news.html">News</a>
    <a href="ueber-uns.html">Über uns<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></a>
   </nav>
   <a class="cta nav-alt" href="/fernwartung/cloudvibe-quicksupport.exe" download data-fw-pfad="/fernwartung/cloudvibe-quicksupport.exe" data-fw="02823 8901434-00">Fernwartung</a>
@@ -1915,8 +1947,7 @@ body.dark .lg50[data-s="aus"]{--lg50-f:#FF8D76}
   <span class="nlb-brief" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></span>
   <div>
    <b>Fast geschafft.</b>
-   <span class="nlb-ok-t"></span>
-   <a class="link" href="news-newsletter.html?nl=bestaetigt">Bestätigungslink öffnen (Vorschau)<svg class="pf" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+   <span class="nlb-ok-t"></span><!-- Nächster Zustand zum Prüfen: Newsletter-Seite mit ?nl=bestaetigt -->
   </div>
  </div>
 </form>
@@ -1953,8 +1984,14 @@ body.dark .lg50[data-s="aus"]{--lg50-f:#FF8D76}
     <div class="feld voll"><label for="f-text">Worum geht es? <i class="pf">*</i></label><textarea id="f-text" required></textarea></div>
     <p class="voll pf-hinweis"><i class="pf">*</i> Pflichtfeld</p>
     <input type="hidden" name="quelle" value="Startseite">
-    <label class="check voll"><input type="checkbox"> <span>Ich bin einverstanden, dass ihr meine Angaben zur Bearbeitung meiner Anfrage verwendet. Mehr dazu in unserer <a class="link-t" href="datenschutz.html">Datenschutzerklärung</a>.</span></label>
-    <div class="voll form-fuss"><button class="btn" type="submit">Anfrage senden</button><span class="hinweis leise" hidden>Mockup: Die Anfrage wird nicht verschickt.</span></div>
+    <label class="check voll"><input type="checkbox" class="kf-ds"> <span>Ich bin einverstanden, dass ihr meine Angaben zur Bearbeitung meiner Anfrage verwendet. Mehr dazu in unserer <a class="link-t" href="datenschutz.html" target="_blank" rel="noopener">Datenschutzerklärung</a>. <i class="pf">*</i></span></label>
+    <small class="kf-fm kf-ds-fm voll" hidden>Bitte bestätige noch die Einwilligung.</small>
+    <div class="voll form-fuss"><button class="btn" type="submit">Anfrage senden</button></div>
+    <!-- Bestätigung (basis.js „Kontaktformular“). Das Absenden ist simuliert: live erst zeigen, wenn die Anfrage wirklich angekommen ist. -->
+    <div class="kf-ok voll" hidden tabindex="-1">
+     <span class="nlb-brief" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+     <div><b class="kf-ok-t"></b><span class="kf-ok-s"></span></div>
+    </div>
    </form>
   </div>
  </div>
@@ -2003,7 +2040,7 @@ body.dark .lg50[data-s="aus"]{--lg50-f:#FF8D76}
     </div>
     <div>
      <h5>Bürozeiten</h5>
-     <p>Montag bis Freitag<br> von 8:00 bis 17:00 Uhr</p>
+     <p data-zeit="fuss">Montag bis Freitag<br> von 8:00 bis 17:00 Uhr</p>
     </div>
    </div>
   </div>
@@ -2028,7 +2065,7 @@ body.dark .lg50[data-s="aus"]{--lg50-f:#FF8D76}
    <h4>Telefon</h4>
    <ul><li><a href="tel:+492823890143460">+49 2823 8901434-60</a> <small>Vertrieb</small></li><li><a href="tel:+492823890143400">+49 2823 8901434-00</a> <small>Support</small></li></ul>
    <h4 class="fk-h2">Bürozeiten</h4>
-   <ul><li>Mo bis Fr, 8 bis 17 Uhr</li></ul>
+   <ul><li data-zeit="liste">Mo bis Fr, 8 bis 17 Uhr</li></ul>
   </div>
   <div class="fk-sp">
    <h4>E-Mail</h4>
@@ -2054,7 +2091,8 @@ body.dark .lg50[data-s="aus"]{--lg50-f:#FF8D76}
  <div class="cc-box" role="dialog" aria-modal="false" aria-labelledby="ccT">
   <div class="cc-start">
    <b class="cc-t" id="ccT">Cookies und Datenschutz</b>
-   <span class="cc-text">Wir nutzen notwendige Cookies, damit die Seite funktioniert. Mit deiner Zustimmung kommen Statistik, Marketing und externe Medien wie Karten oder Videos dazu. Deine Wahl kannst du jederzeit im Footer unter „Cookie-Einstellungen“ ändern.</span>
+   <span class="cc-text cc-nur-kurz">Notwendige Cookies setzen wir immer, Statistik, Marketing und externe Medien nur mit deinem Ja. Ändern kannst du das jederzeit im Footer.</span><!-- Handy (Endabnahme 16.12.2026): kurzer Text, damit die Abfrage die Hauptknöpfe frei lässt -->
+   <span class="cc-text cc-nur-lang">Wir nutzen notwendige Cookies, damit die Seite funktioniert. Mit deiner Zustimmung kommen Statistik, Marketing und externe Medien wie Karten oder Videos dazu. Deine Wahl kannst du jederzeit im Footer unter „Cookie-Einstellungen“ ändern.</span>
    <span class="cc-links"><a href="datenschutz.html">Datenschutz</a><a href="impressum.html">Impressum</a></span>
    <span class="cc-btns"><button type="button" class="cc-btn" data-cc="alle">Alle akzeptieren</button><button type="button" class="cc-btn" data-cc="noetig">Nur notwendige</button><button type="button" class="cc-btn" data-cc="einst">Einstellungen</button></span>
   </div>
@@ -2802,6 +2840,32 @@ const CV = (function () {
   document.querySelectorAll('.kontakt-form').forEach((f) => {
     const tel = f.querySelector('#f-tel'), zeit = f.querySelector('.f-zeit');
     if (tel && zeit) tel.addEventListener('input', () => (zeit.hidden = !tel.value.trim()));
+    /* Pflichtfelder prüfen, danach Bestätigung (Endabnahme 16.12.2026). Simuliert, es wird nichts verschickt; live an Odoo anbinden und die Bestätigung erst nach dem Versand zeigen. */
+    const felder = [...f.querySelectorAll('input[required],textarea[required]')], ds = f.querySelector('.kf-ds'), dsF = f.querySelector('.kf-ds-fm'), fertig = f.querySelector('.kf-ok');
+    if (!ds || !fertig) return;
+    const gut = (i) => (i.type === 'email' ? /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(i.value.trim()) : !!i.value.trim());
+    const zeige = (i, ok) => {
+      const box = i.closest('.feld'); let m = box.querySelector('.kf-fm');
+      box.classList.toggle('fehlt', !ok);
+      if (ok) { i.removeAttribute('aria-invalid'); i.removeAttribute('aria-describedby'); if (m) m.remove(); return; }
+      if (!m) { m = document.createElement('small'); m.className = 'kf-fm'; m.id = i.id + '-fm'; box.appendChild(m); }
+      m.textContent = i.type === 'email' ? 'Bitte eine gültige E-Mail-Adresse.' : 'Bitte ausfüllen.';
+      i.setAttribute('aria-invalid', 'true'); i.setAttribute('aria-describedby', m.id);
+    };
+    felder.forEach((i) => i.addEventListener('input', () => { if (i.closest('.feld').classList.contains('fehlt') && gut(i)) zeige(i, true); }));
+    ds.addEventListener('change', () => { if (ds.checked) dsF.hidden = true; });
+    f.addEventListener('submit', (e) => {
+      e.preventDefault();
+      felder.forEach((i) => zeige(i, gut(i)));
+      dsF.hidden = ds.checked;
+      const erst = felder.find((i) => !gut(i)) || (ds.checked ? null : ds);
+      if (erst) { erst.focus(); return; }
+      const w = (id) => f.querySelector('#' + id).value.trim(), tel2 = w('f-tel');
+      fertig.querySelector('.kf-ok-t').textContent = `Danke, ${w('f-vorname')}. Deine Anfrage ist bei uns.`;
+      fertig.querySelector('.kf-ok-s').textContent = `Wir melden uns per E-Mail an ${w('f-mail')}${tel2 ? ` oder telefonisch unter ${tel2}` : ''}.`;
+      f.classList.add('gesendet'); fertig.hidden = false; fertig.focus({ preventScroll: true });
+      if (fertig.getBoundingClientRect().top < 100) f.scrollIntoView({ block: 'center' });
+    });
   });
 
   /* ---- Unterseiten-Hero und stehende Wellen: siehe „Heros“ weiter unten (nach den Bändern, die sie zeichnen) ---- */
@@ -2815,7 +2879,7 @@ const CV = (function () {
       if (!ok) { i.focus(); return; }
       const ber = [...f.querySelectorAll('.nlb-themen input:checked')].map((x) => x.nextElementSibling.textContent);
       f.querySelector('.nlb-ok-t').textContent = ' Wir haben dir eine E-Mail an ' + i.value.trim() + ' geschickt. Klick auf den Link darin, dann bist du angemeldet.' +
-        (ber.length ? ' Bereiche: ' + ber.join(', ') + '.' : '') + ' (Mockup, nichts verschickt.)';
+        (ber.length ? ' Bereiche: ' + ber.join(', ') + '.' : '');
       f.classList.add('gesendet');
       f.querySelector('.nlb-ok').hidden = false;
     });
@@ -3880,8 +3944,41 @@ const CV_INHALT = (function () {
   const telIntl = (n) => '+49 ' + String(n).trim().replace(/^0/, '');
   const telHref = (n) => '+49' + String(n).replace(/\D/g, '').replace(/^0/, '');
   const START_TEL = { sales: '02823 8901434-60', support: '02823 8901434-00', notfall: '02823 8901434-99' };
-  const START_ZEIT = 'Mo bis Fr 8 bis 17 Uhr';
-  const START_ADR = 'Von-Monschaw-Str. 12a';
+  /* Kontakt und Zeiten (Endabnahme 16.12.2026): eine Quelle für Nummern, Bürozeiten, Büro und E-Mails. Bürozeiten je Wochentag (Leon 16.12.2026: kürzerer Freitag muss gehen),
+     daraus entstehen alle Schreibweisen der Seite, die Firmendaten für Google und die Nummernwahl im Ticket (tags Support, sonst Notfall). */
+  const TAGE = [['Mo', 'Montag', 'Monday'], ['Di', 'Dienstag', 'Tuesday'], ['Mi', 'Mittwoch', 'Wednesday'], ['Do', 'Donnerstag', 'Thursday'], ['Fr', 'Freitag', 'Friday'], ['Sa', 'Samstag', 'Saturday'], ['So', 'Sonntag', 'Sunday']];
+  const START_KONTAKT = { sales: START_TEL.sales, support: START_TEL.support, notfall: START_TEL.notfall, 
+    oeffnung: { Mo: ['08:00', '17:00'], Di: ['08:00', '17:00'], Mi: ['08:00', '17:00'], Do: ['08:00', '17:00'], Fr: ['08:00', '17:00'], Sa: null, So: null }, // je Tag [von, bis] oder null = geschlossen
+    adresse: 'Von-Monschaw-Str. 12a', ort: '47574 Goch', sitz: 'Maria-Niemann-Weg 10', sitzOrt: '47574 Goch', // Büro und Firmensitz sind zwei Adressen
+    mail: 'kontakt@cloudvibe.de', mailHc: 'wecare@cloudvibe.de', mailKu: 'weenable@cloudvibe.de', mailSupport: 'support@cloudvibe.de', mailJobs: 'hire@cloudvibe.de' };
+  const kontaktDaten = (k) => {
+    const r = Object.assign({}, START_KONTAKT);
+    Object.keys(START_KONTAKT).forEach((n) => { if (k && k[n]) r[n] = k[n]; });
+    // Stand vor dem 16.12.2026: Bürozeiten als freier Text „Mo bis Fr 8 bis 17 Uhr“
+    const m = k && !k.oeffnung && /^(Mo|Di|Mi|Do|Fr|Sa|So)[a-z]* bis (Mo|Di|Mi|Do|Fr|Sa|So)[a-z]*,? (?:von )?(\d{1,2})(?::(\d\d))? bis (\d{1,2})(?::(\d\d))?/.exec(k.tagVon ? `${k.tagVon} bis ${k.tagBis} ${k.zeitVon} bis ${k.zeitBis}` : k.zeiten || '');
+    if (m) { const z = [m[3].padStart(2, '0') + ':' + (m[4] || '00'), m[5].padStart(2, '0') + ':' + (m[6] || '00')]; r.oeffnung = Object.fromEntries(TAGE.map(([t], i) => [t, i >= tagNr(m[1]) && i <= tagNr(m[2]) ? z : null])); }
+    return r;
+  };
+  const tagNr = (t) => TAGE.findIndex((x) => x[0] === t);
+  // Aufeinanderfolgende Tage mit gleichen Zeiten zusammenfassen: [{ tage: [0,1,2,3], von, bis }, { tage: [4], von, bis }]
+  const zeitGruppen = (k) => TAGE.reduce((l, [t], i) => {
+    const z = k.oeffnung[t], g = l[l.length - 1];
+    if (!z) return l;
+    if (g && g.tage[g.tage.length - 1] === i - 1 && g.von === z[0] && g.bis === z[1]) g.tage.push(i); else l.push({ tage: [i], von: z[0], bis: z[1] });
+    return l;
+  }, []);
+  // Alle Schreibweisen der Seite. Text: ganze Wendungen zum Tauschen. html: für Stellen mit Zeilenumbruch (data-zeit="zeilen|fuss|liste")
+  const zeitTexte = (k) => {
+    const g = zeitGruppen(k), tage = (x, i) => (x.tage.length === 1 ? TAGE[x.tage[0]][i] : TAGE[x.tage[0]][i] + (x.tage.length === 2 ? ' und ' : ' bis ') + TAGE[x.tage[x.tage.length - 1]][i]);
+    const kurz = (z) => { const [h, m] = z.split(':'); return +h + (m === '00' ? '' : ':' + m); }, lang = (z) => +z.split(':')[0] + ':' + z.split(':')[1], voll = (z) => z;
+    const uhr = (x, f) => `${f(x.von)} bis ${f(x.bis)} Uhr`, reihe = (f, zw) => g.map(f).join(zw);
+    const komma = g.length === 1 ? ', ' : ' ';
+    return {
+      text: { kurz: reihe((x) => tage(x, 0) + ' ' + uhr(x, kurz), ', '), komma: reihe((x) => tage(x, 0) + komma + uhr(x, kurz), ', '), langKomma: reihe((x) => tage(x, 1) + komma + uhr(x, kurz), ', '),
+        lang: reihe((x) => tage(x, 1) + ' von ' + uhr(x, lang), ' und '), satz: reihe((x) => tage(x, 1) + ' von ' + uhr(x, kurz), ' und '), agb: reihe((x) => tage(x, 1) + ' ' + uhr(x, voll), ' und ') },
+      html: { zeilen: reihe((x) => tage(x, 1) + '<br>' + uhr(x, kurz), '<br>'), fuss: reihe((x) => tage(x, 1) + '<br> von ' + uhr(x, lang), '<br>'), liste: reihe((x) => tage(x, 0) + ', ' + uhr(x, kurz), '<br>') },
+    };
+  };
 
   let d = null;
   try { d = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
@@ -3932,7 +4029,10 @@ const CV_INHALT = (function () {
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fwSetzen); else fwSetzen();
 
-  const api = { KEY, ICONS, svg, esc, datumLang, telIntl, telHref, START_TEL, START_ZEIT, START_ADR, daten: d || {},
+  const K = kontaktDaten(d && d.kontakt), minuten = (z) => +z.split(':')[0] * 60 + +z.split(':')[1];
+  const api = { KEY, ICONS, svg, esc, datumLang, telIntl, telHref, START_TEL, START_KONTAKT, TAGE, kontaktDaten, kontakt: K, daten: d || {},
+    zeitSatz: () => zeitTexte(K).text.satz, // „Montag bis Freitag von 8 bis 17 Uhr“
+    offen: (tag, min) => { const z = K.oeffnung[TAGE[tag][0]]; return !!z && min >= minuten(z[0]) && min < minuten(z[1]); }, // tag 0 = Montag, min = Minuten seit Mitternacht
     FW_START, fwListe, fwWahl, fwSys,
     speichern(x) { try { localStorage.setItem(KEY, JSON.stringify(x)); } catch (e) { return false; } return true; } };
   if (!d) { leiste(); return api; }
@@ -3977,23 +4077,40 @@ const CV_INHALT = (function () {
     });
   }
 
-  /* ---- Kontakt und Zeiten: Nummern, Bürozeiten, Büroadresse überall tauschen (Text und tel:-Links) ---- */
+  /* ---- Kontakt und Zeiten: Nummern, Bürozeiten, Büroadresse und E-Mails überall tauschen (Text, tel:- und mailto:-Links, Firmendaten im JSON-LD).
+     Die AGB ziehen mit (Leon 16.12.2026): Service-Zeiten (§ 8) und Büroanschrift (§ 10); die Zuschläge (§ 9) beziehen sich auf „Beginn/Ende der Service-Zeit“ und bleiben.
+     Der Ort wechselt nur im Block mit der passenden Straße, Büro und Firmensitz haben heute dieselbe PLZ. ---- */
   if (d.kontakt) {
-    const k = d.kontakt, paare = [];
+    const S = START_KONTAKT, paare = new Map();
+    const paar = (a, b) => { if (a !== b) paare.set(a, b); };
     ['sales', 'support', 'notfall'].forEach((n) => {
-      if (!k[n] || k[n] === START_TEL[n]) return;
-      paare.push([START_TEL[n], k[n]], [telIntl(START_TEL[n]), telIntl(k[n])]);
-      $$(`a[href="tel:${telHref(START_TEL[n])}"]`).forEach((a) => (a.href = 'tel:' + telHref(k[n])));
+      if (K[n] === S[n]) return;
+      paar(S[n], K[n]); paar(telIntl(S[n]), telIntl(K[n])); paar('+4928238901434' + S[n].slice(S[n].lastIndexOf('-')), telIntl(K[n]));
+      $$(`a[href="tel:${telHref(S[n])}"]`).forEach((a) => { a.href = 'tel:' + telHref(K[n]); });
     });
-    if (k.zeiten && k.zeiten !== START_ZEIT) paare.push([START_ZEIT, k.zeiten], ['Mo bis Fr, 8 bis 17 Uhr', k.zeiten]);
-    if (k.adresse && k.adresse !== START_ADR) paare.push([START_ADR, k.adresse]);
-    if (paare.length) {
+    ['mail', 'mailHc', 'mailKu', 'mailSupport', 'mailJobs'].forEach((n) => {
+      if (K[n] === S[n]) return;
+      paar(S[n], K[n]);
+      $$(`a[href^="mailto:${S[n]}"]`).forEach((a) => { a.href = a.getAttribute('href').replace(S[n], K[n]); });
+    });
+    const zA = zeitTexte(S), zN = zeitTexte(K);
+    if (zA.text.kurz !== zN.text.kurz) {
+      Object.keys(zA.text).forEach((n) => paar(zA.text[n], zN.text[n]));
+      $$('[data-zeit]').forEach((e) => { e.innerHTML = zN.html[e.dataset.zeit]; });
+    }
+    paar(S.adresse, K.adresse); paar(S.sitz, K.sitz);
+    const ortNeu = K.ort !== S.ort || K.sitzOrt !== S.sitzOrt;
+    if (paare.size || ortNeu) {
+      const muster = paare.size ? new RegExp([...paare.keys()].sort((a, b) => b.length - a.length).map((s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'g') : null;
+      const bueros = new Map(), amBuero = (el) => { const b = el.closest('address,p,dd,li,td') || el; if (!bueros.has(b)) bueros.set(b, b.textContent.includes(S.adresse) ? [S.ort, K.ort] : b.textContent.includes(S.sitz) ? [S.sitzOrt, K.sitzOrt] : null); return bueros.get(b); };
       const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
       for (let t = w.nextNode(); t; t = w.nextNode()) {
-        if (t.parentElement && t.parentElement.closest('script,style')) continue;
-        let v = t.nodeValue, neu = v;
-        paare.forEach(([a, b]) => { if (neu.includes(a)) neu = neu.split(a).join(b); });
-        if (neu !== v) t.nodeValue = neu;
+        const el = t.parentElement;
+        if (!el || el.closest('script,style')) continue;
+        const buero = ortNeu && amBuero(el); // vor dem Tauschen merken
+        let neu = muster ? t.nodeValue.replace(muster, (x) => paare.get(x)) : t.nodeValue;
+        if (buero) neu = neu.split(buero[0]).join(buero[1]);
+        if (neu !== t.nodeValue) t.nodeValue = neu;
       }
     }
   }
@@ -4044,13 +4161,21 @@ const CV_INHALT = (function () {
   }
 
   /* ---- Firmendaten im JSON-LD (Chat 29): Social-Adressen als sameAs, Gründungsjahr als foundingDate (aus der Ersteinrichtung) ---- */
-  if (d.social || (d.firma && d.firma.gruendung)) {
+  if (d.social || d.kontakt || (d.firma && d.firma.gruendung)) {
     $$('script[type="application/ld+json"]').forEach((s) => {
       let j; try { j = JSON.parse(s.textContent); } catch (e) { return; }
       let geaendert = false;
       const firmen = (j['@graph'] || [j]).filter((o) => o && typeof o['@id'] === 'string' && /#firma$/.test(o['@id']) && o.name);
       firmen.forEach((f) => {
         if (d.social) { const urls = Object.values(d.social).filter((u) => typeof u === 'string' && /^https?:\/\//.test(u)); if (urls.length) { f.sameAs = [...new Set(urls)]; geaendert = true; } }
+        if (d.kontakt) { // Endabnahme 16.12.2026: Firmendaten für Google folgen „Kontakt und Zeiten“
+          const tel = (n) => '+' + telHref(n).replace(/\D/g, ''), o = /^(\d{5})\s+(.+)$/.exec(K.ort);
+          f.telephone = tel(K.sales); f.email = K.mail;
+          if (f.address) { f.address.streetAddress = K.adresse; if (o) { f.address.postalCode = o[1]; f.address.addressLocality = o[2]; } }
+          f.openingHoursSpecification = zeitGruppen(K).map((g) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: g.tage.map((i) => TAGE[i][2]), opens: g.von, closes: g.bis }));
+          (f.contactPoint || []).forEach((c) => { const sup = c.contactType === 'technical support'; c.telephone = tel(sup ? K.support : K.sales); c.email = sup ? K.mailSupport : K.mail; });
+          geaendert = true;
+        }
         if (d.firma && /^\d{4}$/.test(String(d.firma.gruendung || ''))) { f.foundingDate = String(d.firma.gruendung); geaendert = true; }
       });
       if (geaendert) s.textContent = JSON.stringify(j);

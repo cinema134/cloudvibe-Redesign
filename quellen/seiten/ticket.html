@@ -28,7 +28,7 @@
      <div class="tk-code" hidden>
       <div class="tk-erkannt" hidden>
        <span class="tk-erk-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
-       <span class="tk-erk-t"><b id="tkErkName">Drucker Empfang</b><span id="tkErkInfo">Praxis am Markt · Gerät CV-4K7P</span></span>
+       <span class="tk-erk-t"><b id="tkErkName"></b><span id="tkErkInfo"></span></span>
        <button type="button" class="tk-link" data-code-weg>Anderes Gerät</button>
       </div>
       <div class="tk-code-ein">
@@ -82,7 +82,7 @@
       <div class="tk-ger-in" hidden>
        <div class="tk-ger">
         <span class="tk-erk-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
-        <span class="tk-erk-t"><b class="tk-ger-n">PC Behandlung 2</b><span class="tk-ger-i">Praxis am Markt · Behandlung 2</span></span>
+        <span class="tk-erk-t"><b class="tk-ger-n"></b><span class="tk-ger-i"></span></span>
        </div>
        <div class="feld tk-gruppe" data-gruppe="weg">
         <label>Zeigen oder beschreiben? <span class="tk-pf">*</span></label>
@@ -203,6 +203,7 @@
        <div class="feld"><label for="tk-person">Für wen? <span class="tk-pf">*</span></label><input id="tk-person" placeholder="Vor- und Nachname"><small class="tk-fm">Bitte den Namen der Person.</small></div>
        <div class="feld"><label for="tk-bis">Bis wann?</label>
         <select id="tk-bis"><option value="">Ohne festen Termin</option><option>Heute noch</option><option>In den nächsten Tagen</option><option>Nächste Woche</option><option>Zu einem bestimmten Datum</option></select></div>
+       <div class="feld tk-datum" hidden><label for="tk-datum">An welchem Tag? <span class="tk-pf">*</span></label><input id="tk-datum" type="date"><small class="tk-fm">Bitte einen Tag ab heute wählen.</small></div>
       </div>
      <div class="feld tk-gruppe" data-gruppe="dr" hidden>
       <label>Kannst du weiterarbeiten? <span class="tk-pf">*</span></label>
@@ -289,7 +290,7 @@
     <fieldset class="tk-s" data-s="3" hidden>
      <legend>Wer meldet sich?</legend>
      <div class="tk-gemerkt" hidden>
-      <span class="tk-erk-t"><b id="tkGemName">Anna Beispiel</b><span id="tkGemInfo">Praxis am Markt · 02823 123456</span></span>
+      <span class="tk-erk-t"><b id="tkGemName"></b><span id="tkGemInfo"></span></span>
       <button type="button" class="tk-link" data-gem-weg>Nicht du? Ändern</button>
      </div>
      <div class="tk-gitter tk-kontakt">
@@ -299,7 +300,7 @@
       <div class="feld"><label for="tk-mail">E-Mail <span class="tk-pf">*</span></label><input id="tk-mail" type="email" required autocomplete="email"><small class="tk-fm">Bitte eine gültige E-Mail-Adresse.</small></div>
      </div>
      <label class="check tk-merk"><input type="checkbox" id="tk-merk" checked> <span>Meine Angaben auf diesem Gerät merken. Beim nächsten Ticket sind sie schon ausgefüllt.</span></label>
-     <label class="check tk-ds"><input type="checkbox" id="tk-ds"> <span>Ich bin einverstanden, dass ihr meine Angaben zur Bearbeitung des Tickets verwendet. Mehr dazu in der <a class="link-t" href="#">Datenschutzerklärung</a>. <span class="tk-pf">*</span></span></label>
+     <label class="check tk-ds"><input type="checkbox" id="tk-ds"> <span>Ich bin einverstanden, dass ihr meine Angaben zur Bearbeitung des Tickets verwendet. Mehr dazu in der <a class="link-t" href="{{LINK:datenschutz}}" target="_blank" rel="noopener">Datenschutzerklärung</a>. <span class="tk-pf">*</span></span></label>
      <small class="tk-fm tk-ds-fm">Bitte bestätigen.</small>
      <div class="tk-akt"><button type="button" class="btn leise-btn" data-weiter="2">Zurück</button><button type="submit" class="btn">Ticket senden</button></div>
     </fieldset>

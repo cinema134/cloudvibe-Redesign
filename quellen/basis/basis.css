@@ -377,6 +377,16 @@ canvas.welle{position:absolute;inset:0;width:100%;height:100%;pointer-events:non
 .kontakt-form label small{font-weight:400;color:var(--muted)}
 .pf-hinweis{font-size:13px;color:var(--muted);margin-top:-4px}
 .kontakt-form .f-zeit[hidden]{display:none}
+i.pf{font-style:normal;color:var(--blau-t)}
+.kf-fm{font-size:13px;font-weight:700;color:#B8402A}.kf-fm[hidden]{display:none}
+body.dark .kf-fm{color:#FF8D76}
+.kontakt-form .feld.fehlt :is(input,textarea){border-color:#C9543C}
+.kf-ds-fm{margin-top:-8px}
+.kf-ok{display:flex;gap:16px;align-items:flex-start;outline:none}.kf-ok[hidden]{display:none}
+.kf-ok b{display:block;font:700 20px/1.3 Comfortaa,sans-serif;margin-bottom:6px}
+.kf-ok .kf-ok-s{color:var(--muted);line-height:1.55;overflow-wrap:anywhere}
+.kontakt-form.gesendet{align-content:center}
+.kontakt-form.gesendet>:not(.kf-ok){display:none}
 
 /* ---------- Leistungen im Detail (Leon 23.11.2026: Bereichsseiten mit mehr Inhalt, ohne zu überladen) ----------
    Zweistufig: Titel + ein Satz sichtbar, aufgeklappt Ausgangslage, was wir tun, was du davon hast. */
@@ -551,6 +561,7 @@ body.edit .ek:hover,body.edit .nk:hover{transform:none}
 
 /* ---------- Cookie-Karte unten links (Abstimmung 24.11.2026, Variante C) ---------- */
 .cc[hidden],.cc [hidden]{display:none!important}
+.cc .cc-nur-kurz{display:none}
 .cc{position:fixed;left:20px;bottom:20px;z-index:70;width:min(400px,calc(100% - 40px))}
 .cc-box{max-height:calc(100vh - 40px);overflow:auto;border-radius:26px;padding:24px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(24px) saturate(1.3);-webkit-backdrop-filter:blur(24px) saturate(1.3);border:1px solid var(--edge);box-shadow:var(--sh),var(--sh2),var(--hi);animation:ccRein .35s cubic-bezier(.2,.7,.2,1)}
 @keyframes ccRein{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
@@ -613,6 +624,7 @@ body.dark .cc-btn:hover{color:#fff}
 .nlz.gesendet .nlz-text{display:none}
 @media(max-width:900px){.nlb,.nlz{grid-template-columns:1fr}.nlz .nlb-fm,.nlz .nlb-hw{grid-column:1}}
 @media(max-width:520px){.nlb-feld{flex-direction:column}.nlb-feld .btn{width:100%}}
+@media(max-width:345px){form.nlb[data-nlb]{grid-template-columns:minmax(0,1fr)}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* ---------- Baustein kurzer Abschluss (statt Kontaktformular) ---------- */
@@ -648,7 +660,7 @@ body:not(.ldAlt) .ld-liste details[open] summary{padding-bottom:18px}
  body.ldReiter .ld-liste summary:after{display:none}
  body.ldReiter .ld-liste summary h3{font-size:clamp(24px,2vw,30px)}
  body.ldReiter .ld-liste details[open] summary{padding-bottom:26px}
- body.ldReiter .ld-a{display:block;margin:0;padding:0;border:0;border-radius:0;background:none}
+ body.ldReiter .ld-a,body.dark.ldReiter:not(.ldAlt) .ld-a{display:block;margin:0;padding:0;border:0;border-radius:0;background:none} /* zweiter Selektor: sonst gewinnt body.dark:not(.ldAlt) .ld-a mit eigener Fläche */
  body.ldReiter .ld-a>div,body.ldReiter .ld-a>div+div{display:grid;grid-template-columns:170px minmax(0,1fr);gap:20px;padding:18px 0;border-top:1px solid var(--edge)}
  body.ldReiter .ld-a h4{margin:2px 0 0}
  body.ldReiter .ld-a>div:last-child{margin-top:8px;padding:20px 22px;border:0;border-radius:18px;background:color-mix(in srgb,var(--blue) 5%,var(--bg))}
@@ -978,7 +990,14 @@ body.hkAn .hk-rechts{display:flex;flex-direction:column;padding:22px 18px 14px;a
 .hk-ic svg{width:20px;height:20px;fill:none;stroke:var(--a1,var(--blue));stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .hk-z .pf{width:18px;height:18px;fill:none;stroke:var(--muted);stroke-width:1.8;transition:transform .2s,stroke .2s}
 .hk-z:hover .pf{transform:translateX(3px);stroke:var(--a1,var(--blue))}
-@media(max-width:1000px){body.hkAn .uhero-in.hk{grid-template-columns:1fr}}
+@media(max-width:1000px){body.hkAn .uhero-in.hk{grid-template-columns:minmax(0,1fr)}}
+/* Feste Wortgruppe in Überschriften: zusammen ab 601 px, am Handy darf sie umbrechen (Endabnahme 16.12.2026, Hero war rechts abgeschnitten) */
+.nb{white-space:nowrap}@media(max-width:600px){.nb{white-space:normal}}
+/* sehr schmale Handys: lange Wörter wie „Ansprechpartner“ bleiben in der Karte (Endabnahme 16.12.2026) */
+@media(max-width:385px){body.hkAn .uhero-in.hk .hk-karte h1,body.hkAn .uhero-in.hk:not(.hk-solo) .hk-karte h1{font-size:8.2vw}}
+@media(max-width:385px){header.kopf .w{padding-left:14px;gap:6px}header.kopf .kopf-r{gap:6px}header.kopf .cta.cta-fw{padding-left:12px;padding-right:12px}}
+@media(max-width:355px){header.kopf .kopf-r .kt-ticket{display:none}}
+@media(max-width:345px){main h1{font-size:28px!important}body.hkAn .uhero-in.hk .hk-karte h1{font-size:26px!important}}
 @media(max-width:600px){body.hkAn .hk-karte{padding:26px 22px 24px}body.hkAn .hk-rechts{padding:16px 10px 8px}}
 /* ================= Einstellungsfenster neu (Leon 25.11.2026): Reiter, Abschnitts-Zeilen mit Hintergrund und Welle ================= */
 .stg-reiter{display:flex;gap:4px;margin:12px 18px 2px;padding:4px;border-radius:100px;background:color-mix(in srgb,var(--text) 6%,transparent)}
@@ -1173,8 +1192,20 @@ body.ccL .cc-einst .cc-btns{justify-content:flex-end}
 @media(max-width:560px){
  body.ccL .cc{bottom:10px;width:calc(100% - 20px)}
  body.ccL:has(#stg) .cc{bottom:78px}
- body.ccL .cc-box{padding:16px 18px}
- body.ccL .cc-btns{flex-direction:column}
+ body.ccL .cc-box{padding:14px 16px 10px;border-radius:22px}
+ body.ccL .cc-einst .cc-btns{flex-direction:column}
+ /* Erste Ansicht (Endabnahme 16.12.2026: verdeckte die Hauptknöpfe): kurzer Text, „Alle akzeptieren“ und „Nur notwendige“ gleich groß nebeneinander,
+    darunter Einstellungen, Datenschutz und Impressum in einer Zeile. Die Überschrift bleibt für Screenreader. */
+ body.ccL .cc-start{display:flex;flex-wrap:wrap;gap:10px 8px;align-items:center}
+ body.ccL .cc-start>.cc-t{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
+ body.ccL .cc-start>.cc-text{flex:1 0 100%;font-size:14px;line-height:1.45}
+ body.ccL .cc-start>.cc-nur-kurz{display:block}body.ccL .cc-start>.cc-nur-lang{display:none}
+ body.ccL .cc-start>.cc-btns{display:contents}
+ body.ccL .cc-start .cc-btn{flex:1 1 0;padding:13px 8px}
+ body.ccL .cc-start .cc-btn[data-cc="einst"]{order:2;flex:none;border:0;background:none;padding:8px 0;font-weight:400;font-size:13.5px;text-decoration:underline;text-underline-offset:2px}
+ body.ccL .cc-start .cc-btn[data-cc="einst"]:is(:hover,:focus-visible){color:var(--text)}
+ body.ccL .cc-start>.cc-links{order:3;margin:0 0 0 auto;gap:16px}
+ body.ccL .cc-start>.cc-links a{padding:8px 0}
 }
 /* Logo in der Leiste (Leon 25.11.2026: „wirkt gestaucht“): eigene Größe --lgk (Standard 62 px statt 54 px), Leiste wächst mit,
    damit oben und unten Luft bleibt. Regler „Größe in der Leiste“ im Panel, gilt auf allen Seiten. */
@@ -1252,6 +1283,7 @@ body.dark.tkLogo .tk-l .logo-maske{background:#fff}
 .sz-liegt{bottom:calc(100% - 4px);right:var(--sz-lr,64px)}
 .sz-liegt svg{width:auto;height:58px}
 .hk-karte .sz-liegt{right:auto;left:var(--sz-ll,46px)}
+@media(max-width:700px){.uhero .hk-karte>.sz-oben{display:none}} /* Endabnahme 16.12.2026: hängende Deko lag am Handy auf der Brotkrume */
 .sz-folge{position:absolute;pointer-events:none;line-height:0}
 .sozial-hero .sz-folge svg{display:block;overflow:visible}
 .sozial-hero .sz-kugel svg{width:24px;height:42px}.sozial-hero .sz-hase svg{width:40px;height:56px}

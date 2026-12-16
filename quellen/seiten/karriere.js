@@ -9,7 +9,7 @@
   const quelle = document.getElementById('stellen-daten');
   if (!liste || !quelle) return;
   const SPEICHER = 'cloudvibe-karriere-stellen';
-  const MAIL = 'hire@cloudvibe.de';
+  const MAIL = CV_INHALT.kontakt.mailJobs; // „Kontakt und Zeiten“ im Editor, Ausgangsstand hire@cloudvibe.de
   const PFEIL = '<svg class="pf" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   const esc = (s) => String(s || '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const zeilen = (s) => String(s || '').split('\n').map((z) => z.trim()).filter(Boolean);

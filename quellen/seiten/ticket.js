@@ -78,12 +78,21 @@
     const anf = gewaehlt('tk-anf');
     schalte($('.tk-konto'), art === 'anfrage' && anf === 'Passwort vergessen oder gesperrt');
     $('.tk-fuer').hidden = !(art === 'anfrage' && MIT_PERSON.includes(anf));
+    datumFeld();
     $('.tk-code').hidden = variante !== 'b' || art === 'anfrage';
     $('#tk-text').placeholder = (art === 'anfrage' && TIPP[anf]) || TIPP_STD;
     textPflicht();
     schrittleiste();
     aufdecken();
   }
+  /* „Zu einem bestimmten Datum“: Datumsfeld einblenden, Pflicht, frühestens heute (Endabnahme 16.12.2026) */
+  const heuteIso = () => { const d = new Date(); return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map((n) => String(n).padStart(2, '0')).join('-'); };
+  const mitDatum = () => $('#tk-bis').value === 'Zu einem bestimmten Datum';
+  function datumFeld() {
+    const box = $('.tk-datum'); box.hidden = !mitDatum(); box.classList.remove('fehlt');
+    $('#tk-datum').min = heuteIso();
+  }
+  $('#tk-bis').addEventListener('change', datumFeld);
   $$('input[name="tk-art"],input[name="tk-anf"]').forEach((r) => r.addEventListener('change', anliegen));
 
   /* Nicht überladen (Leon 30.11.2026: „darf nicht überladen wirken“): Schritt 1 zeigt immer nur die nächste Frage.
@@ -107,7 +116,7 @@
      bekannt: Wahl Zeigen oder Beschreiben, unbekannt: Folgefragen wie bisher.
      Ob das Gerät bekannt ist, ist hier simuliert (Panel „Gerät bei Arbeitsplatz“ bzw. ?geraet=bekannt|unbekannt, oder Geräte-Code ?tkv=b&g=…),
      die echte Erkennung kommt aus der Anbindung. ---- */
-  let demoBekannt = true;
+  let demoBekannt = false; // ohne Anbindung kennt die Seite kein Gerät (Endabnahme 16.12.2026: zeigte jedem das Beispielgerät)
   let geprueft = false; // Prüfung für die aktuelle Wahl „Arbeitsplatz“ ist gelaufen
   let erkStand = 'pruef'; // pruef | da
   let weg = ''; // zeigen | beschreiben
@@ -306,9 +315,9 @@
     const z = Q.get('sich53zeit');
     if (z === 'tag' || z === 'nacht') return z === 'tag';
     try {
-      const t = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Berlin', weekday: 'short', hour: 'numeric', hourCycle: 'h23' }).formatToParts(new Date()).map((p) => [p.type, p.value]));
-      return !['Sat', 'Sun'].includes(t.weekday) && +t.hour >= 8 && +t.hour < 17;
-    } catch (e) { const d = new Date(); return d.getDay() > 0 && d.getDay() < 6 && d.getHours() >= 8 && d.getHours() < 17; }
+      const t = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Berlin', weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(new Date()).map((p) => [p.type, p.value]));
+      return CV_INHALT.offen(['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].indexOf(t.weekday), +t.hour * 60 + +t.minute);
+    } catch (e) { const d = new Date(); return CV_INHALT.offen((d.getDay() + 6) % 7, d.getHours() * 60 + d.getMinutes()); } // Bürozeiten aus „Kontakt und Zeiten“
   }
   function s53Zeit() {
     const tag = servicezeit();
@@ -339,6 +348,7 @@
         const gut = !!$('input:checked', g); g.classList.toggle('fehlt', !gut); if (!gut) ok = false;
       });
       if (sichtbar($('#tk-person')) && !feldOk($('#tk-person'))) ok = false;
+      if (sichtbar($('#tk-datum')) && !pruefe($('#tk-datum'), $('#tk-datum').value >= heuteIso())) ok = false;
       if (textNoetig() && !feldOk($('#tk-text'))) ok = false;
     }
     if (n === 2) {
@@ -443,7 +453,7 @@
   if (typeof CV !== 'undefined' && CV.panelZeile) {
     const g = document.createElement('div');
     g.className = 'stg-z'; g.dataset.ziel = '#ticket';
-    g.innerHTML = '<span>Gerät bei Arbeitsplatz (Konzept 43)</span><div class="seg"><button type="button" data-tkger="bekannt" class="on">Bekannt</button><button type="button" data-tkger="unbekannt">Unbekannt</button></div>';
+    g.innerHTML = '<span>Gerät bei Arbeitsplatz (Konzept 43)</span><div class="seg"><button type="button" data-tkger="bekannt">Bekannt</button><button type="button" data-tkger="unbekannt" class="on">Unbekannt</button></div>';
     CV.panelZeile(g);
     g.querySelectorAll('[data-tkger]').forEach((x) => (x.onclick = () => setBekannt(x.dataset.tkger === 'bekannt', true)));
   }
@@ -476,8 +486,9 @@
     const zeilen = [
       anf ? ['Anliegen', [gewaehlt('tk-anf'), gewaehlt('tk-konto')].filter(Boolean).join(': ')]
           : ['Betroffen', [gewaehlt('tk-kat'), gewaehlt('tk-sym')].filter((x) => x && x !== 'Etwas anderes').join(': ') || gewaehlt('tk-kat')],
-      ['Für wen', anf && sichtbar($('#tk-person')) ? wert('#tk-person') : ''],
-      ['Bis wann', anf && sichtbar($('#tk-bis')) ? wert('#tk-bis') : ''],
+      // Feld selbst prüfen, nicht „sichtbar“: beim Absenden ist Schritt 1 schon zu, die Angaben fehlten deshalb in der Bestätigung (Endabnahme 16.12.2026)
+      ['Für wen', anf && !$('.tk-fuer').hidden ? wert('#tk-person') : ''],
+      ['Bis wann', anf && !$('.tk-fuer').hidden ? (mitDatum() ? wert('#tk-datum').split('-').reverse().join('.') : wert('#tk-bis')) : ''],
       ['Aufnahme', aufnahmeAktiv() && weg === 'zeigen' && bilder.length ? bilder.length + (bilder.length === 1 ? ' Bild' : ' Bilder') : ''],
       ['Weiterarbeiten', gewaehlt('tk-dr')],
       ['Gerät', anf ? '' : wert('#tk-geraet')], ['Standort', anf ? '' : wert('#tk-ort')],
@@ -535,8 +546,8 @@
   zeigeGemerkt(Q.get('gemerkt') === '1' ? { firma: 'Praxis am Markt', name: 'Anna Beispiel', tel: '02823 123456', mail: 'anna@beispiel.de' } : ladeKontakt());
   const tkv = ['a', 'b'].includes(Q.get('tkv')) ? Q.get('tkv') : null;
   setVariante(typeof CV !== 'undefined' ? CV.wert('tkv', tkv, 'a') : (tkv || 'a'), false);
-  const tkg = ['bekannt', 'unbekannt'].includes(Q.get('geraet')) ? Q.get('geraet') : null;
-  setBekannt((typeof CV !== 'undefined' ? CV.wert('tkgeraet', tkg, 'bekannt') : (tkg || 'bekannt')) === 'bekannt', false);
+  const tkg = ['bekannt', 'unbekannt'].includes(Q.get('geraet')) ? Q.get('geraet') : ['aufnahme', 'bilder'].includes(Q.get('schritt')) ? 'bekannt' : null;
+  setBekannt((typeof CV !== 'undefined' ? CV.wert('tkgeraet', tkg, 'unbekannt') : (tkg || 'unbekannt')) === 'bekannt', false);
   if (Q.get('g')) { if (variante !== 'b') setVariante('b', false); setzeGeraet(Q.get('g')); }
   zeigeSchritt(1);
 

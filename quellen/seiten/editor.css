@@ -331,6 +331,23 @@ body.dark .ed-e-hinweis{background:color-mix(in srgb,#D99A1E 13%,var(--bg));bord
 .ed-shop-wo{display:flex;gap:6px 14px;flex-wrap:wrap;margin-top:6px;color:var(--muted);font-size:13px;line-height:1.4}
 .ed-shop-wo .ed-reset{margin-left:auto}
 .ed-shop-hinweis{margin:4px 0 18px}
+/* Kontakt und Zeiten (16.12.2026): vier Gruppen, Bürozeiten in einer Zeile */
+.ed-kb{grid-column:1/-1;font:700 16px/1.3 'Mozilla Text',sans-serif;margin:14px 0 0}
+.ed-kb:first-child{margin-top:0}
+.ed-tage{grid-column:1/-1;max-width:520px}
+.ed-tag{display:grid;grid-template-columns:auto 110px 1fr;gap:14px;align-items:center;min-height:56px;border-bottom:1px solid var(--edge)}
+.ed-tag:last-child{border-bottom:0}
+.ed-tag b{font-size:15px}
+.ed-tag-z{display:flex;align-items:center;gap:10px;justify-content:flex-end;color:var(--muted);font-size:14px}
+.ed-tag-z input{width:124px;min-height:42px;padding:0 10px;border:1px solid var(--edge);border-radius:10px;background:var(--bg);color:var(--text);font:400 15px 'Mozilla Text',sans-serif}
+.ed-tag-g{display:none;color:var(--muted);font-size:14px;text-align:right}
+.ed-tag.zu b{color:var(--muted)}.ed-tag.zu .ed-tag-z{display:none}.ed-tag.zu .ed-tag-g{display:block}
+.ed-tag.fehlt input{border-color:#C0392B;box-shadow:0 0 0 1px #C0392B}
+.ed-wo{grid-column:1/-1;margin:-8px 0 0;max-width:760px;color:var(--muted);font-size:14px;line-height:1.5}
+.ed-rk .ed-wo{margin:0 0 16px}
+.ed-wo a,.ed-k-hinweis a{color:var(--blau-t);font-weight:700}
+.ed-k-hinweis{margin:18px 0}
+@media(max-width:700px){.ed-tag{grid-template-columns:auto 1fr auto;gap:8px 12px;padding:10px 0}.ed-tag-z{grid-column:1/-1;justify-content:flex-start}.ed-tag-z input{flex:1;width:auto;min-width:0}}
 .ed-e-bar{height:8px;border-radius:100px;background:var(--bg2);overflow:hidden}
 .ed-e-bar i{display:block;height:100%;min-width:8px;background:var(--accent);border-radius:inherit;transition:width .3s}
 .ed-e-gr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}

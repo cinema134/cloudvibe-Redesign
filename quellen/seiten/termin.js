@@ -119,7 +119,8 @@
   function formFelder() {
     $('feldOrt').hidden = st.form !== 'ort';
     // Telefon ist Pflicht, wenn wir anrufen
-    $('t-tel').required = st.form === 'tel';
+    $('t-tel').required = st.form === 'tel'; $('telPf').hidden = st.form !== 'tel';
+    $('t-ort').required = st.form === 'ort';
   }
 
   /* ---- Ereignisse ---- */

@@ -152,18 +152,19 @@
        <div class="seg-w" id="formWahl"></div>
       </fieldset>
       <div class="bp-felder">
-       <div class="feld"><label for="t-vor">Vorname</label><input id="t-vor" autocomplete="given-name" required></div>
-       <div class="feld"><label for="t-nach">Nachname</label><input id="t-nach" autocomplete="family-name" required></div>
+       <div class="feld"><label for="t-vor">Vorname <i class="pf">*</i></label><input id="t-vor" autocomplete="given-name" required></div>
+       <div class="feld"><label for="t-nach">Nachname <i class="pf">*</i></label><input id="t-nach" autocomplete="family-name" required></div>
        <div class="feld voll"><label for="t-firma">Firma, Praxis oder Kanzlei</label><input id="t-firma" autocomplete="organization"></div>
-       <div class="feld"><label for="t-mail">E-Mail</label><input id="t-mail" type="email" autocomplete="email" required></div>
-       <div class="feld"><label for="t-tel">Telefon</label><input id="t-tel" type="tel" autocomplete="tel"></div>
-       <div class="feld voll" id="feldOrt" hidden><label for="t-ort">Adresse für den Termin vor Ort</label><input id="t-ort" autocomplete="street-address" placeholder="Straße, PLZ, Ort"></div>
-       <div class="feld" id="feldTn" hidden><label for="t-tn">Wie viele Personen nehmen teil?</label><input id="t-tn" type="number" min="1" value="1" inputmode="numeric"></div>
+       <div class="feld"><label for="t-mail">E-Mail <i class="pf">*</i></label><input id="t-mail" type="email" autocomplete="email" required></div>
+       <div class="feld"><label for="t-tel">Telefon <i class="pf" id="telPf" hidden>*</i></label><input id="t-tel" type="tel" autocomplete="tel"></div>
+       <div class="feld voll" id="feldOrt" hidden><label for="t-ort">Adresse für den Termin vor Ort <i class="pf">*</i></label><input id="t-ort" autocomplete="street-address" placeholder="Straße, PLZ, Ort"></div>
+       <div class="feld" id="feldTn" hidden><label for="t-tn">Wie viele Personen nehmen teil? <i class="pf">*</i></label><input id="t-tn" type="number" min="1" value="1" inputmode="numeric"></div>
        <!-- Ansprechperson: wird im Schritt „Mit wem?“ gefragt und hier nur mitgeführt (bleibt unsichtbar) -->
        <div class="feld voll" id="feldAp" hidden><label for="t-ap">Deine Ansprechperson bei uns (falls bekannt)</label><input id="t-ap"></div>
        <div class="feld voll"><label for="t-anm">Anmerkung</label><textarea id="t-anm" placeholder="Worum geht es? Ein, zwei Sätze reichen."></textarea></div>
       </div>
-      <label class="check"><input type="checkbox" id="t-ok"> <span>Ich bin einverstanden, dass ihr meine Angaben zur Planung des Termins verwendet. Mehr dazu in unserer <a class="link-t" href="#">Datenschutzerklärung</a>.</span></label>
+      <label class="check"><input type="checkbox" id="t-ok"> <span>Ich bin einverstanden, dass ihr meine Angaben zur Planung des Termins verwendet. Mehr dazu in unserer <a class="link-t" href="{{LINK:datenschutz}}" target="_blank" rel="noopener">Datenschutzerklärung</a>. <i class="pf">*</i></span></label>
+      <p class="pf-hinweis bp-pf"><i class="pf">*</i> Pflichtfeld</p>
       <p class="bp-fehler" id="bpFehler" hidden></p>
       <div class="bp-fuss"><button type="button" class="btn zw t36-zur">Zurück</button><button class="btn" type="submit">Termin buchen</button></div>
      </form>

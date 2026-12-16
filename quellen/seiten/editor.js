@@ -68,7 +68,7 @@
     weiter: (START.weiter || []).map(([alt, ziel, anker, hinweis, warum]) => ({ alt, ziel, anker: anker || '', hinweis: hinweis || '', warum: warum || '', sichtbar: true })),
     // Lexikon (Chat 28): Begriffe aus basis/lexikon.js und lexikon_lang.json über START.lex; k = Schlüssel (data-lx, Anker lx-k), d = Kurztext, l = Langtext, q = Quellen
     lexikon: (START.lex || []).map((e) => ({ ...e, q: e.q || [], sichtbar: true })),
-    kontakt: { sales: I.START_TEL.sales, support: I.START_TEL.support, notfall: I.START_TEL.notfall, zeiten: I.START_ZEIT, adresse: I.START_ADR },
+    kontakt: kopie(I.START_KONTAKT), // Nummern, Bürozeiten (Tage und Uhrzeiten), Büro, E-Mails je Zweck
     // Ersteinrichtung (Chat 29): Firmenzahlen aus der Checkliste (Über uns, foundingDate) und Status je Punkt { id: Datum erledigt }
     firma: { gruendung: '', kunden: '' },
     // Leon 14.12.2026: KI-Crawler alle zulassen (Variante A); Einwilligungen Teamfotos liegen vor; Odoo ist Enterprise, Social Marketing nicht installiert, Postiz bleibt
@@ -79,6 +79,7 @@
   const gespeichert = I.daten || {};
   const D = {};
   Object.keys(STANDARD).forEach((k) => (D[k] = kopie(gespeichert[k] || STANDARD[k])));
+  D.kontakt = I.kontaktDaten(D.kontakt); // ältere Stände (Bürozeiten als Text, ohne E-Mails) ergänzen
   try { D.stellen = JSON.parse(localStorage.getItem(SKEY)) || kopie(START.stellen || []); } catch (e) { D.stellen = kopie(START.stellen || []); }
 
   /* ---- Änderungsprotokoll (Leon 15.12.2026: „damit man nachvollziehen kann, was gemacht wurde“) ----
@@ -599,7 +600,9 @@
     },
     recht() {
       const T = [['impressum', 'Impressum'], ['datenschutz', 'Datenschutz'], ['agb', 'AGB']];
+      const AUS = { impressum: 'Büro, Firmensitz und Support-Nummer', datenschutz: 'Firmensitz (verantwortliche Stelle), Büro (Datenschutzbeauftragter) und Support-Nummer', agb: 'Service-Zeiten (§ 8) und Büroanschrift (§ 10)' }; // Leon 16.12.2026: Kollegen sollen sehen, was von selbst mitzieht
       haupt.innerHTML = kopf('Rechtliches', '', '', Z.recht) + `<div class="ed-recht">${T.map(([k, t]) => { const r = D.recht[k]; return `<section class="ed-form ed-rk"><div class="ed-rk-k"><h3 class="ed-h3 ed-h3-f">${t}</h3><a class="btn zw ed-bearb" href="${esc(Z[k] || Z.recht)}?bearbeiten=1&amp;vom=editor#${k}">Text bearbeiten</a></div>
+        <p class="ed-wo">${AUS[k]} kommen aus <a href="#kontakt">Kontakt und Zeiten</a> und ändern sich dort mit.${k === 'agb' ? ' Danach hier einen neuen Stand festlegen.' : ''}</p>
         <div class="ed-felder"><div class="ed-feld"><label for="ed-st-${k}">Stand</label><input id="ed-st-${k}" type="date" data-k="${k}" value="${esc(r.stand)}"></div><div class="ed-feld"><label for="ed-no-${k}">Notiz zur Fassung</label><input id="ed-no-${k}" type="text" data-n="${k}" placeholder="z. B. Newsletter ergänzt"></div></div>
         <div class="ed-fb"><label class="ed-rk-neu"><input type="checkbox" data-nf="${k}"${r.stand ? '' : ' disabled'}> Neue Fassung: bisherigen Stand unter „Frühere Fassungen“ aufheben</label><button type="button" class="btn" data-a="rspeichern" data-k="${k}">Speichern</button></div>
         ${r.fassungen.length ? `<div class="ed-fass"><span class="ed-lab">Frühere Fassungen</span>${r.fassungen.map((x) => `<div><b>${esc(datKurz(x.stand))}</b><span class="ed-leise">${esc(x.notiz || '')}</span></div>`).join('')}</div>` : ''}</section>`; }).join('')}</div>` + fuss('recht');
@@ -820,12 +823,13 @@
     { id: 'notfall', gr: 'vor', t: 'Notfallnummer prüfen', d: 'Die Notfallnummer mit der Endung -99 ist die echte Nummer. Ändert sie sich, unter Kontakt und Zeiten eintragen.', wo: ['kontakt'],
       info: () => 'eingetragen: ' + D.kontakt.notfall, q: 'seiten.json → notfall, OPTIONEN.md „Support-Menü und Notfallnummer“' },
     { id: 'kontakt', gr: 'vor', t: 'Kontaktdaten bestätigen', d: 'Bestätigt: Vertrieb mit der Endung -60, support@ und die Bürozeiten.', wo: ['kontakt'], q: 'README „Noch offen“ (Bestätigung Sales-Nummer, support@)' },
+    { id: 'postfach', gr: 'vor', t: 'E-Mail-Postfächer prüfen', d: 'Jede Adresse unter Kontakt und Zeiten steht auf der Website. An jede eine Testmail schicken und festlegen, wer sie liest. Impressum und Datenschutzerklärung nennen dazu impressum@ und datenschutz@.', wo: ['kontakt', 'Intern klären'], q: 'basis/inhalte.js START_KONTAKT, seiten/impressum.html, datenschutz.html' },
     { id: 'fw', gr: 'vor', t: 'Fernwartungsdatei prüfen und hinterlegen', d: 'Die heutige Datei unter /fernwartung/cloudvibe-quicksupport.exe hat nur rund 183 KB, für RustDesk ungewöhnlich klein. Versionsangaben und Signatur lesen, ohne sie zu starten. Dann die neue Datei hinterlegen, die Adresse bleibt.', wo: ['dateien'],
       info: () => { const l = I.fwListe({ dateien: D.dateien }), neu = l.filter((e) => !e.start || e.daten || e.art === 'link').length; return neu ? (neu === 1 ? '1 Programm hinterlegt' : neu + ' Programme hinterlegt') : 'noch keine neue Datei'; }, q: 'Dokumente/Alte_Website/README.md „Fernwartung“, seiten.json fernwartung, basis.js data-fw-pfad' },
     { id: 'pdf', gr: 'vor', t: 'Kurzanleitung als PDF bereitstellen', d: 'Die Knöpfe „PDF herunterladen“ auf der Support-Seite und im Support-Menü holen die Datei aus Dateien, Dokumente. Dort die fertige Kurzanleitung hochladen.', wo: ['dateien'],
       info: () => { const k = ((D.dateien && D.dateien.dok) || []).find((x) => x.k === 'kurzanleitung'); return k && k.daten ? 'hochgeladen' : 'noch nicht hochgeladen'; }, q: 'seiten/support.html Z. 124 und 155, basis/kopf.html Z. 59 (href="#")' },
     { id: 'login', gr: 'vor', t: 'Ziele nach dem Login festlegen', d: 'Adressen der Kundenplattform und von „Tickets und Belege“ (Odoo /my) eintragen. Ein Konto für beides (Single Sign-on) mit dem Anbieter klären.', wo: ['Programmierer'], q: 'seiten/login.html (href="#" data-zu), OPTIONEN.md „Kundenlogin“' },
-    { id: 'demo', gr: 'vor', t: 'Beispielangaben aus Ticket und Termin entfernen', d: 'Zum Testen stehen dort „Anna Beispiel“, anna@beispiel.de, „Praxis am Markt“, die Ticketnummer CV-48217 und ein Beispiel-Inventar. Live kommen Nummer und Geräte aus Odoo.', wo: ['Programmierer'], q: 'seiten/ticket.js (INVENTAR, Z. 511, 535, 553), support.js Z. 81 und 104 f., termin.js Z. 453, newsletter.html Z. 186' },
+    { id: 'demo', gr: 'vor', t: 'Beispielangaben aus Ticket und Termin entfernen', d: 'Die Ticketnummer CV-48217 ist noch fest und kommt live aus Odoo. Beispielperson und Beispielgerät erscheinen nur noch über Prüfadressen und entfallen mit der Anbindung.', wo: ['Programmierer'], q: 'seiten/ticket.js (INVENTAR, Z. 511, 535, 553), support.js Z. 81 und 104 f., termin.js Z. 453, newsletter.html Z. 186' },
     { id: 'anbindung', gr: 'vor', t: 'Formulare und Termine anbinden', d: 'Ticket an Odoo Helpdesk, freie Zeiten an den echten Kalender mit Video-Tool, Newsletter an den Versand mit Bestätigungsmail. Die Mail je Bereich prüfen.', wo: ['Programmierer'], q: 'seiten/termin.js Z. 51 (Beispiel-Slots), README „Noch offen“ (Buchungssystem und Video-Tool)' },
     { id: 'cookie', gr: 'vor', t: 'Cookie-Abfrage mit Kategorien bauen', d: 'Notwendig, Statistik, Marketing und Externe Medien, mit Consent Mode v2. Der Odoo-Standard kennt keine Kategorien je Anbieter, im Testsystem prüfen.', wo: ['Programmierer'], q: 'OPTIONEN.md „Werbung und Statistik“' },
     { id: 'schema', gr: 'vor', t: 'Firmendaten für Google ergänzen', d: 'Schulungstermine als Event, News als Article mit Autor, dazu sameAs aus Social Media und das Gründungsjahr in den strukturierten Daten.', wo: ['Programmierer'], q: 'OPTIONEN.md „Ohne Pflege, beim Bau … noch ergänzen“' },
@@ -843,6 +847,7 @@
     { id: 'noindex', gr: 'beim', t: 'Sperre für Suchmaschinen aufheben', d: 'Die Testfassung trägt auf allen Seiten noindex. Live entfällt das Tag, nur Login und „Inhalte pflegen“ bleiben gesperrt.', wo: ['Programmierer'], q: 'README „Staging, nicht indexieren“' },
     { id: 'adressen', gr: 'beim', t: 'Adressen, Canonical und Sitemap', d: 'Seiten unter den echten Pfaden von cloudvibe.de ausliefern, robots.txt, sitemap.xml und llms.txt aus dem Ordner livegang übernehmen.', wo: ['Programmierer'], q: 'Uebergabe_Coding/livegang/, Projektstand „flache Dateinamen → Canonical“' },
     { id: 'weiter-ein', gr: 'beim', t: 'Weiterleitungen einspielen', d: 'Die Liste als 301 in Odoo importieren (Website, Konfiguration, Weiterleitungen). Parameter wie utm_source müssen erhalten bleiben.', wo: ['weiter', 'Odoo-Einstellungen'], q: 'livegang/weiterleitungen.csv, OPTIONEN.md „Weiterleitungen alte Seite“' },
+    { id: 'seite404', gr: 'beim', t: 'Fehlerseite 404 einrichten', d: 'Wer eine Adresse aufruft, die es nicht gibt, soll Kopfleiste und Footer sehen und zur Startseite, zum Support und zur Kontaktanfrage kommen. Den Odoo-Standard dafür anpassen.', wo: ['Programmierer'], q: 'Endabnahme_2026-12.md Nr. 18' },
     { id: 'fw-test', gr: 'beim', t: 'Fernwartung unter der alten Adresse testen', d: 'Download über /fernwartung/cloudvibe-quicksupport.exe aufrufen, auch über den Knopf in der Kopfleiste.', wo: ['dateien', 'Programmierer'], q: 'OPTIONEN.md „Dateien“' },
     // Leon 15.12.2026: „schreib das direkt mit rein in den code“ (Schriften lokal, Datenschutz)
     { id: 'fonts-lokal', gr: 'beim', t: 'Schriften nicht über Google laden', d: 'Comfortaa und Mozilla Text liegen in assets/schriften.css und kommen vom eigenen Server. Bei der Übernahme, z. B. in Odoo, keine Einbindung über fonts.googleapis.com oder fonts.gstatic.com zulassen (Themes tun das oft von Haus aus). Prüfen: Entwicklerwerkzeuge, Netzwerk, Filter „fonts.g“, es darf kein Eintrag erscheinen.', wo: ['Programmierer'], q: 'LG München I, 20.01.2022' },
@@ -1000,17 +1005,49 @@
     gruppenBinden(haupt, 'seiten');
   }
   function zeigeKontakt() {
-    const k = D.kontakt;
+    const k = D.kontakt, MAILS = [['mail', 'Allgemein'], ['mailHc', 'Gesundheitswesen'], ['mailKu', 'Kanzleien und Unternehmen'], ['mailSupport', 'Support'], ['mailJobs', 'Bewerbungen']];
+    const zeile = ([t, lang]) => { const z = k.oeffnung[t], v = z || ['08:00', '17:00']; return `<div class="ed-tag${z ? '' : ' zu'}" data-tag="${t}"><button type="button" class="ed-sch${z ? ' an' : ''}" aria-pressed="${!!z}" aria-label="${lang} geöffnet"><i></i></button><b>${lang}</b><span class="ed-tag-z"><input type="time" value="${v[0]}" aria-label="${lang} von"><span>bis</span><input type="time" value="${v[1]}" aria-label="${lang} bis"></span><span class="ed-tag-g">geschlossen</span></div>`; };
     haupt.innerHTML = kopf('Kontakt und Zeiten', '', '', Z.startseite) +
-      `<form class="ed-form ed-form-k" id="edKontakt"><div class="ed-felder">
-        ${feld('sales', 'Telefon Vertrieb', 'text', k.sales)}${feld('support', 'Telefon Support', 'text', k.support)}${feld('notfall', 'Telefon Notfall', 'text', k.notfall)}
-        ${feld('zeiten', 'Bürozeiten', 'text', k.zeiten)}${feld('adresse', 'Büro (Straße)', 'text', k.adresse, 'voll')}
-       </div><div class="ed-fb"><button class="btn" type="submit">Speichern</button></div></form>` + fuss('kontakt');
+      `<form class="ed-form ed-form-k" id="edKontakt" novalidate><div class="ed-felder">
+        <h3 class="ed-kb">Telefon</h3>
+        <p class="ed-wo">Ändert sich in: Menü, Knöpfe und Fußzeile aller Seiten, Ticket, Impressum, Datenschutzerklärung, Firmendaten für Google.</p>
+        ${feld('sales', 'Vertrieb', 'tel', k.sales)}${feld('support', 'Support', 'tel', k.support)}${feld('notfall', 'Notfall', 'tel', k.notfall)}
+        <h3 class="ed-kb">Bürozeiten</h3>
+        <p class="ed-wo">Ändert sich in: Menü, Fußzeile, Support, Über uns, Aktuelle Störungen, Sicherheits-Check, AGB (§ 8 Service-Zeiten), Firmendaten für Google. Das Ticket zeigt in dieser Zeit die Support-Nummer, sonst die Notfallnummer.</p>
+        <div class="ed-tage">${I.TAGE.map(zeile).join('')}</div>
+        <h3 class="ed-kb">Büro</h3>
+        <p class="ed-wo">Ändert sich in: Fußzeile, Über uns, Team, Niederrhein und Ortsseiten, Impressum, Datenschutzerklärung (Datenschutzbeauftragter), AGB (§ 10 Fahrtkosten), Firmendaten für Google. Sätze wie „Du findest uns in Goch“ ändert ihr unter <a href="#seiten">Seiten und Texte</a>.</p>
+        ${feld('adresse', 'Straße', 'text', k.adresse)}${feld('ort', 'PLZ und Ort', 'text', k.ort)}
+        <h3 class="ed-kb">Firmensitz</h3>
+        <p class="ed-wo">Ändert sich in: Impressum (Anbieter), Datenschutzerklärung (verantwortliche Stelle), Fußzeile der Newsletter-Mail. Das Büro bleibt davon unberührt.</p>
+        ${feld('sitz', 'Straße', 'text', k.sitz)}${feld('sitzOrt', 'PLZ und Ort', 'text', k.sitzOrt)}
+        <h3 class="ed-kb">E-Mail</h3>
+        <p class="ed-wo">Ändert sich in: E-Mail-Knöpfe der jeweiligen Seiten, Fußzeile, Karriere, Firmendaten für Google. Die Adressen impressum@ und datenschutz@ stehen fest in den Texten unter <a href="#recht">Rechtliches</a>.</p>
+        ${MAILS.map(([n, t]) => feld(n, t, 'email', k[n])).join('')}
+       </div><p class="ed-leise ed-k-hinweis">Bürozeiten und Büroadresse stehen auch in den AGB. Nach einer Änderung unter <a href="#recht">Rechtliches</a> einen neuen Stand festlegen.</p><div class="ed-fb"><button class="btn" type="submit">Speichern</button></div></form>` + fuss('kontakt');
+    $$('#edKontakt .ed-tag .ed-sch').forEach((b) => (b.onclick = () => { const an = b.getAttribute('aria-pressed') !== 'true', z = b.closest('.ed-tag'); b.setAttribute('aria-pressed', an); b.classList.toggle('an', an); z.classList.toggle('zu', !an); z.classList.remove('fehlt'); }));
     $('#edKontakt').onsubmit = (e) => {
       e.preventDefault();
       const neu = Object.fromEntries($$('[data-f]', e.target).map((x) => [x.dataset.f, x.value.trim()]));
-      if (['sales', 'support', 'notfall'].some((n) => !/^0\d[\d\s-]{5,}$/.test(neu[n]))) { toast('Telefon bitte national, z. B. 02823 8901434-00'); return; }
-      D.kontakt = neu; sichern('kontakt'); toast('Gespeichert'); zeige();
+      $$('.fehlt', e.target).forEach((x) => x.classList.remove('fehlt'));
+      const halt = (n, text) => { const x = $(`[data-f="${n}"]`, e.target); x.closest('.ed-feld').classList.add('fehlt'); x.focus(); toast(text); };
+      const tel = ['sales', 'support', 'notfall'].find((n) => !/^0\d[\d\s-]{5,}$/.test(neu[n])), mail = MAILS.map(([n]) => n).find((n) => !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(neu[n]));
+      if (tel) return halt(tel, 'Telefon bitte national, z. B. 02823 8901434-00');
+      neu.oeffnung = {};
+      for (const z of $$('.ed-tag', e.target)) {
+        const [a, b] = $$('input', z), an = $('.ed-sch', z).getAttribute('aria-pressed') === 'true', name = $('b', z).textContent;
+        if (an && (!a.value || !b.value || b.value <= a.value)) { z.classList.add('fehlt'); (a.value ? b : a).focus(); toast(a.value && b.value ? name + ': Das Ende muss nach dem Beginn liegen' : name + ': Bitte beide Uhrzeiten eintragen'); return; }
+        neu.oeffnung[z.dataset.tag] = an ? [a.value, b.value] : null;
+      }
+      if (!Object.values(neu.oeffnung).some(Boolean)) { toast('Mindestens ein Tag muss geöffnet sein'); return; }
+      if (!neu.adresse) return halt('adresse', 'Bitte die Straße eintragen');
+      if (!neu.sitz) return halt('sitz', 'Bitte die Straße des Firmensitzes eintragen');
+      if (!/^\d{5}\s+\S/.test(neu.ort)) return halt('ort', 'Bitte PLZ und Ort, z. B. 47574 Goch');
+      if (!/^\d{5}\s+\S/.test(neu.sitzOrt)) return halt('sitzOrt', 'Bitte PLZ und Ort, z. B. 47574 Goch');
+      if (mail) return halt(mail, 'Bitte eine gültige E-Mail-Adresse');
+      const NAME = { sales: 'Vertrieb', support: 'Support', notfall: 'Notfall', adresse: 'Straße Büro', ort: 'Ort Büro', sitz: 'Straße Firmensitz', sitzOrt: 'Ort Firmensitz', oeffnung: 'Bürozeiten', ...Object.fromEntries(MAILS.map(([n, t]) => [n, 'E-Mail ' + t])) };
+      const was = [...new Set(Object.keys(neu).filter((n) => JSON.stringify(neu[n]) !== JSON.stringify(k[n])).map((n) => NAME[n]))];
+      D.kontakt = neu; sichern('kontakt', was.length ? 'Geändert: ' + was.join(', ') : undefined); toast('Gespeichert'); zeige();
     };
   }
   function feld(k, label, typ, wert, kl = '') {

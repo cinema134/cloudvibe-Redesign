@@ -669,6 +669,32 @@ const CV = (function () {
   document.querySelectorAll('.kontakt-form').forEach((f) => {
     const tel = f.querySelector('#f-tel'), zeit = f.querySelector('.f-zeit');
     if (tel && zeit) tel.addEventListener('input', () => (zeit.hidden = !tel.value.trim()));
+    /* Pflichtfelder prüfen, danach Bestätigung (Endabnahme 16.12.2026). Simuliert, es wird nichts verschickt; live an Odoo anbinden und die Bestätigung erst nach dem Versand zeigen. */
+    const felder = [...f.querySelectorAll('input[required],textarea[required]')], ds = f.querySelector('.kf-ds'), dsF = f.querySelector('.kf-ds-fm'), fertig = f.querySelector('.kf-ok');
+    if (!ds || !fertig) return;
+    const gut = (i) => (i.type === 'email' ? /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(i.value.trim()) : !!i.value.trim());
+    const zeige = (i, ok) => {
+      const box = i.closest('.feld'); let m = box.querySelector('.kf-fm');
+      box.classList.toggle('fehlt', !ok);
+      if (ok) { i.removeAttribute('aria-invalid'); i.removeAttribute('aria-describedby'); if (m) m.remove(); return; }
+      if (!m) { m = document.createElement('small'); m.className = 'kf-fm'; m.id = i.id + '-fm'; box.appendChild(m); }
+      m.textContent = i.type === 'email' ? 'Bitte eine gültige E-Mail-Adresse.' : 'Bitte ausfüllen.';
+      i.setAttribute('aria-invalid', 'true'); i.setAttribute('aria-describedby', m.id);
+    };
+    felder.forEach((i) => i.addEventListener('input', () => { if (i.closest('.feld').classList.contains('fehlt') && gut(i)) zeige(i, true); }));
+    ds.addEventListener('change', () => { if (ds.checked) dsF.hidden = true; });
+    f.addEventListener('submit', (e) => {
+      e.preventDefault();
+      felder.forEach((i) => zeige(i, gut(i)));
+      dsF.hidden = ds.checked;
+      const erst = felder.find((i) => !gut(i)) || (ds.checked ? null : ds);
+      if (erst) { erst.focus(); return; }
+      const w = (id) => f.querySelector('#' + id).value.trim(), tel2 = w('f-tel');
+      fertig.querySelector('.kf-ok-t').textContent = `Danke, ${w('f-vorname')}. Deine Anfrage ist bei uns.`;
+      fertig.querySelector('.kf-ok-s').textContent = `Wir melden uns per E-Mail an ${w('f-mail')}${tel2 ? ` oder telefonisch unter ${tel2}` : ''}.`;
+      f.classList.add('gesendet'); fertig.hidden = false; fertig.focus({ preventScroll: true });
+      if (fertig.getBoundingClientRect().top < 100) f.scrollIntoView({ block: 'center' });
+    });
   });
 
   /* ---- Unterseiten-Hero und stehende Wellen: siehe „Heros“ weiter unten (nach den Bändern, die sie zeichnen) ---- */
@@ -682,7 +708,7 @@ const CV = (function () {
       if (!ok) { i.focus(); return; }
       const ber = [...f.querySelectorAll('.nlb-themen input:checked')].map((x) => x.nextElementSibling.textContent);
       f.querySelector('.nlb-ok-t').textContent = ' Wir haben dir eine E-Mail an ' + i.value.trim() + ' geschickt. Klick auf den Link darin, dann bist du angemeldet.' +
-        (ber.length ? ' Bereiche: ' + ber.join(', ') + '.' : '') + ' (Mockup, nichts verschickt.)';
+        (ber.length ? ' Bereiche: ' + ber.join(', ') + '.' : '');
       f.classList.add('gesendet');
       f.querySelector('.nlb-ok').hidden = false;
     });

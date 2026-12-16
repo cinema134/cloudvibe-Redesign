@@ -44,8 +44,8 @@
   "datum": "2026-12-14"
  },
  "/managed-services": {
-  "hash": "e308e68f9748",
-  "datum": "2026-12-14"
+  "hash": "30620d3413bf",
+  "datum": "2026-12-16"
  },
  "/ki-sicher-nutzen": {
   "hash": "255c177312dc",
@@ -68,20 +68,20 @@
   "datum": "2026-12-14"
  },
  "/leistungen/firewall-security": {
-  "hash": "777df3164b2a",
-  "datum": "2026-12-14"
+  "hash": "33f306193895",
+  "datum": "2026-12-16"
  },
  "/leistungen/wlan": {
   "hash": "c833e689659e",
   "datum": "2026-12-14"
  },
  "/leistungen/cloud-telefonie": {
-  "hash": "03f918cdb61e",
-  "datum": "2026-12-14"
+  "hash": "001f6d1aff29",
+  "datum": "2026-12-16"
  },
  "/ueber-uns": {
-  "hash": "20ff418404b3",
-  "datum": "2026-12-15"
+  "hash": "9492c86544dd",
+  "datum": "2026-12-16"
  },
  "/ueber-uns/team": {
   "hash": "7c6fb8c79153",
@@ -104,8 +104,8 @@
   "datum": "2026-12-14"
  },
  "/it-service-emmerich": {
-  "hash": "7ef4a5a0f4a0",
-  "datum": "2026-12-14"
+  "hash": "b54c6e53143d",
+  "datum": "2026-12-16"
  },
  "/it-service-kalkar": {
   "hash": "ced4dda3baf4",
@@ -148,16 +148,16 @@
   "datum": "2026-12-14"
  },
  "/termin": {
-  "hash": "ef9483e967a2",
-  "datum": "2026-12-14"
+  "hash": "e2ab0d6f33ff",
+  "datum": "2026-12-16"
  },
  "/support": {
   "hash": "8e0936f57b2d",
   "datum": "2026-12-15"
  },
  "/support/ticket": {
-  "hash": "9b5e3041f21a",
-  "datum": "2026-12-15"
+  "hash": "779b1157e4e6",
+  "datum": "2026-12-16"
  },
  "/datenschutz": {
   "hash": "be10575c8390",

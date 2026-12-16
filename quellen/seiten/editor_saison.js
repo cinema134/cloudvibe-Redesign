@@ -225,7 +225,7 @@
         <details class="sn-gen" data-g="zeit"><summary>Ein paar Tage früher oder später …</summary><div class="ssm-zr">${zeitpunkt(a, 'beginn')}${zeitpunkt(a, 'ende')}</div><p class="ssm-hinw">Liegt das Ende vor dem Beginn, ist es im folgenden Jahr gemeint (wie 1. Advent bis 6. Januar). Überschneiden sich zwei Anlässe, gilt der weiter vorn in der Liste.</p></details>`}
       </section>
       <section class="sn-schritt"><div class="sn-schritt-k"><span class="sn-nr">2</span><h3>Was erscheint</h3><span class="sn-alle"><button type="button" class="ssm-link" data-s="alle" data-v="1">Alles an</button><button type="button" class="ssm-link" data-s="alle" data-v="0">Alles aus</button></span></div>
-        <p>Die Gestaltung gehört zu ${esc(a.name)}. Schalte nur ab, was nicht erscheinen soll.</p>
+        <p>Die Gestaltung gehört zu ${esc(a.name)}. Schalte nur ab, was nicht erscheinen soll. Am Handy bleibt die große Karte oben ohne hängenden Schmuck, damit der Text frei bleibt. Das gilt für alle Anlässe.</p>
         <div class="sn-teile">${logoTeil}${fxTeile}</div>
         <details class="sn-gen" data-g="motive"><summary>Andere Motive oder eigenes Logo wählen …</summary><div class="sn-motive">${motive}</div></details>
       </section>
