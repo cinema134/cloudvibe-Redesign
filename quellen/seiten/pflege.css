@@ -21,12 +21,12 @@
 .hb-weit li:first-child{padding-top:0}
 .hb-weit li:first-child:before{top:7px}
 @media(max-width:900px){
- .hb-weit{grid-template-columns:1fr}
+ .hb-weit{grid-template-columns:minmax(0,1fr)}
  .hb-weit li:first-child{padding-top:12px}
  .hb-weit li:first-child:before{top:19px}
 }
 @media(max-width:900px){
- .haus{grid-template-columns:1fr}
+ .haus{grid-template-columns:minmax(0,1fr)}
  .hb-gross{grid-row:auto}
 }
 @media(max-width:700px){.hb{padding:26px 22px}}

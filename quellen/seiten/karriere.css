@@ -24,7 +24,7 @@ body.stelle-an .stelle-ansicht{display:block}
 .stelle-l li{padding:15px 0;border-bottom:1px solid var(--edge);line-height:1.5}
 .stelle-bew-in{display:flex;align-items:center;justify-content:space-between;gap:28px}
 .stelle-bew-in h2{margin-bottom:14px}
-@media(max-width:800px){.stelle-raster{grid-template-columns:1fr}.stelle-bew-in{flex-direction:column;align-items:flex-start}}
+@media(max-width:800px){.stelle-raster{grid-template-columns:minmax(0,1fr)}.stelle-bew-in{flex-direction:column;align-items:flex-start}}
 
 /* Einstellungen: Stellenanzeigen */
 .stg-hin{font-size:12.5px;line-height:1.45;color:var(--muted);margin:-2px 0 10px}

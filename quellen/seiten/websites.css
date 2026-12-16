@@ -73,7 +73,7 @@
 
 /* ---------- schmal ---------- */
 @media(max-width:1000px){
- .wsb-weg{grid-template-columns:1fr;gap:0}
+ .wsb-weg{grid-template-columns:minmax(0,1fr);gap:0}
  .ww-bahn{min-height:96px}
  .ww-linie{left:50%;right:auto;top:8px;bottom:8px;border-top:0;border-left:2px dashed var(--edge)}
  .ww-punkt{left:50%;top:8px;margin:0 0 0 -7px}
@@ -81,6 +81,6 @@
  .ww-schild{margin-top:0}
 }
 @media(max-width:700px){
- .wsb-punkte,.ww-legende{grid-template-columns:1fr}
+ .wsb-punkte,.ww-legende{grid-template-columns:minmax(0,1fr)}
  .ww-in{padding:18px}
 }

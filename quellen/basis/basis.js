@@ -12,7 +12,9 @@ const CV = (function () {
      > für alle festgelegt (einstellungen.js im Hauptordner → window.CV_EINST) > Standard der Seite. */
   const LOKAL = location.protocol === 'file:';
   const OKEY = 'cloudvibe-optionen';
-  const EINST = window.CV_EINST || {};
+  const EINST = Object.assign({}, window.CV_EINST);
+  // Aus dem Editor übernommener Stand (bauen.mjs ← basis/inhalte_start.json): Texte und Bausteine dieser Seite; einstellungen.js geht vor
+  if (CV_START_INHALT) { EINST.module = Object.assign({}, CV_START_INHALT.module, EINST.module); const t = Object.assign({}, CV_START_INHALT.texte); Object.entries(EINST.texte || {}).forEach(([s, m]) => (t[s] = Object.assign({}, t[s], m))); EINST.texte = t; }
   const TEAM = EINST.optionen || {};
   let MEIN = {};
   try { MEIN = JSON.parse(localStorage.getItem(OKEY)) || {}; } catch (e) {}
@@ -280,19 +282,28 @@ const CV = (function () {
   TXEL.forEach((e, i) => (e.dataset.txi = i));
   let meineTexte = {};
   if (!LOKAL) try { meineTexte = JSON.parse(localStorage.getItem(TXKEY)) || {}; } catch (e) {}
-  const texteAnwenden = (map) => Object.entries(map || {}).forEach(([i, [orig, html]]) => { if (TXEL[+i] && TXORIG[+i] === orig) TXEL[+i].innerHTML = html; });
+  const texteAnwenden = (map) => Object.entries(map || {}).forEach(([i, [orig, html]]) => {
+    let n = +i;
+    if (TXORIG[n] !== orig) { n = TXORIG.indexOf(orig); if (n < 0 || n !== TXORIG.lastIndexOf(orig)) return; } // Seite umgebaut: Stelle über den Originaltext finden, wenn er nur einmal vorkommt
+    TXEL[n].innerHTML = html;
+  });
   texteAnwenden(EINST.texte && EINST.texte[SEITE]);
   texteAnwenden(meineTexte);
   const GEAEND = new Set();
+  // Änderungsprotokoll im Editor: Weitertippen am selben Text ersetzt den letzten Eintrag (gleiche Stelle k, gleiche Person, unter 10 Minuten)
+  function protokollText(k, was) {
+    try {
+      const pl = JSON.parse(localStorage.getItem('cloudvibe-protokoll') || '[]'), wer = sessionStorage.getItem('cloudvibe-editor-name') || 'admin';
+      const i = pl.findIndex((x) => x.k === k && x.wer === wer);
+      if (i > -1 && Date.now() - new Date(pl[i].z) < 6e5) pl.splice(i, 1);
+      pl.unshift({ z: new Date().toISOString(), wer, b: 'Seiten und Texte', was: (document.title || SEITE).split('|')[0].trim() + ': „' + (was.length > 70 ? was.slice(0, 70) + '…' : was) + '“', k });
+      localStorage.setItem('cloudvibe-protokoll', JSON.stringify(pl.slice(0, 500)));
+    } catch (e) {}
+  }
   function texteMerken() {
     if (LOKAL || !GEAEND.size) return false;
     // Änderungsprotokoll im Editor (Leon 15.12.2026): Textänderungen je Seite mit Anfang des neuen Texts
-    try {
-      const pl = JSON.parse(localStorage.getItem('cloudvibe-protokoll') || '[]'), wer = sessionStorage.getItem('cloudvibe-editor-name') || 'admin';
-      const tt = (document.title || SEITE).split('|')[0].trim();
-      GEAEND.forEach((i) => { const t = (TXEL[i].textContent || '').replace(/\s+/g, ' ').trim(); pl.unshift({ z: new Date().toISOString(), wer, b: 'Seiten und Texte', was: `${tt}: „${t.length > 70 ? t.slice(0, 70) + '…' : t}“` }); });
-      localStorage.setItem('cloudvibe-protokoll', JSON.stringify(pl.slice(0, 500)));
-    } catch (e) {}
+    GEAEND.forEach((i) => protokollText(SEITE + '#' + i, (TXEL[i].textContent || '').replace(/\s+/g, ' ').trim()));
     GEAEND.forEach((i) => {
       const e = TXEL[i], h = sauber(e);
       if (h === TXHTML[i] && !(EINST.texte && EINST.texte[SEITE] && EINST.texte[SEITE][i])) delete meineTexte[i];
@@ -351,7 +362,7 @@ const CV = (function () {
       if (!sec) return;
       const b = MODROH.neu.find((x) => x.id === sec.dataset.modul); if (!b) return;
       const i = editierbar(sec).indexOf(z); if (i < 0) return;
-      (b.t = b.t || {})[i] = sauber(z);
+      (b.t = b.t || {})[i] = sauber(z); protokollText(SEITE + '#' + b.id + '-' + i, (z.textContent || '').replace(/\s+/g, ' ').trim());
       offen = true; clearTimeout(uhr); uhr = setTimeout(sichern, 500);
     });
     addEventListener('pagehide', sichern);
@@ -1391,7 +1402,7 @@ const CV = (function () {
     const gestaltet = (a) => !!(a.logo || FXK.some((k) => a.fx[k].an) || a.farben.haupt || a.farben.akzent);
     const aktivAm = (S, jetzt) => S.anlaesse.find((a) => a.an !== false && gestaltet(a) && (termin(a, jetzt) || {}).laeuft) || null;
     const lesen = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
-    const ED = (Q.get('entwurf') === '1' && lesen('cloudvibe-saison-entwurf')) || (lesen('cloudvibe-inhalte') || {}).saison || null;
+    const ED = (Q.get('entwurf') === '1' && lesen('cloudvibe-saison-entwurf')) || (lesen('cloudvibe-inhalte') || {}).saison || ((CV_START_INHALT || {}).inhalte || {}).saison || null;
     // Karnevalsauftakt am 11.11. entfällt (Leon 15.12.2026: „den werden wir nicht bauen“); früher gespeicherte Einträge mit id 'elfter' auslassen
     const ENTFALLEN = ['elfter'];
     const S = ED && Array.isArray(ED.anlaesse) ? Object.assign({}, STANDARD, ED, { anlaesse: ED.anlaesse.filter((a) => !ENTFALLEN.includes(a.id)).map(normal) }) : STANDARD;

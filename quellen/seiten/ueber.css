@@ -48,22 +48,22 @@
 .ue-wege a:hover b{color:var(--blau-t)}
 .ue-wege .go{width:40px;height:40px}
 @media(max-width:900px){
- .ue-ende-in{grid-template-columns:1fr}
+ .ue-ende-in{grid-template-columns:minmax(0,1fr)}
  .ue-wege{padding-left:0;border-left:0;padding-top:24px;border-top:1px solid var(--edge)}
 }
 
 @media(max-width:1000px){
- .arbeit-in{grid-template-columns:1fr}
+ .arbeit-in{grid-template-columns:minmax(0,1fr)}
  .orte-4{grid-template-columns:repeat(2,minmax(0,1fr))}
  .orte-4 .ort:nth-child(3){border-left:0;padding-left:0}
  .orte-4 .ort:nth-child(n+3){border-top:1px solid var(--edge)}
  .portraits{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media(max-width:700px){
- .arbeit-punkte{grid-template-columns:1fr}
+ .arbeit-punkte{grid-template-columns:minmax(0,1fr)}
  .ap,.ap:nth-child(even){padding:26px 0 28px;border-left:0}
  .ap+.ap{border-top:1px solid var(--edge)}
- .adressen{grid-template-columns:1fr}
+ .adressen{grid-template-columns:minmax(0,1fr)}
  .orte-4{grid-template-columns:minmax(0,1fr)}
  .orte-4 .ort:nth-child(n){border-left:0;padding-left:0;border-top:1px solid var(--edge)}
  .orte-4 .ort:first-child{border-top:0}

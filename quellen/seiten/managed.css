@@ -42,7 +42,7 @@ body.dark .mgu-plan{background:color-mix(in srgb,var(--blue) 9%,var(--bg));borde
 .mg-dl dd{font-size:15.5px;line-height:1.55;color:var(--muted)}
 
 @media(max-width:1100px){
- .mgu-z{grid-template-columns:1fr}
+ .mgu-z{grid-template-columns:minmax(0,1fr)}
  .mgu-fazit{text-align:left}
 }
 /* Leon 26.11.2026: Hero muss wie alle anderen genau einen Bildschirm füllen (war 942 statt 900 px bei 1440 × 900): vier Sprungmarken in einer Reihe statt 2 × 2 */
@@ -54,13 +54,13 @@ body.dark .mgu-plan{background:color-mix(in srgb,var(--blue) 9%,var(--bg));borde
 }
 @media(max-width:1000px){
  .mg-raster{grid-template-columns:1fr 1fr}
- .mg-sla-in{grid-template-columns:1fr}
+ .mg-sla-in{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:700px){
  .hsp{grid-template-columns:1fr 1fr;gap:0 18px}
  .hsp a{padding-bottom:14px}
- .mg-raster,.mg-dl{grid-template-columns:1fr}
- .mgu-f{grid-template-columns:1fr;gap:12px}
+ .mg-raster,.mg-dl{grid-template-columns:minmax(0,1fr)}
+ .mgu-f{grid-template-columns:minmax(0,1fr);gap:12px}
  .mgu-f li{padding:0 0 0 22px}
  .mgu-f li:not(:last-child):after{right:auto;left:0;top:calc(100% + 1px);transform:rotate(135deg)}
  .mgu-f li:before{content:"";position:absolute;left:3px;top:.5em;width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.5}

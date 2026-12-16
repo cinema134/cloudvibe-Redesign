@@ -18,4 +18,4 @@
 .ob-leist a:hover b{color:var(--blau-t)}
 .ob-leist a:hover i{transform:translateX(3px)}
 .ob-leist a:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:8px}
-@media(max-width:1000px){.ob-karte{grid-template-columns:1fr}}
+@media(max-width:1000px){.ob-karte{grid-template-columns:minmax(0,1fr)}}

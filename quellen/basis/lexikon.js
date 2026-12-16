@@ -58,3 +58,18 @@ const LEX = {
   mdm: { t: 'Mobile-Device-Management (MDM)', b: 'Technik', d: 'Die zentrale Verwaltung von Smartphones, Tablets und Laptops im Betrieb: Einstellungen, Apps und Sicherheitsregeln werden einheitlich verteilt, verlorene Geräte lassen sich sperren.' },
   portierung: { t: 'Rufnummernportierung', b: 'Technik', d: 'Die Mitnahme deiner bestehenden Telefonnummern zu einem neuen Anbieter. Kunden und Patienten erreichen dich danach weiter unter der gewohnten Nummer.' },
 };
+/* Quellen unter dem Langtext auf der Lexikon-Seite (Editor-Feld „Quellen“, 16.12.2026). Name aus der Adresse: Gesetze mit Paragraf, sonst Herausgeber,
+   unbekannte Adressen mit ihrem Domainnamen. Genutzt von bauen.mjs → lexikonHtml() und basis/inhalte.js. */
+function lexQuellen(liste) {
+  const HERAUS = { 'bundesgesundheitsministerium.de': 'Bundesgesundheitsministerium', 'gematik.de': 'gematik', 'kbv.de': 'KBV', 'kvbawue.de': 'KV Baden-Württemberg', 'bundesaerztekammer.de': 'Bundesärztekammer', 'bsi.bund.de': 'BSI', 'bundesnetzagentur.de': 'Bundesnetzagentur',
+    'commission.europa.eu': 'Europäische Kommission', 'eur-lex.europa.eu': 'EUR-Lex', 'bstbk.de': 'Bundessteuerberaterkammer', 'bundesfinanzhof.de': 'Bundesfinanzhof', 'ao.bundesfinanzministerium.de': 'Bundesfinanzministerium', 'egvp.justiz.de': 'EGVP der Justiz', 'bea.brak.de': 'Bundesrechtsanwaltskammer', 'bnotk.de': 'Bundesnotarkammer', 'datev.de': 'DATEV', 'learn.microsoft.com': 'Microsoft' };
+  const GESETZ = { sgb_5: 'SGB V', stberg: 'StBerG', fgo: 'FGO', bsig_2025: 'BSIG', tkg_2021: 'TKG', zpo: 'ZPO', brao: 'BRAO', bnoto: 'BNotO', ervv: 'ERVV', 'ki-mig': 'KI-MIG' };
+  const sauber = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])), zahl = {};
+  const l = (liste || []).filter((u) => /^https?:\/\/\S+$/.test(u)).map((u) => {
+    const [, host, pfad] = /^https?:\/\/(?:www\.)?([^/]+)\/?(.*)$/.exec(u), g = /^([\w-]+)\/(?:__(\w+)\.html)?/.exec(pfad);
+    let n = host === 'gesetze-im-internet.de' && g && GESETZ[g[1]] ? (g[2] ? '§&nbsp;' + g[2] + ' ' : '') + GESETZ[g[1]].replace(' ', '&nbsp;') : HERAUS[host] || sauber(host);
+    zahl[n] = (zahl[n] || 0) + 1; if (zahl[n] > 1) n += ' (' + zahl[n] + ')';
+    return '<a href="' + sauber(u) + '" target="_blank" rel="noopener">' + n + '</a>';
+  });
+  return l.length ? '<p class="lx-q"><span>' + (l.length === 1 ? 'Quelle' : 'Quellen') + ':</span> ' + l.join(', ') + '</p>' : '';
+}

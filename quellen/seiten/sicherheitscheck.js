@@ -33,9 +33,9 @@
     // Wording (Leon 26.11.2026: „Wird regelmäßig gesichert, mit einer Kopie außer Haus“ versteht man nicht direkt als Backup): Alltagssprache, eine Sache pro Frage
     { id: 'sicherung', f: 'Macht ihr regelmäßig ein <b>Backup</b> eurer Daten?', s: 'Also eine automatische Datensicherung, zum Beispiel jede Nacht.',
       t: 'Regelmäßiges Backup', e: 'Ohne Backup sind Daten nach einem Defekt, einem Fehler oder einem Angriff verloren. Ein automatisches Backup läuft, ohne dass jemand daran denken muss.' },
-    { id: 'aussenkopie', f: 'Liegt eine Kopie des Backups <b>außerhalb eurer Räume</b>?', s: 'Zum Beispiel in einem Rechenzentrum oder in der Cloud, nicht im selben Raum wie der Server.', when: (a) => a.sicherung === 'ja',
+    { id: 'aussenkopie', f: 'Liegt eine Kopie des Backups <b>außerhalb eurer Räume</b>?', s: 'Zum Beispiel in einem Rechenzentrum oder in der Cloud, nicht im selben Raum wie der Server.', zusatz: true, when: (a) => a.sicherung === 'ja',
       t: 'Backup-Kopie außer Haus', e: 'Liegt das einzige Backup neben dem Server, hilft es bei Brand, Wasser oder Diebstahl nicht. Erst eine Kopie an einem anderen Ort macht dich davon unabhängig.' },
-    { id: 'wiederherstellung', f: 'Habt ihr schon einmal getestet, ob sich Daten aus dem Backup <b>zurückholen</b> lassen?', s: 'Also wirklich eine Datei oder ein System wiederhergestellt, um zu sehen, ob es klappt.', when: (a) => a.sicherung === 'ja',
+    { id: 'wiederherstellung', f: 'Habt ihr schon einmal getestet, ob sich Daten aus dem Backup <b>zurückholen</b> lassen?', s: 'Also wirklich eine Datei oder ein System wiederhergestellt, um zu sehen, ob es klappt.', zusatz: true, when: (a) => a.sicherung === 'ja',
       t: 'Wiederherstellung testen', e: 'Ein Backup ist nur so gut wie seine Wiederherstellung. Erst ein Test zeigt, ob sich die Daten im Ernstfall wirklich und vollständig zurückholen lassen.' },
     { id: 'updates', f: 'Werden <b>Updates</b> für Windows und eure Programme automatisch installiert?', s: 'Für alle Rechner, den Browser und die Programme, mit denen ihr täglich arbeitet.',
       t: 'Updates automatisieren', e: 'Veraltete Systeme und Programme sind ein bekanntes Einfallstor für Angriffe. Automatische Updates schließen Lücken, ohne dass jemand daran denken muss.' },
@@ -107,13 +107,21 @@
     bauen(); zeige();
     if (scrollen) requestAnimationFrame(() => sec.scrollIntoView({ behavior: 'smooth', block: 'start' }));
   }
+  // Tastatur: Jede Frage wird neu aufgebaut, der Fokus geht deshalb auf die neue Frage
+  function wechsel() { zeige(); const f = karte.querySelector('.stw-f'); if (f) { f.tabIndex = -1; f.focus({ preventScroll: true }); } }
   function inSicht() { if (karte.getBoundingClientRect().top < 70) sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
 
+  /* Zähler (Abschluss 16.12.2026): Die beiden Nachfragen zum Backup kommen nur bei „Ja“. Sie zählen als Zusatzfragen,
+     sonst springt die Gesamtzahl mitten im Test. */
   function kopf(nr, gesamt) {
-    const anteil = schritt < 0 ? 0 : Math.min(1, (nr - 1) / gesamt);
+    const L = liste(), haupt = L.filter((q) => !q.zusatz), q = schritt >= 0 && nr <= gesamt ? L[nr - 1] : null;
+    const zus = L.filter((x) => x.zusatz), hNr = L.slice(0, nr).filter((x) => !x.zusatz).length, zNr = q && q.zusatz ? zus.indexOf(q) + 1 : 0;
+    const text = q && zNr ? `Zusatzfrage ${zNr} von ${zus.length}` : `Frage ${hNr} von ${haupt.length}`;
+    const fertig = schritt < 0 ? 0 : !q ? haupt.length : hNr - 1 + (zNr ? zNr / (zus.length + 1) : 0);
+    const anteil = Math.min(1, fertig / haupt.length);
     return `<div class="stw-kopf"><button type="button" class="stw-zur"${schritt < 0 || (schritt === 0 && vorgewaehlt) ? ' disabled' : ''}>${PF_L}Zurück</button>
-      <div class="stw-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${gesamt}" aria-valuenow="${Math.max(0, nr - 1)}"><i style="width:${Math.round(anteil * 100)}%"></i></div>
-      <span class="stw-nr">${schritt < 0 ? 'Start' : nr > gesamt ? 'Fertig' : `Frage ${nr} von ${gesamt}`}</span></div>`;
+      <div class="stw-bar" role="progressbar" aria-valuemin="0" aria-label="Fortschritt" aria-valuemax="100" aria-valuenow="${Math.round(anteil * 100)}"><i style="width:${Math.round(anteil * 100)}%"></i></div>
+      <span class="stw-nr">${schritt < 0 ? 'Start' : nr > gesamt ? 'Fertig' : text}</span></div>`;
   }
 
   function zeige() {
@@ -123,7 +131,7 @@
       karte.innerHTML = kopf(0, L.length) + `<div class="stw-schritt"><span class="stw-eb">Selbsttest IT-Sicherheit</span>
         <span class="stw-f">Wo <b>arbeitest du</b>?</span><span class="stw-sub">Danach passen wir die Fragen an. Rund zehn kurze Fragen, zwei bis drei Minuten, nichts wird gespeichert.</span>
         <div class="stw-br">${zurWahl().map(([k, b]) => `<button type="button" data-b="${k}"${k === branche ? ' class="an"' : ''}><svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg><span>${b.t}<br><small>${b.s}</small></span></button>`).join('')}</div></div>`;
-      karte.querySelectorAll('[data-b]').forEach((x) => (x.onclick = () => { branche = x.dataset.b; setTermin(); schritt = 0; zeige(); inSicht(); }));
+      karte.querySelectorAll('[data-b]').forEach((x) => (x.onclick = () => { branche = x.dataset.b; setTermin(); schritt = 0; wechsel(); inSicht(); }));
       return;
     }
     const q = L[schritt], a = antw[q.id];
@@ -134,7 +142,7 @@
       <div class="stw-erk-w"></div></div>`;
     karte.querySelector('.stw-zur').onclick = zurueck;
     const w = karte.querySelector('.stw-wechsel');
-    if (w) w.onclick = () => { schritt = -1; zeige(); };
+    if (w) w.onclick = () => { schritt = -1; wechsel(); };
     karte.querySelectorAll('[data-a]').forEach((x) => (x.onclick = () => antworten(q, x.dataset.a)));
     if (a && a !== 'ja') erklaere(q, a, false);
   }
@@ -144,7 +152,7 @@
     // verzweigte Folgefragen ohne Grundlage verwerfen (z. B. Wiederherstellung, wenn nicht gesichert wird)
     FRAGEN.forEach((x) => { if (x.when && !x.when(antw, branche)) delete antw[x.id]; });
     karte.querySelectorAll('[data-a]').forEach((x) => { x.classList.toggle('an', x.dataset.a === a); x.setAttribute('aria-pressed', String(x.dataset.a === a)); });
-    if (a === 'ja') { karte.querySelector('.stw-erk-w').innerHTML = ''; setTimeout(() => { schritt++; zeige(); inSicht(); }, 260); }
+    if (a === 'ja') { karte.querySelector('.stw-erk-w').innerHTML = ''; setTimeout(() => { schritt++; wechsel(); inSicht(); }, 260); }
     else erklaere(q, a, true);
   }
 
@@ -154,11 +162,11 @@
     w.innerHTML = `<div class="stw-erk"><span class="stw-erk-t">${IC_INFO}${t}</span><span class="stw-erk-x">${esc(q.e)}</span>
       <button type="button" class="btn stw-weiter">${schritt + 1 >= liste().length ? 'Zur Auswertung' : 'Weiter'}</button></div>`;
     const b = w.querySelector('.stw-weiter');
-    b.onclick = () => { schritt++; zeige(); inSicht(); };
+    b.onclick = () => { schritt++; wechsel(); inSicht(); };
     if (fokus) b.focus({ preventScroll: true });
   }
 
-  function zurueck() { if (schritt === 0 && vorgewaehlt) return; schritt = schritt <= 0 ? -1 : schritt - 1; zeige(); } // ohne Vorwahl von der ersten Frage zurück zur Branchenwahl
+  function zurueck() { if (schritt === 0 && vorgewaehlt) return; schritt = schritt <= 0 ? -1 : schritt - 1; wechsel(); } // ohne Vorwahl von der ersten Frage zurück zur Branchenwahl
 
   function bewertung(L) {
     const offen = L.filter((q) => antw[q.id] && antw[q.id] !== 'ja');
@@ -199,8 +207,8 @@
         <div class="voll stw-fuss"><button type="submit" class="btn">Anfrage senden</button><a class="stw-link" href="${esc(LINK_TERMIN)}?art=${terminArt()}">Lieber direkt einen Termin buchen</a><button type="button" class="stw-link stw-neu">Test neu starten</button></div>
        </form>
       </div></div>`;
-    karte.querySelector('.stw-zur').onclick = () => { schritt = L.length - 1; zeige(); };
-    karte.querySelector('.stw-neu').onclick = () => { antw = {}; schritt = vorgewaehlt ? 0 : -1; zeige(); inSicht(); };
+    karte.querySelector('.stw-zur').onclick = () => { schritt = L.length - 1; wechsel(); };
+    karte.querySelector('.stw-neu').onclick = () => { antw = {}; schritt = vorgewaehlt ? 0 : -1; wechsel(); inSicht(); };
     const f = karte.querySelector('form');
     const wann = () => { const rr = f.querySelector('input[name="weg"]:checked').value === 'rueckruf'; f.querySelectorAll('.stw-wann').forEach((x) => (x.hidden = !rr)); f.querySelector('[for="stw-tel"] i').hidden = !rr; };
     f.querySelectorAll('input[name="weg"]').forEach((x) => (x.onchange = wann)); wann();

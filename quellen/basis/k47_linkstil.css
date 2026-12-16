@@ -7,6 +7,8 @@
 /* geschütztes Leerzeichen vor dem Pfeil: der Pfeil rutscht nie allein in die nächste Zeile */
 .link-t:after{content:"\00a0\2192";font-size:.86em}
 .link-t[href^="mailto:"]:after,.link-t[href^="tel:"]:after{content:none}
+/* Satzzeichen direkt hinter dem Link: kein Pfeil, sonst stünde dort „→.“ (Klasse satz setzt bauen.mjs, 16.12.2026) */
+.link-t.satz:after{content:none}
 .link-t:hover,.link-t:focus-visible{text-decoration-color:color-mix(in srgb,var(--blau-t) 55%,transparent)}
 .link-t:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 

@@ -65,8 +65,14 @@ const CV_INHALT = (function () {
     };
   };
 
-  let d = null;
-  try { d = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+  // lokal = in diesem Browser geändert; start = aus dem Editor übernommener Stand für alle (bauen.mjs ← basis/inhalte_start.json); d = beides zusammen, Browser geht vor
+  let lokal = null;
+  try { lokal = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+  const start = (CV_START_INHALT && CV_START_INHALT.inhalte) || {};
+  const d = lokal || Object.keys(start).length ? Object.assign({}, start, lokal) : null;
+  if (lokal && lokal.seo && start.seo) { d.seo = Object.assign({}, start.seo); Object.entries(lokal.seo).forEach(([s, e]) => (d.seo[s] = Object.assign({}, start.seo[s], e))); }
+  // Begriffe, die es im Lexikon nicht (mehr) gibt, sind im Text ohne Erklärung
+  if (typeof LEX !== 'undefined') [...document.querySelectorAll('.lx')].forEach((el) => { if (!LEX[el.dataset.lx]) { el.classList.remove('lx', 'an'); el.removeAttribute('tabindex'); el.removeAttribute('role'); } });
 
   /* ---- Fernwartungs-Programme (Leon 15.12.2026, Vorlage „Fernwartungs-Programme“) ----
      Liste je Programm { sys: win|mac|linux, cpu: x64|x86|arm64|alle, art: datei|link, name, daten, link, datum, start }.
@@ -115,7 +121,7 @@ const CV_INHALT = (function () {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fwSetzen); else fwSetzen();
 
   const K = kontaktDaten(d && d.kontakt), minuten = (z) => +z.split(':')[0] * 60 + +z.split(':')[1];
-  const api = { KEY, ICONS, svg, esc, datumLang, telIntl, telHref, START_TEL, START_KONTAKT, TAGE, kontaktDaten, kontakt: K, daten: d || {},
+  const api = { KEY, ICONS, svg, esc, datumLang, telIntl, telHref, START_TEL, START_KONTAKT, TAGE, kontaktDaten, kontakt: K, daten: d || {}, lokal: lokal || {}, start,
     zeitSatz: () => zeitTexte(K).text.satz, // „Montag bis Freitag von 8 bis 17 Uhr“
     offen: (tag, min) => { const z = K.oeffnung[TAGE[tag][0]]; return !!z && min >= minuten(z[0]) && min < minuten(z[1]); }, // tag 0 = Montag, min = Minuten seit Mitternacht
     FW_START, fwListe, fwWahl, fwSys,
@@ -132,6 +138,9 @@ const CV_INHALT = (function () {
     });
     $$('.uhero .lead').forEach((l) => { if (/^Sieben Menschen/.test(l.textContent)) l.textContent = l.textContent.replace(/^Sieben Menschen/, (ZAHL[sicht.length] || sicht.length) + (sicht.length === 1 ? ' Mensch' : ' Menschen')); });
   }
+
+  /* ---- Kundenzahl (Ersteinrichtung): auf Über uns in „Auf einen Blick“, nur wenn eingetragen ---- */
+  if (d.firma && d.firma.kunden) $$('[data-kunden]').forEach((e) => { e.textContent = 'betreuen wir ' + String(d.firma.kunden).replace(/\s*Kunden\s*$/i, '') + ' Kunden'; });
 
   /* ---- News: Übersicht (alle sichtbaren, neueste zuerst) und Startseite (die drei neuesten) ---- */
   if (d.news) {
@@ -361,7 +370,7 @@ const CV_INHALT = (function () {
   <div class="nf" role="group" aria-label="Nach Bereich filtern"><button type="button" data-lxb="alle" class="on">Alle</button>${bereiche.map((b) => `<button type="button" data-lxb="${esc(b)}">${ber(b)}</button>`).join('')}</div>
  </div>
  <nav class="lx-abc" aria-label="Alphabet">${alle.map((c) => (gr[c] ? `<a href="#lx-${c === '#' ? '0' : c}">${c}</a>` : `<span>${c}</span>`)).join('')}</nav>
- <div class="lx-gruppen">${Object.keys(gr).sort((a, b) => a.localeCompare(b, 'de')).map((c) => `<section class="lx-gruppe" id="lx-${c === '#' ? '0' : c}" aria-label="Buchstabe ${c}"><div class="lx-bst" aria-hidden="true">${c}</div><dl>${gr[c].map((e) => `<div class="lx-eintrag" id="lx-${esc(e.k)}" data-lxb="${esc(e.b)}"><dt>${escB(e.t)}<span class="lx-ber">${ber(e.b)}</span></dt><dd>${fest(escB(e.d))}${e.l ? `<details class="lx-mehr"><summary>Mehr lesen<span class="sr"> zu ${esc(ohne(e.t))}</span></summary><div class="lx-lang">${absaetze(e.l)}</div></details>` : ''}</dd></div>`).join('')}</dl></section>`).join('')}</div>
+ <div class="lx-gruppen">${Object.keys(gr).sort((a, b) => a.localeCompare(b, 'de')).map((c) => `<section class="lx-gruppe" id="lx-${c === '#' ? '0' : c}" aria-label="Buchstabe ${c}"><div class="lx-bst" aria-hidden="true">${c}</div><dl>${gr[c].map((e) => `<div class="lx-eintrag" id="lx-${esc(e.k)}" data-lxb="${esc(e.b)}"><dt>${escB(e.t)}<span class="lx-ber">${ber(e.b)}</span></dt><dd>${fest(escB(e.d))}${e.l ? `<details class="lx-mehr"><summary>Mehr lesen<span class="sr"> zu ${esc(ohne(e.t))}</span></summary><div class="lx-lang">${absaetze(e.l)}${lexQuellen(e.q)}</div></details>` : ''}</dd></div>`).join('')}</dl></section>`).join('')}</div>
  <p class="lx-leer leise" hidden>Kein Begriff gefunden. Schreib uns, wenn dir eine Erklärung fehlt.</p>`;
       const s = document.createElement('script'); s.type = 'application/ld+json'; s.textContent = JSON.stringify(ld); box.appendChild(s);
     }

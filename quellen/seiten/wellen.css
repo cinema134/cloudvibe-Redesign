@@ -32,4 +32,4 @@ body.wv-offen .stg{z-index:90}
 .wv-g-k{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
 .wv-nav{position:absolute;right:clamp(16px,3vw,40px);top:clamp(16px,3vw,40px);display:flex;gap:8px}
 .wv-nav button{width:46px;height:46px;border-radius:50%;border:1px solid var(--edge);background:var(--glass);backdrop-filter:blur(14px);font-size:24px;line-height:1;cursor:pointer;color:var(--text)}
-@media(max-width:600px){.wv-raster{grid-template-columns:1fr}.wv-karte{right:16px;max-width:none;top:auto;bottom:16px}}
+@media(max-width:600px){.wv-raster{grid-template-columns:minmax(0,1fr)}.wv-karte{right:16px;max-width:none;top:auto;bottom:16px}}

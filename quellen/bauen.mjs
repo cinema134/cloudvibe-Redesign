@@ -11,10 +11,48 @@ import { fileURLToPath } from 'node:url';
 const Q = path.dirname(fileURLToPath(import.meta.url));
 const ZIEL = path.join(Q, '..');
 const ARCHIV = path.join(Q, '..', '..', 'Archiv', 'Mockup');
+// Schutz: Die Kopie in Uebergabe_Coding/quellen dient zum Lesen. --uebergabe würde dort den eigenen Ordner löschen.
+if (path.basename(Q) === 'quellen' && fs.existsSync(path.join(Q, '..', 'livegang'))) { console.error('Dieser Ordner ist die Kopie zum Lesen und Übernehmen. Neu gebaut wird nur im Projektordner unter Mockup/_quellen.'); process.exit(1); }
 const lies = (...p) => fs.readFileSync(path.join(Q, ...p), 'utf8');
 const gibt = (...p) => fs.existsSync(path.join(Q, ...p));
 
 const cfg = JSON.parse(lies('seiten.json'));
+
+// ---------- Übernommene Inhalte aus dem Editor (16.12.2026) ----------
+// Werkzeuge/inhalte_uebernehmen.mjs legt die Datei aus „Inhalte sichern“ als basis/inhalte_start.json ab. Ist sie da, gilt ihr Stand für alle Besucher
+// als Ausgangsstand: Suchmaschinen-Angaben, Kundenstimmen, Stellen, Weiterleitungen und Lexikon stehen fest im HTML, alles Übrige
+// (Team, News, Termine, Kontakt, Texte, Bausteine …) setzt basis/inhalte.js bzw. basis.js beim Laden ein. Ohne die Datei ändert sich nichts.
+const INH = (() => {
+  if (!gibt('basis', 'inhalte_start.json')) return null;
+  const TYP = { jpg: 'image/jpeg', png: 'image/png', webp: 'image/webp', svg: 'image/svg+xml', gif: 'image/gif', pdf: 'application/pdf' };
+  const x = JSON.parse(lies('basis', 'inhalte_start.json'), (k, v) => { // Bilder und Dateien liegen in assets/inhalte/
+    if (typeof v !== 'string' || !v.startsWith('inhalt:')) return v;
+    const n = v.slice(7); return `data:${TYP[n.split('.').pop()] || 'application/octet-stream'};base64,${fs.readFileSync(path.join(Q, 'assets', 'inhalte', n)).toString('base64')}`;
+  });
+  Object.entries((x.inhalte || {}).seo || {}).forEach(([id, s]) => { const z = cfg.seiten[id]; if (!z) return; if (s.seo) z.seoTitel = s.seo; if (s.b) z.beschreibung = s.b; if (typeof s.ni === 'boolean') { if (s.ni) z.noindex = true; else delete z.noindex; } });
+  return x;
+})();
+const inh = (k) => (INH && INH.inhalte && INH.inhalte[k]) || null;
+const escT = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])), escB = (s) => escT(s).replace(/&lt;(\/?)b&gt;/g, '<$1b>');
+// Was davon in die Seite id gehört (Bilder nur dort, wo sie gebraucht werden); der Editor bekommt alles
+function inhSeite(id, html) {
+  if (!INH) return 'null';
+  const n = (k) => (UEB ? uebName(k) : `cloudvibe_${(cfg.seiten[k] || {}).datei}`), ed = id === 'editor', i = {};
+  for (const [k, v] of Object.entries(INH.inhalte || {})) {
+    if (['stimmen', 'weiter'].includes(k)) continue; // stehen fest im HTML bzw. in weiterleitungen.csv
+    if (k === 'lexikon') { if (ed) i.lexikon = v; continue; }
+    if (k === 'seo') { const b = Object.fromEntries(Object.entries(v).filter(([s, e]) => (ed || s === id) && (e.bild || e.fokus)).map(([s, e]) => [s, { ...(e.bild ? { bild: e.bild } : {}), ...(e.fokus ? { fokus: e.fokus } : {}) }])); if (Object.keys(b).length) i.seo = b; continue; }
+    if (k === 'alt' && !ed) { if (v[id]) i.alt = { [id]: v[id] }; continue; }
+    if (k === 'team' && !ed && !/team-raster|uhero/.test(html)) continue;
+    if (k === 'team' && !ed && !html.includes('team-raster')) { i.team = v.map((p) => ({ name: p.name, sichtbar: p.sichtbar })); continue; }
+    if (['firma', 'social', 'shops', 'kontakt', 'werbung', 'banner', 'saison', 'dateien', 'recht', 'news', 'arten', 'termine', 'team'].includes(k) || ed) i[k] = v;
+  }
+  const nur = (o) => Object.fromEntries(Object.entries(o || {}).filter(([k]) => ed || k === id).map(([k, v]) => [n(k), v]));
+  return JSON.stringify({ stand: INH.stand || '', inhalte: i, texte: nur(INH.texte), module: nur(INH.module) }).replace(/</g, '\\u003c');
+}
+const lexJs = () => lies('basis', 'lexikon.js') + (inh('lexikon') ? '\nObject.keys(LEX).forEach((k) => delete LEX[k]); Object.assign(LEX, ' + JSON.stringify(Object.fromEntries(inh('lexikon').filter((e) => e.sichtbar !== false && e.k && e.t).map((e) => [e.k, { t: escB(e.t), b: escT(e.b), d: escB(e.d) }]))).replace(/</g, '\\u003c') + ');' : '');
+const weiterListe = () => (inh('weiter') ? inh('weiter').map((w) => [w.alt, w.ziel, w.anker || '', w.hinweis || '', w.warum || '', w.sichtbar !== false]) : JSON.parse(lies('basis', 'weiterleitungen.json')).liste);
+const stellenListe = () => (INH && INH.stellen) || JSON.parse((lies('seiten', 'karriere.html').match(/id="stellen-daten"[^>]*>([\s\S]*?)<\/script>/) || [, '[]'])[1]);
 const nur = process.argv.slice(2).find((a) => !a.startsWith('--'));
 
 const PFEIL = '<svg class="pf" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
@@ -119,7 +157,8 @@ function ersetze(s, seite, id) {
 // <!--@stimmen:arztpraxis|apotheke|pflege[:alt]-->      Abschnitt mit 1 Stimme des Unterbereichs (Unterseiten)
 // <!--@stimmen:start-->  Streifen mit je 1 Stimme pro Branche; erscheint nur, wenn alle drei Branchen eine Stimme haben
 // Gibt es keine passende Stimme, entfällt der Abschnitt ohne Platzhalter. Keine Review-/Sterne-Daten (Google lässt eigene Stimmen nicht zu).
-const STIMMEN = JSON.parse(lies('basis', 'stimmen.json')).stimmen;
+const STIMMEN_ALLE = inh('stimmen') || JSON.parse(lies('basis', 'stimmen.json')).stimmen; // für den Editor, auch versteckte
+const STIMMEN = inh('stimmen') ? STIMMEN_ALLE.filter((s) => s.sichtbar !== false).map((s) => Object.fromEntries(Object.entries(s).map(([k, v]) => [k, typeof v === 'string' ? escT(v) : v]))) : STIMMEN_ALLE;
 const ZITAT_IC = '<svg class="st-q" viewBox="0 0 32 24" aria-hidden="true"><path d="M0 24V13.6C0 5.9 4.3 1.2 12 0l1.3 3.4C8.6 4.6 6.6 7.3 6.4 11H12v13H0zm19 0V13.6C19 5.9 23.3 1.2 31 0l1 3.4c-4.7 1.2-6.7 3.9-6.9 7.6H31v13H19z"/></svg>';
 const BRANCHE = { gesundheit: '{{HC}}', kanzlei: 'Kanzleien', unternehmen: 'Unternehmen' };
 function stimme(s, mitBranche) {
@@ -187,17 +226,18 @@ ${liste.map((s) => stimme(s, false)).join('')}  </div>
 // ---------- Lexikon-Seite: <!--@lexikon--> schreibt alle Begriffe aus basis/lexikon.js fest ins HTML (A–Z, mit DefinedTermSet für Suchmaschinen) ----------
 // Editor „Lexikon“ (Leon 14.12.2026, Chat 28): alle Begriffe als Liste [{k, t, b, d, l, q}] für START.lex; Quelle bleiben lexikon.js und lexikon_lang.json
 function lexListe() {
+  if (inh('lexikon')) return inh('lexikon');
   const LEX = new Function(lies('basis', 'lexikon.js') + '\nreturn LEX;')();
   const LJ = fs.existsSync(path.join(Q, 'basis', 'lexikon_lang.json')) ? JSON.parse(lies('basis', 'lexikon_lang.json')) : {};
   const LANG = { ...(LJ.lang || {}), ...Object.fromEntries(Object.entries(LJ.neu || {}).map(([k, e]) => [k, e.l])) };
   return Object.entries(LEX).map(([k, e]) => ({ k, t: e.t, b: e.b, d: e.d, l: LANG[k] || '', q: (LJ.quellen || {})[k] || [] }));
 }
 function lexikonHtml() {
-  const LEX = new Function(lies('basis', 'lexikon.js') + '\nreturn LEX;')();
+  const { LEX, lexQuellen } = new Function(lexJs() + '\nreturn { LEX, lexQuellen };')();
   // Langtexte (Leon 11.12.2026: im Lexikon 800 bis 1000 Zeichen je Begriff, SEO/GEO; Hover bleibt beim Kurztext d).
   // Stehen nur in basis/lexikon_lang.json und nur auf der Lexikon-Seite, damit lexikon.js (auf jeder Seite eingebettet) klein bleibt.
   // Im Mockup baut basis/inhalte.js diese Ausgabe neu, wenn im Editor „Lexikon“ etwas geändert wurde (gleicher Aufbau, dort lexSeite()).
-  const LJ = fs.existsSync(path.join(Q, 'basis', 'lexikon_lang.json')) ? JSON.parse(lies('basis', 'lexikon_lang.json')) : {};
+  const eig = inh('lexikon'), LJ = eig ? { lang: Object.fromEntries(eig.filter((e) => e.l).map((e) => [e.k, escB(e.l)])), quellen: Object.fromEntries(eig.map((e) => [e.k, e.q || []])) } : fs.existsSync(path.join(Q, 'basis', 'lexikon_lang.json')) ? JSON.parse(lies('basis', 'lexikon_lang.json')) : {};
   const LANG = { ...(LJ.lang || {}), ...Object.fromEntries(Object.entries(LJ.neu || {}).map(([k, e]) => [k, e.l])) };
   // geschützte Leerzeichen (Prüfung 11.12.2026: „§ 390 SGB V“ brach um)
   const fest = (s) => s.replace(/§ (\d)/g, '§&nbsp;$1').replace(/(§&nbsp;\d+[a-z]?) (ZPO|FGO|BSIG|TKG|BRAO|StBerG|DSGVO|SGB)\b/g, '$1&nbsp;$2').replace(/SGB ([IVX]+)\b/g, 'SGB&nbsp;$1').replace(/Art\. (\d)/g, 'Art.&nbsp;$1').replace(/(\d) (GB|MB|TB|Mbit|Min\.?|Stunden|Tage|%)/g, '$1&nbsp;$2')
@@ -222,7 +262,7 @@ function lexikonHtml() {
 ${Object.keys(gruppen).sort((a, b) => a.localeCompare(b, 'de')).map((c) => ` <section class="lx-gruppe" id="lx-${c === '#' ? '0' : c}" aria-label="Buchstabe ${c}">
   <div class="lx-bst" aria-hidden="true">${c}</div>
   <dl>
-${gruppen[c].map((e) => `   <div class="lx-eintrag" id="lx-${e.k}" data-lxb="${e.b}"><dt>${e.t}<span class="lx-ber">${e.b === 'Gesundheitswesen' ? '{{HC}}' : e.b}</span></dt><dd>${fest(e.d)}${LANG[e.k] ? `<details class="lx-mehr"><summary>Mehr lesen<span class="sr"> zu ${ohne(e.t)}</span></summary><div class="lx-lang">${absaetze(LANG[e.k])}</div></details>` : ''}</dd></div>`).join('\n')}
+${gruppen[c].map((e) => `   <div class="lx-eintrag" id="lx-${e.k}" data-lxb="${e.b}"><dt>${e.t}<span class="lx-ber">${e.b === 'Gesundheitswesen' ? '{{HC}}' : e.b}</span></dt><dd>${fest(e.d)}${LANG[e.k] ? `<details class="lx-mehr"><summary>Mehr lesen<span class="sr"> zu ${ohne(e.t)}</span></summary><div class="lx-lang">${absaetze(LANG[e.k])}${lexQuellen((LJ.quellen || {})[e.k])}</div></details>` : ''}</dd></div>`).join('\n')}
   </dl>
  </section>`).join('\n')}
  </div>
@@ -628,7 +668,7 @@ function baue(id, seite) {
       .replace('<!--@abschluss:aus-->', () => (seitenTyp(id, seite) ? '' : lies('basis', 'abschluss.html').replace('<section class="ab abs-ab"', '<section class="ab abs-ab mod-aus"')))
       .replace('<!--@lexikon-->', () => lexikonHtml())
       // Konzept 51 Editor (Mockup): Startdaten, die nicht fest im Editor stehen (Kundenstimmen, Stellen, Telefonnummern)
-      .replace('<!--@editordaten-->', () => '<script type="application/json" id="ed-start">' + JSON.stringify({ stimmen: STIMMEN, stellen: JSON.parse((lies('seiten', 'karriere.html').match(/id="stellen-daten"[^>]*>([\s\S]*?)<\/script>/) || [, '[]'])[1]), seiten: editorSeiten(), bsEigen: bausteinEigen(), weiter: JSON.parse(lies('basis', 'weiterleitungen.json')).liste, weiterWarum: JSON.parse(lies('basis', 'weiterleitungen.json')).warum, lex: lexListe(), fwPfad: cfg.fernwartung && cfg.fernwartung !== '#' ? cfg.fernwartung : '' }).replace(/</g, '\\u003c') + '</script>')
+      .replace('<!--@editordaten-->', () => '<script type="application/json" id="ed-start">' + JSON.stringify({ stimmen: STIMMEN_ALLE, stellen: stellenListe(), seiten: editorSeiten(), bsEigen: bausteinEigen(), weiter: weiterListe(), weiterWarum: JSON.parse(lies('basis', 'weiterleitungen.json')).warum, lex: lexListe(), fwPfad: cfg.fernwartung && cfg.fernwartung !== '#' ? cfg.fernwartung : '' }).replace(/</g, '\\u003c') + '</script>')
       // Regionskarte als Inline-SVG (erzeugt von assets/karten/karten.mjs), z. B. <!--@karte:niederrhein--> (30.11.2026)
       .replace(/<!--@karte:([\w-]+)-->/g, (_, n) => lies('assets', 'karten', n + '.svg'))
       // Newsletter-Anmeldung: <!--@newsletter--> (Karte mit Themenwahl) oder <!--@newsletter:zeile--> (schmale Zeile); {{NLB}} macht IDs eindeutig
@@ -651,7 +691,7 @@ function baue(id, seite) {
     (seite.regler ? lies('basis', 'steuerung_start.html') : lies('basis', 'steuerung.html'));
   // "skript" in seiten.json: JS von Vorlagenseiten mitnehmen (z. B. Regionsseiten im Startseiten-Aufbau: "startseite"), 30.11.2026
   const skripte = (seite.skript || '').split(',').map((s) => s.trim()).filter(Boolean).map((s) => teil(s + '.js') + '\n').join('');
-  const js = lies('basis', 'lexikon.js') + '\n' + lies('basis', 'basis.js') + '\n' + lies('basis', 'inhalte.js') + '\n' + skripte + teil(q + '.js');
+  const js = lexJs() + '\n' + lies('basis', 'basis.js') + '\n' + lies('basis', 'inhalte.js') + '\n' + skripte + teil(q + '.js');
   let html = `<!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <!--@seo-->
@@ -659,12 +699,16 @@ function baue(id, seite) {
 <body class="lgB ${seite.body || ''}${seite.hero === 'kompakt' ? ' heroK' : seite.hero === 'werkzeug' ? ' heroW' : ''}" data-welt="${WELT[id] || 'allgemein'}">
 ${body}
 <!--@bausteine-->
-<script>const BEGRIFF_START=${JSON.stringify(cfg.begriff)};const CV_SEITE_ID=${JSON.stringify(id)};const CV_SEITEN=${JSON.stringify(Object.entries(cfg.seiten).filter(([k, s]) => s.pfad && k !== 'startseite').map(([k, s]) => ({ id: k, t: s.titel, e: s.eltern || '', f: dateiVon(k) })))};</script>
+<script>const CV_START_INHALT=/*@inhaltestart*/null;const BEGRIFF_START=${JSON.stringify(cfg.begriff)};const CV_SEITE_ID=${JSON.stringify(id)};const CV_SEITEN=${JSON.stringify(Object.entries(cfg.seiten).filter(([k, s]) => s.pfad && k !== 'startseite').map(([k, s]) => ({ id: k, t: s.titel, e: s.eltern || '', f: dateiVon(k) })))};</script>
 <script>${js}</script>
 </body></html>`;
   html = ersetze(html, seite, id);
+  // Textlink direkt vor einem Satzzeichen: ohne Pfeil (k47_linkstil.css, .satz)
+  html = html.replace(/<a class="link-t"([^>]*>[^<]*<\/a>(?=\s?[.,;:!?)]))/g, '<a class="link-t satz"$1');
   html = html.replace('<!--@seo-->', () => seoKopf(id, seite, html));
   // nach seoKopf, damit Platzhalter-Fragen der Vorlagen nicht ins FAQ-JSON-LD gelangen
+  if (INH && INH.stellen) html = html.replace(/(id="stellen-daten"[^>]*>)[\s\S]*?(<\/script>)/, (_, a, z) => a + JSON.stringify(INH.stellen).replace(/</g, '\\u003c') + z);
+  html = html.replace('/*@inhaltestart*/null', () => inhSeite(id, html));
   html = html.replace('<!--@bausteine-->', () => (!seite.pfad || BAUSTEIN_OHNE.includes(id) ? '' : ersetze(bausteinVorlagen(id), seite, id)));
   const rest = html.match(/\{\{[A-Z_]+(:[a-z_]+)?\}\}/g);
   if (rest) throw new Error(datei + ': unersetzte Marken ' + [...new Set(rest)].join(', '));
@@ -676,7 +720,7 @@ ${body}
       // Staging, beim Go-live entfernen: GitHub-Vorschau nicht in Suchmaschinen (Auswertung 02.12.2026). livegang/ bleibt unberührt.
       // Nur noindex, ohne nofollow und ohne robots.txt-Sperre, damit Claude und Prüfwerkzeuge die Seiten weiter abrufen (Leon 02.12.2026)
       .replace(/<meta name="robots" content="[^"]*">/, '<meta name="robots" content="noindex">');
-    const ohne = mit.replace(/<!-- =+ Mockup-Steuerung[\s\S]*?(?=<script>const BEGRIFF_START)/, '');
+    const ohne = mit.replace(/<!-- =+ Mockup-Steuerung[\s\S]*?(?=<script>const CV_START_INHALT)/, '');
     if (ohne === mit) throw new Error(uebName(id) + ': Mockup-Steuerung nicht gefunden');
     for (const [ord, h] of [['seiten', ohne], ['seiten_mit_optionen', mit]]) {
       if ((id === 'konzepte' || id === 'wellen') && ord === 'seiten') continue;
@@ -730,6 +774,8 @@ if (UEB) {
 <p>Neue Website von cloudvibe, Stand der Abstimmung. Optionen lassen sich in der Fassung „mit Optionen“ unten rechts unter „Einstellungen“ umschalten und werden im Browser gespeichert.</p>
 <a class="k" href="seiten_mit_optionen/index.html"><b>Website mit Optionen</b><span>Mit Einstellungs-Panel: Welle, Footer, Module und mehr umschalten, Texte bearbeiten, alles wird im Browser gespeichert</span></a>
 <a class="k" href="seiten/index.html"><b>Website</b><span>So, wie Besucher sie sehen (mit dem für alle festgelegten Stand)</span></a>
+<a class="k" href="dokumente/Uebergabe_Kollegen.html"><b>Übergabe an die Kollegen</b><span>Was jetzt einzurichten ist, in welcher Reihenfolge und wer es macht</span></a>
+<a class="k" href="dokumente/Uebergabe_Kollegen.pdf"><b>Übergabe als PDF</b><span>Dasselbe zum Ausdrucken</span></a>
 <a class="k" href="sitemap.html"><b>Sitemap und Seiteninhalte</b><span>Alle Seiten mit Aufbau, Buttons und offenen Punkten</span></a>
 <a class="k" href="seiten_mit_optionen/konzepte.html"><b>Konzepte zur Abstimmung</b><span>Zurzeit ist alles entschieden. Neue Konzepte erscheinen hier</span></a>
 </main></body></html>
@@ -747,7 +793,7 @@ if (UEB) {
       const WL = JSON.parse(lies('basis', 'weiterleitungen.json'));
       const ziel = (id, a) => { const s = cfg.seiten[id]; if (!s || !s.pfad) throw new Error('Weiterleitung ohne Zielseite: ' + id); return s.pfad + (a ? '#' + a : ''); };
       const csv = (z) => z.map((x) => /[;"\n]/.test(x) ? '"' + x.replace(/"/g, '""') + '"' : x).join(';');
-      fs.writeFileSync(path.join(LG, 'weiterleitungen.csv'), '\ufeff' + [csv(['Alte Adresse', 'Neue Adresse', 'Art', 'Hinweis', 'Warum nötig']), ...WL.liste.map(([a, id, an, h, w]) => csv([a, ziel(id, an), '301', h || '', w || ''])), ...WL.bleiben.map(([a, h]) => csv([a, a, 'bleibt', h, '']))].join('\r\n') + '\r\n');
+      fs.writeFileSync(path.join(LG, 'weiterleitungen.csv'), '\ufeff' + [csv(['Alte Adresse', 'Neue Adresse', 'Art', 'Hinweis', 'Warum nötig']), ...weiterListe().filter((x) => x[5] !== false).map(([a, id, an, h, w]) => csv([a, ziel(id, an), '301', h || '', w || ''])), ...WL.bleiben.map(([a, h]) => csv([a, a, 'bleibt', h, '']))].join('\r\n') + '\r\n');
     }
     // robots.txt mit eigenen Gruppen für KI-Crawler (SEO/GEO 14.12.2026). Variante A „alle zulassen“ (Empfehlung für GEO), Variante B in SEO_GEO_Plan.
     // Gesperrt nur Login und Kundenportal (in Odoo zusätzlich /web/login und /my, siehe Plan). Ein Crawler mit eigener Gruppe liest NUR diese Gruppe,
@@ -766,7 +812,7 @@ if (UEB) {
     const { createHash } = await import('node:crypto');
     for (const [id, s] of oeffentlich) {
       const q = s.quelle || id;
-      const roh = (gibt('seiten', q + '.html') ? lies('seiten', q + '.html') : '') + '|' + (s.seoTitel || s.titel) + '|' + (s.beschreibung || '');
+      const roh = (gibt('seiten', q + '.html') ? lies('seiten', q + '.html') : '') + '|' + (s.seoTitel || s.titel) + '|' + (s.beschreibung || '') + (INH ? ['texte', 'module'].map((k) => ((INH[k] || {})[id] ? JSON.stringify(INH[k][id]) : '')).join('') : '');
       const h = createHash('sha1').update(roh).digest('hex').slice(0, 12);
       if (!LM[s.pfad] || LM[s.pfad].hash !== h) LM[s.pfad] = { hash: h, datum: heute };
     }
@@ -826,9 +872,24 @@ ${rest.length ? `\n## Weitere Seiten\n${gruppe(rest)}\n` : ''}`);
   // Browser-Logo (Leon 14.12.2026) ins Hauptverzeichnis der Übergabe
   for (const n of ['favicon.ico', 'favicon.svg', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png']) fs.copyFileSync(path.join(Q, 'assets', 'favicon', n), path.join(UZ, n));
   fs.writeFileSync(path.join(UZ, 'site.webmanifest'), JSON.stringify({ name: 'cloudvibe', short_name: 'cloudvibe', icons: [{ src: '/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any maskable' }, { src: '/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' }], theme_color: '#ffffff', background_color: '#ffffff', display: 'browser' }, null, 2));
+  // Fertige Dokumente und Werkzeuge für die Kollegen (16.12.2026)
+  fs.mkdirSync(path.join(UZ, 'dokumente'), { recursive: true });
+  fs.copyFileSync(path.join(Q, '..', '..', 'Dokumente', 'Kurzanleitung', 'kurzanleitung-team.pdf'), path.join(UZ, 'dokumente', 'kurzanleitung-team.pdf'));
+  for (const e of ['html', 'pdf']) {
+    const von = path.join(Q, '..', '..', 'Dokumente', 'Uebergabe_Kollegen', 'Uebergabe_Kollegen.' + e);
+    if (fs.existsSync(von)) fs.copyFileSync(von, path.join(UZ, 'dokumente', 'Uebergabe_Kollegen.' + e)); else console.warn('Übergabedokument fehlt:', von);
+  }
+  fs.mkdirSync(path.join(UZ, 'werkzeuge'), { recursive: true });
+  fs.copyFileSync(path.join(Q, '..', '..', 'Werkzeuge', 'inhalte_uebernehmen.mjs'), path.join(UZ, 'werkzeuge', 'inhalte_uebernehmen.mjs'));
+  fs.copyFileSync(path.join(Q, 'seo-pruefen.cjs'), path.join(UZ, 'werkzeuge', 'seo-pruefen.cjs'));
   console.log('Übergabe fertig:', UZ);
 } else {
   // Sitemap aus dem aktuellen Stand erzeugen (Leon 24.11.2026), dann Mockup-Karte und Teilen-Ordner immer mit aktualisieren
   await import('./sitemap.mjs');
+  // Übergabedokument neu aus der Ersteinrichtung erzeugen und ins Mockup legen (Leon 16.12.2026)
+  if (fs.existsSync(path.join(Q, 'uebergabe', 'dokument.mjs'))) {
+    (await import('node:child_process')).execFileSync(process.execPath, [path.join(Q, 'uebergabe', 'dokument.mjs')], { stdio: 'inherit' });
+    fs.copyFileSync(path.join(Q, '..', '..', 'Dokumente', 'Uebergabe_Kollegen', 'Uebergabe_Kollegen.html'), path.join(Q, '..', 'Uebergabe_Kollegen.html'));
+  }
   await import('./karte.mjs');
 }

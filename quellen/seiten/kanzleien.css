@@ -14,11 +14,6 @@ body.dark .kz-hero{background:linear-gradient(180deg,#0B0D10,#0E1416)}
 /* Kreis im Hero entfernt (Prüfdokument 24.11.2026) */
 .kz-hero:after{display:none!important;content:"";position:absolute;inset:auto;opacity:1;width:560px;height:560px;right:-140px;top:50%;transform:translateY(-50%);border-radius:50%;pointer-events:none;border:1px solid color-mix(in srgb,var(--a1) 20%,transparent);outline:1px solid color-mix(in srgb,var(--a1) 12%,transparent);outline-offset:-70px}
 
-/* Ansprechpartner früh */
-.kz-person{padding-top:clamp(64px,7vw,100px)}
-.kz-person-in{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(40px,6vw,88px);align-items:center}
-.kz-person .lead{margin:24px 0 22px;max-width:600px}
-
 /* Fragen */
 .kz-fragen-in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(40px,6vw,88px);align-items:start}
 .kz-fragen-kopf{position:sticky;top:130px}
@@ -29,14 +24,6 @@ body.dark .kz-hero{background:linear-gradient(180deg,#0B0D10,#0E1416)}
 /* Zeichen mittig zur ersten Zeile (vorher saß es zu hoch, Leon 23.11.2026): Mitte der Zeile = 0,65em */
 .fr h3:before{content:"";position:absolute;left:0;top:calc(.65em - 5px);width:10px;height:10px;box-sizing:border-box;border-radius:50%;border:1.5px solid var(--a1);background:color-mix(in srgb,var(--a1) 12%,transparent)}
 .fr p{color:var(--muted);padding-left:28px;max-width:640px}
-
-/* DATEV ruhig */
-.datev-band{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 56px;align-items:center;padding:clamp(32px,4.6vw,60px);border-radius:32px;background:var(--bg);border:1px solid color-mix(in srgb,var(--a1) 18%,transparent)}
-body.dark .datev-band{background:#0F1517}
-.datev-band>*{position:relative}
-.datev-band:after{content:"";position:absolute;width:300px;height:300px;right:-90px;bottom:-150px;border-radius:50%;border:1px solid color-mix(in srgb,var(--a1) 18%,transparent);outline:1px solid color-mix(in srgb,var(--a1) 10%,transparent);outline-offset:-40px}
-.datev-text{display:flex;flex-direction:column;gap:14px}
-.kz-refs{margin-top:24px}
 
 /* Was in einer Kanzlei anders ist (Prüfdokument 24.11.2026): ein großes Petrol-Feld für die Verschwiegenheit, vier ruhige Textpunkte daneben, ohne Linien */
 /* Leon 27.11.2026: ohne grauen Kasten. Oben Kopf links, Verschwiegenheit rechts frei; darunter vier helle Kacheln mit Symbol (Stil wie „So läuft die Betreuung“) */
@@ -60,14 +47,12 @@ body.dark .kza{background:color-mix(in srgb,var(--bg) 60%,var(--bg2));box-shadow
 .hk-haken li:before{content:"";position:absolute;left:2px;top:.42em;width:10px;height:5px;border-left:2px solid var(--a1);border-bottom:2px solid var(--a1);transform:rotate(-45deg)}
 
 @media(max-width:1000px){
- .kz-anders-oben{grid-template-columns:1fr}
- .kz-fragen-in,.datev-band{grid-template-columns:1fr}
+ .kz-anders-oben{grid-template-columns:minmax(0,1fr)}
+ .kz-fragen-in{grid-template-columns:minmax(0,1fr)}
  .kz-fragen-kopf{position:static}
 }
 @media(max-width:700px){
- .kz-anders-raster{grid-template-columns:1fr}
- .kza,.kza-vs{grid-template-columns:1fr}.kza .kza-ic,.kza-vs .kza-ic{grid-row:auto}
- .kz-person-in{grid-template-columns:1fr}
- .kz-person .pt{max-width:240px}
+ .kz-anders-raster{grid-template-columns:minmax(0,1fr)}
+ .kza,.kza-vs{grid-template-columns:minmax(0,1fr)}.kza .kza-ic,.kza-vs .kza-ic{grid-row:auto}
  .kz-hero:after{width:360px;height:360px;right:-180px}
 }

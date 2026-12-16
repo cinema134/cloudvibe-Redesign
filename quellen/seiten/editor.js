@@ -65,9 +65,9 @@
     seo: {},
     alt: {},
     // Alle Adressen der bisherigen cloudvibe.de (erfasst 14.12.2026, basis/weiterleitungen.json über START.weiter); anker = Abschnitt auf der Zielseite, z. B. ein Lexikon-Begriff
-    weiter: (START.weiter || []).map(([alt, ziel, anker, hinweis, warum]) => ({ alt, ziel, anker: anker || '', hinweis: hinweis || '', warum: warum || '', sichtbar: true })),
+    weiter: (START.weiter || []).map(([alt, ziel, anker, hinweis, warum, an]) => ({ alt, ziel, anker: anker || '', hinweis: hinweis || '', warum: warum || '', sichtbar: an !== false })),
     // Lexikon (Chat 28): Begriffe aus basis/lexikon.js und lexikon_lang.json über START.lex; k = Schlüssel (data-lx, Anker lx-k), d = Kurztext, l = Langtext, q = Quellen
-    lexikon: (START.lex || []).map((e) => ({ ...e, q: e.q || [], sichtbar: true })),
+    lexikon: (START.lex || []).map((e) => ({ sichtbar: true, ...e, q: e.q || [] })),
     kontakt: kopie(I.START_KONTAKT), // Nummern, Bürozeiten (Tage und Uhrzeiten), Büro, E-Mails je Zweck
     // Ersteinrichtung (Chat 29): Firmenzahlen aus der Checkliste (Über uns, foundingDate) und Status je Punkt { id: Datum erledigt }
     firma: { gruendung: '', kunden: '' },
@@ -75,8 +75,10 @@
     // Endabnahme 16.12.2026: Notfallnummer -99 ist echt, Kontaktdaten bestätigt (-60 Vertrieb), SEO-Prüfung ohne Fehler
     einrichtung: { 'ki-crawler': '2026-12-14', teamfoto: '2026-12-14', notfall: '2026-12-16', kontakt: '2026-12-16', 'seo-titel': '2026-12-16', 'ns-edition': '2026-12-14', 'ns-weg': '2026-12-14' },
   };
+  // Übernommener Stand (basis/inhalte_start.json) ist der neue Ausgangsstand: „Zurücksetzen“ führt dorthin
+  Object.assign(STANDARD, kopie(I.start));
   const SKEY = 'cloudvibe-karriere-stellen';
-  const gespeichert = I.daten || {};
+  const gespeichert = I.lokal;
   const D = {};
   Object.keys(STANDARD).forEach((k) => (D[k] = kopie(gespeichert[k] || STANDARD[k])));
   D.kontakt = I.kontaktDaten(D.kontakt); // ältere Stände (Bürozeiten als Text, ohne E-Mails) ergänzen
@@ -92,15 +94,22 @@
   };
   const eTitel = (x) => (x && (x.titel || x.name || x.frage || x.t || x.alt || x.k || x.datum)) || 'Eintrag';
   const eTitelE = (id) => { const p = (typeof EINRICHTUNG !== 'undefined' ? EINRICHTUNG : []).concat(typeof NS !== 'undefined' ? NS : []).find((x) => x.id === id); return p ? p.t : id; };
-  const navTitel = (v) => { const a = document.querySelector(`#edNav a[data-v="${v}"]`); return a ? a.textContent.trim() : v; };
+  // Bereichsname wie in der Navigation, ohne die Zahl der offenen Punkte; Schlüssel ohne eigenen Menüpunkt stehen in OHNE_NAV
+  const OHNE_NAV = { alt: 'bilder', firma: 'einrichtung' };
+  const navTitel = (v) => { const a = document.querySelector(`#edNav a[data-v="${OHNE_NAV[v] || v}"]`); return a ? [...a.childNodes].filter((n) => n.nodeType === 3).map((n) => n.nodeValue).join('').trim() : v; };
+  // Einträge lesen; Namen aus der Zeit vor dem 16.12.2026 („Ersteinrichtung25“, „alt“, „firma“) geraderücken
+  const pLese = () => { let l = []; try { l = JSON.parse(localStorage.getItem(PKEY) || '[]'); } catch (e) {} return l.map((x) => ({ ...x, b: OHNE_NAV[x.b] ? navTitel(x.b) : String(x.b).replace(/^(Ersteinrichtung)\d+$/, '$1') })); };
+  // „LinkedIn eingetragen, Facebook entfernt“; null = nichts geändert (dann kein Eintrag)
+  const wasNeu = (alt, neu, namen) => namen.filter(([k]) => String((alt || {})[k] || '') !== String((neu || {})[k] || '')).map(([k, t]) => `${t} ${!(neu || {})[k] ? 'entfernt' : (alt || {})[k] ? 'geändert' : 'eingetragen'}`).join(', ') || null;
+  // was = Text fürs Protokoll, null = speichern ohne Eintrag, weil sich nichts geändert hat
   function sichern(liste, was) {
-    protokoll(navTitel(liste), was || 'Gespeichert');
+    if (was !== null) protokoll(navTitel(liste), was || 'Gespeichert');
     if (liste === 'stellen') { try { localStorage.setItem(SKEY, JSON.stringify(D.stellen)); } catch (e) {} return; }
     gespeichert[liste] = D[liste];
     I.speichern(gespeichert);
   }
   function zuruecksetzen(liste) {
-    protokoll(navTitel(liste), 'Ausgangsstand wiederhergestellt');
+    protokoll(navTitel(liste), 'Zurückgesetzt auf den Ausgangsstand');
     if (liste === 'stellen') { try { localStorage.removeItem(SKEY); } catch (e) {} D.stellen = kopie(START.stellen || []); }
     else { delete gespeichert[liste]; I.speichern(gespeichert); D[liste] = kopie(STANDARD[liste]); }
   }
@@ -156,7 +165,7 @@
       vorschau: true,
     },
     arten: {
-      titel: 'Schulungsarten', neu: 'Art hinzufügen', ziel: Z.termin + '?art=schulung', zusatz: () => `${D.arten.length} Arten`,
+      titel: 'Schulungsarten', neu: 'Art hinzufügen', oben: () => '<p class="ed-wo ed-wo-l">Arten erscheinen in der Terminbuchung. Auf der Seite Schulungen stehen feste Texte, die ändert ihr unter <a href="#seiten">Seiten und Texte</a>. Eine neue Art kommt dort erst mit der Anbindung an Odoo dazu.</p>', ziel: Z.termin + '?art=schulung', zusatz: () => `${D.arten.length} Arten`,
       kopf: ['', 'Schulungsart', 'Kurztext', 'Termine', ''], spalten: '28px 1.2fr 1.6fr 96px 116px',
       zeile: (a, i) => { const n = D.termine.filter((t) => t.art === a.id && t.datum >= heuteIso).length; return `<span></span><span class="ed-art"><span class="ed-ic">${I.svg(a.icon)}</span><b>${esc(a.titel) || '<em>Ohne Namen</em>'}</b></span><span class="ed-leise ed-kurz">${esc(a.text)}</span><span class="ed-leise">${n || 'keine'}</span>`; },
       leer: () => ({ id: 'art' + Date.now().toString(36), titel: '', text: '', dauer: '2 Stunden', icon: 'hut' }),
@@ -164,7 +173,7 @@
       vorEntfernen: (a) => (D.termine.some((t) => t.art === a.id) ? 'Zu dieser Art gibt es Termine. Erst die Termine entfernen.' : ''),
     },
     news: {
-      titel: 'News', neu: 'Beitrag hinzufügen', ziel: Z.news, zusatz: () => `${D.news.filter((n) => n.sichtbar !== false).length} auf der Website`,
+      titel: 'News', neu: 'Beitrag hinzufügen', oben: () => '<p class="ed-wo ed-wo-l">Hier pflegt ihr die Karten auf News und Startseite. Einen eigenen Beitrag mit Text gibt es noch nicht, jede Karte öffnet den Beispielbeitrag. Mit Odoo schreibt ihr den Beitrag im Blog, die Karte entsteht dort von selbst.</p>', ziel: Z.news, zusatz: () => `${D.news.filter((n) => n.sichtbar !== false).length} auf der Website`,
       kopf: ['', 'Titel', 'Datum', 'Rubrik', 'Website', ''], spalten: '28px 2fr 0.9fr 1fr 128px 116px', sortiert: 'neu',
       zeile: (n, i) => `<span></span><b class="ed-kurz">${esc(n.titel) || '<em>Ohne Titel</em>'}</b><span>${esc(I.datumLang(n.datum))}</span><span class="ed-leise">${esc(n.rubrik)}</span>${schalter(n.sichtbar !== false, i)}`,
       leer: () => ({ titel: '', datum: heuteIso, rubrik: 'Unternehmen', kat: ['unternehmen'], text: '', beispiel: false, sichtbar: true }),
@@ -275,6 +284,7 @@
     const S = SEITEN[id]; if (!S) return null;
     const std = { o: S.m.map((m) => m.id), an: S.m.filter((m) => m.an).map((m) => m.id) };
     let st = null; try { st = JSON.parse(localStorage.getItem('cloudvibe-module-' + schl(id))); } catch (e) {}
+    if (!st && CV_START_INHALT && CV_START_INHALT.module[schl(id)]) st = kopie(CV_START_INHALT.module[schl(id)]);
     if (!st || !Array.isArray(st.o)) return { st: { ...kopie(std), neu: [] }, std, eigen: false };
     st.neu = Array.isArray(st.neu) ? st.neu : [];
     const gibt = std.o.concat(st.neu.map((b) => b.id));
@@ -394,7 +404,8 @@
           if (z.team !== undefined) { if ((D.team[z.team].alt || '') !== v) { D.team[z.team].alt = v; team = true; } return; }
           if (v !== z.orig) (alt[z.id] = alt[z.id] || {})[z.i] = v;
         });
-        D.alt = alt; sichern('alt'); if (team) sichern('team');
+        const anders = [...new Set(Object.keys(alt).concat(Object.keys(D.alt || {})))].filter((id) => JSON.stringify(alt[id] || {}) !== JSON.stringify((D.alt || {})[id] || {}));
+        D.alt = alt; sichern('alt', anders.length ? 'Beschreibung geändert: ' + anders.map((id) => (SEITEN[id] || {}).t || id).join(', ') : null); if (team) sichern('team', 'Bildbeschreibung geändert');
         toast('Gespeichert'); zeige();
       };
       f.addEventListener('input', (e) => { const x = e.target.closest('input[data-k]'); if (!x) return; const st = x.nextElementSibling, z = zeilen[+x.dataset.k]; const v = x.value.trim(); st.className = 'ed-ampel ' + (v ? 'gruen' : z.auto ? 'gelb' : 'rot'); st.textContent = v ? 'beschrieben' : z.auto ? 'automatisch' : 'fehlt'; });
@@ -408,7 +419,7 @@
         const neu = Object.fromEntries($$('[data-f]', e.target).map((x) => [x.dataset.f, x.value.trim()]));
         const falsch = Object.entries(neu).find(([, v]) => v && !/^https:\/\/[^\s.]+\.[^\s]+$/.test(v));
         if (falsch) { const x = $(`[data-f="${falsch[0]}"]`, e.target); x.closest('.ed-feld').classList.add('fehlt'); x.focus(); toast('Adresse bitte mit https:// beginnen'); return; }
-        D.social = neu; sichern('social'); toast('Gespeichert'); zeige();
+        const was = wasNeu(D.social, neu, N); D.social = neu; sichern('social', was); toast('Gespeichert'); zeige();
       };
     },
     shops() {
@@ -423,7 +434,7 @@
         const neu = Object.fromEntries($$('[data-f]', e.target).map((x) => [x.dataset.f, x.value.trim()]));
         const falsch = Object.entries(neu).find(([, v]) => v && !/^https:\/\/[^\s.]+\.[^\s]+$/.test(v));
         if (falsch) { const x = $(`[data-f="${falsch[0]}"]`, e.target); x.closest('.ed-feld').classList.add('fehlt'); x.focus(); toast('Adresse bitte mit https:// beginnen'); return; }
-        D.shops = neu; sichern('shops', 'Gespeichert: ' + N.map(([k, t]) => `${t} ${neu[k] ? 'verlinkt' : 'ausgeblendet'}`).join(', ')); toast('Gespeichert'); zeige();
+        const was = wasNeu(D.shops, neu, N); D.shops = neu; sichern('shops', was); toast('Gespeichert'); zeige();
       };
     },
     werbung() {
@@ -444,12 +455,12 @@
         const neu = {}; let falsch = null;
         T.forEach(([k, t, ph, z, re]) => { const x = $(`[data-f="${k}"]`, e.target), v = x.value.trim().replace(/\s/g, '').toUpperCase(); x.value = v; neu[k] = v; if (v && !re.test(v) && !falsch) falsch = [x, `${t}: bitte im Format ${ph}`]; });
         if (falsch) { falsch[0].closest('.ed-feld').classList.add('fehlt'); falsch[0].focus(); toast(falsch[1]); return; }
-        D.werbung = neu; sichern('werbung'); toast('Gespeichert'); zeige();
+        const was = wasNeu(w, neu, T); D.werbung = neu; sichern('werbung', was); toast('Gespeichert'); zeige();
       };
     },
     protokoll() {
       // Leon 15.12.2026: nachvollziehen, wer wann was geändert hat. Filter nach Bereich und Suche, Export als CSV.
-      let l = []; try { l = JSON.parse(localStorage.getItem(PKEY) || '[]'); } catch (e) {}
+      const l = pLese();
       const bereiche = [...new Set(l.map((x) => x.b))].sort();
       const zeit = (iso) => { const d = new Date(iso); return isNaN(d) ? '' : `${String(d.getDate()).padStart(2, '0')}.${String(d.getMonth() + 1).padStart(2, '0')}.${d.getFullYear()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
       haupt.innerHTML = kopf('Änderungsprotokoll', `${l.length} ${l.length === 1 ? 'Eintrag' : 'Einträge'}`, '', '') +
@@ -605,7 +616,7 @@
         <p class="ed-wo">${AUS[k]} kommen aus <a href="#kontakt">Kontakt und Zeiten</a> und ändern sich dort mit.${k === 'agb' ? ' Danach hier einen neuen Stand festlegen.' : ''}</p>
         <div class="ed-felder"><div class="ed-feld"><label for="ed-st-${k}">Stand</label><input id="ed-st-${k}" type="date" data-k="${k}" value="${esc(r.stand)}"></div><div class="ed-feld"><label for="ed-no-${k}">Notiz zur Fassung</label><input id="ed-no-${k}" type="text" data-n="${k}" placeholder="z. B. Newsletter ergänzt"></div></div>
         <div class="ed-fb"><label class="ed-rk-neu"><input type="checkbox" data-nf="${k}"${r.stand ? '' : ' disabled'}> Neue Fassung: bisherigen Stand unter „Frühere Fassungen“ aufheben</label><button type="button" class="btn" data-a="rspeichern" data-k="${k}">Speichern</button></div>
-        ${r.fassungen.length ? `<div class="ed-fass"><span class="ed-lab">Frühere Fassungen</span>${r.fassungen.map((x) => `<div><b>${esc(datKurz(x.stand))}</b><span class="ed-leise">${esc(x.notiz || '')}</span></div>`).join('')}</div>` : ''}</section>`; }).join('')}</div>` + fuss('recht');
+        ${r.fassungen.length ? `<div class="ed-fass"><span class="ed-lab">Frühere Fassungen</span><p class="ed-wo">Stehen vorerst nur hier. Auf der Website erscheinen sie erst mit der Anbindung an Odoo.</p>${r.fassungen.map((x) => `<div><b>${esc(datKurz(x.stand))}</b><span class="ed-leise">${esc(x.notiz || '')}</span></div>`).join('')}</div>` : ''}</section>`; }).join('')}</div>` + fuss('recht');
     },
   };
   /* ---- SEO: wirksame Werte und Check (Grundlage: Generator editorSeiten() in bauen.mjs) ---- */
@@ -658,10 +669,10 @@
     $('#edNi').onclick = (e) => { const b = e.currentTarget; b.classList.toggle('an'); b.setAttribute('aria-pressed', b.classList.contains('an')); };
     $('#edOg').onchange = (e) => {
       const d = e.target.files[0]; if (!d) return;
-      const img = new Image(); img.onload = () => { const c = document.createElement('canvas'), W = 1200, H = 630, r = Math.max(W / img.width, H / img.height); c.width = W; c.height = H; c.getContext('2d').drawImage(img, (W - img.width * r) / 2, (H - img.height * r) / 2, img.width * r, img.height * r); D.seo[id] = Object.assign({}, D.seo[id], jetzt(), { bild: c.toDataURL('image/jpeg', 0.75) }); sichern('seo'); seoFormular(); };
+      const img = new Image(); img.onload = () => { const c = document.createElement('canvas'), W = 1200, H = 630, r = Math.max(W / img.width, H / img.height); c.width = W; c.height = H; c.getContext('2d').drawImage(img, (W - img.width * r) / 2, (H - img.height * r) / 2, img.width * r, img.height * r); D.seo[id] = Object.assign({}, D.seo[id], jetzt(), { bild: c.toDataURL('image/jpeg', 0.75) }); sichern('seo', 'Vorschaubild gesetzt: ' + S.t); seoFormular(); };
       img.src = URL.createObjectURL(d);
     };
-    const ow = $('#edOgWeg'); if (ow) ow.onclick = () => { D.seo[id] = Object.assign({}, D.seo[id], jetzt(), { bild: '' }); sichern('seo'); seoFormular(); };
+    const ow = $('#edOgWeg'); if (ow) ow.onclick = () => { D.seo[id] = Object.assign({}, D.seo[id], jetzt(), { bild: '' }); sichern('seo', 'Vorschaubild entfernt: ' + S.t); seoFormular(); };
     f.onsubmit = (e) => {
       e.preventDefault();
       const j = jetzt();
@@ -748,6 +759,7 @@
       const an = st.o.filter((x) => st.an.includes(x) && !alt.has(x));
       const ansHinter = (id) => { const letzt = an[an.length - 1]; st.o = st.o.filter((x) => x !== id); st.o.splice(letzt ? st.o.indexOf(letzt) + 1 : st.o.length, 0, id); };
       let txt = 'Verschoben';
+      const bsName = () => { const x = SEITEN[bsSeite].m.find((y) => y.id === m), n = st.neu.find((y) => y.id === m); return x ? x.n : n && ART[n.art] ? ART[n.art].n : 'Baustein'; }, bsN = m ? bsName() : ''; // Name fürs Protokoll, vor dem Entfernen merken
       if (a === 'bswahl') { bsWahl = bsWahl === b.dataset.art ? '' : b.dataset.art; zeige(); return true; }
       if (a === 'bsabbr') { bsWahl = ''; zeige(); return true; }
       if (a === 'bsplatz') {
@@ -757,7 +769,7 @@
         if (p < an.length) st.o.splice(st.o.indexOf(an[p]), 0, id); else ansHinter(id);
         txt = `${ART[art].n} an Platz ${p + 1} eingefügt`; bsZuletzt = id; bsWahl = '';
       }
-      if (a === 'bsreset') { try { localStorage.removeItem('cloudvibe-module-' + schl(bsSeite)); } catch (e) {} toast('Ausgangsstand wiederhergestellt'); zeige(); return true; }
+      if (a === 'bsreset') { try { localStorage.removeItem('cloudvibe-module-' + schl(bsSeite)); } catch (e) {} protokoll(navTitel('bausteine'), `${SEITEN[bsSeite].t}: Zurückgesetzt auf den Ausgangsstand`); toast('Ausgangsstand wiederhergestellt'); zeige(); return true; }
       if (a === 'bsaus') { st.an = st.an.filter((x) => x !== m); txt = 'Ausgeblendet'; }
       if (a === 'bsan') { st.an.push(m); ansHinter(m); txt = 'Wieder auf der Seite'; bsZuletzt = m; }
       if (a === 'bsweg') {
@@ -769,7 +781,7 @@
         const x = st.o.indexOf(m), y = st.o.indexOf(an[k]); st.o[x] = an[k]; st.o[y] = m; bsZuletzt = m;
       }
       st.neu.forEach((x) => delete x._n);
-      modSichern(bsSeite, st); protokoll(navTitel('bausteine'), `${SEITEN[bsSeite].t}: ${txt || 'Reihenfolge geändert'}`); toast(txt); zeige(); return true;
+      modSichern(bsSeite, st); protokoll(navTitel('bausteine'), `${SEITEN[bsSeite].t}: ${a === 'bsplatz' ? txt : `„${bsN}“ ${{ bsaus: 'ausgeblendet', bsan: 'wieder eingeblendet', bsweg: 'entfernt', bshoch: 'nach oben geschoben', bsrunter: 'nach unten geschoben' }[a] || 'geändert'}`}`); toast(txt); zeige(); return true;
     }
     if (a === 'seobearb') { seoForm = b.dataset.s; zeige(); scrollTo(0, 0); return true; }
     if (a === 'seozur') { seoForm = null; zeige(); return true; }
@@ -778,8 +790,9 @@
       const nf = $(`[data-nf="${k}"]`, haupt), fass = !!(nf && nf.checked);
       if (!neu) { toast('Bitte ein Datum wählen'); return true; }
       if (fass && r.stand && r.stand !== neu) r.fassungen.unshift({ stand: r.stand, notiz: r.notiz || '' });
+      const RN = { impressum: 'Impressum', datenschutz: 'Datenschutz', agb: 'AGB' }[k], warSo = r.stand === neu && (!notiz || notiz === r.notiz);
       r.stand = neu; if (notiz) r.notiz = notiz;
-      sichern('recht'); toast(fass ? 'Neue Fassung festgelegt' : 'Gespeichert'); zeige(); return true;
+      sichern('recht', warSo ? null : `${RN}: Stand ${I.datumLang(neu)}${fass ? ', neue Fassung' : ''}${notiz ? ', ' + notiz : ''}`); toast(fass ? 'Neue Fassung festgelegt' : 'Gespeichert'); zeige(); return true;
     }
     return false;
   }
@@ -816,7 +829,7 @@
       info: () => zahl(D.stellen.filter((s) => s.beispiel).length, 'Beispiel', 'Beispiele'), q: 'seiten/karriere.html #stellen-daten ("beispiel":true)' },
     { id: 'termine', gr: 'vor', t: 'Schulungstermine eintragen', d: 'Die Termine werden heute aus einem festen Rhythmus berechnet. Echte Termine eintragen und die Schulungsarten prüfen.', wo: ['termine', 'arten'],
       info: () => zahl(D.termine.filter((t) => t.sichtbar !== false && t.datum >= heuteIso).length, 'kommender Termin', 'kommende Termine'), q: 'seiten/termin.html .t36-kursdaten' },
-    { id: 'inhalte', gr: 'vor', t: 'Offene Inhalte liefern', d: 'Partner-Logos, Inhalte der SLA, Umfang des Praxis-Checks und die offenen Fragen zu Backup, Microsoft-365-Backup, WLAN und Telefonie.', wo: ['seiten'], q: 'Uebergabe_Coding/README.md „Noch offen“, Startprompt Chat 29 Punkt 5' },
+    { id: 'inhalte', gr: 'vor', t: 'Offene Inhalte liefern', d: 'Partner-Logos, Inhalte der SLA, Umfang des Praxis-Checks und die offenen Fragen zu Backup, Microsoft-365-Backup, WLAN und Telefonie. Auf der Website fehlt ohne sie nichts Sichtbares.', wo: ['seiten'], q: 'Uebergabe_Coding/README.md „Noch offen“, Startprompt Chat 29 Punkt 5' },
     { id: 'fakten', gr: 'vor', t: 'Fristen und Zahlen prüfen', d: 'TI-Fristen, BSI-Zahlen und die unsicheren Angaben im Lexikon mit aktuellen, möglichst amtlichen Quellen prüfen.', wo: ['lexikon', 'seiten'], q: 'README „Noch offen“, Startprompt Chat 29 Punkt 7' },
     { id: 'recht', gr: 'vor', t: 'Rechtstexte fertigstellen', d: 'Die Datenschutzerklärung stammt noch von der bisherigen Website. Die neue Fassung fügt ihr selbst ein; sie muss Ticket, Terminbuchung, Sicherheits-Check, Cookie-Kategorien, Kundenportal und Fernwartung nennen. AGB eingepflegt (Stand 01.12.2026, Version 3.5). Ladungsfähige Anschrift im Impressum klären.', wo: ['recht'],
       info: () => `${['impressum', 'datenschutz', 'agb'].filter((k) => D.recht[k].stand).length} von 3 mit Stand`, q: 'seiten/impressum.html, datenschutz.html, agb.html' },
@@ -826,36 +839,42 @@
     { id: 'postfach', gr: 'vor', t: 'E-Mail-Postfächer prüfen', d: 'Jede Adresse unter Kontakt und Zeiten steht auf der Website. An jede eine Testmail schicken und festlegen, wer sie liest. Impressum und Datenschutzerklärung nennen dazu impressum@ und datenschutz@.', wo: ['kontakt', 'Intern klären'], q: 'basis/inhalte.js START_KONTAKT, seiten/impressum.html, datenschutz.html' },
     { id: 'fw', gr: 'vor', t: 'Fernwartungsdatei prüfen und hinterlegen', d: 'Die heutige Datei unter /fernwartung/cloudvibe-quicksupport.exe hat nur rund 183 KB, für RustDesk ungewöhnlich klein. Versionsangaben und Signatur lesen, ohne sie zu starten. Dann die neue Datei hinterlegen, die Adresse bleibt.', wo: ['dateien'],
       info: () => { const l = I.fwListe({ dateien: D.dateien }), neu = l.filter((e) => !e.start || e.daten || e.art === 'link').length; return neu ? (neu === 1 ? '1 Programm hinterlegt' : neu + ' Programme hinterlegt') : 'noch keine neue Datei'; }, q: 'Dokumente/Alte_Website/README.md „Fernwartung“, seiten.json fernwartung, basis.js data-fw-pfad' },
-    { id: 'pdf', gr: 'vor', t: 'Kurzanleitung als PDF bereitstellen', d: 'Die Knöpfe „PDF herunterladen“ auf der Support-Seite und im Support-Menü holen die Datei aus Dateien, Dokumente. Dort die fertige Kurzanleitung hochladen.', wo: ['dateien'],
-      info: () => { const k = ((D.dateien && D.dateien.dok) || []).find((x) => x.k === 'kurzanleitung'); return k && k.daten ? 'hochgeladen' : 'noch nicht hochgeladen'; }, q: 'seiten/support.html Z. 124 und 155, basis/kopf.html Z. 59 (href="#")' },
+    { id: 'pdf', gr: 'vor', t: 'Kurzanleitung als PDF hinterlegen', d: 'Die Kurzanleitung ist fertig (dokumente/kurzanleitung-team.pdf im Übergabeordner). Unter Dateien, Dokumente hochladen, dann laden die Knöpfe auf der Support-Seite und im Menü Support diese Datei.', wo: ['dateien'],
+      info: () => { const k = ((D.dateien && D.dateien.dok) || []).find((x) => x.k === 'kurzanleitung'); return k && k.daten ? 'hochgeladen' : 'noch nicht hochgeladen'; }, q: 'seiten/support.html, basis/kopf.html (data-dok)' },
+    { id: 'seiten-odoo', gr: 'vor', t: 'Seiten in Odoo nachbauen', d: 'Vorlage sind die fertigen Seiten im Übergabeordner, Aussehen, Texte und Verhalten genau so. Ausgeblendete Bausteine gehören nicht dazu. Die Klassen, die das Skript am body setzt, fest ins HTML schreiben, sonst springt die Seite beim Laden. Zuerst in einem Testsystem.', wo: ['Programmierer'], q: 'Uebergabe_Coding/README.md, seiten/, quellen/' },
+    { id: 'technik', gr: 'vor', t: 'Sicherung, Anmeldung und Spamschutz', d: 'Tägliche Sicherung für Odoo und Postiz, Anmeldung in zwei Schritten für alle, die pflegen, Spamschutz für alle Formulare.', wo: ['Programmierer'], q: 'Recherche_Editor_vollwertig.md Z. 163 (Turnstile)' },
+    { id: 'kontaktform', gr: 'vor', t: 'Kontaktformular und Sicherheits-Check anbinden', d: 'Anfragen landen als Lead in Odoo CRM. Festlegen, welches Postfach je Bereich eine Nachricht bekommt. Bewerbungen kommen per E-Mail an hire@.', wo: ['Programmierer', 'Intern klären'], q: 'basis/kontakt.html, sicherheitscheck.js, bauen.mjs FUSSMAIL' },
+    { id: 'ticket-odoo', gr: 'vor', t: 'Ticket an Odoo Helpdesk anbinden', d: 'Vorher festlegen: welches Team die Tickets bekommt und welche Priorität aus „Kannst du weiterarbeiten?“ wird. Die Ticketnummer vergibt Odoo.', wo: ['Programmierer', 'Intern klären'], q: 'seiten/ticket.html, ticket.js, OPTIONEN.md Z. 33 und 56' },
+    { id: 'newsletter-odoo', gr: 'vor', t: 'Newsletter anbinden', d: 'Odoo E-Mail-Marketing mit einer Liste für alle und drei Listen je Bereich. Pflicht ist die Bestätigung per E-Mail (Double-Opt-in), Abmelden geht ohne Konto.', wo: ['Programmierer'], q: 'seiten/newsletter.html, basis/newsletter.html' },
+    { id: 'inhalte-odoo', gr: 'vor', t: 'Pflege der Inhalte in Odoo einrichten', d: 'Alles, was dieser Editor kann, braucht in Odoo einen Platz: Team, Schulungen, News, Stellen, Kundenstimmen, Lexikon, Hinweisbanner, Kontakt und Zeiten. Danach den Stand aus „Inhalte sichern“ eintragen.', wo: ['Programmierer'], q: 'OPTIONEN.md „Inhalte pflegen“' },
     { id: 'login', gr: 'vor', t: 'Ziele nach dem Login festlegen', d: 'Adressen der Kundenplattform und von „Tickets und Belege“ (Odoo /my) eintragen. Ein Konto für beides (Single Sign-on) mit dem Anbieter klären.', wo: ['Programmierer'], q: 'seiten/login.html (href="#" data-zu), OPTIONEN.md „Kundenlogin“' },
-    { id: 'demo', gr: 'vor', t: 'Beispielangaben aus Ticket und Termin entfernen', d: 'Die Ticketnummer CV-48217 ist noch fest und kommt live aus Odoo. Beispielperson und Beispielgerät erscheinen nur noch über Prüfadressen und entfallen mit der Anbindung.', wo: ['Programmierer'], q: 'seiten/ticket.js (INVENTAR, Z. 511, 535, 553), support.js Z. 81 und 104 f., termin.js Z. 453, newsletter.html Z. 186' },
-    { id: 'anbindung', gr: 'vor', t: 'Formulare und Termine anbinden', d: 'Ticket an Odoo Helpdesk, freie Zeiten an den echten Kalender mit Video-Tool, Newsletter an den Versand mit Bestätigungsmail. Die Mail je Bereich prüfen.', wo: ['Programmierer'], q: 'seiten/termin.js Z. 51 (Beispiel-Slots), README „Noch offen“ (Buchungssystem und Video-Tool)' },
-    { id: 'cookie', gr: 'vor', t: 'Cookie-Abfrage mit Kategorien bauen', d: 'Notwendig, Statistik, Marketing und Externe Medien, mit Consent Mode v2. Der Odoo-Standard kennt keine Kategorien je Anbieter, im Testsystem prüfen.', wo: ['Programmierer'], q: 'OPTIONEN.md „Werbung und Statistik“' },
-    { id: 'schema', gr: 'vor', t: 'Firmendaten für Google ergänzen', d: 'Schulungstermine als Event, News als Article mit Autor, dazu sameAs aus Social Media und das Gründungsjahr in den strukturierten Daten.', wo: ['Programmierer'], q: 'OPTIONEN.md „Ohne Pflege, beim Bau … noch ergänzen“' },
-    { id: 'og', gr: 'vor', t: 'Vorschaubild beim Teilen festlegen', d: 'Bild B aus Konzept 45 ist auf allen Seiten eingebunden. Die Wahl noch bestätigen, sonst wird das Bild getauscht.', wo: ['Programmierer'], q: 'OPTIONEN.md Konzept 45, assets/og/' },
+    { id: 'demo', gr: 'vor', t: 'Beispielangaben aus Ticket und Termin entfernen', d: 'Die Ticketnummer CV-48217 ist noch fest und kommt live aus Odoo. Beispielperson und Beispielgerät erscheinen nur über Prüfadressen und entfallen mit der Anbindung.', wo: ['Programmierer'], q: 'seiten/ticket.js (INVENTAR, Z. 511, 535, 553), support.js Z. 81 und 104 f., termin.js Z. 453, newsletter.html Z. 186' },
+    { id: 'anbindung', gr: 'vor', t: 'Terminbuchung anbinden', d: 'Zehn Terminarten mit Dauer und Gesprächsweg an den echten Kalender und das Video-Tool. Die freien Zeiten sind heute Beispielwerte. Schulungen sind Anfragen, ohne Platzzahl.', wo: ['Programmierer'], q: 'seiten/termin.js Z. 51 (Beispiel-Slots), README „Noch offen“ (Buchungssystem und Video-Tool)' },
+    { id: 'cookie', gr: 'vor', t: 'Cookie-Abfrage mit Kategorien bauen', d: 'Notwendig, Statistik, Marketing und Externe Medien, mit Consent Mode v2. Die Wahl dauerhaft speichern, heute gilt sie nur bis zum Schließen des Browsers. Der Odoo-Standard kennt keine Kategorien je Anbieter, im Testsystem prüfen.', wo: ['Programmierer'], q: 'OPTIONEN.md „Werbung und Statistik“' },
+    { id: 'schema', gr: 'vor', t: 'Firmendaten für Google ergänzen', d: 'Schulungstermine als Event und der Autor bei News fehlen noch in den strukturierten Daten. Social-Adressen und Gründungsjahr kommen dazu, sobald sie eingetragen sind.', wo: ['Programmierer'], q: 'OPTIONEN.md „Ohne Pflege, beim Bau … noch ergänzen“' },
+    { id: 'og', gr: 'vor', t: 'Vorschaubild beim Teilen übernehmen', d: 'Entschieden und auf allen Seiten eingebunden (Bild B). In Odoo genauso hinterlegen, News bekommen ihr eigenes Titelbild.', wo: ['Programmierer'], q: 'OPTIONEN.md Konzept 45, assets/og/' },
     { id: 'rolle', gr: 'vor', t: 'Odoo-Rolle „Eingeschränkter Editor“ prüfen', d: 'Laut einer Fremdquelle darf die Rolle keine Bausteine einfügen, Weiterleitungen gehen nur im Entwicklermodus. Im Testsystem klären.', wo: ['Odoo-Einstellungen'], q: 'OPTIONEN.md „Bausteine je Seite“, Recherche_Editor_vollwertig.md' },
-    { id: 'ablauf', gr: 'vor', t: 'Ablauf News und Social Media starten', d: 'Die Anträge bei Meta und LinkedIn dauern teils Wochen. Schritte, wer und wann stehen im Ablaufplan.', wo: ['ns'],
+    { id: 'ablauf', gr: 'vor', t: 'Ablauf News und Social Media starten', d: 'Die Anträge bei Meta und LinkedIn dauern teils Wochen. Die Schritte stehen im Ablaufplan.', wo: ['ns'],
       info: () => `${NS.filter((p) => eErl(p.id)).length} von ${NS.length} Schritten erledigt`, q: 'Recherche_News_Schnittstellen_2026-12-14.md Abschnitte 2 und 3' },
     { id: 'ki-crawler', gr: 'vor', t: 'KI-Crawler: alle zulassen', d: 'Entschieden: Suche und Training durch KI-Dienste sind erlaubt (robots.txt Variante A). Beim Livegang so eintragen.', wo: ['Programmierer'], q: 'SEO_GEO_Plan_2026-12-14.md Abschnitt 3' },
     { id: 'gbp', gr: 'vor', t: 'Google-Unternehmensprofil abgleichen', d: 'Name, Adresse und Telefon exakt wie auf der Website, dazu Kategorien, Leistungen und Einsatzgebiet. Koordinaten und Kartenlink für die Firmendaten daraus übernehmen.', wo: ['kontakt', 'Programmierer'], q: 'SEO_GEO_Plan Abschnitt 5 (geo, hasMap)' },
-    { id: 'seo-titel', gr: 'vor', t: 'Titel kürzen und SEO-Prüfung', d: 'Titel über 60 Zeichen kürzen (Lexikon, Microsoft-365-Backup, SelectLine, Ticket). Die SEO-Prüfung über alle Seiten muss ohne Fehler laufen.', wo: ['seo', 'Programmierer'], q: 'SEO_GEO_Plan Abschnitt 5, seo-pruefen.cjs' },
-    { id: 'weiter', gr: 'vor', t: 'Weiterleitungen bestätigen', d: 'Jede alte Adresse hat ein Ziel. Die Ziele durchsehen, besonders /ti-fuer-apotheken.', wo: ['weiter'],
+    { id: 'seo-titel', gr: 'vor', t: 'Titel und SEO-Prüfung', d: 'Erledigt: Alle Titel sind kurz genug, die Prüfung läuft ohne Fehler. Nach dem Umbau in Odoo einmal wiederholen.', wo: ['seo', 'Programmierer'], q: 'SEO_GEO_Plan Abschnitt 5, seo-pruefen.cjs' },
+    { id: 'weiter', gr: 'vor', t: 'Weiterleitungen bestätigen', d: 'Jede alte Adresse hat ein Ziel, 48 Weiterleitungen insgesamt. Die Ziele durchsehen, besonders /ti-fuer-apotheken.', wo: ['weiter'],
       info: () => `${D.weiter.filter((x) => x.sichtbar !== false).length} aktiv`, q: 'basis/weiterleitungen.json, livegang/weiterleitungen.csv' },
-    { id: 'sichern', gr: 'vor', t: 'Eingaben sichern und übergeben', d: 'Der Editor speichert nur in diesem Browser. Mit „Inhalte sichern“ oben auf dieser Seite lädst du alles als Datei herunter. Diese Datei übergeben, damit die Eingaben in die Website kommen.', wo: ['Intern klären'], q: 'Endabnahme_2026-12.md „Wie Editor-Eingaben in die echte Seite kommen“' },
+    { id: 'sichern', gr: 'vor', t: 'Eingaben sichern und übergeben', d: 'Der Editor speichert nur in diesem Browser. Mit „Inhalte sichern“ oben auf dieser Seite lädst du alles als Datei herunter. Die Datei an den Programmierer geben, er liest sie mit dem Werkzeug inhalte_uebernehmen aus (Ordner werkzeuge). Sobald Odoo läuft, pflegt ihr dort.', wo: ['Intern klären'], q: 'Endabnahme_2026-12.md „Wie Editor-Eingaben in die echte Seite kommen“' },
     // ---- Beim Livegang: am Tag der Umstellung
     { id: 'noindex', gr: 'beim', t: 'Sperre für Suchmaschinen aufheben', d: 'Die Testfassung trägt auf allen Seiten noindex. Live entfällt das Tag, nur Login und „Inhalte pflegen“ bleiben gesperrt.', wo: ['Programmierer'], q: 'README „Staging, nicht indexieren“' },
-    { id: 'adressen', gr: 'beim', t: 'Adressen, Canonical und Sitemap', d: 'Seiten unter den echten Pfaden von cloudvibe.de ausliefern, robots.txt, sitemap.xml und llms.txt aus dem Ordner livegang übernehmen.', wo: ['Programmierer'], q: 'Uebergabe_Coding/livegang/, Projektstand „flache Dateinamen → Canonical“' },
-    { id: 'weiter-ein', gr: 'beim', t: 'Weiterleitungen einspielen', d: 'Die Liste als 301 in Odoo importieren (Website, Konfiguration, Weiterleitungen). Parameter wie utm_source müssen erhalten bleiben.', wo: ['weiter', 'Odoo-Einstellungen'], q: 'livegang/weiterleitungen.csv, OPTIONEN.md „Weiterleitungen alte Seite“' },
+    { id: 'adressen', gr: 'beim', t: 'Echte Adressen, robots.txt und llms.txt', d: 'Seiten unter den echten Pfaden von cloudvibe.de ausliefern. Den Inhalt der robots.txt in Odoo eintragen und dort /my und /web/login zusätzlich sperren. llms.txt über eine eigene Route ausliefern. Die sitemap.xml erzeugt Odoo selbst, die mitgelieferte dient zum Vergleich.', wo: ['Programmierer'], q: 'Uebergabe_Coding/livegang/, Projektstand „flache Dateinamen → Canonical“' },
+    { id: 'weiter-ein', gr: 'beim', t: 'Weiterleitungen einspielen', d: 'Die 48 Zeilen mit „301“ in Odoo importieren (Website, Konfiguration, Weiterleitungen), die 7 Zeilen mit „bleibt“ weglassen. Parameter wie utm_source müssen erhalten bleiben. Vorher testen, ob /appointment, /event und /helpdesk eigene Seiten von Odoo überdecken.', wo: ['weiter', 'Odoo-Einstellungen'], q: 'livegang/weiterleitungen.csv, OPTIONEN.md „Weiterleitungen alte Seite“' },
     { id: 'seite404', gr: 'beim', t: 'Fehlerseite 404 einrichten', d: 'Wer eine Adresse aufruft, die es nicht gibt, soll Kopfleiste und Footer sehen und zur Startseite, zum Support und zur Kontaktanfrage kommen. Den Odoo-Standard dafür anpassen.', wo: ['Programmierer'], q: 'Endabnahme_2026-12.md Nr. 18' },
     { id: 'fw-test', gr: 'beim', t: 'Fernwartung unter der alten Adresse testen', d: 'Download über /fernwartung/cloudvibe-quicksupport.exe aufrufen, auch über den Knopf in der Kopfleiste.', wo: ['dateien', 'Programmierer'], q: 'OPTIONEN.md „Dateien“' },
     // Leon 15.12.2026: „schreib das direkt mit rein in den code“ (Schriften lokal, Datenschutz)
     { id: 'fonts-lokal', gr: 'beim', t: 'Schriften nicht über Google laden', d: 'Comfortaa und Mozilla Text liegen in assets/schriften.css und kommen vom eigenen Server. Bei der Übernahme, z. B. in Odoo, keine Einbindung über fonts.googleapis.com oder fonts.gstatic.com zulassen (Themes tun das oft von Haus aus). Prüfen: Entwicklerwerkzeuge, Netzwerk, Filter „fonts.g“, es darf kein Eintrag erscheinen.', wo: ['Programmierer'], q: 'LG München I, 20.01.2022' },
-    { id: 'stoerung', gr: 'beim', t: 'Abruf der Störungsdaten starten', d: 'Geplante Aktion in Odoo alle 5 Minuten mit Versatz, schreibt /status/lage.json. Danach liest die Störungsseite nur noch diese Datei.', wo: ['Programmierer'], q: 'seiten/status_lage.js (LAGE_QUELLE leer), quellen/status/abruf.mjs, OPTIONEN.md Konzept 49' },
+    { id: 'stoerung', gr: 'beim', t: 'Abruf der Störungsdaten starten', d: 'Alle 5 Minuten mit Versatz bei der gematik abrufen und als /status/lage.json ablegen, nie öfter. Danach liest die Störungsseite nur noch diese Datei.', wo: ['Programmierer'], q: 'seiten/status_lage.js (LAGE_QUELLE leer), quellen/status/abruf.mjs, OPTIONEN.md Konzept 49' },
     { id: 'zugang', gr: 'beim', t: 'Eigene Konten statt Testzugang', d: 'Den Testzugang zu „Inhalte pflegen“ nicht übernehmen. Wer pflegt, meldet sich mit dem eigenen Odoo-Konto an.', wo: ['Odoo-Einstellungen'], q: 'OPTIONEN.md „Klickbarer Editor im Mockup … Nicht übernehmen“' },
     { id: 'werbung', gr: 'beim', t: 'Statistik und Werbung einbinden', d: 'IDs für Google Analytics, Ads, Tag Manager und Meta-Pixel eintragen, erst wenn die Datenschutzerklärung sie nennt.', wo: ['werbung'],
       info: () => `${['ga', 'ads', 'gtm', 'meta'].filter((k) => D.werbung[k]).length} von 4 eingetragen`, q: 'OPTIONEN.md „Werbung und Statistik“' },
-    { id: 'formulare', gr: 'beim', t: 'Formulare einmal echt testen', d: 'Kontakt, Termin, Ticket und Newsletter absenden und prüfen, ob alles im richtigen Postfach oder in Odoo ankommt.', wo: ['Programmierer'] },
+    { id: 'formulare', gr: 'beim', t: 'Formulare einmal echt testen', d: 'Kontakt, Termin, Ticket, Newsletter und Sicherheits-Check absenden und prüfen, ob alles im richtigen Postfach oder in Odoo ankommt.', wo: ['Programmierer'] },
     { id: 'indexnow', gr: 'beim', t: 'IndexNow einrichten', d: 'Schlüssel erzeugen und eine Meldung testen, Antwort 200 oder 202. Gilt für Bing und andere Suchmaschinen, nicht für Google.', wo: ['Programmierer'], q: 'SEO_GEO_Plan Abschnitt 4 Punkt 9' },
     { id: 'rich', gr: 'beim', t: 'Strukturierte Daten stichprobenartig prüfen', d: 'Rich-Results-Test von Google und validator.schema.org mit Startseite, einer Leistungsseite, einem Beitrag und dem Lexikon.', wo: ['Programmierer'], q: 'SEO_GEO_Plan Abschnitt 5' },
     { id: 'search', gr: 'beim', t: 'Search Console und Bing verknüpfen', d: 'Domain bei Google Search Console und Bing Webmaster Tools bestätigen, die Sitemap einreichen.', wo: ['Programmierer'], q: 'Projektstand „Search Console erst nach Livegang“, Recherche_Editor_vollwertig.md' },
@@ -874,15 +893,15 @@
   const NS = [
     { id: 'ns-edition', gr: 'vor', wer: ['Leon'], t: 'Odoo-Edition prüfen', d: 'Bestätigt: Odoo Enterprise, selbst gehostet. Damit sind eigene Module möglich. Zur Kontrolle steht die Version unter Einstellungen ganz unten, Enterprise endet auf „+e“.', q: 'Recherche Abschnitt 3 (eigenes Modul nur Odoo.sh oder selbst gehostet), Offene Frage 1' },
     { id: 'ns-weg', gr: 'vor', wer: ['Leon'], t: 'Weg festlegen: Postiz', d: 'Entschieden: Postiz. Die App Social Marketing von Odoo ist nicht installiert, Postiz ist freier bei Kanälen und Planung.', q: 'Recherche Abschnitt 2 „Alternative in Odoo selbst“' },
+    { id: 'ns-adresse', gr: 'vor', wer: ['Server/IT'], t: 'Eigene Adresse für Postiz', d: 'Adresse festlegen und mit HTTPS einrichten. Zuerst, denn Meta und LinkedIn fragen sie im Antrag ab.' },
     { id: 'ns-meta', gr: 'vor', wer: ['Leon'], t: 'Meta: Entwickler-App beantragen', d: 'Selbst gehostet braucht Postiz für Facebook und Instagram eine eigene App, die Meta prüft. Das dauert laut Postiz teils Wochen, deshalb früh beantragen.', q: 'Recherche Abschnitt 2 „Haken beim Selbsthosting“' },
     { id: 'ns-linkedin', gr: 'vor', wer: ['Leon'], t: 'LinkedIn: App verifizieren lassen', d: 'Nur wenn eine LinkedIn-Unternehmensseite gepflegt wird. Die App braucht eine Verifizierung und den Antrag „Advertising API“, sonst laufen die Zugänge ab.', q: 'Recherche Abschnitt 2, docs.postiz.com/self-host/providers/linkedin-page' },
     { id: 'ns-server', gr: 'vor', wer: ['Server/IT'], t: 'Server für Postiz bereitstellen', d: 'Docker mit PostgreSQL, Redis und Temporal, dazu Speicher für Bilder und E-Mail-Versand.', q: 'Recherche Abschnitt 2 „Selbsthosting“' },
-    { id: 'ns-adresse', gr: 'vor', wer: ['Server/IT'], t: 'Eigene Adresse mit Zertifikat', d: 'Postiz unter einer eigenen Adresse mit HTTPS erreichbar machen.' },
     { id: 'ns-kanaele', gr: 'vor', wer: ['Leon'], t: 'Kanäle in Postiz verbinden', d: 'Nach der Freigabe der Apps die Facebook-Seite, Instagram und, falls gepflegt, die LinkedIn-Seite verbinden.', q: 'Recherche Abschnitt 2 „Kanäle“' },
     { id: 'ns-modul', gr: 'vor', wer: ['Programmierer'], t: 'Odoo-Modul „News-Quellen“ beauftragen', d: 'Odoo liest keine fremden Feeds ein. Das Modul holt die Feeds stündlich ab, listet die Meldungen und legt per Knopf „Als News übernehmen“ einen Blog-Entwurf an. Geschätzt 2 bis 3 Tage.', q: 'Recherche Abschnitt 3, Schritte 1 und 2, Tabelle „Fremde Feeds einlesen“' },
     { id: 'ns-quellen', gr: 'vor', wer: ['Leon'], t: 'Startquellen festlegen', d: 'Vorschlag: heise Security, Bürger-CERT, Allianz für Cyber-Sicherheit, gematik, KBV, DATEV, dazu BRAK beA, falls Anwälte Zielgruppe sind.', q: 'Recherche Abschnitt 1 „Vorschlag Startauswahl“' },
-    { id: 'ns-regeln', gr: 'vor', wer: ['Leon'], t: 'Regeln für Übernahmen festlegen', d: 'Überschrift, Datum, Link und eine eigene Einordnung in zwei bis vier Sätzen. Volltext nur bei heise, Bilder nie aus Feeds, eigenes Titelbild.', q: 'Recherche Abschnitte 3 und 4' },
-    { id: 'ns-feed', gr: 'beim', wer: ['Programmierer'], t: 'Blog-Feed der News prüfen', d: 'Odoo liefert den Feed des News-Blogs von Haus aus unter /blog/<blog>/feed. Prüfen, ob Links und Bild stimmen.', q: 'Recherche Abschnitt 3, Tabelle „Atom-Feed“' },
+    { id: 'ns-regeln', gr: 'vor', wer: ['Leon'], t: 'Regeln für Übernahmen festlegen', d: 'Überschrift, Datum, Link und eine eigene Einordnung in zwei bis vier Sätzen. Keine ganzen Artikel. Nur bei heise darf zusätzlich der Anreißer aus dem Feed stehen, mit Link zum Artikel. Bilder nie aus Feeds, eigenes Titelbild.', q: 'Recherche Abschnitte 3 und 4' },
+    { id: 'ns-feed', gr: 'beim', wer: ['Programmierer'], t: 'Blog-Feed der News prüfen', d: 'Odoo liefert den Feed des News-Blogs von Haus aus unter /blog/<blog>/feed. Die News sollen unter /news liegen, deshalb die Adresse des Feeds, die Links darin und das Bild prüfen.', q: 'Recherche Abschnitt 3, Tabelle „Atom-Feed“' },
     { id: 'ns-autopost', gr: 'beim', wer: ['Leon'], t: 'Blog-Feed in Postiz „Auto Post“ eintragen', d: 'Feed-Adresse eintragen und Kanäle wählen. Postiz legt je neuem Beitrag nur einen Entwurf an und veröffentlicht nie selbst.', q: 'Recherche Abschnitt 2 „Auto Post per RSS“, Abschnitt 3 Schritt 5' },
     { id: 'ns-freigabe', gr: 'beim', wer: ['Leon'], t: 'Freigabe in Postiz festlegen', d: 'Festlegen, wer die Entwürfe prüft und freigibt. Abrufintervall und übernommene Felder im Tool prüfen.', q: 'Recherche Abschnitt 2 („nicht dokumentiert, im Tool prüfen“)' },
     { id: 'ns-probe', gr: 'beim', wer: ['Leon', 'Programmierer'], t: 'Probelauf', d: 'Eine Meldung übernehmen, Einordnung schreiben, veröffentlichen, den Entwurf in Postiz prüfen und freigeben. Die Vorschau beim Teilen mit dem Sharing Debugger von Meta und dem Post Inspector von LinkedIn prüfen.', q: 'Recherche Abschnitt 3, OPTIONEN.md „Postiz“ Punkt 2' },
@@ -932,7 +951,7 @@
       const fehler = (k, t) => { const x = $(`[data-f="${k}"]`, f); x.closest('.ed-feld').classList.add('fehlt'); x.focus(); toast(t); };
       if (neu.gruendung && (!/^(19|20)\d\d$/.test(neu.gruendung) || +neu.gruendung > new Date().getFullYear())) return fehler('gruendung', 'Gründungsjahr bitte vierstellig');
       if (neu.kunden && !/\d/.test(neu.kunden)) return fehler('kunden', 'Anzahl Kunden bitte als Zahl');
-      D.firma = neu; sichern('firma');
+      const was = wasNeu(D.firma, neu, [['gruendung', 'Gründungsjahr'], ['kunden', 'Kundenzahl']]); D.firma = neu; sichern('firma', was);
       // alle Felder gefüllt → Punkt gilt als erledigt (lässt sich wieder öffnen)
       const voll = Object.values(neu).every(Boolean);
       if (voll && !eErl(id)) { D.einrichtung[id] = heuteIso; sichern('einrichtung', 'Erledigt: ' + eTitelE(id)); }
@@ -952,7 +971,8 @@
   /* ---- Ansichten ---- */
   let ansicht = 'seiten', form = null; // form: { liste, i (−1 = neu), wert }
   function zeige() {
-    $$('#edNav a').forEach((a) => a.classList.toggle('on', a.dataset.v === ansicht));
+    $$('#edNav a').forEach((a) => { const an = a.dataset.v === ansicht; a.classList.toggle('on', an); if (an) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    $('#edNavJetzt').textContent = navTitel(ansicht);
     eNavZahl();
     const selten = $('#edNavSelten'); if (selten && $('a.on', selten)) selten.open = true; // Gruppe „Selten genutzt“ geht auf, wenn man dort ist
     if (form) return zeigeForm();
@@ -982,7 +1002,7 @@
     if (L.karte) {
       const kn = (i) => (L.sortiert ? knoepfe(i).replace(/<button type="button" data-a="hoch"[\s\S]*?<\/button>/, '') : knoepfe(i, D[liste].length).replace('title="Nach oben"', 'title="Nach vorne"').replace('title="Nach unten"', 'title="Nach hinten"'));
       const sch = (x, i) => schalter(x.sichtbar !== false, i).replace('<button ', `<button title="${x.sichtbar !== false ? 'Sichtbar, zum Verstecken klicken' : 'Versteckt, zum Zeigen klicken'}" `);
-      haupt.innerHTML = kopf(L.titel, L.zusatz(), L.neu, L.ziel) +
+      haupt.innerHTML = kopf(L.titel, L.zusatz(), L.neu, L.ziel) + (L.oben ? L.oben() : '') +
         (idx.length ? `<div class="ed-karten ed-karten-${liste}">${idx.map((i) => { const x = D[liste][i]; return `<article class="ed-k${x.sichtbar === false ? ' aus' : ''}"><div class="ed-k-auf" role="button" tabindex="0" data-a="bearb" data-i="${i}" title="Bearbeiten">${L.karte(x, i)}</div><div class="ed-k-fuss">${L.fussText ? `<span class="ed-leise">${L.fussText(x)}</span>` : sch(x, i)}${kn(i)}</div></article>`; }).join('')}</div>`
           : '<div class="ed-liste"><p class="ed-leer">Noch keine Einträge.</p></div>') + fuss(liste);
       return;
@@ -1047,7 +1067,7 @@
       if (mail) return halt(mail, 'Bitte eine gültige E-Mail-Adresse');
       const NAME = { sales: 'Vertrieb', support: 'Support', notfall: 'Notfall', adresse: 'Straße Büro', ort: 'Ort Büro', sitz: 'Straße Firmensitz', sitzOrt: 'Ort Firmensitz', oeffnung: 'Bürozeiten', ...Object.fromEntries(MAILS.map(([n, t]) => [n, 'E-Mail ' + t])) };
       const was = [...new Set(Object.keys(neu).filter((n) => JSON.stringify(neu[n]) !== JSON.stringify(k[n])).map((n) => NAME[n]))];
-      D.kontakt = neu; sichern('kontakt', was.length ? 'Geändert: ' + was.join(', ') : undefined); toast('Gespeichert'); zeige();
+      D.kontakt = neu; sichern('kontakt', was.length ? 'Geändert: ' + was.join(', ') : null); toast('Gespeichert'); zeige();
     };
   }
   function feld(k, label, typ, wert, kl = '') {
@@ -1132,8 +1152,9 @@
         if (was && st.length) { warnen(stellenTitel(alt, st.length), st, was, () => { form.ok = true; f.requestSubmit(); }); return; }
       }
       if (form.liste === 'stimmen' && w.freigabe) w.beispiel = false;
+      const gleich = form.i >= 0 && JSON.stringify(D[form.liste][form.i]) === JSON.stringify(w);
       if (form.i < 0) D[form.liste].push(w); else D[form.liste][form.i] = w;
-      sichern(form.liste, (form.i < 0 ? 'Neu: ' : 'Geändert: ') + eTitel(w)); form = null; toast('Gespeichert'); zeige();
+      sichern(form.liste, gleich ? null : (form.i < 0 ? 'Neu: ' : 'Geändert: ') + eTitel(w)); form = null; toast('Gespeichert'); zeige();
     };
     vorschau();
     const zl = $('#edZL');
@@ -1156,8 +1177,8 @@
       if (st.length) { warnen(stellenTitel(x, st.length), st, 'Trotzdem ausblenden', () => { an(); toast('Ausgeblendet'); }); return; }
       an(); return;
     }
-    if (a === 'hoch' && i > 0) { D[liste].splice(i - 1, 0, D[liste].splice(i, 1)[0]); sichern(liste, 'Nach oben: ' + eTitel(D[liste][i - 1])); zeige(); return; }
-    if (a === 'runter' && i < D[liste].length - 1) { D[liste].splice(i + 1, 0, D[liste].splice(i, 1)[0]); sichern(liste, 'Nach unten: ' + eTitel(D[liste][i + 1])); zeige(); return; }
+    if (a === 'hoch' && i > 0) { D[liste].splice(i - 1, 0, D[liste].splice(i, 1)[0]); sichern(liste, 'Nach vorne geschoben: ' + eTitel(D[liste][i - 1])); zeige(); return; }
+    if (a === 'runter' && i < D[liste].length - 1) { D[liste].splice(i + 1, 0, D[liste].splice(i, 1)[0]); sichern(liste, 'Nach hinten geschoben: ' + eTitel(D[liste][i + 1])); zeige(); return; }
     if (a === 'weg') {
       const sperre = L.vorEntfernen && L.vorEntfernen(D[liste][i]); if (sperre) { toast(sperre); return; }
       const st = L.stellen ? L.stellen(D[liste][i]) : [];
@@ -1166,7 +1187,7 @@
       wegBest = null; const wt = eTitel(D[liste][i]); D[liste].splice(i, 1); sichern(liste, 'Entfernt: ' + wt); form = null; toast('Entfernt'); zeige(); return;
     }
     if (a === 'reset') { zuruecksetzen(b.dataset.l || ansicht); toast('Ausgangsstand wiederhergestellt'); zeige(); return; }
-    if (a === 'txreset') { const sn = decodeURIComponent(b.dataset.f.split('/').pop()).replace(/_v\d+\.html$/, ''); try { localStorage.removeItem('cloudvibe-texte-' + sn); } catch (x) {} toast('Texte der Seite zurückgesetzt'); zeige(); }
+    if (a === 'txreset') { const sn = decodeURIComponent(b.dataset.f.split('/').pop()).replace(/_v\d+\.html$/, ''); try { localStorage.removeItem('cloudvibe-texte-' + sn); } catch (x) {} const sT = b.dataset.f === Z.startseite ? 'Startseite' : (CV_SEITEN.find((s) => s.f === b.dataset.f) || {}).t || sn; protokoll(navTitel('seiten'), sT + ': Texte zurückgesetzt auf den Ausgangsstand'); toast('Texte der Seite zurückgesetzt'); zeige(); }
   });
   haupt.addEventListener('input', (e) => e.target.closest('.ed-feld')?.classList.remove('fehlt'));
   haupt.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('ed-k-auf')) { e.preventDefault(); e.target.click(); } });
@@ -1182,6 +1203,12 @@
   /* ---- Navigation per Adresse (#team, #termine …) ---- */
   const route = () => { const h = location.hash.slice(1); ansicht = h === 'kontakt' || h === 'seiten' || LISTEN[h] || EXTRA[h] ? h : 'seiten'; form = null; seoForm = null; zeige(); scrollTo(0, 0); };
   addEventListener('hashchange', route);
+  // Handy und Tablet (bis 900 px): Menüknopf statt einer Reihe mit 22 Punkten zum Wischen
+  const navAuf = $('#edNavAuf'), navZeige = (auf) => { app.classList.toggle('nav-auf', auf); navAuf.setAttribute('aria-expanded', String(auf)); if (auf) { const o = $('#edNav a.on'); if (o) o.scrollIntoView({ block: 'center' }); } };
+  navAuf.onclick = () => navZeige(!app.classList.contains('nav-auf'));
+  $('#edNav').addEventListener('click', (e) => { if (e.target.closest('a')) navZeige(false); });
+  app.addEventListener('keydown', (e) => { if (e.key === 'Escape' && app.classList.contains('nav-auf')) { navZeige(false); navAuf.focus(); } });
+  haupt.addEventListener('pointerdown', () => navZeige(false));
   route();
   const demo = new URLSearchParams(location.search).get('form'); // Prüfhilfe: ?demo=drin&form=termine
   if (demo && LISTEN[demo]) { ansicht = demo; form = { liste: demo, i: -1, wert: LISTEN[demo].leer() }; if (demo === 'termine') form.wert.datum = '2027-03-10'; zeige(); }

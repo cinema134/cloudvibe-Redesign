@@ -99,7 +99,6 @@ body:not(.hbR) .nur-neu{display:none!important}
 .btn.zw:not(.call){background:transparent;color:var(--text);box-shadow:inset 0 0 0 1px var(--edge)}
 .btn.zw:not(.call):hover{color:var(--blau-t);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--blue) 45%,transparent)}
 /* Termin-Button oben auf Seiten ausblenden, wo er nicht passt (Termin, Support, Ticket, Karriere: body.ohneTermin) */
-body.hbR.ohneTermin .kopf-r .cta-termin{display:none}
 @media(min-width:1041px){body.hbR.ohneTermin .kopf nav.nav-neu{flex:0 1 auto;justify-content:flex-start;gap:clamp(22px,2.4vw,40px);margin-right:auto}}
 .call .cw{display:inline-flex}
 .call .cw span{overflow:hidden;white-space:nowrap;transition:max-width .35s ease,opacity .25s}
@@ -136,7 +135,7 @@ a:hover>.go,a:hover .go{background:var(--blue);border-color:var(--blue);color:#f
 .kopf .logo img{height:54px;width:auto;transition:filter .4s}
 .kopf nav{flex:1;display:flex;justify-content:space-between;gap:22px;font:700 clamp(15px,1.15vw,17px) 'Mozilla Text',sans-serif;white-space:nowrap;margin:0 clamp(14px,2.4vw,44px)}
 /* Sehr breite Fenster (z. B. Zoom 50 %): Menü nicht über die ganze Leiste verteilen, sondern höchstens 880 px breit und mittig (Leon 23.11.2026) */
-@media(min-width:1700px){.kopf nav{flex:0 1 880px;margin-inline:auto}.kopf .kopf-r,.kopf .cta.nav-alt{margin-left:auto;padding-left:20px}}
+@media(min-width:1700px){.kopf nav{flex:0 1 880px;margin-inline:auto}.kopf .kopf-r{margin-left:auto;padding-left:20px}}
 .kopf nav a{display:inline-flex;align-items:center;gap:4px;position:relative;padding:6px 0}
 .kopf nav a:after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform .3s}
 .kopf nav a:hover:after,.kopf nav a.on:after{transform:scaleX(1)}
@@ -181,8 +180,6 @@ body.dark .kopf .dd-m{background:color-mix(in srgb,#121A27 92%,transparent);box-
 .kopf .dd-m small{font:400 13px/1.4 'Mozilla Text',sans-serif;color:var(--muted)}
 .kopf .dd-m a:hover{background:color-mix(in srgb,var(--blue) 7%,transparent)}
 .kopf .dd-m a:hover b{color:var(--blau-t)}
-.kopf .dd-m .dd-haupt{background:color-mix(in srgb,var(--blue) 8%,transparent)}
-.kopf .dd-m .dd-haupt b{color:var(--blau-t)}
 .kopf-r{display:flex;align-items:center;gap:10px;flex:none}
 .kopf-r .dd-m{left:auto;right:-6px}
 .kopf .sup{display:inline-flex;align-items:center;gap:8px;height:50px;padding:0 16px 0 18px;border-radius:100px;border:1px solid var(--edge);background:color-mix(in srgb,var(--bg) 60%,transparent);color:var(--text);font:700 15px 'Mozilla Text',sans-serif;cursor:pointer;transition:border-color .2s,color .2s}
@@ -191,12 +188,9 @@ body.dark .kopf .dd-m{background:color-mix(in srgb,#121A27 92%,transparent);box-
 /* Platz: neue Leiste hat rechts zwei Elemente, daher weniger Außenabstand im Menü; schmaler wird "Support" zum Symbol */
 .kopf nav.nav-neu{margin:0 clamp(6px,1.4vw,26px);gap:clamp(12px,1.6vw,28px);min-width:0}
 .kopf-r .cta{padding:14px 22px}
-/* "Support" bleibt als Wort sichtbar (Support erklärt: "oben rechts auf Support, dann Fernwartung"); bei Platzmangel wird zuerst "Termin vereinbaren" zu "Termin" */
-@media(max-width:1420px){.kopf-r .cta-termin .tv{display:none}}
 /* Leiste im Scroll-Zustand so breit wie oben (höchstens 1440 px), damit das Menü Platz hat */
 body.stuck .kopf .w{max-width:1440px}
 /* Schutz gegen Überlagerung (gemessen in basis.js): erst "Termin" kurz und Menü enger, dann Support nur als Symbol */
-body.kopf-eng .kopf-r .cta-termin .tv{display:none}
 body.kopf-eng .kopf nav{gap:14px;margin:0 12px}
 body.kopf-enger .kopf .sup span{display:none}
 body.kopf-enger .kopf .sup{padding:0 12px 0 14px}
@@ -230,10 +224,6 @@ body.kopf-enger .kopf .sup{padding:0 12px 0 14px}
  .mnav .mn-l a:hover{background:color-mix(in srgb,var(--blue) 7%,transparent)}
  .mnav .mn-l b{font:700 15px 'Mozilla Text',sans-serif}
  .mnav .mn-l small{font:400 13px/1.4 'Mozilla Text',sans-serif;color:var(--muted)}
- .mnav .mn-l .dd-haupt{background:color-mix(in srgb,var(--blue) 8%,transparent)}
- .mnav .mn-l .dd-haupt b{color:var(--blau-t)}
- .mnav .mn-fuss{padding:18px 0 0}
- .mnav .mn-fuss .btn{width:100%;justify-content:center;padding:16px 30px;font-size:16px}
 }
 @media(max-width:560px){body:not(.ksAlt) .mbtn{width:40px;height:40px}}
 
@@ -273,7 +263,7 @@ body.hvA .uhero .welle{display:block}
 .uk h3{font-size:clamp(22px,2vw,27px);margin-bottom:8px;transition:color .25s}
 .uk:hover h3{color:var(--blau-t)}
 .uk p{font-size:15px;color:var(--muted)}
-@media(max-width:700px){.ukarten{grid-template-columns:1fr}}
+@media(max-width:700px){.ukarten{grid-template-columns:minmax(0,1fr)}}
 /* News-Karte (Startseite, News-Übersicht, Beitragsseite) */
 .news-reihe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .nk{display:flex;flex-direction:column;border-radius:26px;overflow:hidden;background:var(--bg);border:1px solid var(--edge);box-shadow:var(--sh);color:var(--text);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
@@ -286,10 +276,10 @@ body.hvA .uhero .welle{display:block}
 .nk:hover h3{color:var(--blau-t)}
 .nk p{font-size:15px;color:var(--muted)}
 @media(max-width:1000px){.news-reihe{grid-template-columns:1fr 1fr}}
-@media(max-width:640px){.news-reihe{grid-template-columns:1fr}}
+@media(max-width:640px){.news-reihe{grid-template-columns:minmax(0,1fr)}}
 /* Drei Unterkarten nebeneinander (TI: für wen; Managed Services: Branchen) */
 .ukarten-3{grid-template-columns:repeat(3,minmax(0,1fr))}
-@media(max-width:1000px){.ukarten-3{grid-template-columns:1fr}}
+@media(max-width:1000px){.ukarten-3{grid-template-columns:minmax(0,1fr)}}
 
 /* ---------- Abschnitte ---------- */
 .ab{position:relative;padding:clamp(72px,8vw,120px) 0}
@@ -328,8 +318,8 @@ canvas.welle{position:absolute;inset:0;width:100%;height:100%;pointer-events:non
 .voll{grid-column:1/-1}
 .form-fuss{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:6px}
 
-@media(max-width:1000px){.kontakt-in{grid-template-columns:1fr}}
-@media(max-width:560px){.kontakt-form{grid-template-columns:1fr}.kontakt-in{border-radius:28px}}
+@media(max-width:1000px){.kontakt-in{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.kontakt-form{grid-template-columns:minmax(0,1fr)}.kontakt-in{border-radius:28px}}
 
 /* ---------- Footer ---------- */
 .fuss{position:relative;background:var(--bg3);padding:84px 0 30px;font-size:15px;overflow:hidden}
@@ -365,7 +355,7 @@ canvas.welle{position:absolute;inset:0;width:100%;height:100%;pointer-events:non
 .st-streifen figcaption{flex-direction:column;align-items:flex-start;gap:4px}
 .st-streifen .st-bsp{margin-top:6px}
 .st-br{font:700 14px Comfortaa,sans-serif;color:var(--muted)}
-@media(max-width:1000px){.st-in{grid-template-columns:1fr}.st-streifen{grid-template-columns:1fr}.st-streifen .st{padding:26px 0}.st-streifen .st+.st{border-left:0;border-top:1px solid var(--edge)}}
+@media(max-width:1000px){.st-in{grid-template-columns:minmax(0,1fr)}.st-streifen{grid-template-columns:minmax(0,1fr)}.st-streifen .st{padding:26px 0}.st-streifen .st+.st{border-left:0;border-top:1px solid var(--edge)}}
 @media(max-width:560px){.st-liste .st{padding-left:0;padding-top:76px}.st-liste .st-q{top:36px}}
 
 /* ---------- FAQ (gemeinsamer Baustein, je Hauptseite einer Kundengruppe; Leon 20.11.2026) ---------- */
@@ -382,7 +372,7 @@ canvas.welle{position:absolute;inset:0;width:100%;height:100%;pointer-events:non
 .faq-liste summary:after{background-size:14px 2px,2px 14px}
 .faq-a{padding:0 58px 26px 0;color:var(--muted);font-size:16px;line-height:1.65}
 .faq-a p+p{margin-top:10px}
-@media(max-width:1000px){.faq-in{grid-template-columns:1fr}.faq-kopf{position:static}}
+@media(max-width:1000px){.faq-in{grid-template-columns:minmax(0,1fr)}.faq-kopf{position:static}}
 /* Kontaktformular: Pflichtfelder (Leon 23.11.2026) */
 .kontakt-form .pf{font-style:normal;color:var(--blau-t)}
 .kontakt-form label small{font-weight:400;color:var(--muted)}
@@ -419,8 +409,8 @@ body.dark .kf-fm{color:#FF8D76}
 .ld-a h4{font:700 14px/1.3 Comfortaa,sans-serif;color:var(--muted);margin-bottom:8px}
 .ld-a p{font-size:15px;line-height:1.6;color:var(--muted)}
 .ld-a p b{color:var(--text);font-weight:700}
-@media(max-width:1000px){.ld-in{grid-template-columns:1fr}.ld-kopf{position:static}}
-@media(max-width:700px){.ld-a{grid-template-columns:1fr;margin-right:0}.ld-a>div,.ld-a>div+div{padding:16px 0 4px;border-left:0}.ld-a>div+div{border-top:1px solid var(--edge)}}
+@media(max-width:1000px){.ld-in{grid-template-columns:minmax(0,1fr)}.ld-kopf{position:static}}
+@media(max-width:700px){.ld-a{grid-template-columns:minmax(0,1fr);margin-right:0}.ld-a>div,.ld-a>div+div{padding:16px 0 4px;border-left:0}.ld-a>div+div{border-top:1px solid var(--edge)}}
 
 /* ---------- So starten wir: vier Schritte in echter Reihenfolge (einzige Nummerierung der Seite) ---------- */
 .st-kopf{max-width:720px;margin-bottom:clamp(36px,4vw,56px)}
@@ -433,14 +423,13 @@ body.dark .kf-fm{color:#FF8D76}
 .st-p h3{font-size:21px;margin-bottom:10px}
 .st-p p{font-size:15.5px;color:var(--muted);line-height:1.6}
 @media(max-width:1000px){.st-reihe{grid-template-columns:1fr 1fr}.st-p:nth-child(3){padding-left:0;border-left:0}.st-p:nth-child(n+3){border-top:1px solid var(--edge);margin-top:26px}}
-@media(max-width:600px){.st-reihe{grid-template-columns:1fr}.st-p,.st-p+.st-p{padding:24px 0 4px;border-left:0}.st-p+.st-p{border-top:1px solid var(--edge);margin-top:20px}}
+@media(max-width:600px){.st-reihe{grid-template-columns:minmax(0,1fr)}.st-p,.st-p+.st-p{padding:24px 0 4px;border-left:0}.st-p+.st-p{border-top:1px solid var(--edge);margin-top:20px}}
 @media(max-width:560px){.faq-a{padding-right:0}}
-.f-shop-k{font:700 14px 'Mozilla Text',sans-serif;color:var(--text);margin:26px 0 10px}
 /* Kontakt im Footer: Telefon und E-Mail nebeneinander, Bürozeiten darunter (Leon 23.11.2026) */
 .f-kontakt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px clamp(24px,3vw,48px)}
 .f-kontakt>div:nth-child(3){grid-column:1/-1;padding-top:18px;border-top:1px solid var(--edge)}
 .f-kontakt>div:nth-child(3) p br{display:none}
-@media(max-width:560px){.f-kontakt{grid-template-columns:1fr}}
+@media(max-width:560px){.f-kontakt{grid-template-columns:minmax(0,1fr)}}
 .f-kontakt h5{font:700 14px 'Mozilla Text',sans-serif;color:var(--text);margin-bottom:8px}
 .f-kontakt ul{gap:8px}
 .f-kontakt p{color:var(--text);line-height:1.55}
@@ -559,14 +548,14 @@ body.edit .ek:hover,body.edit .nk:hover{transform:none}
 /* ---------- Mobil ---------- */
 @media(max-width:900px){
  :root{--gut:18px}
- .kopfzeile{grid-template-columns:1fr}
+ .kopfzeile{grid-template-columns:minmax(0,1fr)}
  .fuss-in{grid-template-columns:1fr 1fr}
 }
 @media(max-width:560px){
  body{font-size:16px}
  .lead{font-size:17.5px}
  .btns{flex-direction:column;align-items:stretch}
- .fuss-in{grid-template-columns:1fr}
+ .fuss-in{grid-template-columns:minmax(0,1fr)}
 }
 
 /* ---------- Cookie-Karte unten links (Abstimmung 24.11.2026, Variante C) ---------- */
@@ -632,7 +621,7 @@ body.dark .cc-btn:hover{color:#fff}
 .nlz .nlb-fm,.nlz .nlb-hw{grid-column:2}
 .nlz .nlb-ok{grid-column:1/-1}
 .nlz.gesendet .nlz-text{display:none}
-@media(max-width:900px){.nlb,.nlz{grid-template-columns:1fr}.nlz .nlb-fm,.nlz .nlb-hw{grid-column:1}}
+@media(max-width:900px){.nlb,.nlz{grid-template-columns:minmax(0,1fr)}.nlz .nlb-fm,.nlz .nlb-hw{grid-column:1}}
 @media(max-width:520px){.nlb-feld{flex-direction:column}.nlb-feld .btn{width:100%}}
 @media(max-width:345px){form.nlb[data-nlb]{grid-template-columns:minmax(0,1fr)}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -666,7 +655,7 @@ body:not(.ldAlt) .ld-liste details[open] summary{padding-bottom:18px}
  body.ldReiter .ld-liste{border-top:0}
  body.ldReiter .ld-liste details{display:none;border:0}
  body.ldReiter .ld-liste details[open]{display:block;padding:clamp(30px,3vw,46px);border-radius:30px;background:var(--bg);border:1px solid var(--edge);box-shadow:var(--sh),var(--hi)}
- body.ldReiter .ld-liste summary{pointer-events:none;grid-template-columns:1fr;padding:0 0 26px}
+ body.ldReiter .ld-liste summary{pointer-events:none;grid-template-columns:minmax(0,1fr);padding:0 0 26px}
  body.ldReiter .ld-liste summary:after{display:none}
  body.ldReiter .ld-liste summary h3{font-size:clamp(24px,2vw,30px)}
  body.ldReiter .ld-liste details[open] summary{padding-bottom:26px}
@@ -686,12 +675,8 @@ body.ldKarten .ld-liste summary h3{font-size:clamp(18px,1.4vw,21px)}
 body.ldKarten .ld-liste summary .ld-k{font-size:15px}
 body.ldKarten .ld-liste details[open] summary{padding-bottom:16px}
 body.ldKarten .ld-a{margin:0 22px 24px 26px}
-@media(max-width:700px){body.ldKarten .ld-liste{grid-template-columns:1fr}}
+@media(max-width:700px){body.ldKarten .ld-liste{grid-template-columns:minmax(0,1fr)}}
 /* ---------- Konzept 32 A (entschieden 01.12.2026): Referenzen als ein Block mit Filter ---------- */
-.st-filter{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 clamp(28px,3vw,40px)}
-.st-filter button{appearance:none;font:700 15px/1 'Mozilla Text',sans-serif;color:var(--text);background:var(--bg);border:1px solid var(--edge);border-radius:100px;padding:12px 20px;cursor:pointer;transition:border-color .2s,background .2s,color .2s}
-.st-filter button:hover{border-color:var(--blue)}
-.st-filter button.on{background:var(--blue);border-color:var(--blue);color:#fff}
 .st-raster{columns:3 300px;column-gap:20px}
 .st-raster .st{break-inside:avoid;display:flex;flex-direction:column;gap:14px;margin:0 0 20px;padding:28px 28px 26px;border-radius:24px;background:var(--bg);border:1px solid var(--edge);box-shadow:var(--sh),var(--hi)}
 .st-raster .st[hidden]{display:none}
@@ -718,7 +703,7 @@ body.k33a .hw-liste li{display:grid;grid-template-columns:52px minmax(0,1fr);gri
 body.k33a .hw-liste .ic{display:block;grid-row:1/span 2;width:52px;height:52px;padding:13px;border-radius:50%;fill:none;stroke:var(--blue);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;background:color-mix(in srgb,var(--blue) 8%,transparent)}
 body.k33a .hw-liste b{font-size:20px;margin-top:2px}
 @media(max-width:1000px){body.k33a .un-hw-in>div:first-child{display:block}body.k33a .un-hw-in>div:first-child .lead{margin-top:20px}body.k33a .hw-liste{grid-template-columns:1fr 1fr}}
-@media(max-width:560px){body.k33a .hw-liste{grid-template-columns:1fr}}
+@media(max-width:560px){body.k33a .hw-liste{grid-template-columns:minmax(0,1fr)}}
 /* ---------- Footer schlank (Leon 24.11.2026: zu voll; Spalte "cloudvibe" doppelte das Hauptmenü). Bisher: body.fussAlt ---------- */
 .f-links{display:none}
 body:not(.fussAlt) .fuss{padding-top:68px}
@@ -726,7 +711,7 @@ body:not(.fussAlt) .fuss-in>.f-nav{display:none}
 body:not(.fussAlt) .fuss-in{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
 body:not(.fussAlt) .f-links{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:48px;padding-top:24px;border-top:1px solid color-mix(in srgb,var(--text) 10%,transparent);font:700 15px 'Mozilla Text',sans-serif}
 body:not(.fussAlt) .f-unten{margin-top:22px;padding-top:0;border-top:0}
-@media(max-width:900px){body:not(.fussAlt) .fuss-in{grid-template-columns:1fr}}
+@media(max-width:900px){body:not(.fussAlt) .fuss-in{grid-template-columns:minmax(0,1fr)}}
 /* ---------- So starten wir ohne Zahlen, als Zeitleiste auf eigener Fläche (Leon 24.11.2026: Zahlen raus, wirkte Ton in Ton) ---------- */
 .st-p .nr{display:none!important}
 .st-reihe{--stp:clamp(22px,2.6vw,38px);position:relative;border-top:0;padding:34px var(--stp) 30px;border-radius:30px;background:var(--bg);border:1px solid var(--edge);box-shadow:var(--sh),var(--hi)}
@@ -741,13 +726,13 @@ body:not(.fussAlt) .f-unten{margin-top:22px;padding-top:0;border-top:0}
 .st-p h3{color:var(--text)}
 @media(max-width:1000px){
  .st-reihe:before{left:calc(var(--stp) + 5px);right:auto;top:34px;bottom:34px;width:2px;height:auto;background:var(--edge)}
- .st-reihe{grid-template-columns:1fr!important}
+ .st-reihe{grid-template-columns:minmax(0,1fr)!important}
  .st-p,.st-p+.st-p,.st-p:nth-child(3),.st-p:nth-child(n+3){padding:0 0 26px 34px;margin-top:0;border:0}
  .st-p:before,.st-p+.st-p:before{left:0;top:5px}
 }
 
 /* ---------- Kundenstimmen als Bühne (Variante, Standard; ?kst=liste zeigt die bisherige Liste) ---------- */
-body:not(.kstListe) .stimmen .st-in{grid-template-columns:1fr;justify-items:center;text-align:center;gap:clamp(26px,3vw,40px)}
+body:not(.kstListe) .stimmen .st-in{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:clamp(26px,3vw,40px)}
 body:not(.kstListe) .stimmen .st-kopf{display:flex;flex-direction:column;align-items:center;position:static}
 body:not(.kstListe) .stimmen .st-kopf h2,body:not(.kstListe) .stimmen .st-kopf .h2-gleich{margin-bottom:14px}
 body:not(.kstListe) .stimmen .st-liste{border-top:0;max-width:880px;width:100%;display:grid}
@@ -771,52 +756,12 @@ body.modsys main{display:flex;flex-direction:column}
 .mod-liste li{display:grid;grid-template-columns:minmax(0,1fr) 22px 22px 48px auto;gap:4px;gap:6px;align-items:center;padding:6px 0;border-bottom:1px solid var(--edge);font-size:14px}
 .mod-liste li.zusatz span:after{content:" · Zusatz";color:var(--muted);font-size:12px}
 .mod-liste li.aus span{color:var(--muted)}
-.mod-pf{width:28px;height:28px;border-radius:50%;border:1px solid var(--edge);background:none;color:var(--text);cursor:pointer;font-size:13px}
-.mod-pf:disabled{opacity:.3;cursor:default}
-.mod-pf:not(:disabled):hover{background:var(--blue);border-color:var(--blue);color:#fff}
 .mod-knoepfe{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .mod-knoepfe button{font-size:12.5px;padding:7px 12px;border-radius:100px;border:1px solid var(--edge);background:transparent;color:var(--text);cursor:pointer}
 /* ---------- Footer-Konzepte (Leon 24.11.2026) ---------- */
 .fv{display:none}
-body.fussA .fv-a,body.fussAlt .fv-a,body.fussB .fv-b,body.fussC .fv-c,body.fussD .fv-d{display:block}
+body.fussA .fv-a,body.fussAlt .fv-a{display:block}
 .fv .sozial-r{display:flex;gap:10px}
-/* B Minimal */
-.fv-b{padding-top:72px}
-.fb-in{display:flex;flex-direction:column;align-items:center;text-align:center;gap:22px}
-.fb-in .lg{margin:0}
-.fb-links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 30px;font:700 15.5px 'Mozilla Text',sans-serif}
-.fb-kontakt{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 12px;color:var(--text)!important}
-.fb-kontakt span{color:var(--muted)}
-.fb-adr{font-size:14px}
-.fv-b .f-unten{margin-top:44px}
-/* C Kontakt-Band */
-.fv-c{padding-top:64px}
-.fc-band{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:14px;align-items:stretch;padding:26px;border-radius:26px;background:var(--bg);border:1px solid var(--edge);box-shadow:var(--sh)}
-.fc-kopf h4{margin-bottom:8px}
-.fc-kopf p{font-size:14px}
-.fc-weg{display:flex;flex-direction:column;justify-content:center;gap:4px;padding:16px 20px;border-radius:18px;background:color-mix(in srgb,var(--blue) 5%,var(--bg));transition:background .2s}
-.fc-weg:hover{background:color-mix(in srgb,var(--blue) 11%,var(--bg))}
-.fc-weg small{font-size:12.5px;color:var(--muted)}
-.fc-weg b{font:700 16px 'Mozilla Text',sans-serif;color:var(--text)}
-.fc-zeile{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:20px 40px;align-items:center;margin-top:44px}
-.fc-zeile .lg{height:52px;margin:0}
-.fc-zeile p{font-size:14px}
-.fc-links{display:flex;flex-wrap:wrap;gap:8px 24px;font:700 14.5px 'Mozilla Text',sans-serif}
-.fv-c .f-unten{margin-top:36px}
-/* D Spalten nach Aufgabe: Wer wir sind, Kontakt, Standorte, Für Kunden (Büro ergänzt, Leon 24.11.2026) */
-.fd-in{display:grid;grid-template-columns:minmax(0,1.25fr) repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,64px)}
-.fd-in p{margin-bottom:18px;max-width:300px}
-.fd-leise{color:var(--muted)}
-.fv-d .mail small{display:none}
-.fd-adr{gap:14px}
-.fd-adr li{color:var(--text);line-height:1.5}
-.fd-k{display:block;font-size:12.5px;color:var(--muted);margin-bottom:2px}
-@media(max-width:1000px){.fc-band{grid-template-columns:1fr 1fr}.fc-kopf{grid-column:1/-1}.fc-zeile{grid-template-columns:1fr}.fd-in{grid-template-columns:repeat(3,minmax(0,1fr))}.fd-in>div:first-child{grid-column:1/-1}}
-@media(max-width:700px){.fd-in{grid-template-columns:1fr 1fr}}
-@media(max-width:600px){.fc-band{grid-template-columns:1fr}}
-@media(max-width:440px){.fd-in{grid-template-columns:1fr}}
-body:not(.fussAlt) .fv-b .f-unten,body:not(.fussAlt) .fv-c .f-unten,body:not(.fussAlt) .fv-d .f-unten{margin-top:44px;padding-top:24px;border-top:1px solid color-mix(in srgb,var(--text) 10%,transparent)}
-body:not(.fussAlt) .fv-d .f-unten{margin-top:56px}
 
 /* ---------- Footer K Kompakt (Leon 24.11.2026: viel zu hoch, dezenter ohne Infos zu verlieren). Standard; A bis D bleiben umschaltbar ---------- */
 body.fussK .fv-k{display:block}
@@ -832,18 +777,15 @@ body .fuss.fv-k,body:not(.fussAlt) .fuss.fv-k{padding:44px 0 22px;font-size:14px
 .fv-k li{color:var(--text);line-height:1.45}
 .fv-k li small,.fv-k .mail small{display:inline;font-size:12.5px;color:var(--muted);margin:0 0 0 4px}
 .fk-unten{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px 28px;margin-top:31px;padding-top:16px;border-top:1px solid color-mix(in srgb,var(--text) 10%,transparent);font-size:13.5px}
-.fk-links{display:flex;flex-wrap:wrap;gap:6px 22px;font-weight:700}
 .fk-recht{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--muted)}
 .fk-recht a{color:var(--muted)}
-.fk-recht a:hover,.fk-links a:hover{color:var(--blau-t)}
+.fk-recht a:hover{color:var(--blau-t)}
 /* Footer K aufgeräumt (Leon 30.11.2026): Einsatzgebiet unter Bürozeiten, eigene Zeile für © und Rechtliches */
 .fk-sp .fk-h2{margin-top:22px}
-.fk-gebiet{gap:8px}.fk-gebiet small{display:block;margin:0 0 2px}
 /* Wichtige Seiten unter den Spalten (nicht unter dem Logo), unten eine Zeile; Abstand zum Strich so groß, dass die Saison-Kugeln
    unter den Social-Symbolen frei hängen (Leon 30.11.2026: „Trennstrich und Weihnachtskugeln berühren sich“) */
-.fk-in>.fk-links{grid-column:2/-1;margin-top:6px;font-size:13.5px}
 .fv-k .fk-unten{margin-top:44px}
-@media(max-width:1100px){.fk-in>.fk-links{grid-column:1/-1}
+@media(max-width:1100px){
  /* Logo-Zeile steht über den Spalten: Platz für die hängende Saison-Deko unter den Social-Symbolen */
  body[class*="saison-"]:not(.saison-aus) .fv-k .fk-marke{margin-bottom:30px}}
 /* Footer K = Konzept 29 Variante 1 (Leon 30.11.2026): Spalte „Mehr“ als Liste */
@@ -854,7 +796,7 @@ body .fuss.fv-k,body:not(.fussAlt) .fuss.fv-k{padding:44px 0 22px;font-size:14px
 @media(max-width:1100px) and (min-width:701px){.fv-k .fk-in{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:1100px){.fk-in{grid-template-columns:repeat(3,minmax(0,1fr))}.fk-marke{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between}}
 @media(max-width:700px){.fk-in{grid-template-columns:1fr 1fr}.fk-unten{flex-direction:column;align-items:flex-start}}
-@media(max-width:440px){.fk-in{grid-template-columns:1fr}.fk-marke{flex-direction:column;align-items:flex-start}}
+@media(max-width:440px){.fk-in{grid-template-columns:minmax(0,1fr)}.fk-marke{flex-direction:column;align-items:flex-start}}
 /* ---------- Heros einheitlich hoch (Leon 24.11.2026: je Reiter unterschiedlich hoch, wirkt beim Durchschalten komisch) ----------
    hhE (Standard): alle Unterseiten-Heros gleich hoch, H1 immer an derselben Stelle, unten eine feste Zone für Welle oder Bereichs-Akzent.
    Funktionsseiten (heroK: Ticket, Login, Kontakt, Lexikon, Rechtliches, Beitrag) einheitlich kompakt. Mehr Inhalt darf den Hero verlängern (min-height). Bisher: ohne hhE. */
@@ -897,19 +839,11 @@ body.hhE.heroW .uhero{padding-top:clamp(112px,9vw,132px);padding-bottom:0!import
 body.hhE.heroW .uhero .sp-not{margin-top:0}
 body.hhE.heroW .uhero + section{padding-top:clamp(12px,1.6vw,24px)}
 /* ================= Prüfdokument 24.11.2026 (Chat 10) ================= */
-/* Footer K: Bezeichnung (Firmensitz, Büro) über der Adresse */
-.fv-k .fk-sp .fk-adr li small{display:block;margin:0 0 2px!important}
 /* Haupt-Button oben: Ticket (Standard, body.kTicket) oder Termin (bisher) */
-.kopf-r .cta-ticket{display:none}
-body.kTicket .kopf-r .cta-termin{display:none}
-body.kTicket .kopf-r .cta-ticket{display:inline-flex}
-body.kTicket.ohneTicket .kopf-r .cta-ticket{display:none}
 body.kTicket .dd-sup .sup-ticket,body.kTicket .mnav .sup-ticket{display:none}
-body:not(.kTicket) .dd-sup .sup-termin,body:not(.kTicket) .mnav .sup-termin{display:none}
 /* Ticket behält „eröffnen“ so lange wie möglich: wird es eng, erst Support nur als Symbol, dann erst „Ticket“ kurz (Leon 24.11.2026) */
 body.kTicket.kopf-eng .kopf .sup span{display:none}
 body.kTicket.kopf-eng .kopf .sup{padding:0 12px 0 14px}
-body.kTicket.kopf-enger .kopf-r .cta-ticket .tv{display:none}
 @media(min-width:1041px){body.hbR.ohneTermin.kTicket:not(.ohneTicket) .kopf nav.nav-neu{flex:1 1 auto;justify-content:space-between;margin-right:0}}
 /* Kundenstimmen Kompakt (Standard): Überschrift links, eine Stimme rechts, flacher Abschnitt; Bühne/Liste per Umschalter */
 body.kstKompakt .stimmen{padding-top:clamp(52px,5.5vw,76px)!important;padding-bottom:clamp(52px,5.5vw,76px)!important}
@@ -923,7 +857,7 @@ body.kstKompakt .stimmen blockquote{font-size:clamp(19px,1.6vw,23px);line-height
 body.kstKompakt .stimmen figcaption{justify-content:flex-start}
 body.kstKompakt .stimmen .st-nav{grid-column:2;justify-content:flex-start;margin-top:4px}
 body.kstKompakt .stimmen .st-nav button{width:36px;height:36px;font-size:18px}
-@media(max-width:1000px){body.kstKompakt .stimmen .st-in{grid-template-columns:1fr}body.kstKompakt .stimmen .st-kopf{grid-row:auto}body.kstKompakt .stimmen .st-nav{grid-column:1}}
+@media(max-width:1000px){body.kstKompakt .stimmen .st-in{grid-template-columns:minmax(0,1fr)}body.kstKompakt .stimmen .st-kopf{grid-row:auto}body.kstKompakt .stimmen .st-nav{grid-column:1}}
 /* Abläufe als Pfeilband (Prüfdokument 24.11.2026: Strahl mit Linien und Kreisen gefällt nicht, „outside the box“).
    Jeder Schritt ist ein Pfeil-Segment, das von hell nach kräftig Blau zunimmt: der Fortschritt steckt in der Fläche, nicht in Linien.
    Bisher (Zeitleiste) per Umschalter „Abläufe“, body.abZl, ?ablauf=zeitleiste */
@@ -943,7 +877,7 @@ body.dark:not(.abZl) .st-p:nth-child(2) h3{background:color-mix(in srgb,var(--bl
 body.dark:not(.abZl) .st-p:nth-child(3) h3{background:color-mix(in srgb,var(--blue) 45%,var(--bg))}
 body.dark:not(.abZl) .st-p:last-child h3{background:var(--blue)}
 @media(max-width:900px){
- body:not(.abZl) .st-reihe{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:1fr!important;gap:0}
+ body:not(.abZl) .st-reihe{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:minmax(0,1fr)!important;gap:0}
  body:not(.abZl) .st-p,body:not(.abZl) .st-p+.st-p,body:not(.abZl) .st-p:nth-child(n){padding:0 0 18px;border:0;margin:0}
  body:not(.abZl) .st-p h3,body:not(.abZl) .st-p:first-child h3,body:not(.abZl) .st-p:last-child h3{min-height:56px;margin:0 0 12px;padding:14px 22px 24px;border-radius:14px 14px 0 0;clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),50% 100%,0 calc(100% - 12px))}
  body:not(.abZl) .st-p:last-child h3{padding-bottom:14px;border-radius:14px;clip-path:none}
@@ -961,14 +895,9 @@ body.kTicket .mnav .mn-termin{display:flex}
 body.heroK .uhero .welle{display:none!important}
 
 /* Hintergrund je Modul (Leon 25.11.2026): Knopf Auto/Hell/Flaeche in der Modul-Liste, uebersteuert auch Abschnitte mit eigenem Hintergrund */
-.mod-bg{height:26px;border-radius:100px;border:1px solid var(--sg-rand)!important;font:700 11.5px 'Mozilla Text',sans-serif!important;color:var(--muted)!important;padding:0 6px}
-.mod-bg[data-bg=h]{background:#fff!important;color:#14171C!important}
-.mod-bg[data-bg=f]{background:var(--bg2)!important;color:var(--text)!important;border-color:var(--blue)!important}
-body.dark .mod-bg[data-bg=h]{background:#0B0D10!important;color:#fff!important}
 body.modsys main>section.modbg-h{background:var(--bg)!important}
 body.modsys main>section.modbg-f{background:var(--bg2)!important}
 .stg-inhalt{overflow-x:hidden}
-.mod-liste .mod-bg{padding:0 4px;width:48px}
 
 /* Dropdowns milchiger (Leon 25.11.2026: zu durchsichtig, Hintergrund scheint scharf durch).
    Ursache: Die Leiste (.kopf .w) hatte selbst backdrop-filter; darin verschachtelte Dropdowns koennen dann nicht weichzeichnen.
@@ -1073,17 +1002,6 @@ body.hkAn:not(.hkListe) .hk-rechts{grid-template-columns:minmax(0,1fr) minmax(0,
 body.hkAn.hkOhneRechts .hk-rechts{display:none!important}
 body.hkAn.hkOhneRechts .uhero-in.hk{grid-template-columns:minmax(0,780px)!important}
 .hk-z[hidden]{display:none!important}/* Status-Kachel (Managed Services): als Bild, was laufender Betrieb heißt; immer eine Glaskachel, unabhängig von Raster/Liste */
-body.hkAn .hk-rechts.hk-status{display:block!important;padding:26px 26px 22px!important;background:var(--glass)!important;border:1px solid var(--edge)!important;backdrop-filter:blur(34px) saturate(1.15)!important;-webkit-backdrop-filter:blur(34px) saturate(1.15)!important;box-shadow:var(--sh),var(--hi)!important;align-self:center}
-.hs-kopf{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 14px}
-.hs-kopf b{font:400 20px Comfortaa,sans-serif}
-.hs-kopf span{font:700 11px 'Mozilla Text',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.hs-z{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--edge)}
-.hs-ic{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:color-mix(in srgb,var(--blue) 12%,transparent)}
-.hs-ic svg{width:18px;height:18px;fill:none;stroke:var(--blue);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.hs-z b{font:700 15px 'Mozilla Text',sans-serif}
-.hs-z em{font:700 13px 'Mozilla Text',sans-serif;font-style:normal;color:var(--gt);display:inline-flex;align-items:center;gap:7px}
-.hs-z em:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gt);box-shadow:0 0 0 4px color-mix(in srgb,var(--gt) 18%,transparent)}
-.hs-fuss{margin:10px 0 0;padding-top:12px;border-top:1px solid var(--edge);font-size:13.5px;color:var(--muted)}
 /* Anlass-Kachel Unternehmen nur im Aufbau „Frei“ */
 body.hkAn .nur-frei{display:none!important}body.hkAn .hk-karte .hsp{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:4px 28px!important}
 
@@ -1116,7 +1034,7 @@ body.heroAus main>section:not(.mod-aus,[hidden],.uhero,.hero):not(main>section:n
 .kopf-r .cta-fw svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 body.ohneTicket .kopf .kt-ticket{display:none}
 /* steht jetzt in der Leiste, im Support-Menü am Desktop nicht doppelt (im mobilen Menü bleiben beide) */
-.kopf .dd-sup .sup-ticket,.kopf .dd-sup .dd-haupt{display:none}
+.kopf .dd-sup .sup-ticket{display:none}
 /* Gescrollte Leiste (Leon 26.11.2026: „Logo verschwindet und wirkt gestaucht“): Logo darf nie schrumpfen (war bei 1920 px 114 statt 139 px breit),
    Support und Ticket nur noch als Symbol, damit das Logo Platz hat; Fernwartung bleibt mit Wort */
 .kopf .logo{flex:none}
@@ -1168,7 +1086,7 @@ body.kopf-eng .kopf .kt-ticket{padding:0 14px}
 .msk-p:hover h3{color:var(--blau-t)}
 .msk-p p{font-size:15px;line-height:1.55;color:var(--muted)}
 @media(max-width:1000px){.msk-band{grid-template-columns:1fr 1fr}.msk-p:nth-child(3){border-left:0}.msk-p:nth-child(n+3){border-top:1px solid var(--edge)}}
-@media(max-width:600px){.msk-band{grid-template-columns:1fr}.msk-p+.msk-p{border-left:0;border-top:1px solid var(--edge)}}
+@media(max-width:600px){.msk-band{grid-template-columns:minmax(0,1fr)}.msk-p+.msk-p{border-left:0;border-top:1px solid var(--edge)}}
 /* Seiten ausblenden (Leon 25.11.2026) */
 .sAus{display:none!important}
 .stg-seiten .stg-tipp{font-size:12.5px;line-height:1.45;color:var(--muted);margin:-2px 0 8px}
@@ -1195,9 +1113,9 @@ body.ccL .cc-einst[hidden]{display:none!important}
 body.ccL .cc-einst>.cc-t,body.ccL .cc-einst>.cc-btns{grid-column:1/-1}
 body.ccL .cc-einst .cc-btns{justify-content:flex-end}
 @media(max-width:900px){
- body.ccL .cc-start{grid-template-columns:1fr}
+ body.ccL .cc-start{grid-template-columns:minmax(0,1fr)}
  body.ccL .cc-start>.cc-btns{grid-column:1;grid-row:auto;margin-top:12px;flex-wrap:wrap}
- body.ccL .cc-einst{grid-template-columns:1fr}
+ body.ccL .cc-einst{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:560px){
  body.ccL .cc{bottom:10px;width:calc(100% - 20px)}
@@ -1254,9 +1172,9 @@ body.ccL .cc-einst .cc-btns{justify-content:flex-end}
 .k39-mehr a{flex:1 1 240px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 20px 20px 26px;border-radius:22px;border:1px solid var(--edge);background:var(--glass);color:var(--text)}
 .k39-mehr a>span:first-child{display:flex;flex-direction:column;gap:4px}
 .k39-mehr b{font-size:18px}
-@media(max-width:1000px){.k39-drei{grid-template-columns:1fr}.k39-ort{grid-template-columns:1fr}}
+@media(max-width:1000px){.k39-drei{grid-template-columns:minmax(0,1fr)}.k39-ort{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:800px){.k39-leiste{flex-direction:column;align-items:flex-start;padding:24px}}
-@media(max-width:700px){.k39-zwei{grid-template-columns:1fr}.k39-karte{padding:22px 20px;gap:16px;align-items:flex-start}.k39-karte .go{display:none}.k39-ic{width:44px;height:44px;border-radius:14px}.k39-ort{border-radius:28px}}
+@media(max-width:700px){.k39-zwei{grid-template-columns:minmax(0,1fr)}.k39-karte{padding:22px 20px;gap:16px;align-items:flex-start}.k39-karte .go{display:none}.k39-ic{width:44px;height:44px;border-radius:14px}.k39-ort{border-radius:28px}}
 /* ---- Saison (Leon 26.11.2026): Logo mit Mütze bzw. Ohren deckungsgleich und unten bündig über dem Original (basis.js setSaison);
    ragt die Deko über den oberen Rand, schiebt basis.js das Logo per --sz-dy nach unten. Schnee nur im Startseiten-Hero. ---- */
 body:is(.saison-weihnachten,.saison-ostern,.saison-karneval,.saison-silvester) :is(.lgOut,.kopf .logo){line-height:0;translate:0 var(--sz-dy,0px)}
@@ -1296,7 +1214,6 @@ body.dark .sz-rak i{opacity:.85;filter:brightness(1.4)}
 .sz-fuss{position:absolute;pointer-events:none;line-height:0}
 .sz-fuss svg{display:block;overflow:visible}
 .fuss .sozial-r .sz-fk svg{width:20px;height:auto}
-.stg-z.sz-stg{flex-wrap:wrap;row-gap:6px} /* Panel-Zeile Saison: Knöpfe rutschen bei Platzmangel unter die Beschriftung (vorher lief „Weihnachten“ aus dem Panel) */
 /* Osterdeko (Konzept 38 B fest, Leon 02.12.2026): hängende Eier im Kontaktblock und auf der Hero-Kachel etwas weg von der Rundung.
    Nest- und Zweig-Regeln (.oDeko-nest, .oDeko-a, .sz-ast, .sz-fn, .sz-fnest, .sz-unten) entfernt. */
 /* Lage von .sz-oben (Kontaktblock, Hero-Kachel) und .sz-liegt setzt basis.js je Gestaltung (LAGE, style.right); frühere Regeln an body.saison-* entfernt (Chat 30) */
@@ -1325,11 +1242,14 @@ body.dark .kopf .sm-not em{color:#FF8A80}
 .kopf .dd-sup a.sup-ticket,body.kTicket .kopf .mnav .mn-l a.sup-ticket{display:none}
 /* Notfallnummer auf der Support-Seite (Leon 15.12.2026): nicht mehr rot, normale Textfarbe, fett */
 .sp-notnr{color:var(--text);font-weight:700;white-space:nowrap}
-/* Ticket-Hinweis: zwei Nummern nach Uhrzeit (Leon 07.12.2026) */
-.tk-nrn{display:grid;gap:8px;flex:none}
-.tk-nrn .btn{justify-content:flex-start;gap:12px;padding-top:8px;padding-bottom:8px;text-align:left;white-space:nowrap}
-.tk-alarm .tk-nrn .btn span{display:block;flex:none;line-height:1.3}
-.tk-nrn small{display:block;font-weight:400;font-size:12.5px;color:var(--muted)}
+
+/* Schmale Handys (16.12.2026): lange Knöpfe brechen um, statt die Seite breiter zu machen */
+@media(max-width:400px){.btn{white-space:normal;text-align:center;max-width:100%}}
+@media(max-width:400px){.lx-eintrag dt{overflow-wrap:anywhere}}
+@media(max-width:370px){.uk h3{font-size:20px}}
+@media(max-width:358px){.uk h3{font-size:19px}.uk{gap:14px}}
+@media(max-width:350px){.faq-liste summary{font-size:16px;gap:12px;overflow-wrap:anywhere}}
+@media(max-width:340px){.ek .ek-txt h3,.uk h3{font-size:18px}.ek,.uk{gap:10px;padding-left:20px;padding-right:16px}.kontakt-in{padding:28px 20px}.kontakt-text h2{font-size:27px}body.hkAn:not(.hkListe) .hk-z{padding-left:11px;padding-right:11px}body.hkAn:not(.hkListe) .hk-z b{font-size:14.5px}}
 /* ---------- Konzept 47 Links im Fließtext (.link-t): C fest, Leon 07.12.2026 ----------
    Blau (var(--blau-t), im Dunkelmodus #5B8EF0) mit kleinem Pfeil, Linie erst beim Zeigen.
    Gilt für alle .link-t; Einzelregeln in den Seiten-CSS sind entfernt. Abgrenzung: .lx (Lexikon) ist Blau ohne Linie,
@@ -1339,6 +1259,8 @@ body.dark .kopf .sm-not em{color:#FF8A80}
 /* geschütztes Leerzeichen vor dem Pfeil: der Pfeil rutscht nie allein in die nächste Zeile */
 .link-t:after{content:"\00a0\2192";font-size:.86em}
 .link-t[href^="mailto:"]:after,.link-t[href^="tel:"]:after{content:none}
+/* Satzzeichen direkt hinter dem Link: kein Pfeil, sonst stünde dort „→.“ (Klasse satz setzt bauen.mjs, 16.12.2026) */
+.link-t.satz:after{content:none}
 .link-t:hover,.link-t:focus-visible{text-decoration-color:color-mix(in srgb,var(--blau-t) 55%,transparent)}
 .link-t:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 
@@ -1383,17 +1305,17 @@ body.dark .kopf .sm-not em{color:#FF8A80}
  .bsn .lp:nth-child(n){border-left:1px solid var(--edge);border-top:1px solid var(--edge)}
  .bsn .lp:nth-child(2n+1){border-left:0}
  .bsn .lp:nth-child(-n+2){border-top:0}
- .bsn .ti-kurz-in,.bsn .backup-in{grid-template-columns:1fr}
+ .bsn .ti-kurz-in,.bsn .backup-in{grid-template-columns:minmax(0,1fr)}
  .bsn .ti-kurz-text{padding-top:0}
  .bsn .orte{grid-template-columns:repeat(2,minmax(0,1fr))}
  .bsn .ort:nth-child(3){border-left:0;padding-left:0}
  .bsn .ort:nth-child(n+3){border-top:1px solid var(--edge)}
 }
 @media(max-width:700px){
- .bsn .liegt-raster{grid-template-columns:1fr}
+ .bsn .liegt-raster{grid-template-columns:minmax(0,1fr)}
  .bsn .lp:nth-child(n){border-left:0;border-top:1px solid var(--edge);padding:26px 22px}
  .bsn .lp:first-child{border-top:0}
- .bsn .ablauf{grid-template-columns:1fr}
+ .bsn .ablauf{grid-template-columns:minmax(0,1fr)}
  .bsn .ab-p,.bsn .ab-p:first-child{padding:26px 0 28px}
  .bsn .ab-p+.bsn .ab-p,.bsn .ab-p+.ab-p{border-left:0;border-top:1px solid var(--edge)}
  .bsn .orte{grid-template-columns:minmax(0,1fr)}
@@ -1437,13 +1359,11 @@ body.dark .kopf .sm-not em{color:#FF8A80}
 .ab-p p{color:var(--muted);max-width:340px}
 
 /* ---------- Referenzen: Orte als ruhige Typo-Reihe ---------- */
-.refs-ab h2{margin-bottom:clamp(36px,4vw,56px)}
 .orte{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--edge);border-bottom:1px solid var(--edge)}
 .ort{display:flex;flex-direction:column;gap:6px;padding:30px 22px 32px 0}
 .ort+.ort{padding-left:22px;border-left:1px solid var(--edge)}
 .ort-n{font:300 clamp(26px,2.4vw,36px)/1.1 Comfortaa,sans-serif;letter-spacing:-.02em}
 .ort-a{font-size:14px;color:var(--muted)}
-.refs-hinweis{margin-top:26px}
 
 /* ================= Prüfdokument 24.11.2026: neue, eigene Klassen (andere Seiten, die diese Datei über "stil" laden, bleiben unberührt) ================= */
 /* ---------- TI-Anbindung Arztpraxen: Text links, Milchglas-Karte mit Telekonnekt und TI-Bausteinen rechts ---------- */
@@ -1467,7 +1387,7 @@ body.dark .tik-logo .logo-maske{background:#fff}
 
 /* ---------- Datensicherung Arztpraxen: Sicherungsstatus im Stil einer Oberfläche ---------- */
 .sst{padding:0;overflow:hidden}
-.sst-kopf{display:flex;align-items:center;gap:14px;padding:18px 26px;border-bottom:1px solid var(--edge);background:color-mix(in srgb,var(--bg2) 70%,transparent)}
+.sst-kopf{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:18px 26px;border-bottom:1px solid var(--edge);background:color-mix(in srgb,var(--bg2) 70%,transparent)}
 .sst-pkt{display:flex;gap:6px}
 .sst-pkt i{width:9px;height:9px;border-radius:50%;background:color-mix(in srgb,var(--text) 14%,transparent)}
 .sst-kopf b{font:700 15px Comfortaa,sans-serif}
@@ -1497,17 +1417,17 @@ body.dark .btr-p{background:color-mix(in srgb,var(--bg) 60%,var(--bg2));box-shad
  .lp:nth-child(n){border-left:1px solid var(--edge);border-top:1px solid var(--edge)}
  .lp:nth-child(2n+1){border-left:0}
  .lp:nth-child(-n+2){border-top:0}
- .ti-kurz-in,.backup-in{grid-template-columns:1fr}
+ .ti-kurz-in,.backup-in{grid-template-columns:minmax(0,1fr)}
  .ti-kurz-text{padding-top:0}
  .orte{grid-template-columns:repeat(3,minmax(0,1fr))}
  .ort:nth-child(4){border-left:0;padding-left:0}
  .ort:nth-child(n+4){border-top:1px solid var(--edge)}
 }
 @media(max-width:700px){
- .liegt-raster{grid-template-columns:1fr}
+ .liegt-raster{grid-template-columns:minmax(0,1fr)}
  .lp:nth-child(n){border-left:0;border-top:1px solid var(--edge);padding:26px 22px}
  .lp:first-child{border-top:0}
- .ablauf{grid-template-columns:1fr}
+ .ablauf{grid-template-columns:minmax(0,1fr)}
  .ab-p,.ab-p:first-child{padding:26px 0 28px}
  .ab-p+.ab-p{border-left:0;border-top:1px solid var(--edge)}
  .orte{grid-template-columns:1fr 1fr}
@@ -1515,14 +1435,14 @@ body.dark .btr-p{background:color-mix(in srgb,var(--bg) 60%,var(--bg2));box-shad
  .ort:nth-child(even){padding-left:18px;border-left:1px solid var(--edge)}
  .ort:nth-child(-n+2){border-top:0}
  .was{padding:4px 22px}
- .was li{grid-template-columns:1fr}
+ .was li{grid-template-columns:minmax(0,1fr)}
 }
-@media(max-width:1000px){.ti-ap-in{grid-template-columns:1fr}.btr{grid-template-columns:1fr}}
+@media(max-width:1000px){.ti-ap-in{grid-template-columns:minmax(0,1fr)}.btr{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){
- .tik-teile{grid-template-columns:1fr}
+ .tik-teile{grid-template-columns:minmax(0,1fr)}
  .sst-kopf,.sst-liste,.sst-fuss{padding-left:20px;padding-right:20px}
  .sst-liste li{grid-template-columns:40px minmax(0,1fr)}
- .sst-s{grid-column:2;justify-self:start;margin-top:-4px}
+ .sst-s{grid-column:2;justify-self:start;margin-top:-4px;white-space:normal}
 }
 
 /* Was bei uns liegt, schlank (Leon 27.11.2026): eine Zeile mit Symbolen statt sechs Kacheln */
@@ -1533,7 +1453,7 @@ body.dark .btr-p{background:color-mix(in srgb,var(--bg) 60%,var(--bg2));box-shad
 @media(max-width:600px){.liegt-zeile li{flex-basis:100%}}
 /* Managed Services Praxis-Fassung: drei statt vier Bereiche */
 .msk-band.msk-3{grid-template-columns:repeat(3,minmax(0,1fr))}
-@media(max-width:1000px){.msk-band.msk-3{grid-template-columns:1fr}.msk-3 .msk-p:nth-child(n){border-left:0}.msk-3 .msk-p+.msk-p{border-top:1px solid var(--edge)}}
+@media(max-width:1000px){.msk-band.msk-3{grid-template-columns:minmax(0,1fr)}.msk-3 .msk-p:nth-child(n){border-left:0}.msk-3 .msk-p+.msk-p{border-top:1px solid var(--edge)}}
 /* MVZ und Gemeinschaftspraxen (Leon 26.11.2026): Block unter „Was bei uns liegt“, links Text, rechts vier Punkte */
 .mvz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px clamp(32px,4.4vw,72px);align-items:start;margin-top:clamp(18px,2vw,26px);padding:clamp(28px,3.2vw,44px)}
 .mvz-e{display:block;font:700 12px 'Mozilla Text',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--blau-t);margin-bottom:14px}
@@ -1545,8 +1465,8 @@ body.dark .btr-p{background:color-mix(in srgb,var(--bg) 60%,var(--bg2));box-shad
 .mvz-l li:before{content:"";position:absolute;left:2px;top:.5em;width:11px;height:6px;border-left:2px solid var(--blue);border-bottom:2px solid var(--blue);transform:rotate(-45deg)}
 .mvz-l b{display:block;font:700 17px/1.3 Comfortaa,sans-serif;letter-spacing:-.01em;margin-bottom:4px}
 .mvz-l span{font-size:15px;line-height:1.5;color:var(--muted)}
-@media(max-width:1000px){.mvz{grid-template-columns:1fr}}
-@media(max-width:600px){.mvz-l{grid-template-columns:1fr}.mvz{padding:26px 22px}}
+@media(max-width:1000px){.mvz{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.mvz-l{grid-template-columns:minmax(0,1fr)}.mvz{padding:26px 22px}}
 </style><script src="../einstellungen.js"></script>
 </head>
 <body class="lgB hcseite" data-welt="arztpraxis">
@@ -1749,7 +1669,7 @@ body.dark .btr-p{background:color-mix(in srgb,var(--bg) 60%,var(--bg2));box-shad
     <h2>Deine Praxis-IT, <b>laufend im Blick</b>.</h2>
    </div>
    <div class="rechts">
-    <p class="leise">Wir halten Technik und Sicherheit deiner Praxis dauerhaft in Schuss, damit Störungen gar nicht erst die Sprechstunde erreichen. Wartung und Updates stimmen wir mit deinen Sprechzeiten ab. Wo deine Praxis bei der <span class="lx" data-lx="itsr">IT-Sicherheitsrichtlinie</span> steht, zeigt dir unser <a class="link-t" href="sicherheits-check.html?branche=praxis">Sicherheits-Check</a>.</p>
+    <p class="leise">Wir halten Technik und Sicherheit deiner Praxis dauerhaft in Schuss, damit Störungen gar nicht erst die Sprechstunde erreichen. Wartung und Updates stimmen wir mit deinen Sprechzeiten ab. Wo deine Praxis bei der <span class="lx" data-lx="itsr">IT-Sicherheitsrichtlinie</span> steht, zeigt dir unser <a class="link-t satz" href="sicherheits-check.html?branche=praxis">Sicherheits-Check</a>.</p>
     <!-- Leon 01.12.2026: Richtlinie nur als Check, keine Umsetzung zusagen; Karte „Sicherheit im Team“ bisher „Sicherheitsrichtlinien, Zugriffsrechte und …“ -->
     <a class="link" href="managed-services.html">Alle Managed Services<svg class="pf" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
    </div>
@@ -1837,7 +1757,7 @@ body.dark .btr-p{background:color-mix(in srgb,var(--bg) 60%,var(--bg2));box-shad
     <div class="feld voll"><label for="f-text">Worum geht es? <i class="pf">*</i></label><textarea id="f-text" required></textarea></div>
     <p class="voll pf-hinweis"><i class="pf">*</i> Pflichtfeld</p>
     <input type="hidden" name="quelle" value="Arztpraxen und MVZ">
-    <label class="check voll"><input type="checkbox" class="kf-ds"> <span>Ich bin einverstanden, dass ihr meine Angaben zur Bearbeitung meiner Anfrage verwendet. Mehr dazu in unserer <a class="link-t" href="datenschutz.html" target="_blank" rel="noopener">Datenschutzerklärung</a>. <i class="pf">*</i></span></label>
+    <label class="check voll"><input type="checkbox" class="kf-ds"> <span>Ich bin einverstanden, dass ihr meine Angaben zur Bearbeitung meiner Anfrage verwendet. Mehr dazu in unserer <a class="link-t satz" href="datenschutz.html" target="_blank" rel="noopener">Datenschutzerklärung</a>. <i class="pf">*</i></span></label>
     <small class="kf-fm kf-ds-fm voll" hidden>Bitte bestätige noch die Einwilligung.</small>
     <div class="voll form-fuss"><button class="btn" type="submit">Anfrage senden</button></div>
     <!-- Bestätigung (basis.js „Kontaktformular“). Das Absenden ist simuliert: live erst zeigen, wenn die Anfrage wirklich angekommen ist. -->
@@ -1990,7 +1910,7 @@ body.dark .btr-p{background:color-mix(in srgb,var(--bg) 60%,var(--bg2));box-shad
   </div>
  </div>
 </div>
-<script>const BEGRIFF_START="Gesundheitswesen";const CV_SEITE_ID="arztpraxen";const CV_SEITEN=[{"id":"gesundheitswesen","t":"Gesundheitswesen","e":"","f":"gesundheitswesen.html"},{"id":"arztpraxen","t":"Arztpraxen und MVZ","e":"gesundheitswesen","f":"gesundheitswesen-arztpraxen.html"},{"id":"apotheken","t":"Apotheken","e":"gesundheitswesen","f":"gesundheitswesen-apotheken.html"},{"id":"pflege","t":"Pflege und SAPV","e":"gesundheitswesen","f":"gesundheitswesen-pflegeeinrichtungen.html"},{"id":"ti","t":"Telematikinfrastruktur","e":"gesundheitswesen","f":"gesundheitswesen-telematikinfrastruktur.html"},{"id":"sicherheitscheck","t":"Sicherheits-Check","e":"","f":"sicherheits-check.html"},{"id":"kanzleien","t":"Kanzleien","e":"","f":"kanzleien.html"},{"id":"unternehmen","t":"Unternehmen","e":"","f":"unternehmen.html"},{"id":"datev","t":"DATEV","e":"managed","f":"leistungen-datev.html"},{"id":"selectline","t":"SelectLine","e":"managed","f":"leistungen-selectline.html"},{"id":"managed","t":"Managed Services","e":"","f":"managed-services.html"},{"id":"ki","t":"KI sicher nutzen","e":"","f":"ki-sicher-nutzen.html"},{"id":"schulungen","t":"Schulungen","e":"managed","f":"leistungen-schulungen.html"},{"id":"websites","t":"Websites","e":"managed","f":"leistungen-websites.html"},{"id":"backup","t":"Managed Backup","e":"managed","f":"leistungen-managed-backup.html"},{"id":"microsoft_backup","t":"Microsoft-365-Backup","e":"managed","f":"leistungen-microsoft-365-backup.html"},{"id":"firewall","t":"Firewall und Security","e":"managed","f":"leistungen-firewall-security.html"},{"id":"wlan","t":"WLAN","e":"managed","f":"leistungen-wlan.html"},{"id":"telefonie","t":"Cloud-Telefonie","e":"managed","f":"leistungen-cloud-telefonie.html"},{"id":"ueber","t":"Über uns","e":"","f":"ueber-uns.html"},{"id":"team","t":"Team","e":"ueber","f":"ueber-uns-team.html"},{"id":"referenzen","t":"Referenzen","e":"ueber","f":"ueber-uns-referenzen.html"},{"id":"karriere","t":"Karriere","e":"ueber","f":"ueber-uns-karriere.html"},{"id":"niederrhein","t":"Niederrhein","e":"","f":"it-service-niederrhein.html"},{"id":"kleve","t":"Kleve","e":"niederrhein","f":"it-service-kleve.html"},{"id":"emmerich","t":"Emmerich am Rhein","e":"niederrhein","f":"it-service-emmerich.html"},{"id":"kalkar","t":"Kalkar","e":"niederrhein","f":"it-service-kalkar.html"},{"id":"goch","t":"Goch","e":"niederrhein","f":"it-service-goch.html"},{"id":"kevelaer","t":"Kevelaer","e":"niederrhein","f":"it-service-kevelaer.html"},{"id":"geldern","t":"Geldern","e":"niederrhein","f":"it-service-geldern.html"},{"id":"news","t":"News","e":"","f":"news.html"},{"id":"newsletter","t":"Newsletter","e":"news","f":"news-newsletter.html"},{"id":"newsbeitrag","t":"Datensicherung in der Praxis","e":"news","f":"news-datensicherung-in-der-praxis.html"},{"id":"impressum","t":"Impressum","e":"","f":"impressum.html"},{"id":"datenschutz","t":"Datenschutz","e":"","f":"datenschutz.html"},{"id":"agb","t":"AGB","e":"","f":"agb.html"},{"id":"lexikon","t":"Lexikon","e":"","f":"lexikon.html"},{"id":"stoerungen","t":"Aktuelle Störungen","e":"","f":"aktuelle-stoerungen.html"},{"id":"termin","t":"Termin vereinbaren","e":"","f":"termin.html"},{"id":"support","t":"Support","e":"","f":"support.html"},{"id":"ticket","t":"Ticket eröffnen","e":"support","f":"support-ticket.html"},{"id":"login","t":"Kundenportal","e":"support","f":"login.html"},{"id":"editor","t":"Inhalte pflegen","e":"login","f":"kundenportal-inhalte.html"}];</script>
+<script>const CV_START_INHALT=null;const BEGRIFF_START="Gesundheitswesen";const CV_SEITE_ID="arztpraxen";const CV_SEITEN=[{"id":"gesundheitswesen","t":"Gesundheitswesen","e":"","f":"gesundheitswesen.html"},{"id":"arztpraxen","t":"Arztpraxen und MVZ","e":"gesundheitswesen","f":"gesundheitswesen-arztpraxen.html"},{"id":"apotheken","t":"Apotheken","e":"gesundheitswesen","f":"gesundheitswesen-apotheken.html"},{"id":"pflege","t":"Pflege und SAPV","e":"gesundheitswesen","f":"gesundheitswesen-pflegeeinrichtungen.html"},{"id":"ti","t":"Telematikinfrastruktur","e":"gesundheitswesen","f":"gesundheitswesen-telematikinfrastruktur.html"},{"id":"sicherheitscheck","t":"Sicherheits-Check","e":"","f":"sicherheits-check.html"},{"id":"kanzleien","t":"Kanzleien","e":"","f":"kanzleien.html"},{"id":"unternehmen","t":"Unternehmen","e":"","f":"unternehmen.html"},{"id":"datev","t":"DATEV","e":"managed","f":"leistungen-datev.html"},{"id":"selectline","t":"SelectLine","e":"managed","f":"leistungen-selectline.html"},{"id":"managed","t":"Managed Services","e":"","f":"managed-services.html"},{"id":"ki","t":"KI sicher nutzen","e":"","f":"ki-sicher-nutzen.html"},{"id":"schulungen","t":"Schulungen","e":"managed","f":"leistungen-schulungen.html"},{"id":"websites","t":"Websites","e":"managed","f":"leistungen-websites.html"},{"id":"backup","t":"Managed Backup","e":"managed","f":"leistungen-managed-backup.html"},{"id":"microsoft_backup","t":"Microsoft-365-Backup","e":"managed","f":"leistungen-microsoft-365-backup.html"},{"id":"firewall","t":"Firewall und Security","e":"managed","f":"leistungen-firewall-security.html"},{"id":"wlan","t":"WLAN","e":"managed","f":"leistungen-wlan.html"},{"id":"telefonie","t":"Cloud-Telefonie","e":"managed","f":"leistungen-cloud-telefonie.html"},{"id":"ueber","t":"Über uns","e":"","f":"ueber-uns.html"},{"id":"team","t":"Team","e":"ueber","f":"ueber-uns-team.html"},{"id":"referenzen","t":"Referenzen","e":"ueber","f":"ueber-uns-referenzen.html"},{"id":"karriere","t":"Karriere","e":"ueber","f":"ueber-uns-karriere.html"},{"id":"niederrhein","t":"Niederrhein","e":"","f":"it-service-niederrhein.html"},{"id":"kleve","t":"Kleve","e":"niederrhein","f":"it-service-kleve.html"},{"id":"emmerich","t":"Emmerich am Rhein","e":"niederrhein","f":"it-service-emmerich.html"},{"id":"kalkar","t":"Kalkar","e":"niederrhein","f":"it-service-kalkar.html"},{"id":"goch","t":"Goch","e":"niederrhein","f":"it-service-goch.html"},{"id":"kevelaer","t":"Kevelaer","e":"niederrhein","f":"it-service-kevelaer.html"},{"id":"geldern","t":"Geldern","e":"niederrhein","f":"it-service-geldern.html"},{"id":"news","t":"News","e":"","f":"news.html"},{"id":"newsletter","t":"Newsletter","e":"news","f":"news-newsletter.html"},{"id":"newsbeitrag","t":"Datensicherung in der Praxis","e":"news","f":"news-datensicherung-in-der-praxis.html"},{"id":"impressum","t":"Impressum","e":"","f":"impressum.html"},{"id":"datenschutz","t":"Datenschutz","e":"","f":"datenschutz.html"},{"id":"agb","t":"AGB","e":"","f":"agb.html"},{"id":"lexikon","t":"Lexikon","e":"","f":"lexikon.html"},{"id":"stoerungen","t":"Aktuelle Störungen","e":"","f":"aktuelle-stoerungen.html"},{"id":"termin","t":"Termin vereinbaren","e":"","f":"termin.html"},{"id":"support","t":"Support","e":"","f":"support.html"},{"id":"ticket","t":"Ticket eröffnen","e":"support","f":"support-ticket.html"},{"id":"login","t":"Kundenportal","e":"support","f":"login.html"},{"id":"editor","t":"Inhalte pflegen","e":"login","f":"kundenportal-inhalte.html"}];</script>
 <script>/* ================= Lexikon: Begriffe für die Erklärungen im Text =================
    Im Text: <span class="lx" data-lx="ti">Telematikinfrastruktur</span>
    Später speist dieselbe Liste die Lexikon-Seite. Keine Fristen oder Zahlen ohne Quelle. */
@@ -2051,6 +1971,21 @@ const LEX = {
   mdm: { t: 'Mobile-Device-Management (MDM)', b: 'Technik', d: 'Die zentrale Verwaltung von Smartphones, Tablets und Laptops im Betrieb: Einstellungen, Apps und Sicherheitsregeln werden einheitlich verteilt, verlorene Geräte lassen sich sperren.' },
   portierung: { t: 'Rufnummernportierung', b: 'Technik', d: 'Die Mitnahme deiner bestehenden Telefonnummern zu einem neuen Anbieter. Kunden und Patienten erreichen dich danach weiter unter der gewohnten Nummer.' },
 };
+/* Quellen unter dem Langtext auf der Lexikon-Seite (Editor-Feld „Quellen“, 16.12.2026). Name aus der Adresse: Gesetze mit Paragraf, sonst Herausgeber,
+   unbekannte Adressen mit ihrem Domainnamen. Genutzt von bauen.mjs → lexikonHtml() und basis/inhalte.js. */
+function lexQuellen(liste) {
+  const HERAUS = { 'bundesgesundheitsministerium.de': 'Bundesgesundheitsministerium', 'gematik.de': 'gematik', 'kbv.de': 'KBV', 'kvbawue.de': 'KV Baden-Württemberg', 'bundesaerztekammer.de': 'Bundesärztekammer', 'bsi.bund.de': 'BSI', 'bundesnetzagentur.de': 'Bundesnetzagentur',
+    'commission.europa.eu': 'Europäische Kommission', 'eur-lex.europa.eu': 'EUR-Lex', 'bstbk.de': 'Bundessteuerberaterkammer', 'bundesfinanzhof.de': 'Bundesfinanzhof', 'ao.bundesfinanzministerium.de': 'Bundesfinanzministerium', 'egvp.justiz.de': 'EGVP der Justiz', 'bea.brak.de': 'Bundesrechtsanwaltskammer', 'bnotk.de': 'Bundesnotarkammer', 'datev.de': 'DATEV', 'learn.microsoft.com': 'Microsoft' };
+  const GESETZ = { sgb_5: 'SGB V', stberg: 'StBerG', fgo: 'FGO', bsig_2025: 'BSIG', tkg_2021: 'TKG', zpo: 'ZPO', brao: 'BRAO', bnoto: 'BNotO', ervv: 'ERVV', 'ki-mig': 'KI-MIG' };
+  const sauber = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])), zahl = {};
+  const l = (liste || []).filter((u) => /^https?:\/\/\S+$/.test(u)).map((u) => {
+    const [, host, pfad] = /^https?:\/\/(?:www\.)?([^/]+)\/?(.*)$/.exec(u), g = /^([\w-]+)\/(?:__(\w+)\.html)?/.exec(pfad);
+    let n = host === 'gesetze-im-internet.de' && g && GESETZ[g[1]] ? (g[2] ? '§&nbsp;' + g[2] + ' ' : '') + GESETZ[g[1]].replace(' ', '&nbsp;') : HERAUS[host] || sauber(host);
+    zahl[n] = (zahl[n] || 0) + 1; if (zahl[n] > 1) n += ' (' + zahl[n] + ')';
+    return '<a href="' + sauber(u) + '" target="_blank" rel="noopener">' + n + '</a>';
+  });
+  return l.length ? '<p class="lx-q"><span>' + (l.length === 1 ? 'Quelle' : 'Quellen') + ':</span> ' + l.join(', ') + '</p>' : '';
+}
 
 /* ================= cloudvibe Mockup-Basis (Script) ================= */
 const CV = (function () {
@@ -2066,7 +2001,9 @@ const CV = (function () {
      > für alle festgelegt (einstellungen.js im Hauptordner → window.CV_EINST) > Standard der Seite. */
   const LOKAL = location.protocol === 'file:';
   const OKEY = 'cloudvibe-optionen';
-  const EINST = window.CV_EINST || {};
+  const EINST = Object.assign({}, window.CV_EINST);
+  // Aus dem Editor übernommener Stand (bauen.mjs ← basis/inhalte_start.json): Texte und Bausteine dieser Seite; einstellungen.js geht vor
+  if (CV_START_INHALT) { EINST.module = Object.assign({}, CV_START_INHALT.module, EINST.module); const t = Object.assign({}, CV_START_INHALT.texte); Object.entries(EINST.texte || {}).forEach(([s, m]) => (t[s] = Object.assign({}, t[s], m))); EINST.texte = t; }
   const TEAM = EINST.optionen || {};
   let MEIN = {};
   try { MEIN = JSON.parse(localStorage.getItem(OKEY)) || {}; } catch (e) {}
@@ -2334,19 +2271,28 @@ const CV = (function () {
   TXEL.forEach((e, i) => (e.dataset.txi = i));
   let meineTexte = {};
   if (!LOKAL) try { meineTexte = JSON.parse(localStorage.getItem(TXKEY)) || {}; } catch (e) {}
-  const texteAnwenden = (map) => Object.entries(map || {}).forEach(([i, [orig, html]]) => { if (TXEL[+i] && TXORIG[+i] === orig) TXEL[+i].innerHTML = html; });
+  const texteAnwenden = (map) => Object.entries(map || {}).forEach(([i, [orig, html]]) => {
+    let n = +i;
+    if (TXORIG[n] !== orig) { n = TXORIG.indexOf(orig); if (n < 0 || n !== TXORIG.lastIndexOf(orig)) return; } // Seite umgebaut: Stelle über den Originaltext finden, wenn er nur einmal vorkommt
+    TXEL[n].innerHTML = html;
+  });
   texteAnwenden(EINST.texte && EINST.texte[SEITE]);
   texteAnwenden(meineTexte);
   const GEAEND = new Set();
+  // Änderungsprotokoll im Editor: Weitertippen am selben Text ersetzt den letzten Eintrag (gleiche Stelle k, gleiche Person, unter 10 Minuten)
+  function protokollText(k, was) {
+    try {
+      const pl = JSON.parse(localStorage.getItem('cloudvibe-protokoll') || '[]'), wer = sessionStorage.getItem('cloudvibe-editor-name') || 'admin';
+      const i = pl.findIndex((x) => x.k === k && x.wer === wer);
+      if (i > -1 && Date.now() - new Date(pl[i].z) < 6e5) pl.splice(i, 1);
+      pl.unshift({ z: new Date().toISOString(), wer, b: 'Seiten und Texte', was: (document.title || SEITE).split('|')[0].trim() + ': „' + (was.length > 70 ? was.slice(0, 70) + '…' : was) + '“', k });
+      localStorage.setItem('cloudvibe-protokoll', JSON.stringify(pl.slice(0, 500)));
+    } catch (e) {}
+  }
   function texteMerken() {
     if (LOKAL || !GEAEND.size) return false;
     // Änderungsprotokoll im Editor (Leon 15.12.2026): Textänderungen je Seite mit Anfang des neuen Texts
-    try {
-      const pl = JSON.parse(localStorage.getItem('cloudvibe-protokoll') || '[]'), wer = sessionStorage.getItem('cloudvibe-editor-name') || 'admin';
-      const tt = (document.title || SEITE).split('|')[0].trim();
-      GEAEND.forEach((i) => { const t = (TXEL[i].textContent || '').replace(/\s+/g, ' ').trim(); pl.unshift({ z: new Date().toISOString(), wer, b: 'Seiten und Texte', was: `${tt}: „${t.length > 70 ? t.slice(0, 70) + '…' : t}“` }); });
-      localStorage.setItem('cloudvibe-protokoll', JSON.stringify(pl.slice(0, 500)));
-    } catch (e) {}
+    GEAEND.forEach((i) => protokollText(SEITE + '#' + i, (TXEL[i].textContent || '').replace(/\s+/g, ' ').trim()));
     GEAEND.forEach((i) => {
       const e = TXEL[i], h = sauber(e);
       if (h === TXHTML[i] && !(EINST.texte && EINST.texte[SEITE] && EINST.texte[SEITE][i])) delete meineTexte[i];
@@ -2405,7 +2351,7 @@ const CV = (function () {
       if (!sec) return;
       const b = MODROH.neu.find((x) => x.id === sec.dataset.modul); if (!b) return;
       const i = editierbar(sec).indexOf(z); if (i < 0) return;
-      (b.t = b.t || {})[i] = sauber(z);
+      (b.t = b.t || {})[i] = sauber(z); protokollText(SEITE + '#' + b.id + '-' + i, (z.textContent || '').replace(/\s+/g, ' ').trim());
       offen = true; clearTimeout(uhr); uhr = setTimeout(sichern, 500);
     });
     addEventListener('pagehide', sichern);
@@ -3445,7 +3391,7 @@ const CV = (function () {
     const gestaltet = (a) => !!(a.logo || FXK.some((k) => a.fx[k].an) || a.farben.haupt || a.farben.akzent);
     const aktivAm = (S, jetzt) => S.anlaesse.find((a) => a.an !== false && gestaltet(a) && (termin(a, jetzt) || {}).laeuft) || null;
     const lesen = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
-    const ED = (Q.get('entwurf') === '1' && lesen('cloudvibe-saison-entwurf')) || (lesen('cloudvibe-inhalte') || {}).saison || null;
+    const ED = (Q.get('entwurf') === '1' && lesen('cloudvibe-saison-entwurf')) || (lesen('cloudvibe-inhalte') || {}).saison || ((CV_START_INHALT || {}).inhalte || {}).saison || null;
     // Karnevalsauftakt am 11.11. entfällt (Leon 15.12.2026: „den werden wir nicht bauen“); früher gespeicherte Einträge mit id 'elfter' auslassen
     const ENTFALLEN = ['elfter'];
     const S = ED && Array.isArray(ED.anlaesse) ? Object.assign({}, STANDARD, ED, { anlaesse: ED.anlaesse.filter((a) => !ENTFALLEN.includes(a.id)).map(normal) }) : STANDARD;
@@ -3792,8 +3738,14 @@ const CV_INHALT = (function () {
     };
   };
 
-  let d = null;
-  try { d = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+  // lokal = in diesem Browser geändert; start = aus dem Editor übernommener Stand für alle (bauen.mjs ← basis/inhalte_start.json); d = beides zusammen, Browser geht vor
+  let lokal = null;
+  try { lokal = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+  const start = (CV_START_INHALT && CV_START_INHALT.inhalte) || {};
+  const d = lokal || Object.keys(start).length ? Object.assign({}, start, lokal) : null;
+  if (lokal && lokal.seo && start.seo) { d.seo = Object.assign({}, start.seo); Object.entries(lokal.seo).forEach(([s, e]) => (d.seo[s] = Object.assign({}, start.seo[s], e))); }
+  // Begriffe, die es im Lexikon nicht (mehr) gibt, sind im Text ohne Erklärung
+  if (typeof LEX !== 'undefined') [...document.querySelectorAll('.lx')].forEach((el) => { if (!LEX[el.dataset.lx]) { el.classList.remove('lx', 'an'); el.removeAttribute('tabindex'); el.removeAttribute('role'); } });
 
   /* ---- Fernwartungs-Programme (Leon 15.12.2026, Vorlage „Fernwartungs-Programme“) ----
      Liste je Programm { sys: win|mac|linux, cpu: x64|x86|arm64|alle, art: datei|link, name, daten, link, datum, start }.
@@ -3842,7 +3794,7 @@ const CV_INHALT = (function () {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fwSetzen); else fwSetzen();
 
   const K = kontaktDaten(d && d.kontakt), minuten = (z) => +z.split(':')[0] * 60 + +z.split(':')[1];
-  const api = { KEY, ICONS, svg, esc, datumLang, telIntl, telHref, START_TEL, START_KONTAKT, TAGE, kontaktDaten, kontakt: K, daten: d || {},
+  const api = { KEY, ICONS, svg, esc, datumLang, telIntl, telHref, START_TEL, START_KONTAKT, TAGE, kontaktDaten, kontakt: K, daten: d || {}, lokal: lokal || {}, start,
     zeitSatz: () => zeitTexte(K).text.satz, // „Montag bis Freitag von 8 bis 17 Uhr“
     offen: (tag, min) => { const z = K.oeffnung[TAGE[tag][0]]; return !!z && min >= minuten(z[0]) && min < minuten(z[1]); }, // tag 0 = Montag, min = Minuten seit Mitternacht
     FW_START, fwListe, fwWahl, fwSys,
@@ -3859,6 +3811,9 @@ const CV_INHALT = (function () {
     });
     $$('.uhero .lead').forEach((l) => { if (/^Sieben Menschen/.test(l.textContent)) l.textContent = l.textContent.replace(/^Sieben Menschen/, (ZAHL[sicht.length] || sicht.length) + (sicht.length === 1 ? ' Mensch' : ' Menschen')); });
   }
+
+  /* ---- Kundenzahl (Ersteinrichtung): auf Über uns in „Auf einen Blick“, nur wenn eingetragen ---- */
+  if (d.firma && d.firma.kunden) $$('[data-kunden]').forEach((e) => { e.textContent = 'betreuen wir ' + String(d.firma.kunden).replace(/\s*Kunden\s*$/i, '') + ' Kunden'; });
 
   /* ---- News: Übersicht (alle sichtbaren, neueste zuerst) und Startseite (die drei neuesten) ---- */
   if (d.news) {
@@ -4088,7 +4043,7 @@ const CV_INHALT = (function () {
   <div class="nf" role="group" aria-label="Nach Bereich filtern"><button type="button" data-lxb="alle" class="on">Alle</button>${bereiche.map((b) => `<button type="button" data-lxb="${esc(b)}">${ber(b)}</button>`).join('')}</div>
  </div>
  <nav class="lx-abc" aria-label="Alphabet">${alle.map((c) => (gr[c] ? `<a href="#lx-${c === '#' ? '0' : c}">${c}</a>` : `<span>${c}</span>`)).join('')}</nav>
- <div class="lx-gruppen">${Object.keys(gr).sort((a, b) => a.localeCompare(b, 'de')).map((c) => `<section class="lx-gruppe" id="lx-${c === '#' ? '0' : c}" aria-label="Buchstabe ${c}"><div class="lx-bst" aria-hidden="true">${c}</div><dl>${gr[c].map((e) => `<div class="lx-eintrag" id="lx-${esc(e.k)}" data-lxb="${esc(e.b)}"><dt>${escB(e.t)}<span class="lx-ber">${ber(e.b)}</span></dt><dd>${fest(escB(e.d))}${e.l ? `<details class="lx-mehr"><summary>Mehr lesen<span class="sr"> zu ${esc(ohne(e.t))}</span></summary><div class="lx-lang">${absaetze(e.l)}</div></details>` : ''}</dd></div>`).join('')}</dl></section>`).join('')}</div>
+ <div class="lx-gruppen">${Object.keys(gr).sort((a, b) => a.localeCompare(b, 'de')).map((c) => `<section class="lx-gruppe" id="lx-${c === '#' ? '0' : c}" aria-label="Buchstabe ${c}"><div class="lx-bst" aria-hidden="true">${c}</div><dl>${gr[c].map((e) => `<div class="lx-eintrag" id="lx-${esc(e.k)}" data-lxb="${esc(e.b)}"><dt>${escB(e.t)}<span class="lx-ber">${ber(e.b)}</span></dt><dd>${fest(escB(e.d))}${e.l ? `<details class="lx-mehr"><summary>Mehr lesen<span class="sr"> zu ${esc(ohne(e.t))}</span></summary><div class="lx-lang">${absaetze(e.l)}${lexQuellen(e.q)}</div></details>` : ''}</dd></div>`).join('')}</dl></section>`).join('')}</div>
  <p class="lx-leer leise" hidden>Kein Begriff gefunden. Schreib uns, wenn dir eine Erklärung fehlt.</p>`;
       const s = document.createElement('script'); s.type = 'application/ld+json'; s.textContent = JSON.stringify(ld); box.appendChild(s);
     }

@@ -34,7 +34,7 @@
 .recht-agb .agb-pkt li+li,.recht-agb .agb-abc li+li{margin-top:4px}
 @media(max-width:800px){
  .recht-in{grid-template-columns:minmax(0,1fr)}
- .angaben{grid-template-columns:1fr}
+ .angaben{grid-template-columns:minmax(0,1fr)}
  .angaben dt{border-bottom:0;padding-bottom:0}
  .angaben dd{padding-top:4px}
 }

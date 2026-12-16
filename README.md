@@ -1,27 +1,42 @@
 # cloudvibe Website: Übergabe fürs Coding
 
-Stand 24.11.2026. Dieser Ordner enthält das fertige Design der neuen Website von cloudvibe (IT-Dienstleister aus Goch) als klickbare HTML-Seiten plus Sitemap und die modularen Quellen. Er ist die Vorlage für die Umsetzung. Alles hier ist **Design und Ablauf**, es gibt **kein Backend**: Formulare senden nichts ab, Login und Downloads sind Attrappen.
+Stand 16.12.2026. Dieser Ordner enthält die fertige neue Website von cloudvibe (IT-Dienstleister aus Goch): 44 Seiten zum Anklicken, dazu die Quellen. Design, Texte und Abläufe sind entschieden. Ein Backend gibt es nicht: Formulare senden nichts ab, Login und Editor sind Attrappen mit Speicher im Browser.
 
-**Zielsystem:** Laut Projektplanung wird die Website in **Odoo** (Website-Modul) umgesetzt. Formulare und Funktionen sollen später an Odoo-Apps hängen (siehe „Funktionen und Anbindung“). Wer anders umsetzt, nimmt die HTML-Seiten als verbindliche Vorlage für Aussehen, Texte und Verhalten.
+**Zielsystem:** Odoo Enterprise, selbst gehostet (Website-Modul). Die HTML-Seiten sind die verbindliche Vorlage für Aussehen, Texte und Verhalten.
+
+**Was zu tun ist, in welcher Reihenfolge und wer es macht,** steht im Dokument „Übergabe“ (PDF, kommt von Leon, liegt bewusst nicht hier) und gleichlautend im Editor unter „Ersteinrichtung“. Diese Datei erklärt nur, wie der Ordner aufgebaut ist.
 
 ## Ordner
 
 | Pfad | Inhalt |
 |---|---|
-| `index.html` | Übersicht mit Links auf beide Fassungen, Sitemap und Wellen-Varianten (Startseite für GitHub Pages). |
-| `einstellungen.js` | Für alle festgelegte Auswahl (Optionen, Module, Texte), erzeugt im Panel mit „Für alle festlegen“. Wird von allen Seiten geladen. Siehe `OPTIONEN.md` → Speichern. |
-| `sitemap.html` | **Hier anfangen.** Seitenbaum zum Anklicken; je Seite Adresse, H1, Aufbau von oben nach unten, Buttons, Zusatzmodule, offene Punkte, Link zur Seite. |
-| `OPTIONEN.md` | **Noch nicht final entschiedene Optionen** (Welle, Footer, Begriff, Aufzählung, Module …) mit Werten, Standard und Code-Stelle. **Diese müssen umschaltbar umgesetzt werden.** |
-| `seiten/*.html` | Jede Seite als eigenständige HTML-Datei im **Standard** (CSS, JS, Schriften und Bilder eingebettet, daher groß). Im Browser öffnen, Links zwischen den Seiten funktionieren. |
-| `seiten_mit_optionen/*.html` | Dieselben Seiten **mit Einstellungs-Panel** (unten rechts „Einstellungen“) zum Durchschalten aller Optionen, dazu `wellen-varianten.html` mit allen Wellen groß. |
-| `quellen/` | Die eigentlichen Quellen, klein und modular. **Zum Lesen und Übernehmen besser geeignet als die großen Einzeldateien.** |
-| `quellen/basis/` | Gemeinsame Teile: `basis.css` (Designsystem, alle Bausteine), `basis.js` (Kopfleiste, Menü, Dunkelmodus, Lexikon, Cookie-Karte, Welle, Fernwartung), `kopf.html`, `fuss.html`, `kontakt.html`, `abschluss.html`, `newsletter*.html`, `zusatzmodule.html`, `softwarekarten.html`, `lexikon.js` (alle Lexikon-Begriffe), `stimmen.json` (Kundenstimmen). `steuerung*.html` ist nur das Mockup-Panel und wird **nicht** umgesetzt. |
+| `sitemap.html` | **Hier anfangen.** Seitenbaum zum Anklicken, je Seite Adresse, H1, Aufbau, Knöpfe und Link. |
+| `seiten/*.html` | Jede Seite als eigene Datei, so wie sie live aussehen soll (CSS, JS, Schriften und Bilder eingebettet, daher groß). |
+| `quellen/` | Die Quellen, klein und modular. **Zum Lesen und Übernehmen besser geeignet als die großen Dateien.** Gebaut wird hier nicht. |
+| `quellen/basis/` | Gemeinsame Teile: `basis.css` (Designsystem), `basis.js` (Kopfleiste, Menü, Dunkelmodus, Lexikon, Cookies, Welle), `inhalte.js` (setzt Editor-Inhalte auf den Seiten ein), `kopf.html`, `fuss.html`, `kontakt.html`, `newsletter*.html`, `lexikon.js`, `lexikon_lang.json`, `stimmen.json`, `weiterleitungen.json`. `steuerung*.html` ist nur das Vorschau-Panel. |
 | `quellen/seiten/` | Je Seite `name.html` (Inhalt von `<main>`), `name.css`, `name.js`. |
-| `quellen/assets/` | Schriften (`schriften.css`, eingebettet), Logo (`logo.txt` als Data-URL, Original `cloudvibe_logo_slogan.png` im Projekt), `team/` Fotos, `partner/` Logos. |
-| `quellen/seiten.json` | Alle Seiten mit Pfad, SEO-Titel, Beschreibung, Telefonnummern, Begriff. |
-| `quellen/bauen.mjs` | Bauskript, das aus den Quellen die Seiten zusammensetzt (zeigt, wie die Platzhalter ersetzt werden). |
+| `quellen/assets/` | Schriften, Logo, Favicons, Teamfotos, Partnerlogos, Saisonschmuck, Vorschaubild. |
+| `quellen/status/` | Abrufdienst für „Aktuelle Störungen“ (Node.js). |
+| `quellen/seiten.json` | Alle Seiten mit Pfad, SEO-Titel, Beschreibung und Telefonnummern. |
+| `livegang/` | `robots.txt`, `llms.txt`, `sitemap.xml` (nur zum Vergleich, Odoo erzeugt eine eigene) und `weiterleitungen.csv` (48 mit „301“ einspielen, 7 mit „bleibt“ weglassen). |
+| `dokumente/` | `kurzanleitung-team.pdf`, fertig, Ziel `/dokumente/kurzanleitung-team.pdf`. |
+| `werkzeuge/` | `inhalte_uebernehmen.mjs` liest eine Datei aus „Inhalte sichern“ (siehe unten). `seo-pruefen.cjs` prüft Titel, Beschreibungen und strukturierte Daten. |
+| `OPTIONEN.md` | Details und Entscheidungen je Funktion, Abschnitt „Inhalte pflegen“ mit der Zuordnung zu Odoo. |
+| `seiten_mit_optionen/`, `einstellungen.js` | Dieselben Seiten mit Vorschau-Panel. Nur zum Ansehen, nicht umsetzen. |
 
-**So entsteht eine Seite:** `basis/kopf.html` + `seiten/<name>.html` + `basis/fuss.html`; CSS = `schriften.css` + `basis.css` + ggf. CSS einer Vorlagenseite (`stil` in `seiten.json`) + `<name>.css`; JS = `lexikon.js` + `basis.js` + `<name>.js`. In den Quellen stehen Platzhalter, die `bauen.mjs` ersetzt: `{{LINK:id}}` Link auf eine Seite, `{{HC}}` Begriff „Gesundheitswesen“, `{{SUPPORT}}`/`{{SALES}}` Telefonnummern (national), `{{SUPPORT_TEL}}`/`{{SALES_TEL}}` für `tel:`-Links, `{{FW}}` Fernwartungs-Download, `{{PFEIL}}`/`{{CHEV}}`/`{{TEL}}` Symbole, `{{LOGO}}`, `{{BILD:…}}`, `{{FUSSMAIL}}` Mail je Bereich, `<!--@kontakt-->`, `<!--@stimmen:…-->`, `<!--@newsletter-->`, `<!--@softwarekarten-->`, `<!--@abschluss-->`.
+**So entsteht eine Seite:** `basis/kopf.html` + `seiten/<name>.html` + `basis/fuss.html`. CSS = `schriften.css` + `basis.css` + CSS der Vorlagenseiten (`stil` in `seiten.json`) + `<name>.css`. JS = `lexikon.js` + `basis.js` + `inhalte.js` + Zusatzskripte (`skript` in `seiten.json`) + `<name>.js`. In den Quellen stehen Platzhalter, die `bauen.mjs` ersetzt: `{{LINK:id}}` Link auf eine Seite, `{{HC}}` Begriff „Gesundheitswesen“, `{{SUPPORT}}`/`{{SALES}}` Telefonnummern (national), `{{SUPPORT_TEL}}`/`{{SALES_TEL}}` für `tel:`-Links, `{{FW}}` Fernwartungs-Download, `{{PFEIL}}`/`{{CHEV}}`/`{{TEL}}` Symbole, `{{LOGO}}`, `{{BILD:…}}`, `{{FUSSMAIL}}` Mail je Bereich, `<!--@kontakt-->`, `<!--@stimmen:…-->`, `<!--@newsletter-->`, `<!--@softwarekarten-->`, `<!--@abschluss-->`.
+
+## Inhalte aus dem Editor übernehmen
+
+Bis Odoo läuft, pflegt cloudvibe im Editor (`/kundenportal/inhalte`). Der speichert nur im Browser der Person, die pflegt. „Ersteinrichtung“ → „Inhalte sichern“ lädt alles als `cloudvibe-inhalte-<Datum>.json` herunter. Mit Node.js auslesen:
+
+```
+node werkzeuge/inhalte_uebernehmen.mjs <Datei.json> --probe     nur zeigen
+node werkzeuge/inhalte_uebernehmen.mjs <Datei.json>             übernehmen
+node werkzeuge/inhalte_uebernehmen.mjs --zurueck                rückgängig
+```
+
+Ergebnis: `quellen/basis/inhalte_start.json` (alle Inhalte) und `quellen/assets/inhalte/` (Bilder und Dateien). Von dort in Odoo eintragen.
 
 ## Seiten
 
@@ -33,91 +48,99 @@ Stand 24.11.2026. Dieser Ordner enthält das fertige Design der neuen Website vo
 | Apotheken | `/gesundheitswesen/apotheken` | `seiten/gesundheitswesen-apotheken.html` | `quellen/seiten/apotheken.html` |
 | Pflege und SAPV | `/gesundheitswesen/pflegeeinrichtungen` | `seiten/gesundheitswesen-pflegeeinrichtungen.html` | `quellen/seiten/pflege.html` |
 | Telematikinfrastruktur | `/gesundheitswesen/telematikinfrastruktur` | `seiten/gesundheitswesen-telematikinfrastruktur.html` | `quellen/seiten/ti.html` |
-| Sicherheits-Check (ersetzt Praxis-Check; alte Adresse `/gesundheitswesen/praxis-check` per 301 hierher) | `/sicherheits-check` | `seiten/sicherheits-check.html` | `quellen/seiten/sicherheitscheck.html` (+ `.js`: geführter Selbsttest) |
-| Niederrhein (einzige Regionsseite, „Kreis Kleve“ kommt nicht mehr vor; im Aufbau der Startseite; die Startseiten-Module kommen per `<!--@von:startseite#id-->`; die Adresse `/it-service-kreis-kleve` gab es nie live, keine Weiterleitung nötig) | `/it-service-niederrhein` | `seiten/it-service-niederrhein.html` | `quellen/seiten/niederrhein.html` |
-| Ortsseiten (Leon 01.12.2026, für lokale Suchen): Emmerich am Rhein, Kalkar, Goch, Kleve, Kevelaer, Geldern. Hero wie Startseite, direkt darunter Ortsblock (Konzept 34, `quellen/seiten/ort.css`), Standardmodule, 3 eigene Häufige Fragen. Fakten mit Quelle im HTML-Kommentar (IT.NRW Stand 31.12.2024, Städte, Wirtschaftsförderung); vor Livegang Zahlen aktualisieren. | `/it-service-emmerich`, `/it-service-kalkar`, `/it-service-goch`, `/it-service-kleve`, `/it-service-kevelaer`, `/it-service-geldern` | `seiten/it-service-<ort>.html` | `quellen/seiten/<ort>.html` |
+| Sicherheits-Check | `/sicherheits-check` | `seiten/sicherheits-check.html` | `quellen/seiten/sicherheitscheck.html` |
 | Kanzleien | `/kanzleien` | `seiten/kanzleien.html` | `quellen/seiten/kanzleien.html` |
 | Unternehmen | `/unternehmen` | `seiten/unternehmen.html` | `quellen/seiten/unternehmen.html` |
+| DATEV | `/leistungen/datev` | `seiten/leistungen-datev.html` | `quellen/seiten/datev.html` |
+| SelectLine | `/leistungen/selectline` | `seiten/leistungen-selectline.html` | `quellen/seiten/selectline.html` |
 | Managed Services | `/managed-services` | `seiten/managed-services.html` | `quellen/seiten/managed.html` |
 | KI sicher nutzen | `/ki-sicher-nutzen` | `seiten/ki-sicher-nutzen.html` | `quellen/seiten/ki.html` |
 | Schulungen | `/leistungen/schulungen` | `seiten/leistungen-schulungen.html` | `quellen/seiten/schulungen.html` |
-| DATEV | `/leistungen/datev` | `seiten/leistungen-datev.html` | `quellen/seiten/datev.html` |
-| SelectLine | `/leistungen/selectline` | `seiten/leistungen-selectline.html` | `quellen/seiten/selectline.html` |
+| Websites | `/leistungen/websites` | `seiten/leistungen-websites.html` | `quellen/seiten/websites.html` |
+| Managed Backup | `/leistungen/managed-backup` | `seiten/leistungen-managed-backup.html` | `quellen/seiten/backup.html` |
+| Microsoft-365-Backup | `/leistungen/microsoft-365-backup` | `seiten/leistungen-microsoft-365-backup.html` | `quellen/seiten/microsoft_backup.html` |
+| Firewall und Security | `/leistungen/firewall-security` | `seiten/leistungen-firewall-security.html` | `quellen/seiten/firewall.html` |
+| WLAN | `/leistungen/wlan` | `seiten/leistungen-wlan.html` | `quellen/seiten/wlan.html` |
+| Cloud-Telefonie | `/leistungen/cloud-telefonie` | `seiten/leistungen-cloud-telefonie.html` | `quellen/seiten/telefonie.html` |
 | Über uns | `/ueber-uns` | `seiten/ueber-uns.html` | `quellen/seiten/ueber.html` |
 | Team | `/ueber-uns/team` | `seiten/ueber-uns-team.html` | `quellen/seiten/team.html` |
 | Referenzen | `/ueber-uns/referenzen` | `seiten/ueber-uns-referenzen.html` | `quellen/seiten/referenzen.html` |
 | Karriere | `/ueber-uns/karriere` | `seiten/ueber-uns-karriere.html` | `quellen/seiten/karriere.html` |
+| Niederrhein | `/it-service-niederrhein` | `seiten/it-service-niederrhein.html` | `quellen/seiten/niederrhein.html` |
+| Kleve | `/it-service-kleve` | `seiten/it-service-kleve.html` | `quellen/seiten/kleve.html` |
+| Emmerich am Rhein | `/it-service-emmerich` | `seiten/it-service-emmerich.html` | `quellen/seiten/emmerich.html` |
+| Kalkar | `/it-service-kalkar` | `seiten/it-service-kalkar.html` | `quellen/seiten/kalkar.html` |
+| Goch | `/it-service-goch` | `seiten/it-service-goch.html` | `quellen/seiten/goch.html` |
+| Kevelaer | `/it-service-kevelaer` | `seiten/it-service-kevelaer.html` | `quellen/seiten/kevelaer.html` |
+| Geldern | `/it-service-geldern` | `seiten/it-service-geldern.html` | `quellen/seiten/geldern.html` |
 | News | `/news` | `seiten/news.html` | `quellen/seiten/news.html` |
-| News-Beitrag (Muster) | `/news/datensicherung-in-der-praxis` | `seiten/news-datensicherung-in-der-praxis.html` | `quellen/seiten/newsbeitrag.html` |
 | Newsletter | `/news/newsletter` | `seiten/news-newsletter.html` | `quellen/seiten/newsletter.html` |
+| Datensicherung in der Praxis | `/news/datensicherung-in-der-praxis` | `seiten/news-datensicherung-in-der-praxis.html` | `quellen/seiten/newsbeitrag.html` |
+| Impressum | `/impressum` | `seiten/impressum.html` | `quellen/seiten/impressum.html` |
+| Datenschutz | `/datenschutz` | `seiten/datenschutz.html` | `quellen/seiten/datenschutz.html` |
+| AGB | `/agb` | `seiten/agb.html` | `quellen/seiten/agb.html` |
+| Lexikon | `/lexikon` | `seiten/lexikon.html` | `quellen/seiten/lexikon.html` |
+| Aktuelle Störungen | `/aktuelle-stoerungen` | `seiten/aktuelle-stoerungen.html` | `quellen/seiten/stoerungen.html` |
 | Termin vereinbaren | `/termin` | `seiten/termin.html` | `quellen/seiten/termin.html` |
 | Support | `/support` | `seiten/support.html` | `quellen/seiten/support.html` |
 | Ticket eröffnen | `/support/ticket` | `seiten/support-ticket.html` | `quellen/seiten/ticket.html` |
-| Login Kundenportal | `/login` (noindex) | `seiten/login.html` | `quellen/seiten/login.html` |
-| Lexikon | `/lexikon` | `seiten/lexikon.html` | `quellen/seiten/lexikon.html` |
-| Impressum, Datenschutz, AGB | `/impressum` | `seiten/impressum.html` | `quellen/seiten/recht.html` |
+| Kundenportal (noindex) | `/login` | `seiten/login.html` | `quellen/seiten/login.html` |
+| Inhalte pflegen (noindex) | `/kundenportal/inhalte` | `seiten/kundenportal-inhalte.html` | `quellen/seiten/editor.html` |
 
-**Hauptmenü:** Gesundheitswesen ▾ (Übersicht, Arztpraxen und MVZ, Apotheken, Pflege und SAPV, Telematikinfrastruktur, Praxis-Check) · Kanzleien · Unternehmen · Leistungen ▾ (Managed Services, KI sicher nutzen, DATEV, SelectLine; Klick auf „Leistungen“ führt zu Managed Services) · Über uns ▾ (Übersicht, Team, Referenzen, Karriere, News). Rechts: „Support ▾“ (Fernwartung starten, Ticket eröffnen, Anrufen, Kurzanleitung PDF, Kundenportal) „Ticket“ (Wort + Symbol, ruhig) und blauer Button „Fernwartung“ (lädt RustDesk). „Termin vereinbaren“ steht im Hero der Startseite, Bereichs- und Leistungsseiten; daneben auf Startseite, Gesundheitswesen, Arztpraxen, Apotheken, Pflege, Kanzleien und Unternehmen „Selbsttest starten“ (führt zum Sicherheits-Check mit `?branche=…#selbsttest`), auf den übrigen „E-Mail schreiben“. Der Menüpunkt „Praxis-Check IT-Sicherheit“ unter Gesundheitswesen führt zum Sicherheits-Check (`?branche=gesundheit`). **Sicherheits-Check:** Hero als Entscheidung (prüfen lassen oder Selbsttest); der geführte Selbsttest (Branche, eine Frage pro Schritt, Ja/Nein/Weiß ich nicht, Verzweigungen, Erklärkarte, Auswertung in Worten, Kontaktformular mit Erreichbarkeit, Ergebnis nur mit Häkchen) steht in `sicherheitscheck.js` (Fragen in `FRAGEN`). DATEV: cloudvibe supportet DATEV, ist aber kein DATEV-Partner und vertreibt DATEV nicht; so formulieren. Kein Menüpunkt und keine Seite Kontakt: Kontakt-Links sind `mailto:`-Links.
+Öffentlich sind 42 Seiten. Login und „Inhalte pflegen“ bleiben gesperrt (`noindex`).
+
+## Menü
+
+- **Gesundheitswesen:** Übersicht, Arztpraxen und MVZ, Apotheken, Pflege und SAPV, Telematikinfrastruktur, Aktuelle Störungen
+- **Kanzleien** · **Unternehmen**
+- **Leistungen:** Managed Services, KI sicher nutzen, Schulungen, Websites, DATEV, SelectLine, Termin vereinbaren
+- **Über uns:** Übersicht, Team, Referenzen, Karriere, News
+- **Rechts:** Support (Support- und Notfallnummer, Ticket, Kurzanleitung, Kundenportal), Ticket, Fernwartung (blau, lädt die Datei)
+
+Eine Kontaktseite gibt es nicht. DATEV: cloudvibe supportet DATEV, ist aber kein DATEV-Partner und vertreibt DATEV nicht, so formulieren.
 
 ## Designsystem (verbindlich)
 
-- **Hell ist Standard.** Hintergrund `#fff`, Text `#14171C`, gedämpft `#4F5663`, Linie `#E3E8F0`, Blau `#2D6CDF`, Grün-Text `#1E8A1A`, Grün-Fläche `#E8F5E7`, Akzent-Grün `#2EB329`. Seitenverlauf `#fff → #F4F7FC (55 %) → #E6EDF8`.
-- **Dunkel** (nur per Schalter, im Mockup `?dunkel=1`): Hintergrund `#0B0D10`, Fläche `#121A27`, Text `#fff`, gedämpft `#AEB5C2`, Linie `#252A33`, Grün-Text `#4BD545`. Offen: Blau als kleine Schrift auf Dunkel hat nur Kontrast 3,6 bis 4,0.
-- **Schriften:** Comfortaa 300/700 (Überschriften), Mozilla Text 400/700 (Text). H1 Comfortaa 300, Zeilenhöhe 1,07, Laufweite -0,02em, Hervorhebung `<b>` in 700 und Blau. Lead 19 px / 1,55, gedämpft.
-- **Formen:** Kopfleiste 75 px hoch, Radius 100 px, Milchglas (`color-mix(in srgb, var(--bg) 66%, transparent)`, blur 18). Textkacheln als Milchglas mit Kante (Radius 30, blur 34). Buttons Radius 100 px, Padding 16 × 30, 700 16 px.
-- **Buttons:** Haupt Blau ohne Verlauf; „Anrufen“ helle grüne Fläche (Grün nur für Anrufen); andere Zweitbuttons mit Rahmen.
-- **Logo:** immer das Original. Frei links neben der Leiste, 90 px hoch, 70 px Abstand; Logo und Leiste zusammen höchstens 1440 px breit. Wird es eng, misst `basis.js` nach (erst „Termin“ kurz, dann Support als Symbol, nie Überlagerung). Unter 1040 px sitzt das Logo in der Leiste.
-- **Keine Farbverlaufs-Streifen:** keine kurzen Akzentbalken Grün → Blau (an Karten, Kacheln, Tooltips, Listen, Schritten). Funktionslinien neutral grau. Verlauf nur in der Welle und im Zitat-Symbol.
-- **Werkzeugseiten** (Termin, Ticket, Login, Support, Lexikon) ohne Hero: nur das Werkzeug sichtbar, H1 nur für Suchmaschinen und Screenreader.
-- **Hintergründe** wechseln hell/Fläche, nie zwei gleiche direkt untereinander. Keine flachen Kartenraster, keine aufgesetzten Tags, viel Weißraum.
-- **Welle:** feine Linien Grün → Blau, **bewegt nur im Hero der Startseite** (Canvas, `CV.zeichne` in `basis.js`, Werte in `startseite.js` → `LINIEN`). Unterseiten der Gesundheitswelt haben eine stehende Wellenkante unten im Hero, sonst ruhiger Hero. Nie in Karten oder Abschnitten. Zur Wahl stehen außerdem Bänder-Varianten nach Entwurf eines Kollegen (`CV.BAENDER`, `CV.baender`; Startseite mit `?welle=original|origRuhig|origKraeftig|origOhne|seide|ruhig|zart|linien`); **Standard ist „Aktuell“ (Linien), final noch offen** (siehe `OPTIONEN.md`).
-- **Bereichs-Welten:** gemeinsame Basis, Akzente nur im Detail. Gesundheitswesen Grün → Teal, Kanzleien Petrol, Unternehmen grauer Hero mit Blauschleier. Leistungsseiten neutral.
-- **Footer:** Standard ist **K Kompakt** (alle Angaben in zwei Zeilen: Marke und Social, Telefon Beratung/Support, Bereichs-Mail und Ticket, Firmensitz und Büro, Servicezeiten; darunter Links und Rechtliches); A bis D bleiben als Option (siehe `OPTIONEN.md`).
-- **Heros:** alle Hauptseiten gleich hoch (780 px bei 1440 × 900), Funktionsseiten einheitlich kompakt; eigener Touch je Bereich über Hintergrund und Farbe der Wellenkante. Höhe, Stil und Wellenart sind Optionen (siehe `OPTIONEN.md`).
+- **Hell ist Standard.** Hintergrund `#fff`, Text `#14171C`, gedämpft `#4F5663`, Linie `#E3E8F0`, Blau `#2D6CDF`, Grün-Text `#1E8A1A`, Akzent-Grün `#2EB329`. Seitenverlauf `#fff` → `#F4F7FC` → `#E6EDF8`.
+- **Dunkel** nur über den Schalter in der Fußzeile, nie nach Systemeinstellung: Hintergrund `#0B0D10`, Fläche `#121A27`, Text `#fff`, gedämpft `#AEB5C2`, Linie `#252A33`, Grün-Text `#4BD545`, Blau als Schrift `#5B8EF0`.
+- **Schriften:** Comfortaa 300/700 (Überschriften), Mozilla Text 400/700 (Text), vom eigenen Server.
+- **Logo:** immer das Original, frei links neben der Leiste, 64 px hoch, 70 px Abstand. Wird es eng, misst `basis.js` nach.
+- **Formen:** Kopfleiste und Knöpfe Radius 100 px, Textkacheln als Milchglas. Grün nur für „Anrufen“.
+- **Keine Farbverlaufs-Streifen**, keine aufgesetzten Tags, viel Weißraum. Hintergründe wechseln hell und Fläche.
+- **Werkzeugseiten** (Termin, Ticket, Login, Support, Lexikon) ohne Hero, H1 nur für Suchmaschinen und Screenreader.
+- Werte und Bausteine stehen in `quellen/basis/basis.css`.
 
-## Bausteine (alle in `basis.css`, Beispiele in den Seiten)
-
-Hero (Startseite mit Kacheln; Unterseiten `.uhero` mit Pfad statt Eyebrow) · Text mit Bild · Kacheln · Fakten · „So starten wir“ als **Zeitleiste ohne Nummern** (`.st-reihe`) · Leistungen im Detail `.ld` (aufklappbar, anfangs alle zu: Ausgangslage / Was wir tun / Was du davon hast) · FAQ (`<details name="faq">`, nur eine offen) · Kundenstimmen als Bühne (ein großes Zitat, Pfeile/Punkte) · Softwarekarten DATEV/SelectLine · Team-Karte 4:5 · News-Karte · Newsletter (Karte und Zeile) · Kontaktblock mit Formular · kurzer Abschluss · Lexikon-Begriff im Fließtext (blau, ohne Unterstreichung, Erklärung im Milchglas-Tooltip) · Cookie-Karte unten links.
-
-**Module:** Jeder Abschnitt in `<main>` ist im Mockup ein- und ausschaltbar. Abschnitte mit Klasse **`mod-aus`** und alle **Zusatzmodule** (`data-extra`) sind **aktuell ausgeblendet**: Sie gehören nicht in die erste Umsetzung, sollen aber als Option erhalten bleiben (z. B. als Odoo-Snippet). Die Sitemap zeigt sie blass bzw. als „Zusatzmodule“.
+**Nicht umsetzen:** Abschnitte mit Klasse `mod-aus` und Zusatzmodule (`data-extra`), sie sind ausgeblendet und nur Vorrat. Dazu das Vorschau-Panel.
 
 ## Funktionen und Anbindung
 
-| Funktion | Seite | Im Mockup | Ziel |
-|---|---|---|---|
-| Kontaktformular | Bereichs- und Leistungsseiten | Vorname, Nachname, Firma, E-Mail, Anliegen Pflicht; Telefon optional; Seite im verdeckten Feld | Odoo CRM (Lead) |
-| Ticket in 3 Schritten | `/support/ticket` | Prüfung, Dringlichkeit, Screenshot, Danke mit Ticketnummer | Odoo Helpdesk |
-| Termin | `/termin` | 8 Terminarten (`?art=erst|ti|check|datev|sl|ki|rueck|kunde`), Angaben, Bestätigung | Buchungssystem/Odoo Termine (offen) |
-| Newsletter | News, Newsletter, Beitrag | Anmeldung mit Rubriken, Double-Opt-in, Abmelden ohne Konto | Odoo E-Mail-Marketing |
-| Karriere | `/ueber-uns/karriere` | Stellen aus Daten (`#stellen-daten`), Detail `#stelle-N`, Bewerbung in 3 Schritten | Odoo Recruitment |
-| Login Kundenportal | `/login` | Anmelden, Passwort vergessen, Link gesendet, angemeldet (`?demo=…`) | Odoo-Portal (`/my`), Zugang richtet cloudvibe ein |
-| Fernwartung | Support-Menü, Support, Login | **keine Seite**: direkter Download der RustDesk-.exe, danach Hinweis „Datei öffnen, ID am Telefon nennen“ | Link in `seiten.json` → `fernwartung` |
-| Cookie-Karte | alle | notwendig / Statistik / externe Medien, Footer-Link „Cookie-Einstellungen“ | Consent-Lösung |
-| Lexikon | `/lexikon` + Tooltips | Suche, Filter, A bis Z, Anker `#lx-<schlüssel>` | statisch |
+| Funktion | Seite | Ziel |
+|---|---|---|
+| Kontaktformular | Bereichs- und Leistungsseiten | Odoo CRM |
+| Sicherheits-Check mit Selbsttest | `/sicherheits-check` (`?branche=…#selbsttest`) | Odoo CRM |
+| Ticket, geführt (Störung oder Anfrage) | `/support/ticket` (`?anliegen=…`, `?g=CODE`) | Odoo Helpdesk |
+| Termin, 10 Arten | `/termin` (`?art=erst\|website\|ti\|check\|datev\|sl\|ki\|rueck\|kunde\|schulung`) | Odoo Termine |
+| Newsletter | `/news/newsletter`, News, Beitrag | Odoo E-Mail-Marketing, Double-Opt-in |
+| Bewerbung | `/ueber-uns/karriere` | E-Mail an hire@ |
+| Login | `/login` | ein Konto für Kundenplattform und Odoo `/my` |
+| Inhalte pflegen | `/kundenportal/inhalte` | Odoo, siehe `OPTIONEN.md` |
+| Aktuelle Störungen | `/aktuelle-stoerungen`, Startseite, Ortsseiten | `/status/lage.json` aus `quellen/status/abruf.mjs` |
+| Fernwartung | Menü, Support, Login | Download `/fernwartung/cloudvibe-quicksupport.exe`, Adresse bleibt fest |
+| Cookies | alle | Notwendig, Statistik, Marketing, Externe Medien, Consent Mode v2 |
 
-## SEO (Pflicht)
+## SEO
 
-Jede Seite hat im `<head>` Titel (~60 Zeichen), Beschreibung (~155), Canonical, Open Graph und JSON-LD (ProfessionalService, WebSite, WebPage, BreadcrumbList, Service bei Leistungsseiten, FAQPage aus den FAQ). Genau eine H1. Login ist `noindex`. Werte stehen in `quellen/seiten.json` und sind 1:1 übernehmbar. Beim Livegang: 301-Weiterleitungen von der alten cloudvibe.de. `robots.txt`, `sitemap.xml` und `llms.txt` liegen fertig in `livegang/` (bei jedem `--uebergabe` aus `seiten.json` neu erzeugt) und kommen ins Wurzelverzeichnis von cloudvibe.de. Einsatzgebiet im Schema: Goch, Kleve, Kreis Kleve, Niederrhein, Deutschland.
+Titel, Beschreibung, Canonical, Open Graph und JSON-LD stehen fertig im Kopf jeder Seite (LocalBusiness, WebSite, WebPage, BreadcrumbList, Service, FAQPage, BlogPosting, DefinedTermSet). Genau eine H1 je Seite. Es fehlen noch `Event` für Schulungen und der Autor bei News. Prüfen: `node werkzeuge/seo-pruefen.cjs seiten --livegang livegang`.
+
+**Diese Vorschau trägt auf allen Seiten `noindex`.** Zum Livegang entfällt das Tag, außer auf Login und „Inhalte pflegen“.
 
 ## Inhaltliche Regeln
 
-- Ansprache **Du**. **Keine Gedankenstriche** (– oder —) als Satzzeichen. **Nie Preise, Rabatte, Prozente.** SLA ohne Zeiten und Zahlen. „Kein Callcenter“ nirgends.
-- Zahlen, Fristen, Zertifikate, Zitate nur mit Beleg. Drei Zielgruppen gleichberechtigt; Apotheken und Pflege immer einzeln nennen.
-- Telefonnummern sichtbar national (`02823 8901434-60` Beratung, `-00` Support, `-99` Notfall), nur im Footer mit +49; `tel:`-Links und JSON-LD international.
-- Begriff „Gesundheitswesen“ (Alternative „Healthcare“ noch umschaltbar).
+- Ansprache **Du**. **Keine Gedankenstriche** als Satzzeichen. **Nie Preise, Rabatte, Prozente.** SLA ohne Zeiten und Zahlen.
+- Zahlen, Fristen, Zertifikate und Zitate nur mit Beleg. Apotheken und Pflege immer einzeln nennen.
+- Telefon: `02823 8901434-60` Vertrieb, `-00` Support (Mo bis Fr 8 bis 17 Uhr), `-99` Notfall.
+- E-Mail: kontakt@ allgemein, wecare@ Gesundheitswesen, weenable@ Kanzleien und Unternehmen, hire@ Karriere, support@ Support.
 
-## Nur Mockup, nicht umsetzen
+**Stammdaten:** cloudvibe GmbH, Firmensitz Maria-Niemann-Weg 10, 47574 Goch; Büro Von-Monschaw-Str. 12a, 47574 Goch. HRB 18521 AG Kleve, Geschäftsführung Lukas M. Kowal, USt-ID DE358683658.
 
-Das Einstellungs-Panel selbst und die Leiste „Bearbeiten · Speichern · Einstellungen“ (nur in `seiten_mit_optionen/`) sind Werkzeuge zum Abstimmen. **Die Optionen dahinter aber nicht:** Sie werden laut `OPTIONEN.md` umschaltbar umgesetzt (z. B. als Theme-Option), weil cloudvibe sie erst später final entscheidet. Kennzeichnung „Beispiel“ an Kundenstimmen entfällt, sobald echte, freigegebene Stimmen vorliegen.
-
-## Noch offen (Zulieferungen, nicht erfinden)
-
-RustDesk-Download-Link · PDF-Kurzanleitung · Kundenportal-Link · Ticketnummernform · Regel außerhalb der Servicezeiten · Buchungssystem und Video-Tool für Termine · Partner-Logos · SLA-Inhalte · Umfang Praxis-Check · Team-Fotos/Rollen/Einwilligungen · Social-Media-Links · **echte Kundenstimmen mit Freigabe** (bis dahin fiktive Beispiele in `stimmen.json`) · Stelleninhalte · Bestätigung Sales-Nummer, support@, AGB · Datenschutzerklärung neu (inkl. Formulare, Termin, Ticket, Cookie-Karte, Newsletter) · TI-Fristen und BSI-Zahlen vor Livegang mit aktuellen Quellen prüfen.
-
-**Stammdaten:** cloudvibe GmbH, Firmensitz Maria-Niemann-Weg 10, 47574 Goch; Büro Von-Monschaw-Str. 12a, 47574 Goch. HRB 18521 AG Kleve, Geschäftsführung Lukas M. Kowal, USt-ID DE358683658. Servicezeiten Mo bis Fr 8 bis 17 Uhr. Mail je Bereich: kontakt@, wecare@ (Gesundheitswesen), weenable@ (Kanzleien, Unternehmen), hire@ (Karriere), support@.
-
-**Neu erzeugen:** im Projekt `Mockup/_quellen/` den Befehl `node bauen.mjs --uebergabe` ausführen; das überschreibt diesen Ordner mit dem aktuellen Stand (README, OPTIONEN.md und einstellungen.js bleiben).
-
-**Hosting:** Repository https://github.com/cinema134/cloudvibe-Redesign, GitHub Pages aus dem Zweig `main`, Hauptordner.
-
-**Staging, nicht indexieren:** Diese Vorschau ist eine Staging-Fassung: Alle Seiten tragen `<meta name="robots" content="noindex">` (ohne nofollow, ohne robots.txt-Sperre), damit Suchmaschinen sie nicht aufnehmen; beim Go-live entfällt das Tag, maßgeblich sind dann die Dateien in `livegang/`.
+**Neu erzeugen:** im Projektordner unter `Mockup/_quellen/` mit `node bauen.mjs --uebergabe`. Das überschreibt diesen Ordner, außer README.md, OPTIONEN.md und einstellungen.js.

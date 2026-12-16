@@ -158,6 +158,17 @@
     $('.tk-fort-t').textContent = fertig ? 'Geschafft' : nr === gesamt ? 'Letzter Schritt' : `Schritt ${nr} von ${gesamt}`;
     $('.tk-fort-b i').style.width = (fertig ? 100 : Math.round((nr - 1) / gesamt * 100 + 100 / gesamt / 2)) + '%';
   }
+  /* Tastatur (Abschluss 16.12.2026): Nach jedem Wechsel steht der Fokus auf der neuen Frage, sonst fiel er auf den Seitenanfang zurück.
+     Pfeiltasten wählen in einer Kachelgruppe nur aus (der Browser löst dabei einen Klick aus), weiter geht es mit Leertaste, Enter oder „Weiter“. */
+  $$('.tk-s > legend', form).forEach((l) => { l.tabIndex = -1; });
+  const fokusFrage = () => { const l = $(`.tk-s[data-s="${schritt}"] > legend`, form); if (l) l.focus({ preventScroll: true }); };
+  let pfeil = false;
+  form.addEventListener('keydown', (e) => {
+    if (!e.target.matches('input[name="tk-art"],input[name="tk-kat"],input[name="tk-sym"],input[name="tk-anf"],input[name="tk-weg"]')) return;
+    if (/^Arrow/.test(e.key)) { pfeil = true; setTimeout(() => { pfeil = false; }, 0); }
+    if (e.key === 'Enter') { e.preventDefault(); e.target.click(); }
+  }, true);
+  function nurGewaehlt() { if (!pfeil) return false; $('[data-ans-weiter]').hidden = false; return true; }
   function zeigeAnsicht(a, fokus) {
     if (a !== 'bilder' && rec) stoppe();
     if (a !== 'erk') clearTimeout(pruefUhr);
@@ -169,8 +180,10 @@
     $('.tk-s[data-s="1"] [data-weiter="2"]').hidden = a !== 'det';
     if (a === 'erk') erkAnsicht();
     if (a === 'bilder') bildAnsicht();
-    if (a === 'det') { aufdecken(); textPflicht(); if (fokus && textNoetig()) setTimeout(() => $('#tk-text').focus({ preventScroll: true }), 60); }
+    if (a === 'det') { aufdecken(); textPflicht(); }
     pfad(); fortschritt();
+    // Direkt ins Textfeld nur, wenn darüber nichts anderes auszufüllen ist
+    if (fokus) { if (a === 'det' && textNoetig() && !$$('[data-a="det"] > .tk-gruppe,[data-a="det"] > .tk-fuer').some(sichtbar)) $('#tk-text').focus({ preventScroll: true }); else fokusFrage(); }
   }
   function weiterAnsicht() {
     const l = ablauf1(), i = l.indexOf(ansicht);
@@ -178,7 +191,7 @@
     if (ansicht === 'kat' && aufnahmeMoeglich() && !geprueft) { pruefen(); obenHalten(); return; }
     if (i > -1 && i < l.length - 1) { zeigeAnsicht(l[i + 1], true); obenHalten(); }
   }
-  $('[data-zurueck]').addEventListener('click', () => { const l = ablauf1(); zeigeAnsicht(l[Math.max(0, stelle() - 1)]); });
+  $('[data-zurueck]').addEventListener('click', () => { const l = ablauf1(); zeigeAnsicht(l[Math.max(0, stelle() - 1)], true); });
 
   /* ---- Konzept 43: Prüfen, Gerät zeigen, Aufnahme ---- */
   function erkAnsicht() {
@@ -202,7 +215,7 @@
   }
   function pruefen() {
     geprueft = false; erkStand = 'pruef';
-    zeigeAnsicht('erk');
+    zeigeAnsicht('erk', true);
     pruefUhr = setTimeout(() => {
       if (ansicht !== 'erk') return;
       geprueft = true;
@@ -271,20 +284,25 @@
   }
   $('[data-neu-auf]').addEventListener('click', aufnahmeStart);
   $('[data-stopp]').addEventListener('click', () => { stoppe(); const f = $('.tk-bk-x') || $('[data-neu-auf]'); f.focus({ preventScroll: true }); });
+  function wegWeiter() { if (weg === 'zeigen') aufnahmeStart(); else zeigeAnsicht('sym', true); obenHalten(); }
   $$('input[name="tk-weg"]').forEach((r) => r.addEventListener('click', () => {
     weg = r.value;
-    setTimeout(() => { if (weg === 'zeigen') aufnahmeStart(); else zeigeAnsicht('sym', true); obenHalten(); }, 160);
+    if (!nurGewaehlt()) setTimeout(wegWeiter, 160);
   }));
   $('.tk-bilder').addEventListener('click', (e) => {
     const x = e.target.closest('.tk-bk-x'); if (!x) return;
     const i = +x.dataset.i; bilder.splice(i, 1); zeichneBilder(); bildAnsicht(); pfad(); textPflicht();
     const f = $$('.tk-bk-x')[Math.min(i, bilder.length - 1)] || $('[data-neu-auf]'); f.focus({ preventScroll: true });
   });
-  $('[data-ans-weiter]').addEventListener('click', () => { zeigeAnsicht('det', true); obenHalten(); });
+  $('[data-ans-weiter]').addEventListener('click', () => {
+    if (ansicht === 'erk') wegWeiter();
+    else if (ansicht === 'bilder') { zeigeAnsicht('det', true); obenHalten(); }
+    else weiterAnsicht();
+  });
 
   // Antippen führt weiter (auch, wenn dieselbe Kachel noch einmal gewählt wird)
   $$('input[name="tk-art"],input[name="tk-kat"],input[name="tk-sym"],input[name="tk-anf"]').forEach((r) =>
-    r.addEventListener('click', () => setTimeout(weiterAnsicht, 160)));
+    r.addEventListener('click', () => { if (!nurGewaehlt()) setTimeout(weiterAnsicht, 160); }));
   $$('input[name="tk-konto"]').forEach((r) => r.addEventListener('change', textPflicht));
 
   // Freitext ist Pflicht bei „Etwas anderes“ und bei Anfragen, die sich nicht von selbst erklären
@@ -331,13 +349,13 @@
   let schritt = 1;
   const ohneGeraeteSchritt = () => istAnfrage() || (variante === 'b' && !!geraet) || aufnahmeAktiv();
   function schrittleiste() { fortschritt(); }
-  function zeigeSchritt(n) {
+  function zeigeSchritt(n, fokus) {
     if (n === 2 && ohneGeraeteSchritt()) n = schritt === 3 ? 1 : 3;
     schritt = n;
     $$('.tk-s', form).forEach((f) => (f.hidden = +f.dataset.s !== n));
     $('.tk-danke', form).hidden = true;
     aufdecken();
-    if (n === 1) zeigeAnsicht(ansicht); else fortschritt();
+    if (n === 1) zeigeAnsicht(ansicht, fokus); else { fortschritt(); if (fokus) fokusFrage(); }
   }
   function schrittOk(n) {
     const fs = $(`.tk-s[data-s="${n}"]`, form);
@@ -369,7 +387,7 @@
     let n = +b.dataset.weiter;
     if (n > schritt && !schrittOk(schritt)) return;
     if (n === 2 && ohneGeraeteSchritt()) n = n > schritt ? 3 : 1;
-    zeigeSchritt(n);
+    zeigeSchritt(n, true);
     obenHalten();
   }));
 
@@ -501,6 +519,8 @@
   /* ---- Senden (simuliert) und Bestätigung mit Beispiel-Ticketnummer ---- */
   form.addEventListener('submit', (e) => {
     e.preventDefault();
+    // Enter in einem Feld von Schritt 1 oder 2 führt weiter, statt das Ticket unsichtbar zu prüfen
+    if (schritt < 3) { if (schritt === 2 || ansicht === 'det') $(`.tk-s[data-s="${schritt}"] [data-weiter="${schritt + 1}"]`).click(); return; }
     if (!schrittOk(3)) return;
     const ds = $('#tk-ds');
     $('.tk-ds-fm').classList.toggle('an', !ds.checked);

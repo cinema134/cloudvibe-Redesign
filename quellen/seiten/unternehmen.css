@@ -27,18 +27,6 @@ body.dark .un-hero{background:radial-gradient(55% 75% at 88% 30%,rgba(45,108,223
 .al small{display:block;font-size:14px;color:var(--muted);margin-top:3px}
 .al .go{width:38px;height:38px}
 
-/* Vorher und nachher */
-.vn{border-top:1px solid var(--edge)}
-.vn-kopf,.vn-z{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:0 48px}
-.vn-kopf span{font:700 12px 'Mozilla Text',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:18px 0 12px}
-.vn-kopf span:last-child{color:var(--blau-t)}
-.vn-z{border-top:1px solid var(--edge);padding:24px 0}
-.vn-v{color:var(--muted);position:relative;padding-left:26px}
-/* Strich gleich stark wie das Häkchen (2 px, Leon 23.11.2026) */
-.vn-v:before{content:"";position:absolute;left:0;top:calc(.75em - 1px);width:12px;height:2px;border-radius:1px;background:color-mix(in srgb,var(--a1) 70%,transparent)}
-.vn-n{position:relative;padding-left:28px}
-.vn-n:before{content:"";position:absolute;left:0;top:.45em;width:12px;height:7px;border-left:2px solid var(--blue);border-bottom:2px solid var(--blue);transform:rotate(-45deg)}
-.vn-n b{font-weight:700}
 /* Hero mit Wellenkante (Prüfdokument 24.11.2026): Anlass-Karte etwas dichter, damit die Linien nicht durchschimmern */
 body.unseite .un-hero .anlass{background:color-mix(in srgb,var(--bg) 86%,transparent)}
 
@@ -66,7 +54,7 @@ body.dark .vn2-vorher{background:color-mix(in srgb,#fff 4%,var(--bg))}
 body.dark .vn2-nachher{background:color-mix(in srgb,var(--blue) 9%,var(--bg));border-color:color-mix(in srgb,var(--blue) 45%,transparent);box-shadow:0 30px 70px -30px rgba(45,108,223,.45)}
 
 /* Software: Überschrift als Zweizeiler über die volle Breite (Prüfdokument 24.11.2026) */
-.un-sw-kopf{grid-template-columns:1fr}
+.un-sw-kopf{grid-template-columns:minmax(0,1fr)}
 .un-sw-kopf h2{font-size:clamp(32px,3.8vw,56px);line-height:1.1}
 
 /* Hardware */
@@ -78,21 +66,12 @@ body.dark .vn2-nachher{background:color-mix(in srgb,var(--blue) 9%,var(--bg));bo
 .hw-liste span{font-size:15px;color:var(--muted)}
 
 /* Ansprechpartner */
-.person-in{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(40px,6vw,88px);align-items:center}
-.person .lead{margin:26px 0 22px;max-width:600px}
-.person-name{margin-bottom:12px}
 
 @media(max-width:1000px){
- .un-hero-in{grid-template-columns:1fr}
- .un-hw-in{grid-template-columns:1fr}
+ .un-hero-in{grid-template-columns:minmax(0,1fr)}
+ .un-hw-in{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:800px){
- .mt-raster,.vn2{grid-template-columns:1fr}
+ .mt-raster,.vn2{grid-template-columns:minmax(0,1fr)}
  .vn2-pf{position:relative;left:auto;top:auto;transform:rotate(90deg);justify-self:center;margin:-34px 0;width:48px;height:48px}
-}
-@media(max-width:700px){
- .vn-kopf{display:none}
- .vn-z{grid-template-columns:1fr;gap:10px}
- .person-in{grid-template-columns:1fr}
- .person .pt{max-width:240px}
 }

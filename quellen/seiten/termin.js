@@ -87,7 +87,7 @@
     return `${WT[d.getDay()]}, ${d.getDate()}. ${MONATE[d.getMonth()]}, ${st.zeit} Uhr`;
   };
 
-  function waehleArt(id) {
+  function waehleArt(id, fokus) {
     if (st.art !== id) { K36.kurs = null; K36.ktermin = null; K36.wer = ''; $('t-ap').value = ''; }
     st.art = id; st.tag = null; st.zeit = null;
     st.form = ARTEN[id].f[0];
@@ -100,10 +100,10 @@
       for (let t = 1; t <= ende && !hat; t++) { const d = new Date(j, m, t); if (d.getDay() % 6 && slots(d).length) hat = true; }
       if (hat) { const d = new Date(j, m, 1); st.jahr = d.getFullYear(); st.monat = d.getMonth(); break; }
     }
-    autoTag(); zeiten(); K36.zeige(K36.erste());
+    autoTag(); zeiten(); K36.zeige(K36.erste(), fokus);
   }
 
-  function angaben() {
+  function angaben(fokus) {
     const a = ARTEN[st.art], kurs = istKurs36();
     // Gesprächsweg steht in den Angaben (Konzept 36 B), entfällt bei nur einem Weg und bei Schulungen
     $('formArt').hidden = a.f.length < 2 || kurs;
@@ -114,7 +114,7 @@
     formFelder();
     $('bpFehler').hidden = true;
     document.querySelectorAll('.bp-form .feld.fehlt').forEach((f) => f.classList.remove('fehlt'));
-    K36.zeige('angaben');
+    K36.zeige('angaben', fokus);
   }
   function formFelder() {
     $('feldOrt').hidden = st.form !== 'ort';
@@ -128,6 +128,7 @@
     const b = e.target.closest('.zeit');
     if (!b) return;
     st.zeit = b.dataset.z; zeiten();
+    fokus36(`#zeiten .zeit[data-z="${st.zeit}"]`);
     K36.nachZeit();
   });
   $('formWahl').addEventListener('change', (e) => { st.form = e.target.value; formFelder(); });
@@ -144,11 +145,11 @@
     if (istKurs36()) {
       const n = +$('t-tn').value, max = K36.ktermin ? K36.ktermin.frei : 1, falsch = !(n >= 1 && n <= max);
       $('t-tn').closest('.feld').classList.toggle('fehlt', falsch);
-      if (falsch) { $('bpFehler').textContent = `Bitte gib zwischen 1 und ${max} Personen an.`; $('bpFehler').hidden = false; return; }
+      if (falsch) { $('bpFehler').textContent = `Bitte gib zwischen 1 und ${max} Personen an.`; $('bpFehler').hidden = false; $('t-tn').focus(); return; }
     }
     const f = $('bpFehler');
-    if (fehlt) { f.textContent = 'Bitte füll die markierten Felder aus.'; f.hidden = false; return; }
-    if (!$('t-ok').checked) { f.textContent = 'Bitte bestätige noch die Einwilligung zum Datenschutz.'; f.hidden = false; return; }
+    if (fehlt) { f.textContent = 'Bitte füll die markierten Felder aus.'; f.hidden = false; $('sAngaben').querySelector('.feld.fehlt input').focus(); return; }
+    if (!$('t-ok').checked) { f.textContent = 'Bitte bestätige noch die Einwilligung zum Datenschutz.'; f.hidden = false; $('t-ok').focus(); return; }
     f.hidden = true;
     fertig();
   });
@@ -216,8 +217,8 @@
   $('t36Arten').addEventListener('click', (e) => {
     const b = e.target.closest('.t36-k');
     if (!b) return;
-    if (b.dataset.art === st.art && st.tag) { K36.zeige('zeit'); obenHalten36(); return; } // gleiche Art: Auswahl bleibt
-    waehleArt(b.dataset.art);
+    if (b.dataset.art === st.art && st.tag) { K36.zeige('zeit', true); obenHalten36(); return; } // gleiche Art: Auswahl bleibt
+    waehleArt(b.dataset.art, true);
     obenHalten36();
   });
 
@@ -257,12 +258,13 @@
   };
   $('t36Tage').addEventListener('click', (e) => {
     const n = e.target.closest('.kal-nav');
-    if (n && !n.disabled) { K36.seite += +n.dataset.s; K36.tage(); return; }
+    if (n && !n.disabled) { K36.seite += +n.dataset.s; K36.tage(); fokus36(`#t36Tage .kal-nav[data-s="${n.dataset.s}"]:not(:disabled)`, '#t36Tage .kal-nav:not(:disabled)'); return; }
     const b = e.target.closest('.t36-tag');
     if (!b) return;
     const d = new Date(+b.dataset.d);
     st.tag = d; st.jahr = d.getFullYear(); st.monat = d.getMonth(); st.zeit = null;
     zeiten();
+    fokus36(`#t36Tage .t36-tag[data-d="${b.dataset.d}"]`);
   });
 
   /* ---- Schulung: Angebot und feste Termine (Leon 01.12.2026). Daten aus .t36-kursdaten im HTML, Termine werden aus dem Rhythmus erzeugt. ---- */
@@ -324,7 +326,7 @@
     const neu = KURSE.find((k) => k.id === b.dataset.kurs);
     if (!K36.kurs || K36.kurs.id !== neu.id) { K36.ktermin = null; st.tag = null; st.zeit = null; }
     K36.kurs = neu; kurse36();
-    setTimeout(() => { K36.zeige('ktermin'); obenHalten36(); }, 160);
+    setTimeout(() => { K36.zeige('ktermin', true); obenHalten36(); }, 160);
   });
   function ktermine36() {
     const box = $('t36KursTermine');
@@ -349,7 +351,7 @@
     K36.ktermin = kursTermine(K36.kurs).find((t) => t.d.getTime() === +b.dataset.d);
     st.tag = K36.ktermin.d; st.zeit = K36.ktermin.zeit; st.form = 'kurs';
     formFelder(); ktermine36();
-    setTimeout(() => { angaben(); obenHalten36(); }, 160);
+    setTimeout(() => { angaben(true); obenHalten36(); }, 160);
   });
   K36.demoKurs = function () {
     K36.kurs = KURSE[0];
@@ -360,7 +362,7 @@
   /* ---- Termin mit deiner Ansprechperson: „Mit wem?“ vor dem Tag (Leon 01.12.2026) ---- */
   function wer36(name) {
     K36.wer = name; $('t-ap').value = name;
-    K36.zeige('zeit'); obenHalten36();
+    K36.zeige('zeit', true); obenHalten36();
   }
   $('t36WerOk').addEventListener('click', () => wer36($('t36-ap').value.trim()));
   $('t36WerOffen').addEventListener('click', () => { $('t36-ap').value = ''; wer36(''); });
@@ -378,7 +380,7 @@
     l.slice(0, i).forEach((a) => {
       if (!wert[a]) return;
       const b = el36('button', 't36-pfad-b', wert[a]); b.type = 'button'; b.title = 'Ändern';
-      b.addEventListener('click', () => K36.zeige(a));
+      b.addEventListener('click', () => { K36.zeige(a, true); obenHalten36(); });
       p.appendChild(b);
     });
     // In Schritt 2 steht die Dauer der gewählten Art dabei
@@ -399,7 +401,10 @@
       box.appendChild(s);
     });
   }
-  K36.zeige = function (a) {
+  // Tastatur (Abschluss 16.12.2026): Kacheln, Tage und Zeiten werden bei jedem Antippen neu erzeugt, der Fokus geht deshalb auf die neue Frage
+  // bzw. zurück auf denselben Knopf. preventScroll: das Halten der Karte oben übernimmt obenHalten36.
+  function fokus36(sel, ersatz) { const e = document.querySelector(sel) || (ersatz && document.querySelector(ersatz)); if (e) e.focus({ preventScroll: true }); }
+  K36.zeige = function (a, fokus) {
     if (a !== 'art' && !st.art) a = 'art';
     if (a !== 'art' && a !== 'fertig' && !ablauf36().includes(a)) a = K36.erste();
     K36.ansicht = a;
@@ -415,21 +420,22 @@
     $('t36Frage').textContent = FRAGE36[a];
     $('t36Frage').hidden = a === 'fertig';
     pfad36(); fort36();
+    if (fokus && a !== 'fertig') fokus36('#t36Frage');
   };
   // Nach der Uhrzeit direkt weiter (wie beim Ticket)
-  function weiter36() { angaben(); obenHalten36(); }
+  function weiter36() { angaben(true); obenHalten36(); }
   K36.nachZeit = function () {
     setTimeout(() => { if (K36.ansicht === 'zeit' && st.zeit) weiter36(); }, 220);
   };
   $('t36Weiter').addEventListener('click', () => { if (st.zeit) weiter36(); });
   document.querySelectorAll('.t36-zur').forEach((b) => b.addEventListener('click', () => {
     const l = ablauf36(), i = l.indexOf(K36.ansicht);
-    K36.zeige(l[Math.max(0, i - 1)]);
+    K36.zeige(l[Math.max(0, i - 1)], true); obenHalten36();
   }));
   K36.neu = function () {
     st.art = null; st.tag = null; st.zeit = null; K36.kurs = null; K36.ktermin = null; K36.wer = '';
     $('t-ap').value = ''; $('t36-ap').value = '';
-    K36.zeige('art'); obenHalten36();
+    K36.zeige('art', true); obenHalten36();
   };
   function obenHalten36() {
     const r = bp.getBoundingClientRect();

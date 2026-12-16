@@ -38,17 +38,17 @@
  .bsn .lp:nth-child(n){border-left:1px solid var(--edge);border-top:1px solid var(--edge)}
  .bsn .lp:nth-child(2n+1){border-left:0}
  .bsn .lp:nth-child(-n+2){border-top:0}
- .bsn .ti-kurz-in,.bsn .backup-in{grid-template-columns:1fr}
+ .bsn .ti-kurz-in,.bsn .backup-in{grid-template-columns:minmax(0,1fr)}
  .bsn .ti-kurz-text{padding-top:0}
  .bsn .orte{grid-template-columns:repeat(2,minmax(0,1fr))}
  .bsn .ort:nth-child(3){border-left:0;padding-left:0}
  .bsn .ort:nth-child(n+3){border-top:1px solid var(--edge)}
 }
 @media(max-width:700px){
- .bsn .liegt-raster{grid-template-columns:1fr}
+ .bsn .liegt-raster{grid-template-columns:minmax(0,1fr)}
  .bsn .lp:nth-child(n){border-left:0;border-top:1px solid var(--edge);padding:26px 22px}
  .bsn .lp:first-child{border-top:0}
- .bsn .ablauf{grid-template-columns:1fr}
+ .bsn .ablauf{grid-template-columns:minmax(0,1fr)}
  .bsn .ab-p,.bsn .ab-p:first-child{padding:26px 0 28px}
  .bsn .ab-p+.bsn .ab-p,.bsn .ab-p+.ab-p{border-left:0;border-top:1px solid var(--edge)}
  .bsn .orte{grid-template-columns:minmax(0,1fr)}

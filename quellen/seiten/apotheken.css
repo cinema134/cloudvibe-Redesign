@@ -12,7 +12,7 @@
 .zone li{position:relative;padding:5px 0 5px 28px;font-size:15.5px;line-height:1.5}
 .zone li:before{content:"";position:absolute;left:2px;top:11px;width:11px;height:6px;border-left:2px solid var(--blue);border-bottom:2px solid var(--blue);transform:rotate(-45deg)}
 @media(max-width:1000px){
- .zone{grid-template-columns:1fr}
+ .zone{grid-template-columns:minmax(0,1fr)}
  .zone>p{padding-top:0}
 }
 @media(max-width:700px){

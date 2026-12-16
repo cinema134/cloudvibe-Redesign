@@ -287,7 +287,13 @@
     if (s === 'speichern') {
       const alt = norm(api.D.saison);
       api.D.saison = Object.assign(kopie({ modus: E.modus, immer: E.immer, anlaesse: E.anlaesse }), { fassungen: [{ zeit: new Date().toISOString(), modus: alt.modus, immer: alt.immer, anlaesse: alt.anlaesse }].concat(alt.fassungen).slice(0, 5) });
-      api.sichern('saison'); E = null; toast('Gespeichert. Die Website zeigt den neuen Stand.'); return neuZeichnen();
+      // Protokoll: was sich geändert hat
+      const neu = norm(api.D.saison), was = [];
+      if (neu.modus !== alt.modus || neu.immer !== alt.immer) was.push(neu.modus === 'aus' ? 'Saisonschmuck aus' : neu.modus === 'immer' ? 'sofort: ' + (finde(neu.immer) || {}).name : 'nach Kalender');
+      neu.anlaesse.forEach((x) => { const v = alt.anlaesse.find((y) => y.id === x.id); if (!v) was.push('neu: ' + x.name); else if (JSON.stringify(v) !== JSON.stringify(x)) was.push(v.an !== x.an ? x.name + (x.an === false ? ' aus' : ' an') : x.name + ' geändert'); });
+      alt.anlaesse.forEach((y) => { if (!neu.anlaesse.some((x) => x.id === y.id)) was.push(y.name + ' entfernt'); });
+      if (!was.length && JSON.stringify(neu.anlaesse) !== JSON.stringify(alt.anlaesse)) was.push('Reihenfolge geändert');
+      api.sichern('saison', was.join(', ') || null); E = null; toast('Gespeichert. Die Website zeigt den neuen Stand.'); return neuZeichnen();
     }
     if (s === 'verwerfen') { E = null; basis = ''; toast('Änderungen verworfen'); return neuZeichnen(); }
     if (s === 'fassung') { const f = norm(api.D.saison).fassungen[+b.dataset.i]; if (f) { E.modus = f.modus; E.immer = f.immer; E.anlaesse = kopie(f.anlaesse).map(SZ.normal); toast('Fassung geladen. Zum Übernehmen speichern.'); } return neuZeichnen(); }
