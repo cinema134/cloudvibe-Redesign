@@ -165,9 +165,7 @@ body.stuck .kopf{top:12px;animation:kopfRein .45s ease both}
 }
 @media(max-width:560px){.kopf{top:10px}.kopf .w{height:64px}.kopf .logo img{height:44px}.kopf .cta{padding:12px 20px;font-size:14px}}
 
-/* ---------- Kopfleiste neu (Leon 23.11.2026): Dropdowns, Support-Menü, Termin-Button; Umschalter "Kopfleiste" (?ks=alt) ---------- */
-body:not(.ksAlt) .nav-alt{display:none!important}
-body.ksAlt .nav-neu{display:none!important}
+/* ---------- Kopfleiste neu (Leon 23.11.2026): Dropdowns, Support-Menü, Termin-Button ---------- */
 .kopf .dd{position:relative;display:flex;align-items:center}
 .kopf .dd-m{position:absolute;top:calc(100% + 22px);left:-18px;z-index:5;display:grid;gap:2px;min-width:290px;padding:10px;border-radius:22px;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(22px) saturate(1.3);-webkit-backdrop-filter:blur(22px) saturate(1.3);border:1px solid var(--edge);box-shadow:0 30px 60px -30px rgba(20,30,60,.35);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .2s,transform .2s,visibility .2s;white-space:normal}
 body.dark .kopf .dd-m{background:color-mix(in srgb,#121A27 92%,transparent);box-shadow:0 30px 60px -30px rgba(0,0,0,.9)}
@@ -257,16 +255,12 @@ body.dark .uhero:before{mix-blend-mode:screen;opacity:.05}
 .uhero h1{max-width:820px;margin-bottom:24px}
 .uhero .lead{max-width:600px}
 .uhero .btns{margin-top:40px}
-/* Varianten: A flache Wellenkante, B Lichtschimmer, C Punktraster */
+/* Wellenkante am unteren Rand (body.hvA, fest) */
 .uhero .welle{display:none}
 /* Unterseiten mit Welle: unten Platz, damit die Welle (Abstände wie Startseite) unter den Buttons liegt */
 body.hvA .uhero:has(#cvH){padding-bottom:clamp(170px,16vw,240px)}
 body.hvA .uhero .welle{display:block}
 .uhero:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s}
-body.hvB .uhero:after{opacity:1;background:radial-gradient(50% 70% at 86% 40%,rgba(45,108,223,.13),transparent 70%),radial-gradient(45% 60% at 58% 105%,rgba(46,179,41,.11),transparent 70%)}
-body.dark.hvB .uhero:after{background:radial-gradient(50% 70% at 86% 40%,rgba(45,108,223,.26),transparent 70%),radial-gradient(45% 60% at 58% 105%,rgba(46,179,41,.16),transparent 70%)}
-body.hvC .uhero:after{opacity:1;background-image:radial-gradient(rgba(30,60,120,.22) 1.4px,transparent 1.8px);background-size:28px 28px;-webkit-mask-image:radial-gradient(60% 85% at 85% 55%,#000 5%,transparent 80%);mask-image:radial-gradient(60% 85% at 85% 55%,#000 5%,transparent 80%)}
-body.dark.hvC .uhero:after{background-image:radial-gradient(rgba(255,255,255,.2) 1.4px,transparent 1.8px)}
 .krumen{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:14px;color:var(--muted);margin-bottom:34px}
 .krumen a:hover{color:var(--blau-t)}
 .krumen span{opacity:.5}
@@ -450,10 +444,9 @@ body.dark .kf-fm{color:#FF8D76}
 .f-kontakt h5{font:700 14px 'Mozilla Text',sans-serif;color:var(--text);margin-bottom:8px}
 .f-kontakt ul{gap:8px}
 .f-kontakt p{color:var(--text);line-height:1.55}
-/* Eyebrow-Farbe als Umschalter (gilt auf allen Seiten, schlägt die Bereichsfarbe) */
+/* Eyebrow-Farbe fest Grau (gilt auf allen Seiten, schlägt die Bereichsfarbe) */
 html body.ebfG .eb{color:#5E6573}
 html body.dark.ebfG .eb{color:#9AA2B0}
-html body.ebfS .eb{color:var(--text)}
 .f-unten{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:64px;padding-top:24px;border-top:1px solid color-mix(in srgb,var(--text) 10%,transparent);color:var(--muted);font-size:14px}
 .f-unten nav{display:flex;gap:22px;flex-wrap:wrap}
 .f-unten b{font-family:Comfortaa;font-weight:700;color:var(--text)}
@@ -1287,12 +1280,6 @@ body.dark .sz-rak i{opacity:.85;filter:brightness(1.4)}
 @keyframes szRakSpur{0%{opacity:0}4%,30%{opacity:1}34%,100%{opacity:0}}
 @keyframes szRakKnall{0%,33%{opacity:0;transform:scale(.2)}37%{opacity:1;transform:scale(.8)}58%,100%{opacity:0;transform:scale(1.1) translateY(10px)}}
 @media(prefers-reduced-motion:reduce),(max-width:700px){.sz-schnee{display:none}}
-/* Telekonnekt im Fließtext: Wort (Standard) oder Logo (Option, Leon 27.11.2026), Umschalter „Telekonnekt im Text“ */
-.tk-l{display:none}
-body.tkLogo .tk-w{display:none}
-body.tkLogo .tk-l{display:inline-block;vertical-align:-.18em;margin:0 .1em}
-body.tkLogo .tk-l .logo-maske{display:block;height:1.05em;width:auto;background:#181A7A;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:left center;mask-position:left center}
-body.dark.tkLogo .tk-l .logo-maske{background:#fff}
 /* Kette/Girlande unter dem Menü, Kugeln und Nester auf markierten Karten (data-sz-w / data-sz-o), „Folge uns“ (basis.js kette/deko) */
 .sz-deko{position:absolute;pointer-events:none;z-index:2;line-height:0}
 .sz-deko svg{display:block;overflow:visible}
@@ -1561,6 +1548,24 @@ body.dark .tk-fm{color:#FF8D76}
 .sp-pdf .btn{flex:none}
 .sp-dl{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
+/* Karte mit Vorschau für die Kurzanleitung (Konzept 2 B, Leon 16.12.2026) */
+.sp-karte{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:32px 56px;align-items:center;margin-top:clamp(48px,5vw,72px);padding:clamp(28px,4vw,56px);border-radius:34px;overflow:hidden}
+.sp-karte h3{font:300 clamp(25px,2.4vw,34px)/1.15 Comfortaa,sans-serif;letter-spacing:-.02em;margin-bottom:14px}
+.sp-karte h3 b{font-weight:700;color:var(--blau-t)}
+.sp-karte p{font-size:15.5px;line-height:1.55;color:var(--muted);max-width:560px}
+.sp-karte .btns{align-items:center;gap:22px;margin-top:22px}
+.sp-papiere{position:relative;justify-self:center;width:min(100%,240px);padding:10px 0}
+.sp-papiere:before{content:"";position:absolute;inset:10px 0;border-radius:8px;background:#F4F7FC;box-shadow:0 0 0 1px rgba(20,30,60,.08);transform:rotate(3deg)}
+body.dark .sp-papiere:before{background:#1A2333}
+.sp-papier{position:relative;aspect-ratio:210/297;background:#fff;border-radius:8px;box-shadow:0 30px 60px -30px rgba(20,30,60,.45),0 0 0 1px rgba(20,30,60,.08);transform:rotate(-4deg);padding:12% 11%;display:flex;flex-direction:column;gap:6%}
+.sp-papier i{display:block;height:5px;border-radius:3px;background:#E3E8F0;width:88%}
+.sp-papier i.lg{width:36%;height:9px;background:var(--blue);opacity:.75;margin-bottom:6%}
+.sp-papier i.t{height:10px;width:80%;background:#C9D3E3}
+.sp-papier i.t.k{width:52%;background:#2D6CDF;opacity:.8}
+.sp-papier i.r{height:1px;width:100%;background:#E3E8F0}
+.sp-papier i.k{width:60%}
+.sp-papier i.box{margin-top:auto;height:22px;width:100%;border-radius:6px;background:#F4F7FC}
+
 /* ---------- Kundenportal ---------- */
 .sp-portal-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,96px);align-items:center}
 .sp-portal-t .lead{margin:24px 0 14px;max-width:520px}
@@ -1605,6 +1610,8 @@ body.dark .tk-fm{color:#FF8D76}
  .tk-schritte li{padding:12px 0}
  .tk-schritte li b{font-size:14.5px}
  .sp-gut-in,.sp-portal-in{grid-template-columns:1fr}
+ .sp-karte{grid-template-columns:minmax(0,1fr)}
+ .sp-papiere{width:180px}
 }
 @media(max-width:760px){
  .tk-dr{grid-template-columns:minmax(0,1fr)}
@@ -1630,6 +1637,8 @@ body.dark .tk-fm{color:#FF8D76}
  .pb-z{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}
  .pb-n{grid-column:1/-1}
  .sp-portal-t .btns .btn{width:100%}
+ .sp-karte{padding:24px 18px;border-radius:26px}
+ .sp-karte .btns .btn{width:100%}
  .sp-h{grid-template-columns:40px minmax(0,1fr);column-gap:16px;padding:20px 18px}
  .sp-h .sp-ic{width:40px;height:40px;border-radius:13px;grid-row:1/3}
  .sp-h h3{font-size:20px;margin:6px 0 6px}
@@ -1714,16 +1723,6 @@ body.dark .tk-fm{color:#FF8D76}
    <a class="kt-ticket" href="support-ticket.html" aria-label="Ticket eröffnen" title="Ticket eröffnen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a3 3 0 0 0 0 6v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a3 3 0 0 0 0-6z"/><path d="M10 5v14" stroke-dasharray="2 2.5"/></svg><span>Ticket</span></a>
    <a class="cta cta-fw" href="/fernwartung/cloudvibe-quicksupport.exe" download data-fw-pfad="/fernwartung/cloudvibe-quicksupport.exe" data-fw="02823 8901434-00"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Fernwartung</a>
   </div>
-  <!-- Bisherige Leiste (Vergleich, Umschalter "Kopfleiste") -->
-  <nav class="nav-alt" aria-label="Hauptmenü (bisher)">
-   <a href="gesundheitswesen.html"><span class="hc">Gesundheitswesen</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></a>
-   <a href="kanzleien.html">Kanzleien</a>
-   <a href="unternehmen.html">Unternehmen</a>
-   <a href="managed-services.html">Managed Services</a>
-   <a href="news.html">News</a>
-   <a href="ueber-uns.html">Über uns<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></a>
-  </nav>
-  <a class="cta nav-alt" href="/fernwartung/cloudvibe-quicksupport.exe" download data-fw-pfad="/fernwartung/cloudvibe-quicksupport.exe" data-fw="02823 8901434-00">Fernwartung</a>
  </div>
 </header>
 <main>
@@ -1785,76 +1784,6 @@ body.dark .tk-fm{color:#FF8D76}
  </div>
 </section>
 
-<!-- ================= Drei Wege ================= -->
-<!-- (Prüfdokument 24.11.2026: ersetzt durch #hilfe) -->
-<section class="ab sp-wege-ab mod-aus" id="wege" data-name="Drei Wege zu uns (bisher)">
- <div class="wrap">
-  <div class="kopfzeile">
-   <div>
-    <div class="eb">Drei Wege zu uns</div>
-    <h2>Wie möchtest du uns <b>erreichen</b>?</h2>
-   </div>
-   <div class="rechts">
-    <p class="leise">Jeder Weg landet bei uns als Ticket. Am schnellsten geht es mit dem geführten Ticket, weil wir dann gleich alles haben, was wir brauchen.</p>
-   </div>
-  </div>
-
-  <div class="sp-wege glas">
-   <div class="sp-weg sp-weg-haupt">
-    <span class="sp-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h11A2.5 2.5 0 0 1 20 7.5v2a2.5 2.5 0 0 0 0 5v2a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5v-2a2.5 2.5 0 0 0 0-5z"/><path d="M14 5v14" stroke-dasharray="2 2.5"/></svg></span>
-    <span class="sp-hin">Empfohlen</span>
-    <h3>Ticket eröffnen</h3>
-    <p>Wenige kurze Schritte mit allem, was wir für die Lösung brauchen. So müssen wir nicht erst nachfragen.</p>
-    <a class="btn" href="support-ticket.html">Ticket eröffnen</a>
-   </div>
-   <div class="sp-weg">
-    <!-- Leon 15.12.2026: statt „E-Mail an den Support“ das Kundenportal (Kunden von support@ lösen) -->
-    <span class="sp-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
-    <span class="sp-hin">Schon ein Ticket offen?</span>
-    <h3>Kundenportal</h3>
-    <p>Dort siehst du alle deine Tickets mit ihrem aktuellen Stand. So musst du nicht nachfragen, wie weit wir sind.</p>
-    <a class="link" href="login.html">Zum Kundenportal<svg class="pf" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-   </div>
-   <div class="sp-weg" id="fernwartung">
-    <span class="sp-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12.5" rx="2.5"/><path d="M8.5 20h7M12 16.5V20M9.5 10.2l2 2 3.5-3.7"/></svg></span>
-    <span class="sp-hin">Wenn wir draufschauen sollen</span>
-    <h3>Fernwartung starten</h3>
-    <p>Lade RustDesk herunter und öffne die Datei. Nenn uns am Telefon die angezeigte ID und das Passwort, dann schalten wir uns auf.</p>
-    <a class="btn leise-btn" href="/fernwartung/cloudvibe-quicksupport.exe" download data-fw-pfad="/fernwartung/cloudvibe-quicksupport.exe" data-fw="02823 8901434-00">RustDesk herunterladen</a>
-   </div>
-  </div>
- </div>
-</section>
-
-<!-- ================= Was ein gutes Ticket enthält ================= -->
-<!-- (Prüfdokument 24.11.2026: doppelt zum geführten Ticket, das genau diese Angaben abfragt; PDF steht jetzt beim Kundenportal) -->
-<section class="ab sp-gut mod-aus" id="gutes-ticket" data-name="Was ein gutes Ticket enthält (bisher)">
- <div class="wrap">
-  <div class="sp-gut-in">
-   <div class="sp-gut-kopf">
-    <div class="eb">Gut zu wissen</div>
-    <h2>Was ein gutes Ticket <b>enthält</b>.</h2>
-    <p class="leise">Mit diesen vier Angaben können wir meist sofort loslegen, ohne erst nachzufragen.</p>
-   </div>
-   <div class="sp-gut-liste">
-    <div class="sp-p"><h3>Wie wir dich erreichen</h3><p>Eine Rückrufnummer, unter der du in den nächsten Stunden gut erreichbar bist.</p></div>
-    <div class="sp-p"><h3>Welches Gerät betroffen ist</h3><p>Den Gerätenamen vom Aufkleber oder die ID aus dem RustDesk-Fenster.</p></div>
-    <div class="sp-p"><h3>Was genau passiert</h3><p>Den Wortlaut der Fehlermeldung, am besten mit einem Screenshot.</p></div>
-    <div class="sp-p"><h3>Seit wann und wer betroffen ist</h3><p>Ob ein Arbeitsplatz, mehrere oder der ganze Betrieb betroffen sind, und seit wann.</p></div>
-   </div>
-  </div>
-
-  <div class="sp-pdf glas">
-   <span class="sp-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H7.5A2.5 2.5 0 0 0 5 5.5v13A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V8z"/><path d="M14 3v5h5M9 13h6M9 16.5h4"/></svg></span>
-   <div class="sp-pdf-t">
-    <b>Kurzanleitung für dein Team (PDF)</b>
-    <span>Eine Seite zum Ausdrucken oder Weiterleiten: Telefon, E-Mail, Fernwartung und was in ein gutes Ticket gehört.</span>
-   </div>
-   <a class="btn zw" href="/dokumente/kurzanleitung-team.pdf" data-dok="kurzanleitung" data-dok-pfad="/dokumente/kurzanleitung-team.pdf" download><svg class="sp-dl" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></svg>PDF herunterladen</a>
-  </div>
- </div>
-</section>
-
 <!-- ================= Kundenportal und Kurzanleitung (neu) ================= -->
 <!-- (Prüfdokument 24.11.2026: zweiter Schritt nach den drei Wegen, Kurzanleitung fürs Team hier statt eigenem Abschnitt) -->
 <section class="ab alt sp-portal" id="portal" data-name="Kundenportal und Kurzanleitung">
@@ -1875,33 +1804,17 @@ body.dark .tk-fm{color:#FF8D76}
    </div>
   </div>
 
-  <div class="sp-pdf glas">
-   <span class="sp-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H7.5A2.5 2.5 0 0 0 5 5.5v13A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V8z"/><path d="M14 3v5h5M9 13h6M9 16.5h4"/></svg></span>
-   <div class="sp-pdf-t">
-    <b>Kurzanleitung für dein Team (PDF)</b>
-    <span>Eine Seite zum Ausdrucken oder Weiterleiten: Telefon, E-Mail, Fernwartung und was in ein gutes Ticket gehört.</span>
+  <!-- Konzept 2 B „Karte mit Vorschau“ (Leon 16.12.2026), auf Support statt Startseite (Leon 24.11.2026) -->
+  <div class="sp-karte glas" id="kurzanleitung">
+   <div class="sp-karte-t">
+    <div class="eb">Für dein Team</div>
+    <h3>Du möchtest deinem Team einfach erklären, wie es <b>schnell Hilfe</b> von cloudvibe bekommt?</h3>
+    <p>Unsere Kurzanleitung passt auf eine Seite. Ausdrucken, an den Empfang hängen oder ans Team weiterleiten.</p>
+    <div class="btns"><a class="btn" href="/dokumente/kurzanleitung-team.pdf" data-dok="kurzanleitung" data-dok-pfad="/dokumente/kurzanleitung-team.pdf" download><svg class="sp-dl" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></svg>PDF herunterladen</a><a class="link" href="/dokumente/kurzanleitung-team.pdf" data-dok="kurzanleitung" data-dok-ansicht target="_blank" rel="noopener">Vorschau ansehen<svg class="pf" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
    </div>
-   <a class="btn leise-btn" href="/dokumente/kurzanleitung-team.pdf" data-dok="kurzanleitung" data-dok-pfad="/dokumente/kurzanleitung-team.pdf" download><svg class="sp-dl" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></svg>PDF herunterladen</a>
-  </div>
- </div>
-</section>
-
-<!-- ================= Kundenportal ================= -->
-<!-- (Prüfdokument 24.11.2026: ersetzt durch #portal) -->
-<section class="ab alt sp-portal mod-aus" id="kundenportal" data-name="Kundenportal (bisher)">
- <div class="wrap sp-portal-in">
-  <div class="sp-portal-t">
-   <div class="eb">Kundenportal</div>
-   <h2>Deine Tickets <b>auf einen Blick</b>.</h2>
-   <p class="lead">Im Kundenportal siehst du, welche Tickets offen sind, wer daran arbeitet und was schon erledigt ist. Du meldest dich mit deinem Zugang an.</p>
-   <p class="leise">Noch keinen Zugang? Sag uns kurz Bescheid, dann richten wir ihn für dich ein.</p>
-   <div class="btns"><a class="btn" href="login.html">Zum Kundenportal<svg class="pf" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-  </div>
-  <div class="sp-portal-bild glas" aria-hidden="true">
-   <div class="pb-kopf"><span>Meine Tickets</span><i></i></div>
-   <div class="pb-z"><span class="pb-n">CV-48217</span><span class="pb-t">Drucker am Empfang offline</span><span class="pb-s pb-neu">Neu</span></div>
-   <div class="pb-z"><span class="pb-n">CV-48190</span><span class="pb-t">E-Mail am Laptop Büro 2</span><span class="pb-s pb-lauf">In Bearbeitung</span></div>
-   <div class="pb-z"><span class="pb-n">CV-48102</span><span class="pb-t">Neuer Arbeitsplatz Anmeldung</span><span class="pb-s pb-ok">Erledigt</span></div>
+   <div class="sp-papiere" aria-hidden="true">
+    <div class="sp-papier"><i class="lg"></i><i class="t"></i><i class="t k"></i><i class="r"></i><i></i><i class="k"></i><i class="r"></i><i></i><i class="k"></i><i class="r"></i><i></i><i class="box"></i></div>
+   </div>
   </div>
  </div>
 </section>
@@ -2188,7 +2101,7 @@ const CV = (function () {
   // fester Wert, gemerkte Werte und Adress-Parameter wirken nicht mehr. Begriff: Konzept 26 A, Menüleiste: 9 C, Aufbau: 13 A,
   // Einstiege: 14 A, Buttons: 15 B, Abläufe: 17 A, Fußzeile: 18 A, Cookie: 5 A, Höhe: Leon 24.11., Haupt-Button: 12 B/Leiste neu, Terminauswahl: 9 A
   // Leon 26.11.2026 nachträglich: Welle „Original ruhig“ (Konzept 25 B), Kundenstimmen Liste (Konzept 18 C)
-  const FEST = { hz: 'glas', leiste: 'block', welle: 'origRuhig', kst: 'liste', ks: 'neu', heroauf: 'kachel', einstieg: 'raster', herobtn: 'alt', ablauf: 'pfeil', fuss: 'k', ccart: 'leiste', heroh: 'einheitlich', hauptbtn: 'termin', abschluss39: 'a' }; // abschluss39: Konzept 39 A fest, Leon 02.12.2026 (bauen.mjs gibt nur noch Fassung A aus)
+  const FEST = { hz: 'glas', leiste: 'block', welle: 'origRuhig', kst: 'liste', heroauf: 'kachel', einstieg: 'raster', herobtn: 'alt', ablauf: 'pfeil', fuss: 'k', ccart: 'leiste', hauptbtn: 'termin', abschluss39: 'a' }; // abschluss39: Konzept 39 A fest, Leon 02.12.2026 (bauen.mjs gibt nur noch Fassung A aus)
   const wert = (k, url, std) => (k in FEST ? FEST[k] : url != null && url !== '' ? url : MEIN[k] != null ? MEIN[k] : TEAM[k] != null ? TEAM[k] : std);
   const merke = (k, v) => { if (!bereit) return; MEIN[k] = v; try { localStorage.setItem(OKEY, JSON.stringify(MEIN)); } catch (e) {} };
 
@@ -2669,42 +2582,10 @@ const CV = (function () {
   if (Q.get('dunkel') === '1' || (Q.get('dunkel') == null && wert('dunkel', null, false) === true)) setDark(true);
   if (Q.get('bearbeiten') === '1') setEdit(true);
 
-  /* ---- Eyebrow-Farbe (Leon 20.11.2026): G Grau (Standard), B Bereichsfarbe, S Schwarz; ?ebf=B ---- */
-  function setEbf(v) {
-    B.classList.remove('ebfB', 'ebfG', 'ebfS');
-    B.classList.add('ebf' + v);
-    document.querySelectorAll('[data-ebf]').forEach((x) => x.classList.toggle('on', x.dataset.ebf === v));
-  }
-  document.querySelectorAll('[data-ebf]').forEach((x) => (x.onclick = () => setEbf(x.dataset.ebf)));
-  setEbf(['B', 'G', 'S'].includes(Q.get('ebf')) ? Q.get('ebf') : 'G'); // Standard Grau (Leon, 20.11.2026)
+  B.classList.add('ebfG'); // Eyebrow fest Grau (Leon 20.11.2026)
 
-  /* ---- Aufzählungszeichen zur Probe (Leon, 23.11.2026): P Punkt, H Häkchen, S Strich, L ohne Zeichen (nur Trennlinien); ?az= ----
-     Gilt für die Listen in den Einstiegskarten (Gesundheitswesen) und die Fragen (Kanzleien). Zeile nur sichtbar, wo es solche Listen gibt. */
-  function setAz(v) {
-    B.classList.remove('azP', 'azH', 'azS', 'azL');
-    B.classList.add('az' + v);
-    document.querySelectorAll('[data-az]').forEach((x) => x.classList.toggle('on', x.dataset.az === v));
-    merke('az', v);
-  }
-  if ($('stgAz')) {
-    if (!document.querySelector('.bk ul, .fragen')) $('stgAz').remove();
-    else {
-      const kz = B.classList.contains('kzseite');
-      if (kz) document.querySelector('[data-az="H"]')?.remove(); // Häkchen vor Fragen passt nicht
-      document.querySelectorAll('[data-az]').forEach((x) => (x.onclick = () => setAz(x.dataset.az)));
-      const az = wert('az', ['P', 'H', 'S', 'L'].includes(Q.get('az')) ? Q.get('az') : null, null);
-      setAz(['P', 'H', 'S', 'L'].includes(az) && !(kz && az === 'H') ? az : kz ? 'P' : 'L');
-    }
-  }
+  // Aufzählungszeichen fest (Konzept 19 A, Leon 16.12.2026): Karten nur mit Trennlinien, steht in gesundheitswesen.css
 
-  /* ---- Kopfleiste (Leon 23.11.2026): neu (Standard) oder bisher (?ks=alt); Dropdowns per Klick für Touch ---- */
-  function setKs(v) {
-    B.classList.toggle('ksAlt', v === 'alt');
-    document.querySelectorAll('[data-ks]').forEach((x) => x.classList.toggle('on', x.dataset.ks === v));
-    merke('ks', v);
-  }
-  document.querySelectorAll('[data-ks]').forEach((x) => (x.onclick = () => setKs(x.dataset.ks)));
-  setKs(wert('ks', Q.get('ks') === 'alt' ? 'alt' : null, 'neu') === 'alt' ? 'alt' : 'neu');
   /* Hero-Buttons (Leon 23.11.2026): Reduziert (Standard) oder Bisher; ?herobtn=bisher */
   function setHbt(v) {
     B.classList.toggle('hbR', v === 'neu');
@@ -3234,21 +3115,18 @@ const CV = (function () {
     }
   }
 
-  /* ---- Heros (Leon 24.11.2026): einheitliche Höhe, eigener Touch je Bereich, Stil und Wellenart im Panel umschaltbar ----
-     Hero-Höhe: einheitlich (Standard, body.hhE) | bisher. Hero-Stil: bereich (Standard: Gesundheitsseiten mit Wellenkante, sonst ruhig mit Bereichs-Hintergrund)
-     | welle (Wellenkante auf allen Unterseiten, Farbe je Bereich) | ruhig | schimmer | punkte. Wellenart gilt überall (Startseite, Wellenkanten, Kontaktblock). */
+  /* ---- Heros (Leon 24.11.2026): einheitliche Höhe, eigener Touch je Bereich, fest ----
+     Hero-Höhe einheitlich (body.hhE), Hintergrund Wellenkante je Bereich (hvA, hvW). Wellenart gilt überall (Startseite, Wellenkanten, Kontaktblock). */
   const WELT = B.dataset.welt || 'allgemein';
   const PAL = { kanzlei: 3, unternehmen: 1 }; // Wellenkante je Bereich: Gesundheit Grün→Blau, Kanzleien Blau→Petrol, Unternehmen Blau, sonst Grün→Blau
   // Kante wie bisher: 16 Linien im Abstand der Startseite (hs 15/29), 1,35 px, am unteren Rand
   // Im einheitlichen Modus flacher und schmaler, damit die Kante in der unteren Zone bleibt und keinen Text berührt (Leon 24.11.2026)
   // Leon 24.11.2026 „zu stark komprimiert, wirkt kaum“: volle Fächerbreite wie bisher, dafür steigt die Kante nach rechts an (ng),
   // links bleibt sie flach am unteren Rand unter dem Text, rechts im freien Bereich hat sie ihre Höhe. Schmal (mobil) flacher.
-  const kanteP = () => B.classList.contains('hhE')
-    ? (innerWidth < 700
-      ? { N: 14, hs: 0.22, am: 0.3, lw: 1.3, opm: 1, ref: 'vh', unten: true, hoch: -0.01, fb: PAL[WELT] || 0 }
-      : { N: 16, hs: 15 / 29, am: 0.85, ng: 0.5, lw: 1.35, opm: 1, ref: 'vh', unten: true, hoch: -0.045, fb: PAL[WELT] || 0 })
-    : { N: 16, hs: 15 / 29, am: 1, lw: 1.35, opm: 1, ref: 'vh', unten: true, hoch: 0.03, fb: PAL[WELT] || 0 };
-  const kanteZone = () => (B.classList.contains('hhE') ? (innerWidth < 700 ? 0.17 : 0.45) : 0.42);
+  const kanteP = () => (innerWidth < 700
+    ? { N: 14, hs: 0.22, am: 0.3, lw: 1.3, opm: 1, ref: 'vh', unten: true, hoch: -0.01, fb: PAL[WELT] || 0 }
+    : { N: 16, hs: 15 / 29, am: 0.85, ng: 0.5, lw: 1.35, opm: 1, ref: 'vh', unten: true, hoch: -0.045, fb: PAL[WELT] || 0 });
+  const kanteZone = () => (innerWidth < 700 ? 0.17 : 0.45);
   let kantenDa = false;
   function kanten() {
     if (kantenDa) return;
@@ -3261,40 +3139,16 @@ const CV = (function () {
       stillWelle(c, kanteP, 1.4, kanteZone);
     });
   }
-  const STILE = ['bereich', 'welle', 'ruhig', 'schimmer', 'punkte'];
-  function setHeroStil(v) {
-    if (!STILE.includes(v)) v = 'bereich';
-    B.classList.remove('hvA', 'hvB', 'hvC', 'hvW');
-    if (v === 'bereich') B.classList.add('hvA');
-    if (v === 'welle') { B.classList.add('hvA', 'hvW'); kanten(); }
-    if (v === 'schimmer') B.classList.add('hvB');
-    if (v === 'punkte') B.classList.add('hvC');
-    if ($('heroStil')) $('heroStil').value = v;
-    merke('herostil', v);
-    wellenNeu();
-  }
-  function setHeroH(v) {
-    B.classList.toggle('hhE', v !== 'bisher');
-    document.querySelectorAll('[data-heroh]').forEach((x) => x.classList.toggle('on', x.dataset.heroh === (v === 'bisher' ? 'bisher' : 'einheitlich')));
-    merke('heroh', v === 'bisher' ? 'bisher' : 'einheitlich');
-    wellenNeu();
-  }
   function setWelleArt(v) {
     merke('welle', v);
     if ($('welleArt')) $('welleArt').value = v;
     wellenNeu();
   }
-  // Erst Stil und Höhe setzen (macht die Wellenfläche sichtbar), dann zeichnen
-  if (document.querySelector('.uhero')) {
-    const alt = { A: 'bereich', B: 'schimmer', C: 'punkte' }[Q.get('hero')]; // frühere Adresse ?hero=A|B|C
-    // Standard jetzt Wellenkante je Bereich (Prüfdokument 24.11.2026: ruhige Heros wirken trostlos); „Ruhig je Bereich“ bleibt umschaltbar
-    setHeroStil(wert('herostil', Q.get('herostil') || alt, 'welle'));
-    setHeroH(wert('heroh', Q.get('heroh'), 'einheitlich'));
-  }
+  // Fest: Wellenkante je Bereich und einheitliche Höhe; die anderen Hintergründe sind entfernt (Konzept 27 A, Leon 16.12.2026).
+  // Erst Klassen setzen (macht die Wellenfläche sichtbar), dann zeichnen
+  if (document.querySelector('.uhero')) { B.classList.add('hvA', 'hvW', 'hhE'); kanten(); wellenNeu(); }
   if ($('cvH')) stillWelle($('cvH'), kanteP, 1.4, kanteZone);
   if ($('cvK')) stillWelle($('cvK'), { N: 26, hs: 0.9, lw: 1.1, bp: 0.78, opm: 0.55 }, 3.4, 0.6); // Welle hinter dem Kontaktblock
-  if ($('heroStil')) $('heroStil').onchange = (e) => setHeroStil(e.target.value);
-  document.querySelectorAll('[data-heroh]').forEach((x) => (x.onclick = () => setHeroH(x.dataset.heroh)));
   if ($('welleArt')) {
     $('welleArt').innerHTML = '<option value="aktuell">Aktuell (Linien)</option>' + Object.entries(BAENDER).map(([k, x]) => `<option value="${k}">${x.t}</option>`).join('');
     $('welleArt').value = welleJetzt();
@@ -3394,18 +3248,6 @@ const CV = (function () {
     if (!g) { g = document.createElement('section'); g.className = 'stg-gr stg-seite'; g.innerHTML = '<h5>Varianten dieser Seite</h5>'; inhSp.prepend(g); }
     g.appendChild(z);
     zeigeReiter(document.querySelector('.stg-reiter .on')?.dataset.reiter || 'seite');
-  }
-  // Telekonnekt im Fließtext als Wort oder Logo (Leon 27.11.2026: „Logo brauch ich als Option“), ?tktext=logo|wort
-  if (document.querySelector('.tk-wort')) {
-    const setTk = (v, m) => { B.classList.toggle('tkLogo', v === 'logo'); document.querySelectorAll('[data-tk]').forEach((b) => b.classList.toggle('on', b.dataset.tk === v)); if (m) merke('tkText', v); };
-    if (inhSp) {
-      const z = document.createElement('div');
-      z.className = 'stg-z'; z.dataset.ziel = '#ti';
-      z.innerHTML = '<span>Telekonnekt im Text</span><div class="seg"><button type="button" data-tk="wort">Wort</button><button type="button" data-tk="logo">Logo</button></div>';
-      panelZeile(z);
-      z.querySelectorAll('[data-tk]').forEach((b) => (b.onclick = () => setTk(b.dataset.tk, true)));
-    }
-    setTk(wert('tkText', ['logo', 'wort'].includes(Q.get('tktext')) ? Q.get('tktext') : null, 'wort'), false);
   }
   // ---------- Konzepte 31 bis 34 entschieden (Leon 01.12.2026), Umschalter entfernt ----------
   // K31 Leistungen im Detail: A Reiter überall, B Karten nur wo die Seite es mit data-ldform="karten" am Abschnitt wünscht (Schulungen)
@@ -4186,7 +4028,11 @@ const CV_INHALT = (function () {
   if (d.dateien && Array.isArray(d.dateien.dok)) {
     d.dateien.dok.forEach((x) => {
       $$(`a[data-dok="${x.k}"]`).forEach((a) => {
-        if (x.sichtbar === false) { a.style.display = 'none'; return; }
+        if (x.sichtbar === false) { (a.closest('.sp-karte') || a).style.display = 'none'; return; } // ohne PDF auch keine leere Karte
+        if (x.daten && a.hasAttribute('data-dok-ansicht')) { // Vorschau: im neuen Tab ansehen statt laden (Browser sperren data-Adressen im Tab)
+          a.onclick = async (e) => { e.preventDefault(); const w = window.open('', '_blank'); const u = URL.createObjectURL(await (await fetch(x.daten)).blob()); if (w) w.location = u; };
+          return;
+        }
         if (x.daten) { a.href = x.daten; a.setAttribute('download', (a.dataset.dokPfad || '').split('/').pop() || x.datei || ''); }
       });
     });

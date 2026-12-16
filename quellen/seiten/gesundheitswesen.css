@@ -13,13 +13,8 @@
 .bk:hover h3{color:var(--blau-t)}
 .bk p{font-size:15.5px;color:var(--muted);margin-bottom:22px}
 .bk ul{list-style:none;border-top:1px solid var(--edge)}
-.bk li{position:relative;padding:11px 0 11px 22px;border-bottom:1px solid var(--edge);font-size:15px;line-height:1.45}
-.bk li:before{content:"";position:absolute;left:2px;top:18px;width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,#2EB329,#2D6CDF)}
-/* Aufzählung zur Probe (Umschalter "Aufzählung", Leon 23.11.2026): P Punkt (bisher), H Häkchen, S Strich, L ohne Zeichen (Standard) */
-body.azH .bk li:before{left:1px;top:16px;width:10px;height:5px;border-radius:0;background:none;border-left:2px solid var(--a1,#3C9893);border-bottom:2px solid var(--a1,#3C9893);transform:rotate(-45deg)}
-body.azS .bk li:before{left:0;top:21px;width:12px;height:2px;border-radius:2px;background:var(--muted)}
-body.azL .bk li{padding-left:0}
-body.azL .bk li:before{display:none}
+/* Aufzählung fest ohne Zeichen, nur Trennlinien (Konzept 19 A, Leon 16.12.2026) */
+.bk li{padding:11px 0;border-bottom:1px solid var(--edge);font-size:15px;line-height:1.45}
 .bk .link{padding:24px 32px 30px}
 .bk:hover .link .pf{transform:translateX(4px)}
 
@@ -100,8 +95,7 @@ body.dark .logo-maske{background:#fff}
  .bk-txt,.bk .link{padding-left:24px;padding-right:24px}
 }
 
-/* ---------- Überarbeitung 24.11.2026 (Leon), Vergleich mit ?gw=bisher ---------- */
-body:not(.gwAlt) .gw-alt,body:not(.gwAlt) .gw-alt-nr,body.gwAlt .gw-neu,body.gwAlt .gw-neu-nr{display:none!important}
+/* ---------- Überarbeitung 24.11.2026 (Leon) ---------- */
 /* TI in einfachen Worten: keine Nummern (keine echte Reihenfolge), Text bündig links */
 body:not(.gwAlt) .schritte li{grid-template-columns:1fr}
 /* Praxis-Check als leiser Einstieg unter "So starten wir" */

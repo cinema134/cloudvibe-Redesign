@@ -4,7 +4,7 @@
   "datum": "2026-12-14"
  },
  "/gesundheitswesen": {
-  "hash": "61dbc446e6d4",
+  "hash": "8e2c4801b7ac",
   "datum": "2026-12-16"
  },
  "/gesundheitswesen/arztpraxen": {
@@ -12,15 +12,15 @@
   "datum": "2026-12-14"
  },
  "/gesundheitswesen/apotheken": {
-  "hash": "869ae7da5310",
-  "datum": "2026-12-14"
+  "hash": "db6267f4e68b",
+  "datum": "2026-12-16"
  },
  "/gesundheitswesen/pflegeeinrichtungen": {
   "hash": "8403cc26f77e",
   "datum": "2026-12-14"
  },
  "/gesundheitswesen/telematikinfrastruktur": {
-  "hash": "148a074bc517",
+  "hash": "10bd5b443243",
   "datum": "2026-12-16"
  },
  "/sicherheits-check": {
@@ -44,7 +44,7 @@
   "datum": "2026-12-14"
  },
  "/managed-services": {
-  "hash": "30620d3413bf",
+  "hash": "ea1453e14b06",
   "datum": "2026-12-16"
  },
  "/ki-sicher-nutzen": {
@@ -80,7 +80,7 @@
   "datum": "2026-12-16"
  },
  "/ueber-uns": {
-  "hash": "9492c86544dd",
+  "hash": "674c824eb185",
   "datum": "2026-12-16"
  },
  "/ueber-uns/team": {
@@ -128,12 +128,12 @@
   "datum": "2026-12-14"
  },
  "/news/newsletter": {
-  "hash": "29b2bfe85084",
-  "datum": "2026-12-15"
+  "hash": "4e9e1f8895b3",
+  "datum": "2026-12-16"
  },
  "/news/datensicherung-in-der-praxis": {
-  "hash": "557343ea563b",
-  "datum": "2026-12-14"
+  "hash": "0adb17ff6b45",
+  "datum": "2026-12-16"
  },
  "/impressum": {
   "hash": "8034b0402618",
@@ -148,11 +148,11 @@
   "datum": "2026-12-14"
  },
  "/termin": {
-  "hash": "e2ab0d6f33ff",
+  "hash": "6894f0ccbba0",
   "datum": "2026-12-16"
  },
  "/support": {
-  "hash": "cb34bdf6d3ec",
+  "hash": "997585a30f26",
   "datum": "2026-12-16"
  },
  "/support/ticket": {

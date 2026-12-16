@@ -43,23 +43,6 @@ body.dark .ek{box-shadow:0 30px 60px -36px rgba(0,0,0,.9),var(--hi)}
 .ek:hover h3{color:var(--blau-t)}
 .ek h3{transition:color .25s}
 
-/* ---------- Kachelform zur Probe (Leon, 23.11.2026), zweiter Versuch: Umschalter "Kachelform", ?kf=W|L ----------
-   Echte Wolkenform aus einem Stück: Die Kontur jeder Kachel wird per Skript passend zur Größe berechnet
-   (drei Wölbungen oben, unten ruhig gerundet). Gezeichnet als SVG hinter dem Inhalt (Glasfläche, Rand, Schatten),
-   die Unschärfe dahinter ist auf dieselbe Kontur zugeschnitten. W = Wolke, L = Wolke leicht (flachere Wölbungen). */
-.ek-wolke{display:none}
-body.kfW .ek,body.kfL .ek{background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;isolation:isolate}
-body.kfW .ek{padding-top:56px}
-body.kfL .ek{padding-top:42px}
-body.kfW .ek:hover,body.kfL .ek:hover{box-shadow:none}
-body.kfW .ek:before,body.kfL .ek:before{content:"";position:absolute;inset:0;z-index:-2;clip-path:var(--wolke);-webkit-backdrop-filter:blur(28px) saturate(1.2);backdrop-filter:blur(28px) saturate(1.2)}
-body.kfW .ek-wolke,body.kfL .ek-wolke{display:block;position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:visible;pointer-events:none}
-.ek-wolke path{fill:color-mix(in srgb,var(--bg) 72%,transparent);stroke:var(--edge);stroke-width:1;filter:drop-shadow(0 26px 28px rgba(20,30,60,.16));transition:fill .3s}
-.ek:hover .ek-wolke path{fill:color-mix(in srgb,var(--bg) 86%,transparent)}
-body.dark .ek-wolke path{fill:color-mix(in srgb,#1B2433 70%,transparent);filter:drop-shadow(0 26px 30px rgba(0,0,0,.7))}
-body.dark .ek:hover .ek-wolke path{fill:color-mix(in srgb,#1B2433 86%,transparent)}
-@media(max-width:900px){body.kfW .einstieg,body.kfL .einstieg{gap:30px}}
-
 /* ---------- Folge uns: Leiste am rechten Hero-Rand (Variante) ---------- */
 /* Größe +18 % (Leon, 20.11.2026) */
 /* höher gesetzt und Strich 40 → 16 px (Leon 26.11.2026), damit unter dem YouTube-Button Platz für die Weihnachtskugel bleibt */
@@ -69,7 +52,6 @@ body.dark .ek:hover .ek-wolke path{fill:color-mix(in srgb,#1B2433 86%,transparen
 .sozial-hero a{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid var(--edge);background:color-mix(in srgb,var(--bg) 60%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--text);transition:background .25s,color .25s,border-color .25s}
 .sozial-hero a:hover{background:var(--blue);border-color:var(--blue);color:#fff}
 .sozial-hero svg{width:18px;height:18px;fill:currentColor}
-body.shAus .sozial-hero{display:none}
 @media(max-width:1280px){.sozial-hero{display:none}}
 
 /* Abschnitt 2 entschieden: "So arbeiten wir" (Leon, 23.11.2026). Hero -> Managed Services (hell) -> So arbeiten wir (Fläche) -> Stimmen -> News -> Kontakt */

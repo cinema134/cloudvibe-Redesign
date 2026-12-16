@@ -165,9 +165,7 @@ body.stuck .kopf{top:12px;animation:kopfRein .45s ease both}
 }
 @media(max-width:560px){.kopf{top:10px}.kopf .w{height:64px}.kopf .logo img{height:44px}.kopf .cta{padding:12px 20px;font-size:14px}}
 
-/* ---------- Kopfleiste neu (Leon 23.11.2026): Dropdowns, Support-Menü, Termin-Button; Umschalter "Kopfleiste" (?ks=alt) ---------- */
-body:not(.ksAlt) .nav-alt{display:none!important}
-body.ksAlt .nav-neu{display:none!important}
+/* ---------- Kopfleiste neu (Leon 23.11.2026): Dropdowns, Support-Menü, Termin-Button ---------- */
 .kopf .dd{position:relative;display:flex;align-items:center}
 .kopf .dd-m{position:absolute;top:calc(100% + 22px);left:-18px;z-index:5;display:grid;gap:2px;min-width:290px;padding:10px;border-radius:22px;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(22px) saturate(1.3);-webkit-backdrop-filter:blur(22px) saturate(1.3);border:1px solid var(--edge);box-shadow:0 30px 60px -30px rgba(20,30,60,.35);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .2s,transform .2s,visibility .2s;white-space:normal}
 body.dark .kopf .dd-m{background:color-mix(in srgb,#121A27 92%,transparent);box-shadow:0 30px 60px -30px rgba(0,0,0,.9)}
@@ -257,16 +255,12 @@ body.dark .uhero:before{mix-blend-mode:screen;opacity:.05}
 .uhero h1{max-width:820px;margin-bottom:24px}
 .uhero .lead{max-width:600px}
 .uhero .btns{margin-top:40px}
-/* Varianten: A flache Wellenkante, B Lichtschimmer, C Punktraster */
+/* Wellenkante am unteren Rand (body.hvA, fest) */
 .uhero .welle{display:none}
 /* Unterseiten mit Welle: unten Platz, damit die Welle (Abstände wie Startseite) unter den Buttons liegt */
 body.hvA .uhero:has(#cvH){padding-bottom:clamp(170px,16vw,240px)}
 body.hvA .uhero .welle{display:block}
 .uhero:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s}
-body.hvB .uhero:after{opacity:1;background:radial-gradient(50% 70% at 86% 40%,rgba(45,108,223,.13),transparent 70%),radial-gradient(45% 60% at 58% 105%,rgba(46,179,41,.11),transparent 70%)}
-body.dark.hvB .uhero:after{background:radial-gradient(50% 70% at 86% 40%,rgba(45,108,223,.26),transparent 70%),radial-gradient(45% 60% at 58% 105%,rgba(46,179,41,.16),transparent 70%)}
-body.hvC .uhero:after{opacity:1;background-image:radial-gradient(rgba(30,60,120,.22) 1.4px,transparent 1.8px);background-size:28px 28px;-webkit-mask-image:radial-gradient(60% 85% at 85% 55%,#000 5%,transparent 80%);mask-image:radial-gradient(60% 85% at 85% 55%,#000 5%,transparent 80%)}
-body.dark.hvC .uhero:after{background-image:radial-gradient(rgba(255,255,255,.2) 1.4px,transparent 1.8px)}
 .krumen{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:14px;color:var(--muted);margin-bottom:34px}
 .krumen a:hover{color:var(--blau-t)}
 .krumen span{opacity:.5}
@@ -450,10 +444,9 @@ body.dark .kf-fm{color:#FF8D76}
 .f-kontakt h5{font:700 14px 'Mozilla Text',sans-serif;color:var(--text);margin-bottom:8px}
 .f-kontakt ul{gap:8px}
 .f-kontakt p{color:var(--text);line-height:1.55}
-/* Eyebrow-Farbe als Umschalter (gilt auf allen Seiten, schlägt die Bereichsfarbe) */
+/* Eyebrow-Farbe fest Grau (gilt auf allen Seiten, schlägt die Bereichsfarbe) */
 html body.ebfG .eb{color:#5E6573}
 html body.dark.ebfG .eb{color:#9AA2B0}
-html body.ebfS .eb{color:var(--text)}
 .f-unten{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:64px;padding-top:24px;border-top:1px solid color-mix(in srgb,var(--text) 10%,transparent);color:var(--muted);font-size:14px}
 .f-unten nav{display:flex;gap:22px;flex-wrap:wrap}
 .f-unten b{font-family:Comfortaa;font-weight:700;color:var(--text)}
@@ -1287,12 +1280,6 @@ body.dark .sz-rak i{opacity:.85;filter:brightness(1.4)}
 @keyframes szRakSpur{0%{opacity:0}4%,30%{opacity:1}34%,100%{opacity:0}}
 @keyframes szRakKnall{0%,33%{opacity:0;transform:scale(.2)}37%{opacity:1;transform:scale(.8)}58%,100%{opacity:0;transform:scale(1.1) translateY(10px)}}
 @media(prefers-reduced-motion:reduce),(max-width:700px){.sz-schnee{display:none}}
-/* Telekonnekt im Fließtext: Wort (Standard) oder Logo (Option, Leon 27.11.2026), Umschalter „Telekonnekt im Text“ */
-.tk-l{display:none}
-body.tkLogo .tk-w{display:none}
-body.tkLogo .tk-l{display:inline-block;vertical-align:-.18em;margin:0 .1em}
-body.tkLogo .tk-l .logo-maske{display:block;height:1.05em;width:auto;background:#181A7A;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:left center;mask-position:left center}
-body.dark.tkLogo .tk-l .logo-maske{background:#fff}
 /* Kette/Girlande unter dem Menü, Kugeln und Nester auf markierten Karten (data-sz-w / data-sz-o), „Folge uns“ (basis.js kette/deko) */
 .sz-deko{position:absolute;pointer-events:none;z-index:2;line-height:0}
 .sz-deko svg{display:block;overflow:visible}
@@ -1652,16 +1639,6 @@ body.dark .btr-p{background:color-mix(in srgb,var(--bg) 60%,var(--bg2));box-shad
    <a class="kt-ticket" href="support-ticket.html" aria-label="Ticket eröffnen" title="Ticket eröffnen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a3 3 0 0 0 0 6v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a3 3 0 0 0 0-6z"/><path d="M10 5v14" stroke-dasharray="2 2.5"/></svg><span>Ticket</span></a>
    <a class="cta cta-fw" href="/fernwartung/cloudvibe-quicksupport.exe" download data-fw-pfad="/fernwartung/cloudvibe-quicksupport.exe" data-fw="02823 8901434-00"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Fernwartung</a>
   </div>
-  <!-- Bisherige Leiste (Vergleich, Umschalter "Kopfleiste") -->
-  <nav class="nav-alt" aria-label="Hauptmenü (bisher)">
-   <a href="gesundheitswesen.html" class="on"><span class="hc">Gesundheitswesen</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></a>
-   <a href="kanzleien.html">Kanzleien</a>
-   <a href="unternehmen.html">Unternehmen</a>
-   <a href="managed-services.html">Managed Services</a>
-   <a href="news.html">News</a>
-   <a href="ueber-uns.html">Über uns<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></a>
-  </nav>
-  <a class="cta nav-alt" href="/fernwartung/cloudvibe-quicksupport.exe" download data-fw-pfad="/fernwartung/cloudvibe-quicksupport.exe" data-fw="02823 8901434-00">Fernwartung</a>
  </div>
 </header>
 <main>
@@ -1744,7 +1721,7 @@ body.dark .btr-p{background:color-mix(in srgb,var(--bg) 60%,var(--bg2));box-shad
   <div class="ti-ap-text">
    <div class="eb">TI-Anbindung</div>
    <h2>Das E-Rezept kommt an, <b>jeden Tag</b>.</h2>
-   <p class="lead">Gemeinsam mit <span class="tk-wort"><span class="tk-w">Telekonnekt</span><span class="tk-l"><span class="logo-maske logo-telekonnekt" role="img" aria-label="Telekonnekt" style="aspect-ratio:500/64;-webkit-mask-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAfQAAABACAMAAADbJHVvAAAC91BMVEVMaXH+/v7////+/v7////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////+/v7////+/v7////////////////////+/v7////////////+/v7////////////////////////////////////////+/v7////////////////////////////+/v7////////////////////////////+/v7////////+/v7////////////////+/v7+/v7////+/v7+/v7+/v7////////+/v7////////////////////+/v7////////////+/v7////////////////////////////////////////////////////////////////////+/v7////////////////////////////////////+/v7////////////////////////////////////////////////////////////////////+/v7+/v7////////////////////////////////////////////////+/v7////+/v7////////////////+/v7////////////////////////////////////////////////////////////////////////////////+/v7////+/v7////////////////////////////////////////////////////////////+/v7////////////////+/v7////////+/v7////////////////////////////////////////////+/v7////////////////////////////////////////////////////////////////////////////////////////+/v7///8McCILAAAA/HRSTlMA/ARl+/0CAwH+BWz68xOe8RAuEoeAgY7ATfmtYno7DOaSZGML7XbRa3j30AjlXs3o4AZpCfhmCmrBFMN3JRHOxOdtWQ5n9Nvj7CyIB+Sh7oM0Ucnp4pZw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);mask-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAfQAAABACAMAAADbJHVvAAAC91BMVEVMaXH+/v7////+/v7////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////+/v7////+/v7////////////////////+/v7////////////+/v7////////////////////////////////////////+/v7////////////////////////////+/v7////////////////////////////+/v7////////+/v7////////////////+/v7+/v7////+/v7+/v7+/v7////////+/v7////////////////////+/v7////////////+/v7////////////////////////////////////////////////////////////////////+/v7////////////////////////////////////+/v7////////////////////////////////////////////////////////////////////+/v7+/v7////////////////////////////////////////////////+/v7////+/v7////////////////+/v7////////////////////////////////////////////////////////////////////////////////+/v7////+/v7////////////////////////////////////////////////////////////+/v7////////////////+/v7////////+/v7////////////////////////////////////////////+/v7////////////////////////////////////////////////////////////////////////////////////////+/v7///8McCILAAAA/HRSTlMA/ARl+/0CAwH+BWz68xOe8RAuEoeAgY7ATfmtYno7DOaSZGML7XbRa3j30AjlXs3o4AZpCfhmCmrBFMN3JRHOxOdtWQ5n9Nvj7CyIB+Sh7oM0Ucnp4pZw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)"></span></span></span> binden wir deine Apotheke an die Telematikinfrastruktur an und halten die Anbindung im Alltag am Laufen.</p>
+   <p class="lead">Gemeinsam mit Telekonnekt binden wir deine Apotheke an die Telematikinfrastruktur an und halten die Anbindung im Alltag am Laufen.</p>
    <p class="leise">Welche Anforderungen für deine Apotheke gelten und welche Umstellungen anstehen, behalten wir im Blick und sprechen sie rechtzeitig mit dir ab.</p>
    <a class="link" href="gesundheitswesen-telematikinfrastruktur.html">Die TI einfach erklärt<svg class="pf" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </div>
@@ -2127,7 +2104,7 @@ const CV = (function () {
   // fester Wert, gemerkte Werte und Adress-Parameter wirken nicht mehr. Begriff: Konzept 26 A, Menüleiste: 9 C, Aufbau: 13 A,
   // Einstiege: 14 A, Buttons: 15 B, Abläufe: 17 A, Fußzeile: 18 A, Cookie: 5 A, Höhe: Leon 24.11., Haupt-Button: 12 B/Leiste neu, Terminauswahl: 9 A
   // Leon 26.11.2026 nachträglich: Welle „Original ruhig“ (Konzept 25 B), Kundenstimmen Liste (Konzept 18 C)
-  const FEST = { hz: 'glas', leiste: 'block', welle: 'origRuhig', kst: 'liste', ks: 'neu', heroauf: 'kachel', einstieg: 'raster', herobtn: 'alt', ablauf: 'pfeil', fuss: 'k', ccart: 'leiste', heroh: 'einheitlich', hauptbtn: 'termin', abschluss39: 'a' }; // abschluss39: Konzept 39 A fest, Leon 02.12.2026 (bauen.mjs gibt nur noch Fassung A aus)
+  const FEST = { hz: 'glas', leiste: 'block', welle: 'origRuhig', kst: 'liste', heroauf: 'kachel', einstieg: 'raster', herobtn: 'alt', ablauf: 'pfeil', fuss: 'k', ccart: 'leiste', hauptbtn: 'termin', abschluss39: 'a' }; // abschluss39: Konzept 39 A fest, Leon 02.12.2026 (bauen.mjs gibt nur noch Fassung A aus)
   const wert = (k, url, std) => (k in FEST ? FEST[k] : url != null && url !== '' ? url : MEIN[k] != null ? MEIN[k] : TEAM[k] != null ? TEAM[k] : std);
   const merke = (k, v) => { if (!bereit) return; MEIN[k] = v; try { localStorage.setItem(OKEY, JSON.stringify(MEIN)); } catch (e) {} };
 
@@ -2608,42 +2585,10 @@ const CV = (function () {
   if (Q.get('dunkel') === '1' || (Q.get('dunkel') == null && wert('dunkel', null, false) === true)) setDark(true);
   if (Q.get('bearbeiten') === '1') setEdit(true);
 
-  /* ---- Eyebrow-Farbe (Leon 20.11.2026): G Grau (Standard), B Bereichsfarbe, S Schwarz; ?ebf=B ---- */
-  function setEbf(v) {
-    B.classList.remove('ebfB', 'ebfG', 'ebfS');
-    B.classList.add('ebf' + v);
-    document.querySelectorAll('[data-ebf]').forEach((x) => x.classList.toggle('on', x.dataset.ebf === v));
-  }
-  document.querySelectorAll('[data-ebf]').forEach((x) => (x.onclick = () => setEbf(x.dataset.ebf)));
-  setEbf(['B', 'G', 'S'].includes(Q.get('ebf')) ? Q.get('ebf') : 'G'); // Standard Grau (Leon, 20.11.2026)
+  B.classList.add('ebfG'); // Eyebrow fest Grau (Leon 20.11.2026)
 
-  /* ---- Aufzählungszeichen zur Probe (Leon, 23.11.2026): P Punkt, H Häkchen, S Strich, L ohne Zeichen (nur Trennlinien); ?az= ----
-     Gilt für die Listen in den Einstiegskarten (Gesundheitswesen) und die Fragen (Kanzleien). Zeile nur sichtbar, wo es solche Listen gibt. */
-  function setAz(v) {
-    B.classList.remove('azP', 'azH', 'azS', 'azL');
-    B.classList.add('az' + v);
-    document.querySelectorAll('[data-az]').forEach((x) => x.classList.toggle('on', x.dataset.az === v));
-    merke('az', v);
-  }
-  if ($('stgAz')) {
-    if (!document.querySelector('.bk ul, .fragen')) $('stgAz').remove();
-    else {
-      const kz = B.classList.contains('kzseite');
-      if (kz) document.querySelector('[data-az="H"]')?.remove(); // Häkchen vor Fragen passt nicht
-      document.querySelectorAll('[data-az]').forEach((x) => (x.onclick = () => setAz(x.dataset.az)));
-      const az = wert('az', ['P', 'H', 'S', 'L'].includes(Q.get('az')) ? Q.get('az') : null, null);
-      setAz(['P', 'H', 'S', 'L'].includes(az) && !(kz && az === 'H') ? az : kz ? 'P' : 'L');
-    }
-  }
+  // Aufzählungszeichen fest (Konzept 19 A, Leon 16.12.2026): Karten nur mit Trennlinien, steht in gesundheitswesen.css
 
-  /* ---- Kopfleiste (Leon 23.11.2026): neu (Standard) oder bisher (?ks=alt); Dropdowns per Klick für Touch ---- */
-  function setKs(v) {
-    B.classList.toggle('ksAlt', v === 'alt');
-    document.querySelectorAll('[data-ks]').forEach((x) => x.classList.toggle('on', x.dataset.ks === v));
-    merke('ks', v);
-  }
-  document.querySelectorAll('[data-ks]').forEach((x) => (x.onclick = () => setKs(x.dataset.ks)));
-  setKs(wert('ks', Q.get('ks') === 'alt' ? 'alt' : null, 'neu') === 'alt' ? 'alt' : 'neu');
   /* Hero-Buttons (Leon 23.11.2026): Reduziert (Standard) oder Bisher; ?herobtn=bisher */
   function setHbt(v) {
     B.classList.toggle('hbR', v === 'neu');
@@ -3173,21 +3118,18 @@ const CV = (function () {
     }
   }
 
-  /* ---- Heros (Leon 24.11.2026): einheitliche Höhe, eigener Touch je Bereich, Stil und Wellenart im Panel umschaltbar ----
-     Hero-Höhe: einheitlich (Standard, body.hhE) | bisher. Hero-Stil: bereich (Standard: Gesundheitsseiten mit Wellenkante, sonst ruhig mit Bereichs-Hintergrund)
-     | welle (Wellenkante auf allen Unterseiten, Farbe je Bereich) | ruhig | schimmer | punkte. Wellenart gilt überall (Startseite, Wellenkanten, Kontaktblock). */
+  /* ---- Heros (Leon 24.11.2026): einheitliche Höhe, eigener Touch je Bereich, fest ----
+     Hero-Höhe einheitlich (body.hhE), Hintergrund Wellenkante je Bereich (hvA, hvW). Wellenart gilt überall (Startseite, Wellenkanten, Kontaktblock). */
   const WELT = B.dataset.welt || 'allgemein';
   const PAL = { kanzlei: 3, unternehmen: 1 }; // Wellenkante je Bereich: Gesundheit Grün→Blau, Kanzleien Blau→Petrol, Unternehmen Blau, sonst Grün→Blau
   // Kante wie bisher: 16 Linien im Abstand der Startseite (hs 15/29), 1,35 px, am unteren Rand
   // Im einheitlichen Modus flacher und schmaler, damit die Kante in der unteren Zone bleibt und keinen Text berührt (Leon 24.11.2026)
   // Leon 24.11.2026 „zu stark komprimiert, wirkt kaum“: volle Fächerbreite wie bisher, dafür steigt die Kante nach rechts an (ng),
   // links bleibt sie flach am unteren Rand unter dem Text, rechts im freien Bereich hat sie ihre Höhe. Schmal (mobil) flacher.
-  const kanteP = () => B.classList.contains('hhE')
-    ? (innerWidth < 700
-      ? { N: 14, hs: 0.22, am: 0.3, lw: 1.3, opm: 1, ref: 'vh', unten: true, hoch: -0.01, fb: PAL[WELT] || 0 }
-      : { N: 16, hs: 15 / 29, am: 0.85, ng: 0.5, lw: 1.35, opm: 1, ref: 'vh', unten: true, hoch: -0.045, fb: PAL[WELT] || 0 })
-    : { N: 16, hs: 15 / 29, am: 1, lw: 1.35, opm: 1, ref: 'vh', unten: true, hoch: 0.03, fb: PAL[WELT] || 0 };
-  const kanteZone = () => (B.classList.contains('hhE') ? (innerWidth < 700 ? 0.17 : 0.45) : 0.42);
+  const kanteP = () => (innerWidth < 700
+    ? { N: 14, hs: 0.22, am: 0.3, lw: 1.3, opm: 1, ref: 'vh', unten: true, hoch: -0.01, fb: PAL[WELT] || 0 }
+    : { N: 16, hs: 15 / 29, am: 0.85, ng: 0.5, lw: 1.35, opm: 1, ref: 'vh', unten: true, hoch: -0.045, fb: PAL[WELT] || 0 });
+  const kanteZone = () => (innerWidth < 700 ? 0.17 : 0.45);
   let kantenDa = false;
   function kanten() {
     if (kantenDa) return;
@@ -3200,40 +3142,16 @@ const CV = (function () {
       stillWelle(c, kanteP, 1.4, kanteZone);
     });
   }
-  const STILE = ['bereich', 'welle', 'ruhig', 'schimmer', 'punkte'];
-  function setHeroStil(v) {
-    if (!STILE.includes(v)) v = 'bereich';
-    B.classList.remove('hvA', 'hvB', 'hvC', 'hvW');
-    if (v === 'bereich') B.classList.add('hvA');
-    if (v === 'welle') { B.classList.add('hvA', 'hvW'); kanten(); }
-    if (v === 'schimmer') B.classList.add('hvB');
-    if (v === 'punkte') B.classList.add('hvC');
-    if ($('heroStil')) $('heroStil').value = v;
-    merke('herostil', v);
-    wellenNeu();
-  }
-  function setHeroH(v) {
-    B.classList.toggle('hhE', v !== 'bisher');
-    document.querySelectorAll('[data-heroh]').forEach((x) => x.classList.toggle('on', x.dataset.heroh === (v === 'bisher' ? 'bisher' : 'einheitlich')));
-    merke('heroh', v === 'bisher' ? 'bisher' : 'einheitlich');
-    wellenNeu();
-  }
   function setWelleArt(v) {
     merke('welle', v);
     if ($('welleArt')) $('welleArt').value = v;
     wellenNeu();
   }
-  // Erst Stil und Höhe setzen (macht die Wellenfläche sichtbar), dann zeichnen
-  if (document.querySelector('.uhero')) {
-    const alt = { A: 'bereich', B: 'schimmer', C: 'punkte' }[Q.get('hero')]; // frühere Adresse ?hero=A|B|C
-    // Standard jetzt Wellenkante je Bereich (Prüfdokument 24.11.2026: ruhige Heros wirken trostlos); „Ruhig je Bereich“ bleibt umschaltbar
-    setHeroStil(wert('herostil', Q.get('herostil') || alt, 'welle'));
-    setHeroH(wert('heroh', Q.get('heroh'), 'einheitlich'));
-  }
+  // Fest: Wellenkante je Bereich und einheitliche Höhe; die anderen Hintergründe sind entfernt (Konzept 27 A, Leon 16.12.2026).
+  // Erst Klassen setzen (macht die Wellenfläche sichtbar), dann zeichnen
+  if (document.querySelector('.uhero')) { B.classList.add('hvA', 'hvW', 'hhE'); kanten(); wellenNeu(); }
   if ($('cvH')) stillWelle($('cvH'), kanteP, 1.4, kanteZone);
   if ($('cvK')) stillWelle($('cvK'), { N: 26, hs: 0.9, lw: 1.1, bp: 0.78, opm: 0.55 }, 3.4, 0.6); // Welle hinter dem Kontaktblock
-  if ($('heroStil')) $('heroStil').onchange = (e) => setHeroStil(e.target.value);
-  document.querySelectorAll('[data-heroh]').forEach((x) => (x.onclick = () => setHeroH(x.dataset.heroh)));
   if ($('welleArt')) {
     $('welleArt').innerHTML = '<option value="aktuell">Aktuell (Linien)</option>' + Object.entries(BAENDER).map(([k, x]) => `<option value="${k}">${x.t}</option>`).join('');
     $('welleArt').value = welleJetzt();
@@ -3333,18 +3251,6 @@ const CV = (function () {
     if (!g) { g = document.createElement('section'); g.className = 'stg-gr stg-seite'; g.innerHTML = '<h5>Varianten dieser Seite</h5>'; inhSp.prepend(g); }
     g.appendChild(z);
     zeigeReiter(document.querySelector('.stg-reiter .on')?.dataset.reiter || 'seite');
-  }
-  // Telekonnekt im Fließtext als Wort oder Logo (Leon 27.11.2026: „Logo brauch ich als Option“), ?tktext=logo|wort
-  if (document.querySelector('.tk-wort')) {
-    const setTk = (v, m) => { B.classList.toggle('tkLogo', v === 'logo'); document.querySelectorAll('[data-tk]').forEach((b) => b.classList.toggle('on', b.dataset.tk === v)); if (m) merke('tkText', v); };
-    if (inhSp) {
-      const z = document.createElement('div');
-      z.className = 'stg-z'; z.dataset.ziel = '#ti';
-      z.innerHTML = '<span>Telekonnekt im Text</span><div class="seg"><button type="button" data-tk="wort">Wort</button><button type="button" data-tk="logo">Logo</button></div>';
-      panelZeile(z);
-      z.querySelectorAll('[data-tk]').forEach((b) => (b.onclick = () => setTk(b.dataset.tk, true)));
-    }
-    setTk(wert('tkText', ['logo', 'wort'].includes(Q.get('tktext')) ? Q.get('tktext') : null, 'wort'), false);
   }
   // ---------- Konzepte 31 bis 34 entschieden (Leon 01.12.2026), Umschalter entfernt ----------
   // K31 Leistungen im Detail: A Reiter überall, B Karten nur wo die Seite es mit data-ldform="karten" am Abschnitt wünscht (Schulungen)
@@ -4125,7 +4031,11 @@ const CV_INHALT = (function () {
   if (d.dateien && Array.isArray(d.dateien.dok)) {
     d.dateien.dok.forEach((x) => {
       $$(`a[data-dok="${x.k}"]`).forEach((a) => {
-        if (x.sichtbar === false) { a.style.display = 'none'; return; }
+        if (x.sichtbar === false) { (a.closest('.sp-karte') || a).style.display = 'none'; return; } // ohne PDF auch keine leere Karte
+        if (x.daten && a.hasAttribute('data-dok-ansicht')) { // Vorschau: im neuen Tab ansehen statt laden (Browser sperren data-Adressen im Tab)
+          a.onclick = async (e) => { e.preventDefault(); const w = window.open('', '_blank'); const u = URL.createObjectURL(await (await fetch(x.daten)).blob()); if (w) w.location = u; };
+          return;
+        }
         if (x.daten) { a.href = x.daten; a.setAttribute('download', (a.dataset.dokPfad || '').split('/').pop() || x.datei || ''); }
       });
     });

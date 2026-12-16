@@ -1,4 +1,4 @@
-/* Konzepte: Varianten-Umschalter und Info-PDF. Entschiedene Konzepte samt Code entfernt (Leon 14.12.2026).
+/* Konzepte: Varianten-Umschalter und Entscheidungen. Entschiedene Konzepte samt Code entfernt (Leon 14. und 16.12.2026).
    Alles bleibt im Speicher, nichts wird verschickt oder dauerhaft gemerkt.
    Hinweis: Es entstehen keine neuen p/li/h-Elemente in main, damit "Bearbeiten und Speichern" stimmig bleibt. */
 (function () {
@@ -38,12 +38,6 @@
     if (e.target.matches('[data-ds]') && e.target.checked) { const m = e.target.closest('.voll'); if (m) m.querySelector('.ko-fm').classList.remove('an'); }
   });
 
-  /* ================= 2 Info-PDF ================= */
-  $$('[data-pdf]').forEach((b) => b.addEventListener('click', () => {
-    const h = b.closest('.ko-modul').querySelector('.ko-hw');
-    if (h) h.hidden = false;
-  }));
-
 })();
 
 /* ================= Entscheidungen und „Im Original ansehen“ (Leon 25.11.2026) =================
@@ -59,10 +53,8 @@
   const links = ($('#ko-links') || {}).dataset || {};
   // Originalseite je Konzept und Variante: [Seite, Zusatz an der Adresse]; _ = für alle Varianten gleich
   const O = {
-    teaminfo: { _: ['support', ''] }, ki: { _: ['ki', ''] },
-    aufzaehlung: { A: ['arztpraxen', '?az=L'], B: ['arztpraxen', '?az=P'], C: ['arztpraxen', '?az=H'], D: ['arztpraxen', '?az=S'] },
-    editor: {}, // Konzept 51 Editor für die ganze Website (Odoo), nur Bilder, kein Original-Link
-    // Entschiedene Konzepte (alle außer 2, 6, 19, 27, 51) sind entfernt (Leon 14.12.2026), Beschreibung in OPTIONEN.md
+    // Alle Konzepte sind entschieden und entfernt (Leon 14. und 16.12.2026), Beschreibung in OPTIONEN.md
+    // Neues Konzept: <id>: { A: ['support', '?x=a'] } oder { _: ['support', ''] }
   };
   // Konzepte ohne Varianten-Umschalter: Varianten von Hand, sonst nur „So umsetzen“
   const OPT = {};

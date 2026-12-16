@@ -3,65 +3,6 @@
   const { $, Q } = CV;
   const B = document.body, R = document.documentElement;
 
-  /* ---- An/Aus-Schalter der Startseite (Kacheln, Unterzeile und Abschnitt 2 sind entschieden) ----
-     [Datenattribut, Klasse bei "aus", Standard, Adress-Parameter] */
-  const SCHALTER = [
-    ['sh', 'shAus', 'an', 'sh'],   // "Folge uns"-Leiste im Hero: fest an (Leon, Abstimmung 24.11.2026)
-  ];
-  /* ---- Kachelform zur Probe: S Standard, W Wolke, L Wolke leicht (?kf=W|L) ----
-     Kontur aus einem Stück: unten gerundete Ecken, oben drei aneinanderliegende Wölbungen (links klein,
-     Mitte groß, rechts mittel), passend zur jeweiligen Kachelgröße neu berechnet. */
-  const NS = 'http://www.w3.org/2000/svg';
-  let kf = 'S';
-  function wolkenPfad(W, H, top, f) {
-    const r = 26, y0 = top, n = (v) => +v.toFixed(1);
-    // Wölbungen [von, bis, Höhe] in Anteilen der Breite, von rechts nach links
-    const b = [[0.86, 0.60, 24 * f], [0.60, 0.28, 34 * f], [0.28, 0.10, 19 * f]];
-    let d = `M${r},${H} L${n(W - r)},${H} A${r},${r} 0 0 0 ${W},${n(H - r)} L${W},${n(y0 + r)} A${r},${r} 0 0 0 ${n(W - r)},${y0}`;
-    b.forEach(([a, z, h]) => {
-      const x2 = W * a, x1 = W * z, c = (x2 - x1) / 2, R = (c * c + h * h) / (2 * h);
-      d += ` L${n(x2)},${y0} A${n(R)},${n(R)} 0 0 0 ${n(x1)},${y0}`;
-    });
-    return d + ` L${r},${y0} A${r},${r} 0 0 0 0,${n(y0 + r)} L0,${n(H - r)} A${r},${r} 0 0 0 ${r},${H} Z`;
-  }
-  const kacheln = [...document.querySelectorAll('.einstieg .ek')];
-  kacheln.forEach((k) => {
-    const s = document.createElementNS(NS, 'svg');
-    s.setAttribute('class', 'ek-wolke'); s.setAttribute('aria-hidden', 'true');
-    s.appendChild(document.createElementNS(NS, 'path'));
-    k.prepend(s);
-  });
-  function wolken() {
-    if (kf === 'S') return;
-    const f = kf === 'L' ? 0.55 : 1, top = kf === 'L' ? 20 : 36;
-    kacheln.forEach((k) => {
-      const W = k.offsetWidth, H = k.offsetHeight, d = wolkenPfad(W, H, top, f), s = k.firstChild;
-      s.setAttribute('viewBox', `0 0 ${W} ${H}`);
-      s.firstChild.setAttribute('d', d);
-      k.style.setProperty('--wolke', `path("${d}")`);
-    });
-  }
-  new ResizeObserver(wolken).observe(document.querySelector('.einstieg'));
-  function setKf(v) {
-    kf = v;
-    B.classList.remove('kfW', 'kfL');
-    if (v !== 'S') B.classList.add('kf' + v);
-    document.querySelectorAll('[data-kf]').forEach((x) => x.classList.toggle('on', x.dataset.kf === v));
-    requestAnimationFrame(wolken);
-  }
-  document.querySelectorAll('[data-kf]').forEach((x) => (x.onclick = () => setKf(x.dataset.kf)));
-  setKf(['W', 'L'].includes(Q.get('kf')) ? Q.get('kf') : 'S');
-  const setzer = { kf: () => setKf('S') };
-  SCHALTER.forEach(([a, kl, std, q]) => {
-    const set = (v) => {
-      B.classList.toggle(kl, v === 'aus');
-      document.querySelectorAll(`[data-${a}]`).forEach((x) => x.classList.toggle('on', x.dataset[a] === v));
-    };
-    document.querySelectorAll(`[data-${a}]`).forEach((x) => (x.onclick = () => set(x.dataset[a])));
-    set(['an', 'aus'].includes(Q.get(q)) ? Q.get(q) : std);
-    setzer[a] = () => set(std);
-  });
-
   /* ---- Bewegte Welle im Hero ----
      Keine Wellen-Regler mehr (Leon 24.11.2026): In den Einstellungen wird nur noch durchgeschaltet zwischen
      „Aktuell“ (feine Linien, Werte unten fest) und den Bänder-Varianten aus dem Team (CV.BAENDER in basis.js). ?welle=aktuell|seide|ruhig|zart|linien */
@@ -185,7 +126,6 @@
     B.classList.add('lgB'); $('lgb').classList.add('on');
     $('top').classList.remove('nograin'); $('gr').classList.add('on');
     CV.setDark(false);
-    Object.values(setzer).forEach((fn) => fn());
     CV.setBegriff(BEGRIFF_START);
     setWelle('origRuhig');
     ['koernung', 'logoFrei', 'lgs', 'lga', 'lgk'].forEach((k) => CV.merke(k, null)); // gemerkte Werte verwerfen

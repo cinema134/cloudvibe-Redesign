@@ -21,7 +21,7 @@ const CV = (function () {
   // fester Wert, gemerkte Werte und Adress-Parameter wirken nicht mehr. Begriff: Konzept 26 A, Menüleiste: 9 C, Aufbau: 13 A,
   // Einstiege: 14 A, Buttons: 15 B, Abläufe: 17 A, Fußzeile: 18 A, Cookie: 5 A, Höhe: Leon 24.11., Haupt-Button: 12 B/Leiste neu, Terminauswahl: 9 A
   // Leon 26.11.2026 nachträglich: Welle „Original ruhig“ (Konzept 25 B), Kundenstimmen Liste (Konzept 18 C)
-  const FEST = { hz: 'glas', leiste: 'block', welle: 'origRuhig', kst: 'liste', ks: 'neu', heroauf: 'kachel', einstieg: 'raster', herobtn: 'alt', ablauf: 'pfeil', fuss: 'k', ccart: 'leiste', heroh: 'einheitlich', hauptbtn: 'termin', abschluss39: 'a' }; // abschluss39: Konzept 39 A fest, Leon 02.12.2026 (bauen.mjs gibt nur noch Fassung A aus)
+  const FEST = { hz: 'glas', leiste: 'block', welle: 'origRuhig', kst: 'liste', heroauf: 'kachel', einstieg: 'raster', herobtn: 'alt', ablauf: 'pfeil', fuss: 'k', ccart: 'leiste', hauptbtn: 'termin', abschluss39: 'a' }; // abschluss39: Konzept 39 A fest, Leon 02.12.2026 (bauen.mjs gibt nur noch Fassung A aus)
   const wert = (k, url, std) => (k in FEST ? FEST[k] : url != null && url !== '' ? url : MEIN[k] != null ? MEIN[k] : TEAM[k] != null ? TEAM[k] : std);
   const merke = (k, v) => { if (!bereit) return; MEIN[k] = v; try { localStorage.setItem(OKEY, JSON.stringify(MEIN)); } catch (e) {} };
 
@@ -502,42 +502,10 @@ const CV = (function () {
   if (Q.get('dunkel') === '1' || (Q.get('dunkel') == null && wert('dunkel', null, false) === true)) setDark(true);
   if (Q.get('bearbeiten') === '1') setEdit(true);
 
-  /* ---- Eyebrow-Farbe (Leon 20.11.2026): G Grau (Standard), B Bereichsfarbe, S Schwarz; ?ebf=B ---- */
-  function setEbf(v) {
-    B.classList.remove('ebfB', 'ebfG', 'ebfS');
-    B.classList.add('ebf' + v);
-    document.querySelectorAll('[data-ebf]').forEach((x) => x.classList.toggle('on', x.dataset.ebf === v));
-  }
-  document.querySelectorAll('[data-ebf]').forEach((x) => (x.onclick = () => setEbf(x.dataset.ebf)));
-  setEbf(['B', 'G', 'S'].includes(Q.get('ebf')) ? Q.get('ebf') : 'G'); // Standard Grau (Leon, 20.11.2026)
+  B.classList.add('ebfG'); // Eyebrow fest Grau (Leon 20.11.2026)
 
-  /* ---- Aufzählungszeichen zur Probe (Leon, 23.11.2026): P Punkt, H Häkchen, S Strich, L ohne Zeichen (nur Trennlinien); ?az= ----
-     Gilt für die Listen in den Einstiegskarten (Gesundheitswesen) und die Fragen (Kanzleien). Zeile nur sichtbar, wo es solche Listen gibt. */
-  function setAz(v) {
-    B.classList.remove('azP', 'azH', 'azS', 'azL');
-    B.classList.add('az' + v);
-    document.querySelectorAll('[data-az]').forEach((x) => x.classList.toggle('on', x.dataset.az === v));
-    merke('az', v);
-  }
-  if ($('stgAz')) {
-    if (!document.querySelector('.bk ul, .fragen')) $('stgAz').remove();
-    else {
-      const kz = B.classList.contains('kzseite');
-      if (kz) document.querySelector('[data-az="H"]')?.remove(); // Häkchen vor Fragen passt nicht
-      document.querySelectorAll('[data-az]').forEach((x) => (x.onclick = () => setAz(x.dataset.az)));
-      const az = wert('az', ['P', 'H', 'S', 'L'].includes(Q.get('az')) ? Q.get('az') : null, null);
-      setAz(['P', 'H', 'S', 'L'].includes(az) && !(kz && az === 'H') ? az : kz ? 'P' : 'L');
-    }
-  }
+  // Aufzählungszeichen fest (Konzept 19 A, Leon 16.12.2026): Karten nur mit Trennlinien, steht in gesundheitswesen.css
 
-  /* ---- Kopfleiste (Leon 23.11.2026): neu (Standard) oder bisher (?ks=alt); Dropdowns per Klick für Touch ---- */
-  function setKs(v) {
-    B.classList.toggle('ksAlt', v === 'alt');
-    document.querySelectorAll('[data-ks]').forEach((x) => x.classList.toggle('on', x.dataset.ks === v));
-    merke('ks', v);
-  }
-  document.querySelectorAll('[data-ks]').forEach((x) => (x.onclick = () => setKs(x.dataset.ks)));
-  setKs(wert('ks', Q.get('ks') === 'alt' ? 'alt' : null, 'neu') === 'alt' ? 'alt' : 'neu');
   /* Hero-Buttons (Leon 23.11.2026): Reduziert (Standard) oder Bisher; ?herobtn=bisher */
   function setHbt(v) {
     B.classList.toggle('hbR', v === 'neu');
@@ -1067,21 +1035,18 @@ const CV = (function () {
     }
   }
 
-  /* ---- Heros (Leon 24.11.2026): einheitliche Höhe, eigener Touch je Bereich, Stil und Wellenart im Panel umschaltbar ----
-     Hero-Höhe: einheitlich (Standard, body.hhE) | bisher. Hero-Stil: bereich (Standard: Gesundheitsseiten mit Wellenkante, sonst ruhig mit Bereichs-Hintergrund)
-     | welle (Wellenkante auf allen Unterseiten, Farbe je Bereich) | ruhig | schimmer | punkte. Wellenart gilt überall (Startseite, Wellenkanten, Kontaktblock). */
+  /* ---- Heros (Leon 24.11.2026): einheitliche Höhe, eigener Touch je Bereich, fest ----
+     Hero-Höhe einheitlich (body.hhE), Hintergrund Wellenkante je Bereich (hvA, hvW). Wellenart gilt überall (Startseite, Wellenkanten, Kontaktblock). */
   const WELT = B.dataset.welt || 'allgemein';
   const PAL = { kanzlei: 3, unternehmen: 1 }; // Wellenkante je Bereich: Gesundheit Grün→Blau, Kanzleien Blau→Petrol, Unternehmen Blau, sonst Grün→Blau
   // Kante wie bisher: 16 Linien im Abstand der Startseite (hs 15/29), 1,35 px, am unteren Rand
   // Im einheitlichen Modus flacher und schmaler, damit die Kante in der unteren Zone bleibt und keinen Text berührt (Leon 24.11.2026)
   // Leon 24.11.2026 „zu stark komprimiert, wirkt kaum“: volle Fächerbreite wie bisher, dafür steigt die Kante nach rechts an (ng),
   // links bleibt sie flach am unteren Rand unter dem Text, rechts im freien Bereich hat sie ihre Höhe. Schmal (mobil) flacher.
-  const kanteP = () => B.classList.contains('hhE')
-    ? (innerWidth < 700
-      ? { N: 14, hs: 0.22, am: 0.3, lw: 1.3, opm: 1, ref: 'vh', unten: true, hoch: -0.01, fb: PAL[WELT] || 0 }
-      : { N: 16, hs: 15 / 29, am: 0.85, ng: 0.5, lw: 1.35, opm: 1, ref: 'vh', unten: true, hoch: -0.045, fb: PAL[WELT] || 0 })
-    : { N: 16, hs: 15 / 29, am: 1, lw: 1.35, opm: 1, ref: 'vh', unten: true, hoch: 0.03, fb: PAL[WELT] || 0 };
-  const kanteZone = () => (B.classList.contains('hhE') ? (innerWidth < 700 ? 0.17 : 0.45) : 0.42);
+  const kanteP = () => (innerWidth < 700
+    ? { N: 14, hs: 0.22, am: 0.3, lw: 1.3, opm: 1, ref: 'vh', unten: true, hoch: -0.01, fb: PAL[WELT] || 0 }
+    : { N: 16, hs: 15 / 29, am: 0.85, ng: 0.5, lw: 1.35, opm: 1, ref: 'vh', unten: true, hoch: -0.045, fb: PAL[WELT] || 0 });
+  const kanteZone = () => (innerWidth < 700 ? 0.17 : 0.45);
   let kantenDa = false;
   function kanten() {
     if (kantenDa) return;
@@ -1094,40 +1059,16 @@ const CV = (function () {
       stillWelle(c, kanteP, 1.4, kanteZone);
     });
   }
-  const STILE = ['bereich', 'welle', 'ruhig', 'schimmer', 'punkte'];
-  function setHeroStil(v) {
-    if (!STILE.includes(v)) v = 'bereich';
-    B.classList.remove('hvA', 'hvB', 'hvC', 'hvW');
-    if (v === 'bereich') B.classList.add('hvA');
-    if (v === 'welle') { B.classList.add('hvA', 'hvW'); kanten(); }
-    if (v === 'schimmer') B.classList.add('hvB');
-    if (v === 'punkte') B.classList.add('hvC');
-    if ($('heroStil')) $('heroStil').value = v;
-    merke('herostil', v);
-    wellenNeu();
-  }
-  function setHeroH(v) {
-    B.classList.toggle('hhE', v !== 'bisher');
-    document.querySelectorAll('[data-heroh]').forEach((x) => x.classList.toggle('on', x.dataset.heroh === (v === 'bisher' ? 'bisher' : 'einheitlich')));
-    merke('heroh', v === 'bisher' ? 'bisher' : 'einheitlich');
-    wellenNeu();
-  }
   function setWelleArt(v) {
     merke('welle', v);
     if ($('welleArt')) $('welleArt').value = v;
     wellenNeu();
   }
-  // Erst Stil und Höhe setzen (macht die Wellenfläche sichtbar), dann zeichnen
-  if (document.querySelector('.uhero')) {
-    const alt = { A: 'bereich', B: 'schimmer', C: 'punkte' }[Q.get('hero')]; // frühere Adresse ?hero=A|B|C
-    // Standard jetzt Wellenkante je Bereich (Prüfdokument 24.11.2026: ruhige Heros wirken trostlos); „Ruhig je Bereich“ bleibt umschaltbar
-    setHeroStil(wert('herostil', Q.get('herostil') || alt, 'welle'));
-    setHeroH(wert('heroh', Q.get('heroh'), 'einheitlich'));
-  }
+  // Fest: Wellenkante je Bereich und einheitliche Höhe; die anderen Hintergründe sind entfernt (Konzept 27 A, Leon 16.12.2026).
+  // Erst Klassen setzen (macht die Wellenfläche sichtbar), dann zeichnen
+  if (document.querySelector('.uhero')) { B.classList.add('hvA', 'hvW', 'hhE'); kanten(); wellenNeu(); }
   if ($('cvH')) stillWelle($('cvH'), kanteP, 1.4, kanteZone);
   if ($('cvK')) stillWelle($('cvK'), { N: 26, hs: 0.9, lw: 1.1, bp: 0.78, opm: 0.55 }, 3.4, 0.6); // Welle hinter dem Kontaktblock
-  if ($('heroStil')) $('heroStil').onchange = (e) => setHeroStil(e.target.value);
-  document.querySelectorAll('[data-heroh]').forEach((x) => (x.onclick = () => setHeroH(x.dataset.heroh)));
   if ($('welleArt')) {
     $('welleArt').innerHTML = '<option value="aktuell">Aktuell (Linien)</option>' + Object.entries(BAENDER).map(([k, x]) => `<option value="${k}">${x.t}</option>`).join('');
     $('welleArt').value = welleJetzt();
@@ -1227,18 +1168,6 @@ const CV = (function () {
     if (!g) { g = document.createElement('section'); g.className = 'stg-gr stg-seite'; g.innerHTML = '<h5>Varianten dieser Seite</h5>'; inhSp.prepend(g); }
     g.appendChild(z);
     zeigeReiter(document.querySelector('.stg-reiter .on')?.dataset.reiter || 'seite');
-  }
-  // Telekonnekt im Fließtext als Wort oder Logo (Leon 27.11.2026: „Logo brauch ich als Option“), ?tktext=logo|wort
-  if (document.querySelector('.tk-wort')) {
-    const setTk = (v, m) => { B.classList.toggle('tkLogo', v === 'logo'); document.querySelectorAll('[data-tk]').forEach((b) => b.classList.toggle('on', b.dataset.tk === v)); if (m) merke('tkText', v); };
-    if (inhSp) {
-      const z = document.createElement('div');
-      z.className = 'stg-z'; z.dataset.ziel = '#ti';
-      z.innerHTML = '<span>Telekonnekt im Text</span><div class="seg"><button type="button" data-tk="wort">Wort</button><button type="button" data-tk="logo">Logo</button></div>';
-      panelZeile(z);
-      z.querySelectorAll('[data-tk]').forEach((b) => (b.onclick = () => setTk(b.dataset.tk, true)));
-    }
-    setTk(wert('tkText', ['logo', 'wort'].includes(Q.get('tktext')) ? Q.get('tktext') : null, 'wort'), false);
   }
   // ---------- Konzepte 31 bis 34 entschieden (Leon 01.12.2026), Umschalter entfernt ----------
   // K31 Leistungen im Detail: A Reiter überall, B Karten nur wo die Seite es mit data-ldform="karten" am Abschnitt wünscht (Schulungen)

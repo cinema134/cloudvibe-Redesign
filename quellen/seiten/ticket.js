@@ -428,17 +428,10 @@
     variante = v === 'b' ? 'b' : 'a';
     B.classList.toggle('tkB', variante === 'b');
     $('.tk-code').hidden = variante !== 'b' || istAnfrage();
-    $$('[data-tkv]').forEach((x) => x.classList.toggle('on', x.dataset.tkv === variante));
     if (merken && typeof CV !== 'undefined') CV.merke('tkv', variante);
     if (schritt === 2 && ohneGeraeteSchritt()) zeigeSchritt(1); else schrittleiste();
   }
-  if (typeof CV !== 'undefined' && CV.panelZeile) {
-    const z = document.createElement('div');
-    z.className = 'stg-z'; z.dataset.ziel = '#ticket';
-    z.innerHTML = '<span>Ticket (Konzept)</span><div class="seg"><button type="button" data-tkv="a" class="on">A Feinschliff</button><button type="button" data-tkv="b">B Geräte-Code</button></div>';
-    CV.panelZeile(z);
-    z.querySelectorAll('[data-tkv]').forEach((x) => (x.onclick = () => setVariante(x.dataset.tkv, true)));
-  }
+  // Panel-Zeile „A Feinschliff / B Geräte-Code“ entfernt (Konzept 27 A, Leon 16.12.2026); der Geräte-Code kommt über ?tkv=b&g=…
 
   /* ---- Konzept 43 B fest, Leon 02.12.2026: Demo-Hilfe „Gerät bei Arbeitsplatz“ (?geraet=bekannt|unbekannt) bis die Erkennung aus der Anbindung kommt ---- */
   function setBekannt(b, merken) {
