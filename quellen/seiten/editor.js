@@ -52,6 +52,8 @@
     stimmen: (START.stimmen || []).map((s) => ({ sichtbar: true, ...s })),
     banner: [],
     social: { linkedin: '', facebook: '', instagram: '', youtube: 'https://www.youtube.com/@cloudvibegmbh' }, // Xing entfernt; YouTube-Kanal bekannt (Leon 14.12.2026, Chat 29)
+    // Telekonnekt-Shops (Leon 16.12.2026: „gibt es nur die beiden, also Neu in der TI und Schon angebunden“); leer = Knopf ausgeblendet (basis/inhalte.js, data-shop)
+    shops: { neu: 'https://direkt.telekonnekt.de/partner/cloudvibe/praxen', wechsler: 'https://direkt.telekonnekt.de/partner/cloudvibe/praxen/wechsler' },
     werbung: { ga: '', ads: '', gtm: '', meta: '' },
     dateien: {
       // Fernwartungs-Programme (Leon 15.12.2026): Liste statt einer Datei, Ausgangsstand nur die mitgebrachte Windows-Datei (basis/inhalte.js FW_START)
@@ -70,7 +72,8 @@
     // Ersteinrichtung (Chat 29): Firmenzahlen aus der Checkliste (Über uns, foundingDate) und Status je Punkt { id: Datum erledigt }
     firma: { gruendung: '', kunden: '' },
     // Leon 14.12.2026: KI-Crawler alle zulassen (Variante A); Einwilligungen Teamfotos liegen vor; Odoo ist Enterprise, Social Marketing nicht installiert, Postiz bleibt
-    einrichtung: { 'ki-crawler': '2026-12-14', teamfoto: '2026-12-14', 'ns-edition': '2026-12-14', 'ns-weg': '2026-12-14' },
+    // Endabnahme 16.12.2026: Notfallnummer -99 ist echt, Kontaktdaten bestätigt (-60 Vertrieb), SEO-Prüfung ohne Fehler
+    einrichtung: { 'ki-crawler': '2026-12-14', teamfoto: '2026-12-14', notfall: '2026-12-16', kontakt: '2026-12-16', 'seo-titel': '2026-12-16', 'ns-edition': '2026-12-14', 'ns-weg': '2026-12-14' },
   };
   const SKEY = 'cloudvibe-karriere-stellen';
   const gespeichert = I.daten || {};
@@ -405,6 +408,21 @@
         const falsch = Object.entries(neu).find(([, v]) => v && !/^https:\/\/[^\s.]+\.[^\s]+$/.test(v));
         if (falsch) { const x = $(`[data-f="${falsch[0]}"]`, e.target); x.closest('.ed-feld').classList.add('fehlt'); x.focus(); toast('Adresse bitte mit https:// beginnen'); return; }
         D.social = neu; sichern('social'); toast('Gespeichert'); zeige();
+      };
+    },
+    shops() {
+      // Leon 16.12.2026: zwei Adressen (Neukunden, Wechsler), speisen die Knöpfe auf Gesundheitswesen und Telematikinfrastruktur
+      const s = D.shops, N = [['neu', 'Neukunden-Shop', 'Neu in der TI'], ['wechsler', 'Wechsler-Shop', 'Schon angebunden']];
+      haupt.innerHTML = kopf('Telekonnekt-Shops', `${N.filter(([k]) => s[k]).length} verlinkt`, '', DATEI.gesundheitswesen ? DATEI.gesundheitswesen + '#shop' : '') +
+        `<form class="ed-form ed-form-k" id="edShops" novalidate><div class="ed-felder">${N.map(([k, t, knopf]) => `<div class="ed-feld voll"><label for="ed-shop-${k}">${t}</label><input id="ed-shop-${k}" data-f="${k}" type="url" placeholder="https://direkt.telekonnekt.de/…" value="${esc(s[k])}"><small class="ed-shop-wo"><span>Knopf „${knopf}“ auf Gesundheitswesen und Telematikinfrastruktur</span>${s[k] ? `<a class="ed-reset" href="${esc(s[k])}" target="_blank" rel="noopener">Link testen ↗</a>` : ''}</small></div>`).join('')}</div>
+        <p class="ed-leise ed-shop-hinweis">Ein leeres Feld blendet den Shop auf beiden Seiten aus. Nur Adressen, die mit https:// beginnen.</p>
+        <div class="ed-fb"><button class="btn" type="submit">Speichern</button></div></form>` + fuss('shops');
+      $('#edShops').onsubmit = (e) => {
+        e.preventDefault();
+        const neu = Object.fromEntries($$('[data-f]', e.target).map((x) => [x.dataset.f, x.value.trim()]));
+        const falsch = Object.entries(neu).find(([, v]) => v && !/^https:\/\/[^\s.]+\.[^\s]+$/.test(v));
+        if (falsch) { const x = $(`[data-f="${falsch[0]}"]`, e.target); x.closest('.ed-feld').classList.add('fehlt'); x.focus(); toast('Adresse bitte mit https:// beginnen'); return; }
+        D.shops = neu; sichern('shops', 'Gespeichert: ' + N.map(([k, t]) => `${t} ${neu[k] ? 'verlinkt' : 'ausgeblendet'}`).join(', ')); toast('Gespeichert'); zeige();
       };
     },
     werbung() {
@@ -782,6 +800,8 @@
       info: () => [D.firma.gruendung && 'Gegründet ' + D.firma.gruendung, D.firma.kunden && D.firma.kunden + ' Kunden'].filter(Boolean).join(' · ') || 'noch leer', q: 'Projektstand „Von Leon nachzureichen“, SEO_GEO_Luecken.md (foundingDate)' },
     { id: 'social', gr: 'vor', t: 'Social-Media-Adressen eintragen', d: 'LinkedIn, Facebook, Instagram und YouTube. Ein leeres Feld blendet das Symbol aus. Die Adressen gehen auch als sameAs in die Firmendaten.', wo: ['social'],
       info: () => `${['linkedin', 'facebook', 'instagram', 'youtube'].filter((k) => D.social[k]).length} von 4 eingetragen`, q: 'basis/fuss.html, seiten/startseite.html, niederrhein.html und Ortsseiten: href="#"' },
+    { id: 'shops', gr: 'vor', t: 'Telekonnekt-Shops prüfen', d: 'Zwei Adressen: Neukunden („Neu in der TI“) und Wechsler („Schon angebunden“). Sie speisen die Knöpfe auf Gesundheitswesen und Telematikinfrastruktur.', wo: ['shops'],
+      info: () => `${['neu', 'wechsler'].filter((k) => D.shops[k]).length} von 2 verlinkt`, q: 'seiten/gesundheitswesen.html #shop, seiten/ti.html (data-shop), basis/inhalte.js' },
     { id: 'team', gr: 'vor', t: 'Team vervollständigen', d: 'Rollen von Oliver Wachter und Maurice Hau eintragen, dazu Namen und Rollen der drei weiteren Personen. Einzelfotos nur mit schriftlicher Einwilligung.', wo: ['team'],
       info: () => zahl(D.team.length, 'Person', 'Personen') + (D.team.filter((p) => !p.rolle).length ? `, ${D.team.filter((p) => !p.rolle).length} ohne Rolle` : ''), q: 'seiten/team.html (Kommentar Z. 32 f.), Dokumente/Alte_Website/README.md' },
     { id: 'teamfoto', gr: 'vor', t: 'Einwilligungen für Teamfotos', d: 'Die Einwilligungen liegen vor. Die Gruppenfotos sind auf Team und Über uns als Baustein „Teamfoto“ eingeschaltet.', wo: ['bausteine'], q: 'assets/team/alt, Module auf team.html und ueber.html (Helfer Recht/Team)' },
@@ -795,11 +815,11 @@
       info: () => zahl(D.termine.filter((t) => t.sichtbar !== false && t.datum >= heuteIso).length, 'kommender Termin', 'kommende Termine'), q: 'seiten/termin.html .t36-kursdaten' },
     { id: 'inhalte', gr: 'vor', t: 'Offene Inhalte liefern', d: 'Partner-Logos, Inhalte der SLA, Umfang des Praxis-Checks und die offenen Fragen zu Backup, Microsoft-365-Backup, WLAN und Telefonie.', wo: ['seiten'], q: 'Uebergabe_Coding/README.md „Noch offen“, Startprompt Chat 29 Punkt 5' },
     { id: 'fakten', gr: 'vor', t: 'Fristen und Zahlen prüfen', d: 'TI-Fristen, BSI-Zahlen und die unsicheren Angaben im Lexikon mit aktuellen, möglichst amtlichen Quellen prüfen.', wo: ['lexikon', 'seiten'], q: 'README „Noch offen“, Startprompt Chat 29 Punkt 7' },
-    { id: 'recht', gr: 'vor', t: 'Rechtstexte fertigstellen', d: 'Datenschutzerklärung von der bisherigen Website übernommen; vor dem Livegang auf neue Formulare (Termin, Ticket) prüfen. AGB eingepflegt (Stand 01.12.2026, Version 3.5). Ladungsfähige Anschrift im Impressum klären.', wo: ['recht'],
+    { id: 'recht', gr: 'vor', t: 'Rechtstexte fertigstellen', d: 'Die Datenschutzerklärung stammt noch von der bisherigen Website. Die neue Fassung fügt ihr selbst ein; sie muss Ticket, Terminbuchung, Sicherheits-Check, Cookie-Kategorien, Kundenportal und Fernwartung nennen. AGB eingepflegt (Stand 01.12.2026, Version 3.5). Ladungsfähige Anschrift im Impressum klären.', wo: ['recht'],
       info: () => `${['impressum', 'datenschutz', 'agb'].filter((k) => D.recht[k].stand).length} von 3 mit Stand`, q: 'seiten/impressum.html, datenschutz.html, agb.html' },
-    { id: 'notfall', gr: 'vor', t: 'Echte Notfallnummer eintragen', d: 'Die Notfallnummer mit der Endung -99 ist ein Platzhalter. Die echte Nummer unter Kontakt und Zeiten eintragen.', wo: ['kontakt'],
-      info: () => (D.kontakt.notfall === I.START_TEL.notfall ? 'noch Platzhalter' : 'eingetragen: ' + D.kontakt.notfall), q: 'seiten.json → notfall, OPTIONEN.md „Support-Menü und Notfallnummer“' },
-    { id: 'kontakt', gr: 'vor', t: 'Kontaktdaten bestätigen', d: 'Beratungsnummer, support@ und die Bürozeiten bestätigen.', wo: ['kontakt'], q: 'README „Noch offen“ (Bestätigung Sales-Nummer, support@)' },
+    { id: 'notfall', gr: 'vor', t: 'Notfallnummer prüfen', d: 'Die Notfallnummer mit der Endung -99 ist die echte Nummer. Ändert sie sich, unter Kontakt und Zeiten eintragen.', wo: ['kontakt'],
+      info: () => 'eingetragen: ' + D.kontakt.notfall, q: 'seiten.json → notfall, OPTIONEN.md „Support-Menü und Notfallnummer“' },
+    { id: 'kontakt', gr: 'vor', t: 'Kontaktdaten bestätigen', d: 'Bestätigt: Vertrieb mit der Endung -60, support@ und die Bürozeiten.', wo: ['kontakt'], q: 'README „Noch offen“ (Bestätigung Sales-Nummer, support@)' },
     { id: 'fw', gr: 'vor', t: 'Fernwartungsdatei prüfen und hinterlegen', d: 'Die heutige Datei unter /fernwartung/cloudvibe-quicksupport.exe hat nur rund 183 KB, für RustDesk ungewöhnlich klein. Versionsangaben und Signatur lesen, ohne sie zu starten. Dann die neue Datei hinterlegen, die Adresse bleibt.', wo: ['dateien'],
       info: () => { const l = I.fwListe({ dateien: D.dateien }), neu = l.filter((e) => !e.start || e.daten || e.art === 'link').length; return neu ? (neu === 1 ? '1 Programm hinterlegt' : neu + ' Programme hinterlegt') : 'noch keine neue Datei'; }, q: 'Dokumente/Alte_Website/README.md „Fernwartung“, seiten.json fernwartung, basis.js data-fw-pfad' },
     { id: 'pdf', gr: 'vor', t: 'Kurzanleitung als PDF bereitstellen', d: 'Die Knöpfe „PDF herunterladen“ auf der Support-Seite und im Support-Menü holen die Datei aus Dateien, Dokumente. Dort die fertige Kurzanleitung hochladen.', wo: ['dateien'],
@@ -809,7 +829,7 @@
     { id: 'anbindung', gr: 'vor', t: 'Formulare und Termine anbinden', d: 'Ticket an Odoo Helpdesk, freie Zeiten an den echten Kalender mit Video-Tool, Newsletter an den Versand mit Bestätigungsmail. Die Mail je Bereich prüfen.', wo: ['Programmierer'], q: 'seiten/termin.js Z. 51 (Beispiel-Slots), README „Noch offen“ (Buchungssystem und Video-Tool)' },
     { id: 'cookie', gr: 'vor', t: 'Cookie-Abfrage mit Kategorien bauen', d: 'Notwendig, Statistik, Marketing und Externe Medien, mit Consent Mode v2. Der Odoo-Standard kennt keine Kategorien je Anbieter, im Testsystem prüfen.', wo: ['Programmierer'], q: 'OPTIONEN.md „Werbung und Statistik“' },
     { id: 'schema', gr: 'vor', t: 'Firmendaten für Google ergänzen', d: 'Schulungstermine als Event, News als Article mit Autor, dazu sameAs aus Social Media und das Gründungsjahr in den strukturierten Daten.', wo: ['Programmierer'], q: 'OPTIONEN.md „Ohne Pflege, beim Bau … noch ergänzen“' },
-    { id: 'og', gr: 'vor', t: 'Vorschaubild beim Teilen festlegen', d: 'Konzept 45 ist noch offen, Empfehlung B. Nach der Wahl wird das Bild auf allen Seiten eingebunden.', wo: ['Programmierer'], q: 'OPTIONEN.md Konzept 45, assets/og/' },
+    { id: 'og', gr: 'vor', t: 'Vorschaubild beim Teilen festlegen', d: 'Bild B aus Konzept 45 ist auf allen Seiten eingebunden. Die Wahl noch bestätigen, sonst wird das Bild getauscht.', wo: ['Programmierer'], q: 'OPTIONEN.md Konzept 45, assets/og/' },
     { id: 'rolle', gr: 'vor', t: 'Odoo-Rolle „Eingeschränkter Editor“ prüfen', d: 'Laut einer Fremdquelle darf die Rolle keine Bausteine einfügen, Weiterleitungen gehen nur im Entwicklermodus. Im Testsystem klären.', wo: ['Odoo-Einstellungen'], q: 'OPTIONEN.md „Bausteine je Seite“, Recherche_Editor_vollwertig.md' },
     { id: 'ablauf', gr: 'vor', t: 'Ablauf News und Social Media starten', d: 'Die Anträge bei Meta und LinkedIn dauern teils Wochen. Schritte, wer und wann stehen im Ablaufplan.', wo: ['ns'],
       info: () => `${NS.filter((p) => eErl(p.id)).length} von ${NS.length} Schritten erledigt`, q: 'Recherche_News_Schnittstellen_2026-12-14.md Abschnitte 2 und 3' },
@@ -818,6 +838,7 @@
     { id: 'seo-titel', gr: 'vor', t: 'Titel kürzen und SEO-Prüfung', d: 'Titel über 60 Zeichen kürzen (Lexikon, Microsoft-365-Backup, SelectLine, Ticket). Die SEO-Prüfung über alle Seiten muss ohne Fehler laufen.', wo: ['seo', 'Programmierer'], q: 'SEO_GEO_Plan Abschnitt 5, seo-pruefen.cjs' },
     { id: 'weiter', gr: 'vor', t: 'Weiterleitungen bestätigen', d: 'Jede alte Adresse hat ein Ziel. Die Ziele durchsehen, besonders /ti-fuer-apotheken.', wo: ['weiter'],
       info: () => `${D.weiter.filter((x) => x.sichtbar !== false).length} aktiv`, q: 'basis/weiterleitungen.json, livegang/weiterleitungen.csv' },
+    { id: 'sichern', gr: 'vor', t: 'Eingaben sichern und übergeben', d: 'Der Editor speichert nur in diesem Browser. Mit „Inhalte sichern“ oben auf dieser Seite lädst du alles als Datei herunter. Diese Datei übergeben, damit die Eingaben in die Website kommen.', wo: ['Intern klären'], q: 'Endabnahme_2026-12.md „Wie Editor-Eingaben in die echte Seite kommen“' },
     // ---- Beim Livegang: am Tag der Umstellung
     { id: 'noindex', gr: 'beim', t: 'Sperre für Suchmaschinen aufheben', d: 'Die Testfassung trägt auf allen Seiten noindex. Live entfällt das Tag, nur Login und „Inhalte pflegen“ bleiben gesperrt.', wo: ['Programmierer'], q: 'README „Staging, nicht indexieren“' },
     { id: 'adressen', gr: 'beim', t: 'Adressen, Canonical und Sitemap', d: 'Seiten unter den echten Pfaden von cloudvibe.de ausliefern, robots.txt, sitemap.xml und llms.txt aus dem Ordner livegang übernehmen.', wo: ['Programmierer'], q: 'Uebergabe_Coding/livegang/, Projektstand „flache Dateinamen → Canonical“' },
@@ -887,9 +908,19 @@
     haupt.innerHTML = kopf('Ersteinrichtung', `${ok} von ${n} erledigt`, '', '') +
       `<div class="ed-seg ed-e-tabs" role="group" aria-label="Ansicht">${[['liste', 'Checkliste Livegang'], ['ns', 'News und Social Media']].map(([k, t]) => `<button type="button" data-a="etab" data-t="${k}" class="${eTab === k ? 'an' : ''}" aria-pressed="${eTab === k}">${t}</button>`).join('')}</div>` +
       `<div class="ed-e-kopf"><p>${eTab === 'ns' ? 'Ablauf für Postiz und Odoo, beide selbst gehostet: Meldungen aus Fachquellen auswählen, als News einordnen, über Postiz auf Facebook, Instagram und LinkedIn teilen. Die Schritte der Reihe nach, je Schritt wer.' : 'Was vor, beim und nach dem Livegang zu tun ist: Beispiele und Platzhalter ersetzen, Technik umstellen, danach prüfen. Hake ab, was erledigt ist.'}</p>
+      ${eTab === 'ns' ? '' : '<div class="ed-e-sich"><button type="button" class="btn zw" id="edSichern">Inhalte sichern</button><span>Lädt alle Eingaben aus diesem Browser als Datei herunter. Nur so kommen sie in die Website.</span></div>'}
       <div class="ed-e-bar" role="progressbar" aria-label="Fortschritt" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${ok}"><i style="width:${n ? Math.round((ok / n) * 100) : 0}%"></i></div>
       <div class="ed-e-gr">${EGR.map(([g, t]) => { const a = L.filter((p) => p.gr === g), o = a.filter((p) => eErl(p.id)).length; return `<button type="button" data-a="egr" data-g="${g}" class="${o === a.length ? 'fertig' : ''}"><b>${t}</b><span>${o} von ${a.length} erledigt</span></button>`; }).join('')}</div></div>` +
       EGR.map(([g, t, s]) => `<section class="ed-e-sek" id="ein-${g}" aria-labelledby="ein-${g}-t"><div class="ed-e-sk"><h3 class="ed-h3 ed-h3-f" id="ein-${g}-t">${t}</h3><span class="ed-leise">${s}</span></div><div class="ed-liste">${L.filter((p) => p.gr === g).map(zeile).join('')}</div></section>`).join('') + (eTab === 'ns' ? '' : fuss('einrichtung'));
+    /* Inhalte sichern (Leon 16.12.2026): alle Editor-Eingaben dieses Browsers (localStorage 'cloudvibe-…') als eine JSON-Datei.
+       Die Datei wird in die Quellen übernommen; live ersetzt die Odoo-Datenbank diesen Weg. */
+    const sich = $('#edSichern'); if (sich) sich.onclick = () => {
+      const daten = {};
+      try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.indexOf('cloudvibe-') === 0) daten[k] = localStorage.getItem(k); } } catch (e) {}
+      const text = JSON.stringify({ art: 'cloudvibe-inhalte-sicherung', stand: new Date().toISOString(), wer: wer(), daten }, null, 1);
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'application/json' })); a.download = `cloudvibe-inhalte-${heuteIso}.json`; a.click();
+      toast(`Gesichert: ${Object.keys(daten).length} Bereiche in einer Datei`);
+    };
     $$('.ed-e-form', haupt).forEach((f) => (f.onsubmit = (ev) => {
       ev.preventDefault();
       const id = f.dataset.id, neu = Object.fromEntries($$('[data-f]', f).map((x) => [x.dataset.f, x.value.trim()]));
@@ -972,7 +1003,7 @@
     const k = D.kontakt;
     haupt.innerHTML = kopf('Kontakt und Zeiten', '', '', Z.startseite) +
       `<form class="ed-form ed-form-k" id="edKontakt"><div class="ed-felder">
-        ${feld('sales', 'Telefon Beratung', 'text', k.sales)}${feld('support', 'Telefon Support', 'text', k.support)}${feld('notfall', 'Telefon Notfall', 'text', k.notfall)}
+        ${feld('sales', 'Telefon Vertrieb', 'text', k.sales)}${feld('support', 'Telefon Support', 'text', k.support)}${feld('notfall', 'Telefon Notfall', 'text', k.notfall)}
         ${feld('zeiten', 'Bürozeiten', 'text', k.zeiten)}${feld('adresse', 'Büro (Straße)', 'text', k.adresse, 'voll')}
        </div><div class="ed-fb"><button class="btn" type="submit">Speichern</button></div></form>` + fuss('kontakt');
     $('#edKontakt').onsubmit = (e) => {

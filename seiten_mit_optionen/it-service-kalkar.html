@@ -2295,7 +2295,7 @@ body.dark .btr-p{background:color-mix(in srgb,var(--bg) 60%,var(--bg2));box-shad
     <div>
      <h5>Telefon</h5>
      <ul>
-      <li class="mail"><a href="tel:+492823890143460">+49 2823 8901434-60</a><small>Beratung und Anfragen</small></li>
+      <li class="mail"><a href="tel:+492823890143460">+49 2823 8901434-60</a><small>Vertrieb und Anfragen</small></li>
       <li class="mail"><a href="tel:+492823890143400">+49 2823 8901434-00</a><small>Support für Kundinnen und Kunden</small></li>
      </ul>
     </div>
@@ -2331,7 +2331,7 @@ body.dark .btr-p{background:color-mix(in srgb,var(--bg) 60%,var(--bg2));box-shad
   </div>
   <div class="fk-sp">
    <h4>Telefon</h4>
-   <ul><li><a href="tel:+492823890143460">+49 2823 8901434-60</a> <small>Beratung</small></li><li><a href="tel:+492823890143400">+49 2823 8901434-00</a> <small>Support</small></li></ul>
+   <ul><li><a href="tel:+492823890143460">+49 2823 8901434-60</a> <small>Vertrieb</small></li><li><a href="tel:+492823890143400">+49 2823 8901434-00</a> <small>Support</small></li></ul>
    <h4 class="fk-h2">Bürozeiten</h4>
    <ul><li>Mo bis Fr, 8 bis 17 Uhr</li></ul>
   </div>
@@ -4641,6 +4641,20 @@ const CV_INHALT = (function () {
       });
       const box = reihe.closest('.sozial') || reihe;
       box.style.display = sicht ? '' : 'none';
+    });
+  }
+
+  /* ---- Telekonnekt-Shops (Leon 16.12.2026): Adressen der Knöpfe mit data-shop="neu|wechsler" auf Gesundheitswesen und Telematikinfrastruktur.
+     Leeres Feld = Knopf ausgeblendet; sind beide leer, verschwindet der ganze Kasten. Eigener Schlüssel, damit die Adressen nicht in sameAs landen. ---- */
+  if (d.shops) {
+    $$('a[data-shop]').forEach((a) => {
+      const url = d.shops[a.dataset.shop], ok = /^https:\/\//.test(url || '');
+      a.hidden = !ok; a.style.display = ok ? '' : 'none';
+      if (ok) a.href = url;
+    });
+    $$('.tk-shops, .hk-rechts').forEach((box) => {
+      const l = $$('a[data-shop]', box);
+      if (l.length && l.every((a) => a.hidden)) (box.closest('#shop') || box).style.display = 'none';
     });
   }
 

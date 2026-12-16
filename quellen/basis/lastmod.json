@@ -4,8 +4,8 @@
   "datum": "2026-12-14"
  },
  "/gesundheitswesen": {
-  "hash": "a904799eda9f",
-  "datum": "2026-12-14"
+  "hash": "61dbc446e6d4",
+  "datum": "2026-12-16"
  },
  "/gesundheitswesen/arztpraxen": {
   "hash": "91054e01681a",
@@ -20,8 +20,8 @@
   "datum": "2026-12-14"
  },
  "/gesundheitswesen/telematikinfrastruktur": {
-  "hash": "40ccdad20ed8",
-  "datum": "2026-12-14"
+  "hash": "148a074bc517",
+  "datum": "2026-12-16"
  },
  "/sicherheits-check": {
   "hash": "b3caf320a5a4",

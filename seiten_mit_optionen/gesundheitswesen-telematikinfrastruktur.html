@@ -1639,8 +1639,8 @@ body.dark .btr-p{background:color-mix(in srgb,var(--bg) 60%,var(--bg2));box-shad
   </div>
   <nav class="hk-rechts glas" aria-label="TI-Ausstattung bestellen">
    <p class="hk-k">Ausstattung bei Telekonnekt</p>
-   <a class="hk-z" href="https://direkt.telekonnekt.de/partner/cloudvibe/praxen" target="_blank" rel="noopener"><span class="hk-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span><b>Neu in der TI</b><small>Zum Neukunden-Shop</small></span><svg class="pf" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-   <a class="hk-z" data-sz-w="k2" style="--sz-r:52px" href="https://direkt.telekonnekt.de/partner/cloudvibe/praxen/wechsler" target="_blank" rel="noopener"><span class="hk-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13l-3-3M20 15H7l3 3"/></svg></span><span><b>Schon angebunden</b><small>Zum Wechsler-Shop</small></span><svg class="pf" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+   <a class="hk-z" data-shop="neu" href="https://direkt.telekonnekt.de/partner/cloudvibe/praxen" target="_blank" rel="noopener"><span class="hk-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span><b>Neu in der TI</b><small>Zum Neukunden-Shop</small></span><svg class="pf" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+   <a class="hk-z" data-shop="wechsler" data-sz-w="k2" style="--sz-r:52px" href="https://direkt.telekonnekt.de/partner/cloudvibe/praxen/wechsler" target="_blank" rel="noopener"><span class="hk-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13l-3-3M20 15H7l3 3"/></svg></span><span><b>Schon angebunden</b><small>Zum Wechsler-Shop</small></span><svg class="pf" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </nav>
  </div>
 </section>
@@ -1889,7 +1889,7 @@ body.dark .btr-p{background:color-mix(in srgb,var(--bg) 60%,var(--bg2));box-shad
     <div>
      <h5>Telefon</h5>
      <ul>
-      <li class="mail"><a href="tel:+492823890143460">+49 2823 8901434-60</a><small>Beratung und Anfragen</small></li>
+      <li class="mail"><a href="tel:+492823890143460">+49 2823 8901434-60</a><small>Vertrieb und Anfragen</small></li>
       <li class="mail"><a href="tel:+492823890143400">+49 2823 8901434-00</a><small>Support für Kundinnen und Kunden</small></li>
      </ul>
     </div>
@@ -1925,7 +1925,7 @@ body.dark .btr-p{background:color-mix(in srgb,var(--bg) 60%,var(--bg2));box-shad
   </div>
   <div class="fk-sp">
    <h4>Telefon</h4>
-   <ul><li><a href="tel:+492823890143460">+49 2823 8901434-60</a> <small>Beratung</small></li><li><a href="tel:+492823890143400">+49 2823 8901434-00</a> <small>Support</small></li></ul>
+   <ul><li><a href="tel:+492823890143460">+49 2823 8901434-60</a> <small>Vertrieb</small></li><li><a href="tel:+492823890143400">+49 2823 8901434-00</a> <small>Support</small></li></ul>
    <h4 class="fk-h2">Bürozeiten</h4>
    <ul><li>Mo bis Fr, 8 bis 17 Uhr</li></ul>
   </div>
@@ -4237,6 +4237,20 @@ const CV_INHALT = (function () {
       });
       const box = reihe.closest('.sozial') || reihe;
       box.style.display = sicht ? '' : 'none';
+    });
+  }
+
+  /* ---- Telekonnekt-Shops (Leon 16.12.2026): Adressen der Knöpfe mit data-shop="neu|wechsler" auf Gesundheitswesen und Telematikinfrastruktur.
+     Leeres Feld = Knopf ausgeblendet; sind beide leer, verschwindet der ganze Kasten. Eigener Schlüssel, damit die Adressen nicht in sameAs landen. ---- */
+  if (d.shops) {
+    $$('a[data-shop]').forEach((a) => {
+      const url = d.shops[a.dataset.shop], ok = /^https:\/\//.test(url || '');
+      a.hidden = !ok; a.style.display = ok ? '' : 'none';
+      if (ok) a.href = url;
+    });
+    $$('.tk-shops, .hk-rechts').forEach((box) => {
+      const l = $$('a[data-shop]', box);
+      if (l.length && l.every((a) => a.hidden)) (box.closest('#shop') || box).style.display = 'none';
     });
   }
 

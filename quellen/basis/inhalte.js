@@ -178,6 +178,20 @@ const CV_INHALT = (function () {
     });
   }
 
+  /* ---- Telekonnekt-Shops (Leon 16.12.2026): Adressen der Knöpfe mit data-shop="neu|wechsler" auf Gesundheitswesen und Telematikinfrastruktur.
+     Leeres Feld = Knopf ausgeblendet; sind beide leer, verschwindet der ganze Kasten. Eigener Schlüssel, damit die Adressen nicht in sameAs landen. ---- */
+  if (d.shops) {
+    $$('a[data-shop]').forEach((a) => {
+      const url = d.shops[a.dataset.shop], ok = /^https:\/\//.test(url || '');
+      a.hidden = !ok; a.style.display = ok ? '' : 'none';
+      if (ok) a.href = url;
+    });
+    $$('.tk-shops, .hk-rechts').forEach((box) => {
+      const l = $$('a[data-shop]', box);
+      if (l.length && l.every((a) => a.hidden)) (box.closest('#shop') || box).style.display = 'none';
+    });
+  }
+
   /* ---- Firmendaten im JSON-LD (Chat 29): Social-Adressen als sameAs, Gründungsjahr als foundingDate (aus der Ersteinrichtung) ---- */
   if (d.social || (d.firma && d.firma.gruendung)) {
     $$('script[type="application/ld+json"]').forEach((s) => {

@@ -325,6 +325,12 @@ body.dark .ed-google b{color:#8AB4F8}body.dark .ed-google small,body.dark .ed-go
 body.dark .ed-e-hinweis{background:color-mix(in srgb,#D99A1E 13%,var(--bg));border-color:color-mix(in srgb,#D99A1E 40%,transparent);border-left-color:#D99A1E}
 .ed-e-kopf{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:18px 20px;display:grid;gap:14px}
 .ed-e-kopf p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.5}
+/* Endabnahme 16.12.2026: „Inhalte sichern“ in der Ersteinrichtung, Hinweiszeilen unter den Telekonnekt-Feldern */
+.ed-e-sich{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.ed-e-sich span{color:var(--muted);font-size:14px;line-height:1.45;flex:1 1 240px}
+.ed-shop-wo{display:flex;gap:6px 14px;flex-wrap:wrap;margin-top:6px;color:var(--muted);font-size:13px;line-height:1.4}
+.ed-shop-wo .ed-reset{margin-left:auto}
+.ed-shop-hinweis{margin:4px 0 18px}
 .ed-e-bar{height:8px;border-radius:100px;background:var(--bg2);overflow:hidden}
 .ed-e-bar i{display:block;height:100%;min-width:8px;background:var(--accent);border-radius:inherit;transition:width .3s}
 .ed-e-gr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
