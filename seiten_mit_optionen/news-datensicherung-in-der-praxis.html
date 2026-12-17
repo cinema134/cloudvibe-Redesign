@@ -275,6 +275,10 @@ body.hvA .uhero .welle{display:block}
 .nk h3{font-size:19px;margin-bottom:10px;transition:color .25s}
 .nk:hover h3{color:var(--blau-t)}
 .nk p{font-size:15px;color:var(--muted)}
+/* Titelbild, Quelle und KI-Hinweis aus dem Editor (Leon 17.12.2026) */
+.nk-bild.mit{position:relative;background:var(--bg2) center/cover no-repeat}
+.nk-ki{position:absolute;right:10px;bottom:10px;font:600 12px/1 'Mozilla Text',sans-serif;color:#fff;background:rgba(20,23,28,.74);border-radius:999px;padding:5px 10px}
+.nk-hw{display:block;margin-top:12px;font-size:13px;color:var(--muted)}
 @media(max-width:1000px){.news-reihe{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){.news-reihe{grid-template-columns:minmax(0,1fr)}}
 /* Drei Unterkarten nebeneinander (TI: für wen; Managed Services: Branchen) */
@@ -4080,8 +4084,10 @@ const CV_INHALT = (function () {
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fwSetzen); else fwSetzen();
 
+  // News: Quelle und KI-Hinweis unter dem Kurztext (Leon 17.12.2026). Nur Text, denn die ganze Karte ist ein Link; der Link zur Quelle steht im Beitrag.
+  const newsHinweis = (n) => { const t = [n.quelle ? 'Quelle: ' + esc(n.quelle) : '', n.textKi ? 'Text mit KI erstellt' : ''].filter(Boolean).join(' · '); return t ? `<span class="nk-hw">${t}</span>` : ''; };
   const K = kontaktDaten(d && d.kontakt), minuten = (z) => +z.split(':')[0] * 60 + +z.split(':')[1];
-  const api = { KEY, ICONS, svg, esc, datumLang, telIntl, telHref, START_TEL, START_KONTAKT, TAGE, kontaktDaten, kontakt: K, daten: d || {}, lokal: lokal || {}, start,
+  const api = { KEY, ICONS, svg, esc, datumLang, newsHinweis, telIntl, telHref, START_TEL, START_KONTAKT, TAGE, kontaktDaten, kontakt: K, daten: d || {}, lokal: lokal || {}, start,
     zeitSatz: () => zeitTexte(K).text.satz, // „Montag bis Freitag von 8 bis 17 Uhr“
     offen: (tag, min) => { const z = K.oeffnung[TAGE[tag][0]]; return !!z && min >= minuten(z[0]) && min < minuten(z[1]); }, // tag 0 = Montag, min = Minuten seit Mitternacht
     FW_START, fwListe, fwWahl, fwSys,
@@ -4106,7 +4112,7 @@ const CV_INHALT = (function () {
   if (d.news) {
     const l = d.news.filter((n) => n.sichtbar !== false).sort((a, b) => String(b.datum).localeCompare(String(a.datum)));
     const ziel = $$('a.nk')[0] ? $$('a.nk')[0].getAttribute('href') : '#';
-    const karte = (n, mitKat) => `<a class="nk" href="${esc(ziel)}"${mitKat ? ` data-kat="${esc((n.kat || []).join(' '))}"` : ''}><div class="nk-bild"></div><div class="nk-txt"><div class="nk-meta"><span>${esc(n.rubrik === 'Gesundheitswesen' ? BEGRIFF_START : n.rubrik)}</span><span><time datetime="${esc(n.datum)}">${datumLang(n.datum)}</time></span>${n.beispiel ? '<em class="st-bsp">Beispiel</em>' : ''}</div><h3>${esc(n.titel)}</h3><p>${esc(n.text)}</p></div></a>`;
+    const karte = (n, mitKat) => `<a class="nk" href="${esc(ziel)}"${mitKat ? ` data-kat="${esc((n.kat || []).join(' '))}"` : ''}>${n.bild ? `<div class="nk-bild mit" role="img" aria-label="${esc(n.bildAlt || n.titel)}" style="background-image:url(${esc(n.bild)})">${n.bildKi ? '<span class="nk-ki">Bild: KI-generiert</span>' : ''}</div>` : '<div class="nk-bild"></div>'}<div class="nk-txt"><div class="nk-meta"><span>${esc(n.rubrik === 'Gesundheitswesen' ? BEGRIFF_START : n.rubrik)}</span><span><time datetime="${esc(n.datum)}">${datumLang(n.datum)}</time></span>${n.beispiel ? '<em class="st-bsp">Beispiel</em>' : ''}</div><h3>${esc(n.titel)}</h3><p>${esc(n.text)}</p>${newsHinweis(n)}</div></a>`;
     $$('.news-alle').forEach((box) => (box.innerHTML = l.map((n) => karte(n, true)).join('')));
     if (CV_SEITE_ID === 'startseite' || $$('.news-reihe').some((r) => !r.classList.contains('news-alle') && r.closest('#news'))) {
       $$('#news .news-reihe').forEach((box) => { if (!box.classList.contains('news-alle')) box.innerHTML = l.slice(0, 3).map((n) => karte(n, false)).join(''); });

@@ -173,11 +173,16 @@
       vorEntfernen: (a) => (D.termine.some((t) => t.art === a.id) ? 'Zu dieser Art gibt es Termine. Erst die Termine entfernen.' : ''),
     },
     news: {
-      titel: 'News', neu: 'Beitrag hinzufügen', oben: () => '<p class="ed-wo ed-wo-l">Hier pflegt ihr die Karten auf News und Startseite. Einen eigenen Beitrag mit Text gibt es noch nicht, jede Karte öffnet den Beispielbeitrag. Mit Odoo schreibt ihr den Beitrag im Blog, die Karte entsteht dort von selbst.</p>', ziel: Z.news, zusatz: () => `${D.news.filter((n) => n.sichtbar !== false).length} auf der Website`,
+      titel: 'News', neu: 'Beitrag hinzufügen', oben: () => '<p class="ed-wo ed-wo-l">Hier pflegt ihr die Karten auf News und Startseite. Einen eigenen Beitrag mit Text gibt es noch nicht, jede Karte öffnet den Beispielbeitrag. Mit Odoo schreibt ihr den Beitrag im Blog, die Karte entsteht dort von selbst. Ist Bild oder Text mit KI erstellt, setzt den Haken: Die Karte zeigt dann den Hinweis.</p>', ziel: Z.news, zusatz: () => `${D.news.filter((n) => n.sichtbar !== false).length} auf der Website`,
       kopf: ['', 'Titel', 'Datum', 'Rubrik', 'Website', ''], spalten: '28px 2fr 0.9fr 1fr 128px 116px', sortiert: 'neu',
       zeile: (n, i) => `<span></span><b class="ed-kurz">${esc(n.titel) || '<em>Ohne Titel</em>'}</b><span>${esc(I.datumLang(n.datum))}</span><span class="ed-leise">${esc(n.rubrik)}</span>${schalter(n.sichtbar !== false, i)}`,
-      leer: () => ({ titel: '', datum: heuteIso, rubrik: 'Unternehmen', kat: ['unternehmen'], text: '', beispiel: false, sichtbar: true }),
-      felder: [['titel', 'Titel', 'text', 'voll'], ['datum', 'Datum', 'date'], ['rubrik', 'Rubrik', 'select:' + RUBRIK.join('|')], ['text', 'Kurztext', 'textarea', 'voll'], ['kat', 'Filter auf der News-Seite', 'kat', 'voll'], ['sichtbar', 'Auf der Website zeigen', 'schalter']],
+      leer: () => ({ titel: '', datum: heuteIso, rubrik: 'Unternehmen', kat: ['unternehmen'], text: '', bild: '', bildAlt: '', bildKi: false, textKi: false, quelle: '', quelleLink: '', beispiel: false, sichtbar: true }),
+      /* Bild, Quelle und KI-Hinweise (Leon 17.12.2026: „wenn das Bild generiert ist bitte einen Verweis dran schreiben genauso für den Text“).
+         Gleiche Felder beim Eintragen hier und beim Einspielen (Inhalte sichern → inhalte_uebernehmen, später Odoo-Blog und Modul „News-Quellen“). */
+      felder: [['titel', 'Titel', 'text', 'voll'], ['datum', 'Datum', 'date'], ['rubrik', 'Rubrik', 'select:' + RUBRIK.join('|')], ['text', 'Kurztext', 'textarea', 'voll'], ['kat', 'Filter auf der News-Seite', 'kat', 'voll'],
+        ['bild', 'Titelbild', 'newsbild'], ['bildAlt', 'Bildbeschreibung (für Screenreader und Google)', 'text', 'voll'], ['quelle', 'Quelle (Name)', 'text'], ['quelleLink', 'Link zur Quelle', 'url'],
+        ['ki', 'Mit KI erstellt', 'ki'], ['sichtbar', 'Auf der Website zeigen', 'schalter']],
+      pruefe: (w) => (w.quelleLink && !/^https?:\/\/\S+\.\S+/.test(w.quelleLink) ? ['quelleLink', 'Bitte den Link vollständig eintragen, mit https://'] : w.quelleLink && !w.quelle ? ['quelle', 'Bitte zum Link auch den Namen der Quelle eintragen'] : null),
     },
     stellen: {
       titel: 'Stellen', neu: 'Stelle hinzufügen', ziel: Z.karriere + '#stellen', zusatz: () => `${D.stellen.length} ausgeschrieben`,
@@ -205,7 +210,8 @@
   const QZ = '<svg class="ed-k-q" viewBox="0 0 32 24" aria-hidden="true"><path d="M0 24V13.6C0 5.9 4.3 1.2 12 0l1.3 3.4C8.6 4.6 6.6 7.3 6.4 11H12v13H0zm19 0V13.6C19 5.9 23.3 1.2 31 0l1 3.4c-4.7 1.2-6.7 3.9-6.9 7.6H31v13H19z"/></svg>';
   LISTEN.arten.karte = (a) => `<div class="ed-k-in ed-k-web"><span class="ed-ic gross">${I.svg(a.icon)}</span><h3 class="ed-k-h">${esc(a.titel) || ohne('Ohne Namen')}</h3><p class="ed-k-p">${esc(a.text)}</p><span class="ed-k-zeile">${esc(a.dauer)}</span></div>`;
   LISTEN.arten.fussText = (a) => { const n = D.termine.filter((t) => t.art === a.id && t.datum >= heuteIso).length; return n ? `${n} ${n === 1 ? 'Termin' : 'Termine'}` : 'keine Termine'; };
-  LISTEN.news.karte = (n) => `<span class="ed-k-nkbild" aria-hidden="true"></span><div class="ed-k-in ed-k-web"><span class="ed-k-gross"><span>${esc(n.rubrik)}</span><span>${esc(I.datumLang(n.datum))}</span>${n.beispiel ? '<em class="ed-bsp">Beispiel</em>' : ''}</span><h3 class="ed-k-h">${esc(n.titel) || ohne('Ohne Titel')}</h3><p class="ed-k-p">${esc(n.text)}</p></div>`;
+  // Bild und Hinweise wie auf der Website (basis/inhalte.js: I.newsBild, I.newsHinweis)
+  LISTEN.news.karte = (n) => `<span class="ed-k-nkbild${n.bild ? ' mit' : ''}"${n.bild ? ` style="background-image:url(${esc(n.bild)})"` : ''} aria-hidden="true">${n.bild && n.bildKi ? '<span class="nk-ki">Bild: KI-generiert</span>' : ''}</span><div class="ed-k-in ed-k-web"><span class="ed-k-gross"><span>${esc(n.rubrik)}</span><span>${esc(I.datumLang(n.datum))}</span>${n.beispiel ? '<em class="ed-bsp">Beispiel</em>' : ''}${n.bild && !n.bildAlt ? '<em class="ed-bsp ed-fehlt">Bildbeschreibung fehlt</em>' : ''}</span><h3 class="ed-k-h">${esc(n.titel) || ohne('Ohne Titel')}</h3><p class="ed-k-p">${esc(n.text)}</p>${I.newsHinweis(n)}</div>`;
   LISTEN.stellen.karte = (s) => `<div class="ed-k-in ed-k-web">${s.beispiel ? '<span class="ed-k-gross"><em class="ed-bsp">Beispiel</em></span>' : ''}<h3 class="ed-k-h">${esc(s.titel) || ohne('Ohne Titel')}</h3><span class="ed-k-zeile">${esc([s.ort, s.art].filter(Boolean).join(' · '))}</span><p class="ed-k-p">${esc(s.kurz)}</p></div>`;
   LISTEN.stellen.fussText = () => '';
   LISTEN.stimmen.karte = (s) => { const br = (BRANCHE.find((b) => b[0] === s.branche) || ['', ''])[1], un = (UNTER.find((b) => b[0] === s.unterbereich) || ['', ''])[1]; const fehlt = !s.rolle || !s.ort || (s.offen && !s.freigabe); return `<div class="ed-k-in ed-k-web"><span class="ed-k-gross"><span>${esc([br, s.unterbereich ? un : ''].filter(Boolean).join(' · '))}</span>${s.beispiel ? '<em class="ed-bsp">Beispiel</em>' : ''}${fehlt && !s.beispiel ? '<em class="ed-bsp ed-fehlt">Angaben fehlen</em>' : ''}</span>${QZ}<blockquote class="ed-k-zit">„${esc(s.zitat)}“</blockquote><span class="ed-k-wer"><b>${esc(s.name) || ohne('Ohne Namen')}</b>${[s.rolle, s.betrieb, s.ort].some(Boolean) ? `<span>${esc([s.rolle, s.betrieb, s.ort].filter(Boolean).join(', '))}</span>` : ''}</span></div>`; };
@@ -230,7 +236,7 @@
       <p class="ed-vb-info">${esc(wann)}</p>${andere && aktivJetzt && D.banner.indexOf(andere) < (form ? form.i : D.banner.length) ? `<p class="ed-vb-info warn">Es ist schon ein anderer Hinweis aktiv. Gezeigt wird immer nur der oberste aktive.</p>` : ''}
       <p class="ed-vb-info">Oben über jeder Seite, auf dem Handy linksbündig. Besucher können ihn schließen.</p>`;
   };
-  LISTEN.news.vorschau = (n) => `<article class="ed-vn"><span class="ed-vn-bild"></span><div><span class="ed-k-meta">${esc(n.rubrik)} · ${esc(dLang(n.datum))}</span><b>${esc(n.titel) || '<i>Titel</i>'}</b><p>${esc(n.text) || '<i>Kurztext</i>'}</p><span class="ed-anf">Weiterlesen →</span></div></article><p class="ed-vb-info">Karte auf der News-Seite und in „Aktuelles“ auf der Startseite.</p>`;
+  LISTEN.news.vorschau = (n) => `<article class="ed-vn"><span class="ed-vn-bild${n.bild ? ' mit' : ''}"${n.bild ? ` style="background-image:url(${esc(n.bild)})"` : ''}>${n.bild && n.bildKi ? '<span class="nk-ki">Bild: KI-generiert</span>' : ''}</span><div><span class="ed-k-meta">${esc(n.rubrik)} · ${esc(dLang(n.datum))}</span><b>${esc(n.titel) || '<i>Titel</i>'}</b><p>${esc(n.text) || '<i>Kurztext</i>'}</p>${I.newsHinweis(n)}<span class="ed-anf">Weiterlesen →</span></div></article><p class="ed-vb-info">Karte auf der News-Seite und in „Aktuelles“ auf der Startseite.${n.bildKi && !n.bild ? ' Der Haken „Bild“ wirkt erst, wenn ein Titelbild gewählt ist.' : ''}</p>`;
   LISTEN.team.vorschau = (p) => `<div class="ed-vt"><span class="ed-vt-foto${p.foto ? ' mit' : ''}"${p.foto ? ` style="background-image:url(${p.foto})"` : ''}>${p.foto ? '' : esc((p.name || '?').split(' ').map((x) => x[0]).slice(0, 2).join(''))}</span><b>${esc(p.name) || '<i>Name</i>'}</b><span>${esc(p.rolle) || '<i>Rolle</i>'}</span></div><p class="ed-vb-info">${p.sichtbar === false ? 'Ausgeblendet: erscheint nicht auf der Team-Seite.' : 'So steht die Person auf der Team-Seite.'}</p>`;
   LISTEN.stimmen.vorschau = (s) => `<figure class="ed-vs"><blockquote>„${esc(s.zitat) || '<i>Zitat</i>'}“</blockquote><figcaption><b>${esc(s.name) || '<i>Name</i>'}</b><span>${esc([s.rolle, s.betrieb, s.ort].filter(Boolean).join(', '))}</span></figcaption></figure><p class="ed-vb-info">${s.freigabe ? 'Freigabe liegt vor.' : 'Ohne Freigabedatum bitte nicht veröffentlichen.'}</p>`;
   LISTEN.arten.vorschau = (a) => `<div class="ed-vk"><span class="ed-ic gross">${I.svg(a.icon || 'hut')}</span><div><b>${esc(a.titel) || '<i>Name</i>'}</b><p>${esc(a.text) || '<i>Kurztext</i>'}</p><em>${esc(a.dauer)}</em></div></div>`;
@@ -898,7 +904,7 @@
     { id: 'ns-linkedin', gr: 'vor', wer: ['Leon'], t: 'LinkedIn: App verifizieren lassen', d: 'Nur wenn eine LinkedIn-Unternehmensseite gepflegt wird. Die App braucht eine Verifizierung und den Antrag „Advertising API“, sonst laufen die Zugänge ab.', q: 'Recherche Abschnitt 2, docs.postiz.com/self-host/providers/linkedin-page' },
     { id: 'ns-server', gr: 'vor', wer: ['Server/IT'], t: 'Server für Postiz bereitstellen', d: 'Docker mit PostgreSQL, Redis und Temporal, dazu Speicher für Bilder und E-Mail-Versand.', q: 'Recherche Abschnitt 2 „Selbsthosting“' },
     { id: 'ns-kanaele', gr: 'vor', wer: ['Leon'], t: 'Kanäle in Postiz verbinden', d: 'Nach der Freigabe der Apps die Facebook-Seite, Instagram und, falls gepflegt, die LinkedIn-Seite verbinden.', q: 'Recherche Abschnitt 2 „Kanäle“' },
-    { id: 'ns-modul', gr: 'vor', wer: ['Programmierer'], t: 'Odoo-Modul „News-Quellen“ beauftragen', d: 'Odoo liest keine fremden Feeds ein. Das Modul holt die Feeds stündlich ab, listet die Meldungen und legt per Knopf „Als News übernehmen“ einen Blog-Entwurf an. Geschätzt 2 bis 3 Tage.', q: 'Recherche Abschnitt 3, Schritte 1 und 2, Tabelle „Fremde Feeds einlesen“' },
+    { id: 'ns-modul', gr: 'vor', wer: ['Programmierer'], t: 'Odoo-Modul „News-Quellen“ beauftragen', d: 'Odoo liest keine fremden Feeds ein. Das Modul holt die Feeds stündlich ab, listet die Meldungen und legt per Knopf „Als News übernehmen“ einen Blog-Entwurf an. Quelle und Link füllt es dabei vor. Der Entwurf braucht dieselben Felder wie die News im Editor: Titelbild mit Bildbeschreibung, Quelle mit Link und je einen Haken „Bild mit KI erstellt“ und „Text mit KI erstellt“, die als Hinweis an Karte und Beitrag erscheinen. Geschätzt 2 bis 3 Tage.', q: 'Recherche Abschnitt 3, Schritte 1 und 2, Tabelle „Fremde Feeds einlesen“' },
     { id: 'ns-quellen', gr: 'vor', wer: ['Leon'], t: 'Startquellen festlegen', d: 'Vorschlag: heise Security, Bürger-CERT, Allianz für Cyber-Sicherheit, gematik, KBV, DATEV, dazu BRAK beA, falls Anwälte Zielgruppe sind.', q: 'Recherche Abschnitt 1 „Vorschlag Startauswahl“' },
     { id: 'ns-regeln', gr: 'vor', wer: ['Leon'], t: 'Regeln für Übernahmen festlegen', d: 'Überschrift, Datum, Link und eine eigene Einordnung in zwei bis vier Sätzen. Keine ganzen Artikel. Nur bei heise darf zusätzlich der Anreißer aus dem Feed stehen, mit Link zum Artikel. Bilder nie aus Feeds, eigenes Titelbild.', q: 'Recherche Abschnitte 3 und 4' },
     { id: 'ns-feed', gr: 'beim', wer: ['Programmierer'], t: 'Blog-Feed der News prüfen', d: 'Odoo liefert den Feed des News-Blogs von Haus aus unter /blog/<blog>/feed. Die News sollen unter /news liegen, deshalb die Adresse des Feeds, die Links darin und das Bild prüfen.', q: 'Recherche Abschnitt 3, Tabelle „Atom-Feed“' },
@@ -1081,6 +1087,8 @@
     const teile = L.felder.map(([k, label, typ, kl = '']) => {
       if (typ === 'schalter') return `<div class="ed-feld voll ed-feld-sch"><button type="button" class="ed-sch${w[k] !== false ? ' an' : ''}" data-f="${k}" data-typ="schalter" aria-pressed="${w[k] !== false}"><i></i></button><span>${label}</span></div>`;
       if (typ === 'foto') return `<div class="ed-feld voll ed-feld-foto"><span class="ed-foto gross${w.foto ? ' mit' : ''}" id="edFotoB"${w.foto ? ` style="background-image:url(${w.foto})"` : ''}></span><span class="ed-foto-k"><label class="btn zw">Foto wählen<input type="file" accept="image/*" id="edFoto" hidden></label>${w.foto ? '<button type="button" class="ed-reset" id="edFotoWeg">Foto entfernen</button>' : ''}</span></div>`;
+      if (typ === 'newsbild') return `<div class="ed-feld voll ed-feld-nbild"><span class="ed-lab">${label}</span><span class="ed-nbild${w.bild ? ' mit' : ''}" id="edNBildB"${w.bild ? ` style="background-image:url(${esc(w.bild)})"` : ''}>${w.bild ? '' : 'Noch kein Bild. Am besten 1200 × 630 Pixel, eigenes oder lizenziertes Bild, nie eines aus der Quelle.'}</span><span class="ed-foto-k"><label class="btn zw">${w.bild ? 'Bild ersetzen' : 'Bild wählen'}<input type="file" accept="image/*" id="edNBild" hidden></label>${w.bild ? '<button type="button" class="ed-reset" id="edNBildWeg">Bild entfernen</button>' : ''}</span></div>`;
+      if (typ === 'ki') return `<div class="ed-feld voll"><span class="ed-lab">${label}</span><div class="ed-chips">${[['bildKi', 'Bild'], ['textKi', 'Text']].map(([f, t]) => `<label class="ed-chip"><input type="checkbox" data-f="${f}" data-typ="haken"${w[f] ? ' checked' : ''}><span>${t}</span></label>`).join('')}</div><small class="ed-hilfe">Die Karte zeigt dann „Bild: KI-generiert“ bzw. „Text mit KI erstellt“.</small></div>`;
       if (typ === 'art') return `<div class="ed-feld ${kl}"><label for="ed-art">${label}</label><span class="ed-wahl"><span class="ed-ic" id="edArtIc">${I.svg(artVon(w.art).icon)}</span><select id="ed-art" data-f="art">${D.arten.map((a) => `<option value="${esc(a.id)}"${a.id === w.art ? ' selected' : ''}>${esc(a.titel)}</option>`).join('')}</select></span></div>`;
       if (typ === 'icon') return `<div class="ed-feld ${kl}"><span class="ed-lab">${label}</span><div class="ed-icons" role="group" aria-label="Icon">${Object.keys(I.ICONS).map((n) => `<button type="button" class="ed-icon${w.icon === n ? ' an' : ''}" data-icon="${n}" aria-pressed="${w.icon === n}" aria-label="Icon ${n}">${I.svg(n)}</button>`).join('')}</div></div>`;
       if (typ === 'kat') return `<div class="ed-feld ${kl}"><span class="ed-lab">${label}</span><div class="ed-chips">${KAT.map(([v, t]) => `<label class="ed-chip"><input type="checkbox" data-kat="${v}"${(w.kat || []).includes(v) ? ' checked' : ''}><span>${t}</span></label>`).join('')}</div></div>`;
@@ -1102,6 +1110,7 @@
       $$('[data-f]', f).forEach((x) => {
         const k = x.dataset.f;
         if (x.dataset.typ === 'schalter') w[k] = x.classList.contains('an');
+        else if (x.dataset.typ === 'haken') w[k] = x.checked;
         else if (x.dataset.typ === 'seg') w[k] = ($('button.an', x) || {}).dataset?.o || '';
         else w[k] = x.value;
       });
@@ -1140,6 +1149,19 @@
       img.src = URL.createObjectURL(datei);
     };
     const fw = $('#edFotoWeg'); if (fw) fw.onclick = () => { lies(); w.foto = ''; zeigeForm(); };
+    // Titelbild der News: auf 1200 × 630 zugeschnitten (passt auch als Vorschaubild beim Teilen), als JPEG im Browser-Speicher
+    const nb = $('#edNBild');
+    if (nb) nb.onchange = () => {
+      const datei = nb.files[0]; if (!datei) return;
+      const img = new Image(); img.onload = () => {
+        const c = document.createElement('canvas'), W = 1200, H = 630, r = Math.max(W / img.width, H / img.height);
+        c.width = W; c.height = H; c.getContext('2d').drawImage(img, (W - img.width * r) / 2, (H - img.height * r) / 2, img.width * r, img.height * r);
+        lies(); w.bild = c.toDataURL('image/jpeg', 0.8); zeigeForm();
+      };
+      img.onerror = () => toast('Dieses Bild lässt sich nicht lesen');
+      img.src = URL.createObjectURL(datei);
+    };
+    const nw = $('#edNBildWeg'); if (nw) nw.onclick = () => { lies(); w.bild = ''; w.bildKi = false; zeigeForm(); };
     f.onsubmit = (e) => {
       e.preventDefault(); lies();
       const pflicht = { team: 'name', termine: 'datum', arten: 'titel', news: 'titel', stellen: 'titel', stimmen: 'zitat', banner: 'text', weiter: 'alt', lexikon: 't' }[form.liste];

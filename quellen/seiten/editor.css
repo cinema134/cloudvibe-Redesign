@@ -102,6 +102,14 @@ body.dark .ed-marke img{filter:brightness(1.45) saturate(1.15)}
 .ed-feld-foto{display:flex;align-items:center;gap:18px}
 .ed-foto-k{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .ed-foto-k label.btn{cursor:pointer;color:var(--text)}
+/* News: Titelbild, KI-Haken (17.12.2026) */
+.ed-feld-nbild{display:grid;gap:10px}
+.ed-nbild{display:grid;place-items:center;aspect-ratio:1200/630;max-width:420px;border-radius:12px;border:1px dashed var(--line);background:var(--bg2) center/cover no-repeat;color:var(--muted);font-size:14px;line-height:1.45;text-align:center;padding:16px}
+.ed-nbild.mit{border-style:solid;padding:0}
+.ed-hilfe{display:block;font-size:13px;color:var(--muted);margin-top:6px}
+.ed-k-nkbild.mit,.ed-vn-bild.mit{height:auto;aspect-ratio:16/10;background:var(--bg2) center/cover no-repeat;position:relative}
+.ed-vn-bild.mit{aspect-ratio:16/10}
+.ed .nk-hw,.ed-vn .nk-hw{margin-top:2px}
 .ed-wahl{display:flex;align-items:center;gap:10px}
 .ed-wahl select{flex:1}
 .ed-seg{display:flex;border:1px solid color-mix(in srgb,var(--text) 18%,transparent);border-radius:11px;overflow:hidden;min-height:44px}
