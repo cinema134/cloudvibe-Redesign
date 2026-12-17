@@ -1,3 +1,139 @@
 {
- "leer": true
+ "_hinweis": "Erzeugt von Werkzeuge/inhalte_uebernehmen.mjs aus „Inhalte sichern“. Gilt für alle Besucher als Ausgangsstand. Nicht von Hand ändern.",
+ "stand": "2026-12-17T12:00:00.000Z",
+ "wer": "Claude (drei News, Leon 17.12.2026)",
+ "inhalte": {
+  "news": [
+   {
+    "titel": "Kritische Lücke in Windows-Webservern: Ein Wurm greift jetzt automatisch an",
+    "datum": "2026-12-17",
+    "rubrik": "IT-Sicherheit",
+    "kat": [
+     "sicherheit",
+     "unternehmen"
+    ],
+    "text": "Wer einen Windows-Server mit IIS betreibt, sollte das Dezember-Update jetzt einspielen. Ein Wurm sucht bereits gezielt nach ungepatchten Servern.",
+    "bild": "inhalt:news-3be227b8b0.jpg",
+    "bildAlt": "Drei Server-Schränke, eine gepunktete Spur zieht sich von Server zu Server, rechts ein Schutzschild mit Haken",
+    "quelle": "heise online",
+    "quelleLink": "https://www.heise.de/news/NemesIIS-Wurm-befaellt-anfaellige-IIS-Server-11562528.html",
+    "bildKi": true,
+    "textKi": true,
+    "beispiel": false,
+    "sichtbar": true
+   },
+   {
+    "titel": "Ausfall bei einem DATEV-Hoster: Was Kanzleien daraus mitnehmen sollten",
+    "datum": "2026-12-17",
+    "rubrik": "Kanzleien",
+    "kat": [
+     "kanzlei",
+     "sicherheit",
+     "backup"
+    ],
+    "text": "Seit dem 9. Dezember sind die gehosteten Systeme eines DATEV-Hosters nicht erreichbar. Betroffene Kanzleien können ihre DATEV-Anwendungen nicht nutzen.",
+    "bild": "inhalt:news-bbb2fd6fbf.jpg",
+    "bildAlt": "Bildschirm auf einem Schreibtisch zeigt eine Wolke mit Kreuz und einen getrennten Stecker, daneben Akten und eine Uhr",
+    "quelle": "Borns IT- und Windows-Blog",
+    "quelleLink": "https://borncity.com/blog/2026/12/12/sicherheitsvorfall-bei-teledata-it-nemesiis-opfer/",
+    "bildKi": true,
+    "textKi": true,
+    "beispiel": false,
+    "sichtbar": true
+   },
+   {
+    "titel": "ePA: Ab Januar wird das Befüllen nicht mehr extra vergütet",
+    "datum": "2026-12-17",
+    "rubrik": "Gesundheitswesen",
+    "kat": [
+     "hc",
+     "ti"
+    ],
+    "text": "Bis zum 31. Dezember rechnen Praxen das Befüllen der elektronischen Patientenakte noch gesondert ab. Ab 2027 entfällt diese Vergütung nach EBM.",
+    "bild": "inhalt:news-91b399a7e5.jpg",
+    "bildAlt": "Tablet mit Patientenakte, daneben ein Kalenderblatt 1. Januar 2027 und eine durchgestrichene Euro-Münze",
+    "quelle": "KBV",
+    "quelleLink": "https://www.kbv.de/praxis/digitalisierung/anwendungen/elektronische-patientenakte",
+    "bildKi": true,
+    "textKi": true,
+    "beispiel": false,
+    "sichtbar": true
+   },
+   {
+    "titel": "Datensicherung in der Praxis: drei Fragen, die du dir stellen solltest",
+    "datum": "2026-11-12",
+    "rubrik": "Gesundheitswesen",
+    "kat": [
+     "hc",
+     "backup"
+    ],
+    "text": "Wann hast du zuletzt geprüft, ob sich deine Sicherung auch wirklich zurückspielen lässt?",
+    "beispiel": true,
+    "sichtbar": true
+   },
+   {
+    "titel": "DATEV von unterwegs: sicher arbeiten außerhalb der Kanzlei",
+    "datum": "2026-11-05",
+    "rubrik": "Kanzleien",
+    "kat": [
+     "kanzlei",
+     "sicherheit"
+    ],
+    "text": "Worauf es beim Zugriff von zu Hause oder beim Mandanten ankommt.",
+    "beispiel": true,
+    "sichtbar": true
+   },
+   {
+    "titel": "Das Team wächst: IT mitdenken statt nachrüsten",
+    "datum": "2026-10-29",
+    "rubrik": "Unternehmen",
+    "kat": [
+     "unternehmen"
+    ],
+    "text": "Neue Arbeitsplätze, mehr Daten, mehr Zugänge. So bleibt die Technik einen Schritt voraus.",
+    "beispiel": true,
+    "sichtbar": true
+   },
+   {
+    "titel": "Phishing erkennen: woran gefälschte E-Mails sich verraten",
+    "datum": "2026-10-22",
+    "rubrik": "IT-Sicherheit",
+    "kat": [
+     "hc",
+     "kanzlei",
+     "unternehmen",
+     "sicherheit"
+    ],
+    "text": "Absender, Links, Zeitdruck: die typischen Zeichen, die dein Team kennen sollte.",
+    "beispiel": true,
+    "sichtbar": true
+   },
+   {
+    "titel": "Konnektor oder TI-Gateway: was der Unterschied im Alltag bedeutet",
+    "datum": "2026-10-15",
+    "rubrik": "Telematikinfrastruktur",
+    "kat": [
+     "hc",
+     "ti"
+    ],
+    "text": "Zwei Wege in die TI, einfach erklärt, und woran du erkennst, welcher zu dir passt.",
+    "beispiel": true,
+    "sichtbar": true
+   },
+   {
+    "titel": "Copilot im Betrieb: erst aufräumen, dann einschalten",
+    "datum": "2026-10-08",
+    "rubrik": "Microsoft 365",
+    "kat": [
+     "unternehmen",
+     "kanzlei"
+    ],
+    "text": "Warum Freigaben und Berechtigungen vor dem Start wichtiger sind als jede Einstellung.",
+    "beispiel": true,
+    "sichtbar": true
+   }
+  ]
+ },
+ "module": {},
+ "texte": {}
 }
