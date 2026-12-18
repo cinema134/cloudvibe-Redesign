@@ -14,6 +14,10 @@
 body.dark .bb-grund{fill:#121A27}
 .bb-linien{opacity:.55}
 body.dark .bb-linien{opacity:.7}
+/* Echte Beiträge (17.12.2026): Titelbild im Format des News-Bilds (1200 × 630), KI-Hinweis wie auf der Karte; Quellenzeile am Ende */
+.bb-bild.bb-titel{aspect-ratio:40/21}
+.artikel .artikel-quelle{margin-top:28px;padding-top:16px;border-top:1px solid var(--edge);font-size:14.5px;line-height:1.6;color:var(--muted)}
+.artikel .artikel-quelle a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .bb figcaption{margin-top:12px;font-size:14.5px;line-height:1.55;color:var(--muted);max-width:640px}
 .artikel .bb-breit{width:min(1000px,calc(100cqw - 280px - clamp(40px,6vw,96px)));max-width:none}
 @media(max-width:1000px){.artikel .bb-breit{width:min(1000px,100cqw)}}

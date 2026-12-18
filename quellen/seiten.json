@@ -428,6 +428,42 @@
       "beschreibung": "Ist deine Praxis-Datensicherung im Ernstfall wirklich hilfreich? Drei Fragen zu Umfang, getrennter Kopie und getesteter Wiederherstellung, kurz erklärt.",
       "hero": "kompakt"
     },
+    "news_iis_wurm": {
+      "datei": "News-IIS-Wurm",
+      "titel": "Lücke in Windows-Webservern",
+      "version": 1,
+      "aktiv": "ueber",
+      "stil": "arztpraxen,news,newsbeitrag",
+      "pfad": "/news/wurm-greift-windows-webserver-an",
+      "eltern": "news",
+      "seoTitel": "Wurm greift Windows-Webserver (IIS) an | cloudvibe",
+      "beschreibung": "Eine kritische Lücke in IIS wird von einem Wurm automatisch ausgenutzt. Was Betreiber von Windows-Servern jetzt tun sollten, kurz erklärt.",
+      "hero": "kompakt"
+    },
+    "news_datev_hoster": {
+      "datei": "News-DATEV-Hoster",
+      "titel": "Ausfall bei einem DATEV-Hoster",
+      "version": 1,
+      "aktiv": "ueber",
+      "stil": "arztpraxen,news,newsbeitrag",
+      "pfad": "/news/ausfall-datev-hoster",
+      "eltern": "news",
+      "seoTitel": "Ausfall bei einem DATEV-Hoster: was Kanzleien lernen | cloudvibe",
+      "beschreibung": "Seit dem 9. Dezember sind die Systeme eines DATEV-Hosters nicht erreichbar. Welche Fragen Kanzleien ihrem Hoster jetzt stellen sollten.",
+      "hero": "kompakt"
+    },
+    "news_epa_verguetung": {
+      "datei": "News-ePA-Verguetung",
+      "titel": "ePA-Vergütung endet",
+      "version": 1,
+      "aktiv": "ueber",
+      "stil": "arztpraxen,news,newsbeitrag",
+      "pfad": "/news/epa-verguetung-endet",
+      "eltern": "news",
+      "seoTitel": "ePA: Befüllen ab 2027 nicht mehr extra vergütet | cloudvibe",
+      "beschreibung": "Bis 31. Dezember rechnen Praxen das Befüllen der ePA noch gesondert ab. Was sich ab 2027 ändert und was deine Praxis jetzt prüfen sollte.",
+      "hero": "kompakt"
+    },
     "impressum": {
       "datei": "Impressum",
       "titel": "Impressum",
@@ -504,7 +540,7 @@
       "datei": "Support",
       "titel": "Support",
       "body": "spseite ohneTermin",
-      "version": 220,
+      "version": 221,
       "pfad": "/support",
       "seoTitel": "Support: Ticket eröffnen und schnelle Hilfe | cloudvibe",
       "beschreibung": "Schnelle Hilfe von cloudvibe: Ticket eröffnen, Fernwartung starten oder anrufen. Bürozeiten, Kurzanleitung fürs Team und Zugang zum Kundenportal.",

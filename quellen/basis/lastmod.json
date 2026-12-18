@@ -152,8 +152,8 @@
   "datum": "2026-12-16"
  },
  "/support": {
-  "hash": "997585a30f26",
-  "datum": "2026-12-16"
+  "hash": "08de43c2f93f",
+  "datum": "2026-12-18"
  },
  "/support/ticket": {
   "hash": "779b1157e4e6",
@@ -166,5 +166,17 @@
  "/agb": {
   "hash": "3be46c2838ec",
   "datum": "2026-12-15"
+ },
+ "/news/wurm-greift-windows-webserver-an": {
+  "hash": "b50d49cb7c02",
+  "datum": "2026-12-18"
+ },
+ "/news/ausfall-datev-hoster": {
+  "hash": "9cdc0c55bcb5",
+  "datum": "2026-12-18"
+ },
+ "/news/epa-verguetung-endet": {
+  "hash": "7cc380e3ec0a",
+  "datum": "2026-12-18"
  }
 }

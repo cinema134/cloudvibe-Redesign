@@ -98,6 +98,18 @@
           "t": "Beitragsseite"
         },
         {
+          "id": "news_iis_wurm",
+          "t": "Beitrag: IIS-Wurm"
+        },
+        {
+          "id": "news_datev_hoster",
+          "t": "Beitrag: DATEV-Hoster"
+        },
+        {
+          "id": "news_epa_verguetung",
+          "t": "Beitrag: ePA-Vergütung"
+        },
+        {
           "id": "newsletter",
           "t": "Newsletter"
         }

@@ -147,14 +147,22 @@ const CV_INHALT = (function () {
   /* ---- News: Übersicht (alle sichtbaren, neueste zuerst) und Startseite (die drei neuesten) ---- */
   if (d.news) {
     const l = d.news.filter((n) => n.sichtbar !== false).sort((a, b) => String(b.datum).localeCompare(String(a.datum)));
-    const ziel = $$('a.nk')[0] ? $$('a.nk')[0].getAttribute('href') : '#';
-    const karte = (n, mitKat) => `<a class="nk" href="${esc(ziel)}"${mitKat ? ` data-kat="${esc((n.kat || []).join(' '))}"` : ''}>${n.bild ? `<div class="nk-bild mit" role="img" aria-label="${esc(n.bildAlt || n.titel)}" style="background-image:url(${esc(n.bild)})">${n.bildKi ? '<span class="nk-ki">Bild: KI-generiert</span>' : ''}</div>` : '<div class="nk-bild"></div>'}<div class="nk-txt"><div class="nk-meta"><span>${esc(n.rubrik === 'Gesundheitswesen' ? BEGRIFF_START : n.rubrik)}</span><span><time datetime="${esc(n.datum)}">${datumLang(n.datum)}</time></span>${n.beispiel ? '<em class="st-bsp">Beispiel</em>' : ''}</div><h3>${esc(n.titel)}</h3><p>${esc(n.text)}</p>${newsHinweis(n)}</div></a>`;
+    // Ziel je Karte (17.12.2026): News mit eigener Beitragsseite (Feld „seite“, notfalls über den Titel aus dem Ausgangsstand) führen dorthin,
+    // die übrigen (Beispiele) zur Vorlage „newsbeitrag“
+    const SEI = typeof CV_SEITEN !== 'undefined' ? CV_SEITEN : [];
+    const ziel = (SEI.find((s) => s.id === 'newsbeitrag') || {}).f || ($$('a.nk')[0] ? $$('a.nk')[0].getAttribute('href') : '#');
+    const seiteNach = Object.fromEntries((start.news || []).filter((x) => x.seite).map((x) => [x.titel, x.seite]));
+    const seiteVon = (n) => n.seite || seiteNach[n.titel] || '';
+    const hrefVon = (n) => (SEI.find((s) => s.id === seiteVon(n)) || {}).f || ziel;
+    const karte = (n, mitKat) => `<a class="nk" href="${esc(hrefVon(n))}"${mitKat ? ` data-kat="${esc((n.kat || []).join(' '))}"` : ''}>${n.bild ? `<div class="nk-bild mit" role="img" aria-label="${esc(n.bildAlt || n.titel)}" style="background-image:url(${esc(n.bild)})">${n.bildKi ? '<span class="nk-ki">Bild: KI-generiert</span>' : ''}</div>` : '<div class="nk-bild"></div>'}<div class="nk-txt"><div class="nk-meta"><span>${esc(n.rubrik === 'Gesundheitswesen' ? BEGRIFF_START : n.rubrik)}</span><span><time datetime="${esc(n.datum)}">${datumLang(n.datum)}</time></span>${n.beispiel ? '<em class="st-bsp">Beispiel</em>' : ''}</div><h3>${esc(n.titel)}</h3><p>${esc(n.text)}</p>${newsHinweis(n)}</div></a>`;
     $$('.news-alle').forEach((box) => (box.innerHTML = l.map((n) => karte(n, true)).join('')));
     if (CV_SEITE_ID === 'startseite' || $$('.news-reihe').some((r) => !r.classList.contains('news-alle') && r.closest('#news'))) {
       $$('#news .news-reihe').forEach((box) => { if (!box.classList.contains('news-alle')) box.innerHTML = l.slice(0, 3).map((n) => karte(n, false)).join(''); });
     }
     // im Editor hinzugefügter Baustein „News“ (basis.js, Chat 27): die drei neuesten
     $$('section[data-neu="news"] .news-reihe').forEach((box) => (box.innerHTML = l.slice(0, 3).map((n) => karte(n, false)).join('')));
+    // Beitragsseiten: „Weitere Beiträge“ = die drei neuesten ohne den eigenen
+    $$('.news-weitere').forEach((box) => (box.innerHTML = l.filter((n) => seiteVon(n) !== CV_SEITE_ID).slice(0, 3).map((n) => karte(n, false)).join('')));
   }
 
   /* ---- Kundenstimmen: jeder Abschnitt mit data-st wird aus der Liste neu gefüllt (wie bauen.mjs → stimmenHtml) ---- */

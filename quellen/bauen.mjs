@@ -375,7 +375,7 @@ function mitZusatz(id, seite, html) {
   // Keine doppelten Blöcke (Auswertung 02.12.2026): hat die Seite den Block schon selbst (z. B. Regionsseiten mit News, Karriere
   // und Newsletter aus der Startseite per @von), kommt dasselbe Zusatzmodul nicht ein zweites Mal dazu.
   const hatAbschnitt = (sid) => new RegExp('<section[^>]*\\bid="' + sid + '"').test(html);
-  if (!['news', 'newsbeitrag'].includes(id) && !hatAbschnitt('news')) nimm.push('news');
+  if (!['news', 'newsbeitrag'].includes(id) && !id.startsWith('news_') && !hatAbschnitt('news')) nimm.push('news'); // news_*: echte Beitragsseiten (17.12.2026)
   // Newsletter nur auf Startseite und News (Leon 02.12.2026; Konzept 39 A fest, Leon 02.12.2026): kein Newsletter-Zusatzmodul mehr
   const typ = seitenTyp(id, seite);
   if (id !== 'karriere' && !hatAbschnitt('karriere')) nimm.push('karriere');
@@ -827,7 +827,7 @@ if (UEB) {
       leistungen: ['managed', 'backup', 'microsoft_backup', 'firewall', 'wlan', 'telefonie', 'websites', 'schulungen', 'ki', 'sicherheitscheck'],
       region: ['niederrhein', 'goch', 'kleve', 'emmerich', 'kalkar', 'kevelaer', 'geldern'],
       kontakt: ['termin', 'support', 'ticket', 'stoerungen'],
-      ueber: ['ueber', 'team', 'referenzen', 'karriere', 'lexikon', 'news', 'newsbeitrag', 'newsletter'],
+      ueber: ['ueber', 'team', 'referenzen', 'karriere', 'lexikon', 'news', 'newsbeitrag', ...Object.keys(cfg.seiten).filter((k) => k.startsWith('news_')), 'newsletter'],
     };
     const vergeben = Object.values(GR).flat();
     const rest = oeffentlich.filter(([id]) => !vergeben.includes(id)).map(([id]) => id);

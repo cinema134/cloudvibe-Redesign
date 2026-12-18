@@ -20,7 +20,8 @@
     "bildKi": true,
     "textKi": true,
     "beispiel": false,
-    "sichtbar": true
+    "sichtbar": true,
+    "seite": "news_iis_wurm"
    },
    {
     "titel": "Ausfall bei einem DATEV-Hoster: Was Kanzleien daraus mitnehmen sollten",
@@ -39,7 +40,8 @@
     "bildKi": true,
     "textKi": true,
     "beispiel": false,
-    "sichtbar": true
+    "sichtbar": true,
+    "seite": "news_datev_hoster"
    },
    {
     "titel": "ePA: Ab Januar wird das Befüllen nicht mehr extra vergütet",
@@ -57,7 +59,8 @@
     "bildKi": true,
     "textKi": true,
     "beispiel": false,
-    "sichtbar": true
+    "sichtbar": true,
+    "seite": "news_epa_verguetung"
    },
    {
     "titel": "Datensicherung in der Praxis: drei Fragen, die du dir stellen solltest",

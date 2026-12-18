@@ -58,6 +58,9 @@
 - [News: IT-Sicherheit, Backup, TI und DATEV](https://cloudvibe.de/news): Kurze Beiträge von cloudvibe zu IT-Sicherheit, Datensicherung, Telematikinfrastruktur und DATEV. Für Praxen, Kanzleien und Unternehmen, verständlich erklärt.
 - [Newsletter: IT-Sicherheit, TI und DATEV](https://cloudvibe.de/news/newsletter): Der cloudvibe-Newsletter: einmal im Monat Sicherheitshinweise und Neues aus deiner Branche, kurz erklärt. Themen frei wählbar, Abmelden mit einem Klick.
 - [Datensicherung in der Praxis: drei Fragen](https://cloudvibe.de/news/datensicherung-in-der-praxis): Ist deine Praxis-Datensicherung im Ernstfall wirklich hilfreich? Drei Fragen zu Umfang, getrennter Kopie und getesteter Wiederherstellung, kurz erklärt.
+- [Wurm greift Windows-Webserver (IIS) an](https://cloudvibe.de/news/wurm-greift-windows-webserver-an): Eine kritische Lücke in IIS wird von einem Wurm automatisch ausgenutzt. Was Betreiber von Windows-Servern jetzt tun sollten, kurz erklärt.
+- [Ausfall bei einem DATEV-Hoster: was Kanzleien lernen](https://cloudvibe.de/news/ausfall-datev-hoster): Seit dem 9. Dezember sind die Systeme eines DATEV-Hosters nicht erreichbar. Welche Fragen Kanzleien ihrem Hoster jetzt stellen sollten.
+- [ePA: Befüllen ab 2027 nicht mehr extra vergütet](https://cloudvibe.de/news/epa-verguetung-endet): Bis 31. Dezember rechnen Praxen das Befüllen der ePA noch gesondert ab. Was sich ab 2027 ändert und was deine Praxis jetzt prüfen sollte.
 - [IT-Lexikon: TI, Backup, Firewall einfach erklärt](https://cloudvibe.de/lexikon): IT-Begriffe einfach erklärt: Telematikinfrastruktur, Konnektor, KIM, Managed Backup, Firewall, SLA, DATEV und mehr. Das Lexikon von cloudvibe aus Goch.
 
 ## Weitere Seiten
