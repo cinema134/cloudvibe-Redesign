@@ -294,7 +294,7 @@ const CV_INHALT = (function () {
   if (d.dateien && Array.isArray(d.dateien.dok)) {
     d.dateien.dok.forEach((x) => {
       $$(`a[data-dok="${x.k}"]`).forEach((a) => {
-        if (x.sichtbar === false) { (a.closest('.sp-karte') || a).style.display = 'none'; return; } // ohne PDF auch keine leere Karte
+        if (x.sichtbar === false) { (a.closest('.sp-karte,.tk-anl') || a).style.display = 'none'; return; } // ohne PDF auch keine leere Karte
         if (x.daten && a.hasAttribute('data-dok-ansicht')) { // Vorschau: im neuen Tab ansehen statt laden (Browser sperren data-Adressen im Tab)
           a.onclick = async (e) => { e.preventDefault(); const w = window.open('', '_blank'); const u = URL.createObjectURL(await (await fetch(x.daten)).blob()); if (w) w.location = u; };
           return;

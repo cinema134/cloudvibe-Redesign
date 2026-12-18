@@ -550,7 +550,7 @@
       "datei": "Ticket",
       "titel": "Ticket eröffnen",
       "body": "spseite ohneTermin ohneTicket",
-      "version": 219,
+      "version": 220,
       "aktiv": "support",
       "pfad": "/support/ticket",
       "eltern": "support",

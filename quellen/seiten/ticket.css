@@ -324,3 +324,17 @@ body.dark .tk-fm{color:#FF8D76}
  .tk-alarm-sich .s53-ruf{flex:1 1 100%;justify-content:center}
  .tk-alarm-sich .s53-ruf>span{align-items:center}
 }
+
+/* Kurzanleitung fürs Team unter der Ticket-Karte (Leon 18.12.2026): schlanke Zeile, Ticket bleibt im Vordergrund */
+.tk-anl{display:flex;align-items:center;gap:16px;margin-top:20px;padding:16px 18px 16px 18px;border-radius:24px}
+.tk-anl-ic{display:grid;place-items:center;width:44px;height:44px;flex:none;border-radius:14px;background:color-mix(in srgb,var(--blue) 8%,transparent);color:var(--blau-t)}
+.tk-anl-ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tk-anl-t{display:flex;flex:1 1 auto;flex-direction:column;gap:2px;min-width:0;line-height:1.45}
+.tk-anl-t b{font-size:16px}
+.tk-anl-t span{font-size:14.5px;color:var(--muted)}
+.tk-anl .btn{flex:none;gap:8px}
+@media(max-width:560px){
+ .tk-anl{flex-wrap:wrap;gap:12px 14px;padding:16px}
+ .tk-anl-t{flex:1 1 calc(100% - 60px)}
+ .tk-anl .btn{flex:1 1 100%;justify-content:center}
+}

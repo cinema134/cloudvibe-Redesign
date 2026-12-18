@@ -2276,7 +2276,6 @@ button.ed-e-zu{font:inherit;font-size:13.5px;background:var(--bg);cursor:pointer
      <a class="sm sm-not" href="tel:+492823890143499"><i class="sm-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></i><span><em>Notfall</em><b>02823 8901434-99</b><small>Außerhalb der Bürozeiten, eventuell kostenpflichtig</small></span></a>
      <hr>
      <a class="sm sup-ticket" href="support-ticket.html"><i class="sm-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2 2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z"/></svg></i><span><b>Ticket eröffnen</b><small>Geführt, damit wir sofort loslegen können</small></span></a>
-     <a class="sm" href="/dokumente/kurzanleitung-team.pdf" data-dok="kurzanleitung" data-dok-pfad="/dokumente/kurzanleitung-team.pdf" download><i class="sm-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7zM14 3v4h4M10 13h5M10 17h5"/></svg></i><span><b>Kurzanleitung fürs Team</b><small>PDF zum Ausdrucken</small></span></a>
      <a class="sm" href="login.html"><i class="sm-i"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></i><span><b>Kundenportal</b><small>Login und Stand deiner Tickets</small></span></a>
     </div>
    </div>
@@ -4538,7 +4537,7 @@ const CV_INHALT = (function () {
   if (d.dateien && Array.isArray(d.dateien.dok)) {
     d.dateien.dok.forEach((x) => {
       $$(`a[data-dok="${x.k}"]`).forEach((a) => {
-        if (x.sichtbar === false) { (a.closest('.sp-karte') || a).style.display = 'none'; return; } // ohne PDF auch keine leere Karte
+        if (x.sichtbar === false) { (a.closest('.sp-karte,.tk-anl') || a).style.display = 'none'; return; } // ohne PDF auch keine leere Karte
         if (x.daten && a.hasAttribute('data-dok-ansicht')) { // Vorschau: im neuen Tab ansehen statt laden (Browser sperren data-Adressen im Tab)
           a.onclick = async (e) => { e.preventDefault(); const w = window.open('', '_blank'); const u = URL.createObjectURL(await (await fetch(x.daten)).blob()); if (w) w.location = u; };
           return;
@@ -5077,7 +5076,7 @@ const CV_INHALT = (function () {
       // Fernwartungs-Programme (Leon 15.12.2026): Liste statt einer Datei, Ausgangsstand nur die mitgebrachte Windows-Datei (basis/inhalte.js FW_START)
       prog: kopie(I.FW_START),
       // Dokumente (Leon 15.12.2026): k = Schlüssel für data-dok an den Knöpfen, datei = Name unter /dokumente/, fest = nicht entfernbar
-      dok: [{ k: 'kurzanleitung', name: 'Kurzanleitung für dein Team', datei: 'kurzanleitung-team.pdf', wo: 'Support-Seite und Menü Support', daten: '', datum: '', sichtbar: true, fest: true }],
+      dok: [{ k: 'kurzanleitung', name: 'Kurzanleitung für dein Team', datei: 'kurzanleitung-team.pdf', wo: 'Support-Seite und Ticket-Seite', daten: '', datum: '', sichtbar: true, fest: true }],
     },
     recht: { impressum: { stand: '', fassungen: [] }, datenschutz: { stand: '', fassungen: [] }, agb: { stand: '2026-12-01', notiz: 'Version 3.5', fassungen: [] } }, // AGB eingepflegt 15.12.2026 (Stand 01.12.2026, Version 3.5)
     seo: {},
@@ -5863,8 +5862,8 @@ const CV_INHALT = (function () {
     { id: 'postfach', gr: 'vor', t: 'E-Mail-Postfächer prüfen', d: 'Jede Adresse unter Kontakt und Zeiten steht auf der Website. An jede eine Testmail schicken und festlegen, wer sie liest. Impressum und Datenschutzerklärung nennen dazu impressum@ und datenschutz@.', wo: ['kontakt', 'Intern klären'], q: 'basis/inhalte.js START_KONTAKT, seiten/impressum.html, datenschutz.html' },
     { id: 'fw', gr: 'vor', t: 'Fernwartungsdatei prüfen und hinterlegen', d: 'Die heutige Datei unter /fernwartung/cloudvibe-quicksupport.exe hat nur rund 183 KB, für RustDesk ungewöhnlich klein. Versionsangaben und Signatur lesen, ohne sie zu starten. Dann die neue Datei hinterlegen, die Adresse bleibt.', wo: ['dateien'],
       info: () => { const l = I.fwListe({ dateien: D.dateien }), neu = l.filter((e) => !e.start || e.daten || e.art === 'link').length; return neu ? (neu === 1 ? '1 Programm hinterlegt' : neu + ' Programme hinterlegt') : 'noch keine neue Datei'; }, q: 'Dokumente/Alte_Website/README.md „Fernwartung“, seiten.json fernwartung, basis.js data-fw-pfad' },
-    { id: 'pdf', gr: 'vor', t: 'Kurzanleitung als PDF hinterlegen', d: 'Die Kurzanleitung ist fertig (dokumente/kurzanleitung-team.pdf im Übergabeordner). Unter Dateien, Dokumente hochladen, dann laden die Knöpfe auf der Support-Seite und im Menü Support diese Datei.', wo: ['dateien'],
-      info: () => { const k = ((D.dateien && D.dateien.dok) || []).find((x) => x.k === 'kurzanleitung'); return k && k.daten ? 'hochgeladen' : 'noch nicht hochgeladen'; }, q: 'seiten/support.html, basis/kopf.html (data-dok)' },
+    { id: 'pdf', gr: 'vor', t: 'Kurzanleitung als PDF hinterlegen', d: 'Die Kurzanleitung ist fertig (dokumente/kurzanleitung-team.pdf im Übergabeordner). Unter Dateien, Dokumente hochladen, dann laden die Knöpfe auf der Support-Seite und auf der Ticket-Seite diese Datei.', wo: ['dateien'],
+      info: () => { const k = ((D.dateien && D.dateien.dok) || []).find((x) => x.k === 'kurzanleitung'); return k && k.daten ? 'hochgeladen' : 'noch nicht hochgeladen'; }, q: 'seiten/support.html, seiten/ticket.html (data-dok)' },
     { id: 'seiten-odoo', gr: 'vor', t: 'Seiten in Odoo nachbauen', d: 'Vorlage sind die fertigen Seiten im Übergabeordner, Aussehen, Texte und Verhalten genau so. Ausgeblendete Bausteine gehören nicht dazu. Die Klassen, die das Skript am body setzt, fest ins HTML schreiben, sonst springt die Seite beim Laden. Zuerst in einem Testsystem.', wo: ['Programmierer'], q: 'Uebergabe_Coding/README.md, seiten/, quellen/' },
     { id: 'technik', gr: 'vor', t: 'Sicherung, Anmeldung und Spamschutz', d: 'Tägliche Sicherung für Odoo und Postiz, Anmeldung in zwei Schritten für alle, die pflegen, Spamschutz für alle Formulare.', wo: ['Programmierer'], q: 'Recherche_Editor_vollwertig.md Z. 163 (Turnstile)' },
     { id: 'kontaktform', gr: 'vor', t: 'Kontaktformular und Sicherheits-Check anbinden', d: 'Anfragen landen als Lead in Odoo CRM. Festlegen, welches Postfach je Bereich eine Nachricht bekommt. Bewerbungen kommen per E-Mail an hire@.', wo: ['Programmierer', 'Intern klären'], q: 'basis/kontakt.html, sicherheitscheck.js, bauen.mjs FUSSMAIL' },
